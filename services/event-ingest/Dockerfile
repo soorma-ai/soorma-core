@@ -57,7 +57,7 @@ COPY services/event-ingest/src/ services/event-ingest/src/
 RUN pnpm exec tsc -b services/event-ingest/tsconfig.build.json \
  && pnpm --filter @soorma/event-ingest deploy --prod --legacy /out
 
-FROM gcr.io/distroless/nodejs26-debian13:nonroot@sha256:1d736cf8b5716c07a245301f92717143215d248fd55771ee1936ef4b3302e531
+FROM gcr.io/distroless/nodejs26-debian13:nonroot@sha256:a84242e747fbb5aaaa0180c273b6f7130ca34b3300082192ef58eea96089eb3c
 WORKDIR /app
 COPY --from=build /out/ /app/
 ENV NODE_ENV=production \
