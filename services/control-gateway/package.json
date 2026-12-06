@@ -25,7 +25,7 @@
     "@soorma/policy-decision-seam": "workspace:*",
     "@soorma/registry": "workspace:*",
     "@soorma/service-kit": "workspace:*",
-    "fastify": "5.12.7",
+    "fastify": "5.12.8",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2"
   },
