@@ -973,3 +973,100 @@ Answered; file status All Answered. Approval recorded (user-stories.md Steps 22 
 **Context**: INCEPTION - User Stories APPROVED. Next: commit and push, CI in the foreground, then Workflow Planning.
 
 ---
+
+## Commit, Push and CI (RV11 steps 2 to 4)
+**Timestamp**: 2026-12-18T08:30:09Z
+**User Input**: (from the RV11 block, logged above)
+**AI Response**: "git fetch origin: dev = origin/dev = 159296df157007af71c0d1c5fe4b2d4e5aeb209c; origin/main a311d12a96d2a93c37a0b4a1b1a9d19fa4822a63 is an ancestor. Committed personas.md, stories.md, aidlc-state.md and audit.md (question files and working/ stay ignored), files and message checked both ways for closing keywords before committing, as b39b715a5dc37cdf73b7a0395630014adf406d8b; pushed 159296d..b39b715; origin/dev after fetch = b39b715a5dc37cdf73b7a0395630014adf406d8b. CI run 50256562831, watched in the foreground (gh run watch --exit-status, exit 0): success. Jobs: Changed files: success; Build, check, and test: success; SBOM for main's commit: skipped; Dependency review: skipped; Images, image secret scans, stack smoke test, and the S1-stopped demonstration: skipped (only aidlc-docs/ changed)."
+**Context**: User Stories' artifacts on dev; dev green.
+
+---
+
+## Workflow Planning: Execution Plan
+**Timestamp**: 2026-12-18T08:30:09Z
+**User Input**: (from the RV11 block, step 5, logged above)
+**AI Response**: "Loaded workflow-planning.md; loaded the as-built context (baseline.md and its sources at f6a433d; the divergence assessment), requirements.md with its answered questions, personas.md and stories.md. Wrote inception/working/execution-plan.md (git-ignored): scope and impact (architectural addition; user-facing, structural, data model, API and NFR changes all yes); component relationships; risk High (rollback moderate, testing complex); a Mermaid workflow diagram validated under content-validation.md (alphanumeric node IDs, quoted labels, <br/> breaks, End capitalized as in the rule's template) with a text alternative; stages: Application Design EXECUTE (comprehensive, with the contracts' design), Units Generation EXECUTE, tickets, QA inception specs and the Inception PR gate EXECUTE in that order, Construction Initialization, per unit Functional Design (all), NFR Requirements and NFR Design (plane-face units; contract unit at its start), Infrastructure Design (where stores, roles, migrations, services or images change), QA enrichment, design PR gate, Code Generation with its code PR, Build and Test; none skipped; the package change sequence (contracts; perimeter and Identity; Observability; Memory; Eval; proofs); soorma-sdk coordination in two steps; the extension gates in order; three questions WP-Q1 to WP-Q3 with the generator's recommendations. aidlc-state.md: Execution Plan Summary and stage list recorded."
+**Context**: INCEPTION - Workflow Planning. Approval gate next.
+
+---
+
+## Workflow Planning: Approval Prompt
+**Timestamp**: 2026-12-18T08:30:09Z
+**User Input**: (prompt logged before asking)
+**AI Response**: "Presented the Workflow Planning message (workflow-planning.md Step 9) with three questions in inception/working/execution-plan.md: WP-Q1 when the schemas are tagged contract-v0.2.0 (recommended A: after the last unit that adds an operation finishes Code Generation, as M1); WP-Q2 the gate PRs' branch (recommended A: dev to main, as M1); WP-Q3 approval (recommended C: approve and continue to Application Design). AI Prompt: Ready to proceed with this plan?"
+**Context**: INCEPTION - Workflow Planning. Awaiting the user's answers.
+
+---
+
+## User Response (RV12): Execution Plan Approved
+**Timestamp**: 2026-12-18T08:39:17Z
+**User Input**: "soorma-core M2, RV12: execution plan approved; commit, CI in the foreground, then Application Design to its questions
+
+VERIFIED STATE (review, 2026-12-18)
+- b39b715 = origin/dev (User Stories approved). CI run 50256562831 on b39b715: success.
+- inception/working/execution-plan.md is git-ignored, where workflow-planning.md line 226 places it. WP-Q1 to WP-Q3 are Awaiting Answer on disk. Uncommitted: aidlc-state.md (Execution Plan Summary) and audit.md.
+- A check carried from the review of requirements.md: M2-FR-05 says the human-only refusal "applies the same family match". MEM FR-025 and EVAL FR-016 make every member of memory:approve:{D} and eval:reference:{D} human-only.
+
+HUMAN DECISION: WP-Q1 A; WP-Q2 A; WP-Q3 C
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Quote the HUMAN DECISION line in your reply. Write each answer after its [Answer]: tag in execution-plan.md, mark each answered, log each by question ID, record the plan's approval as workflow-planning.md directs, and carry the answers into aidlc-state.md's Execution Plan Summary.
+2. git fetch origin. Confirm that dev equals origin/dev and that git merge-base --is-ancestor origin/main origin/dev succeeds. If either fails, stop.
+3. Commit on dev the initiative's tracked files (aidlc-state.md and audit.md). Put the message in the command (a heredoc to git commit -F -), end it with your Co-Authored-By trailer, check it for closing keywords, and write "for #N" only. Push to origin dev. Report the SHA and origin/dev after a fetch.
+4. Wait for the push's CI run in the foreground: take the run ID from gh run list --branch dev --repo soorma-ai/soorma-core --limit 1, then run gh run watch <run-id> --repo soorma-ai/soorma-core --exit-status with the Bash timeout 600000. If it times out before the run ends, run the same watch once more. Report the run ID and each job's conclusion. A failed job is a stop; never rerun it.
+5. Start Application Design (inception/application-design.md) at comprehensive depth:
+   - Load the as-built context, requirements.md, personas.md and stories.md.
+   - Write the design plan with its embedded questions, only where design input is needed, each with a recommendation, reasoning and sources, marked as yours.
+   - Cover in the plan, as questions where the sources leave a choice:
+     - RE-Q3's placement of M2's operations under its constraints (S3 never links @soorma/authority; S1 holds the organization's records);
+     - how the two contracts' design is laid out for the Inception PR.
+   - Two checks the review asks the plan to make explicit, each a stop with a recommendation if the sources don't settle it:
+     - (a) human-only membership of the two families is decided by the permission's family shape on every path that evaluates the human-only class (registration, grant, standing set, the act), independent of whether the domain is currently registered (MEM FR-025, EVAL FR-016);
+     - (b) each Out item in requirements.md's Absent table names the component or interface its additive path attaches to (the human's seam standard, 2026-11-28).
+6. Read the whole plan first and collect every open point. Stop once the plan and its questions are written, before generating any design artifact. Commit nothing further in this round.
+7. Report at the stop:
+   - step 3's SHA and origin/dev after a fetch;
+   - the CI run ID with each job's conclusion;
+   - the plan in outline;
+   - the questions in a table with your recommendations;
+   - checks (a) and (b) and how the plan meets them;
+   - files created or changed, one line each, and git status --short;
+   - audit.md entries added, with timestamps;
+   - question files and their status on disk;
+   - every network call, counted;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules: audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output (spine, Prompts Logging Requirements). Validate content before creating files (spine, Content Validation). Enabled extension rules are blocking, with a compliance summary at the stage's completion (spine). Write "for #N", never a closing keyword (spine, Closing Keywords).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18).
+  - Deferred scope gets a seam now (2026-11-28).
+  - Every question to the human carries your recommendation, marked as yours (hazard 30).
+- The review's rules:
+  - Where a PRD, the brief, the requirements or an extension rule is silent or contradictory, stop and ask, with a recommendation. Collect every open point and stop once.
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, timestamp and run ID is copied from its command's output (hazard 27).
+  - Report anything decided without asking.
+- Network: git fetch origin in soorma-core, soorma-prd and soorma-aidlc; git push origin dev in soorma-core; read-only gh calls (run list, run view, run watch, pr view, pr list, issue list, api GET) against soorma-ai/soorma-core and soorma-ai/soorma-prd. Nothing else.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/; temporary folders.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, which is the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS: generating design artifacts, Units Generation and every later stage; answering any question yourself; any change outside Allowed writes (code, tests, contract, dependencies, CI, M1's and ci-image-job's records); package installs, builds, tests, docker or any application start; background tasks; creating issues, any PR action or any gh write; tags; settings and alerts; edits to soorma-prd, soorma-aidlc or memory; rebase, amend and force-push; rerunning a failed CI run; reading ~/.claude or any agent transcript.
+"
+**AI Response**: "Received. The answers are written into the execution plan and logged below by question ID; the plan is approved (WP-Q3 C)."
+**Context**: INCEPTION - Workflow Planning: the user's answers to WP-Q1 to WP-Q3 (the approval gate).
+
+---
+
+## Workflow Planning - Approval
+**Timestamp**: 2026-12-18T08:39:17Z
+**AI Prompt**: "Ready to proceed with this plan?"
+**User Response**: "HUMAN DECISION: WP-Q1 A; WP-Q2 A; WP-Q3 C"
+**Status**: Approved
+**Context**: Workflow plan created with every remaining stage to execute, none skipped. **Answers Recorded** (inception/working/execution-plan.md):
+- WP-Q1 — When the contract schemas are tagged contract-v0.2.0: A — as M1: the contract unit produces the cross-surface parts; each face unit adds its own operations' schemas; the tag is made after the last unit that adds an operation finishes Code Generation (before Build and Test)
+- WP-Q2 — The branch for the gate PRs: A — dev to main, as M1: each gate's PR is opened from dev, after dev contains origin/main (the branch still confirmed at each gate, pr-checkpoint §3)
+- WP-Q3 — Workflow Planning approval: C — approve and continue to Application Design
+All three Answered; none deferred. The answers are carried into aidlc-state.md's Execution Plan Summary.
+
+---

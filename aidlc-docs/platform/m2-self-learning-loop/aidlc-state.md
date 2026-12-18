@@ -4,7 +4,7 @@
 - **Project**: soorma-core: M2 self-learning loop (server side)
 - **Project Type**: Brownfield
 - **Start Date**: 2026-12-18T04:54:22Z
-- **Current Stage**: INCEPTION - Workflow Planning (next). User Stories **approved** 2026-12-18T08:21:07Z (US-A1 B)
+- **Current Stage**: INCEPTION - Application Design (comprehensive), next. Workflow Planning **approved** 2026-12-18T08:39:17Z (WP-Q3 C)
 - **Milestone**: M2, Self-learning loop (from the slice brief; matches `aiprd-docs/build-sequence.md` on soorma-prd `origin/main`)
 - **Slice brief**: soorma-prd/backlog/m2-self-learning-loop.md (`soorma-core` column of *Repositories and sessions*)
 
@@ -166,6 +166,15 @@ Written at opt-in under `local-only` (security-baseline.md, *Deployment Context 
 
 *No gate has fired yet.*
 
+## Execution Plan Summary
+*Approved at Workflow Planning (2026-12-18T08:39:17Z; WP-Q1 A, WP-Q2 A, WP-Q3 C). Full plan: `inception/working/execution-plan.md` (git-ignored).*
+- **Risk**: High (irreversible core assignments across three planes; the security perimeter at every new entry point; two contracts `soorma-sdk` consumes)
+- **Stages to execute**: Application Design (comprehensive; includes the contracts' design); Units Generation (plane-face units for OBS, MEM, EVAL data and control and ID control; contract-shaped work for the wire contract `0.2.0` and span contract v1; PI-Q3 B); tickets as GitHub issues; QA inception specs (happy-path-negative); the Inception PR gate (opened by the generator, RV8-Q1 A); Construction Initialization; per unit, Functional Design (every unit), NFR Requirements and NFR Design (each plane-face unit; the contract unit decided at its start), Infrastructure Design (where a unit changes stores, roles, migrations, services or images), QA enrichment, the Construction Design PR gate, Code Generation with its code PR; Build and Test
+- **Stages skipped**: none
+- **Package change sequence**: the contracts; the perimeter and Identity; Observability; Memory; Eval; the end-to-end proofs
+- **soorma-sdk coordination**, in two steps (RA-Q1 A): (a) the contracts' design reaches `main` with the Inception PR; (b) the schemas are tagged `contract-v0.2.0` after the **last unit that adds an operation finishes Code Generation**, before Build and Test (WP-Q1 A, as M1); the contract unit produces the cross-surface parts and each face unit adds its own operations' schemas; `soorma-sdk`'s Construction pins that tag
+- **Gate PR branch**: `dev` → `main` (WP-Q2 A, as M1); each gate's PR opened from `dev` after `dev` contains `origin/main`; the branch still confirmed at each gate (pr-checkpoint §3)
+
 ## Stage Progress
 ### 🔵 INCEPTION PHASE
 - [x] Workspace Detection (2026-12-18; brownfield; Reverse Engineering mode proposed: Baseline and delta)
@@ -173,9 +182,10 @@ Written at opt-in under `local-only` (security-baseline.md, *Deployment Context 
 - [x] Reverse Engineering (Baseline and delta, base `f6a433d`): **APPROVED** 2026-12-18T07:40:49Z (RE-Q1 A, RE-Q2 A, RE-Q3 A, RE-Q4 B); `baseline.md`, divergence assessment
 - [x] Requirements Analysis (Comprehensive): **APPROVED** 2026-12-18T08:03:24Z (RA-A2 C); `inception/requirements/requirements.md`; extensions configured (RA-Q9 to RA-Q13; RV8-Q1)
 - [x] User Stories (minimal, RA-A1 A): **APPROVED** 2026-12-18T08:21:07Z (US-A1 B); `inception/user-stories/personas.md` (8 personas), `stories.md` (28 stories)
-- [ ] Workflow Planning: next
-- [ ] Application Design
-- [ ] Units Generation
+- [x] Workflow Planning: **APPROVED** 2026-12-18T08:39:17Z (WP-Q1 A, WP-Q2 A, WP-Q3 C)
+- [ ] Application Design: EXECUTE (comprehensive; the contracts' design)
+- [ ] Units Generation: EXECUTE
+- [ ] Tickets (GitHub issues), QA inception specs, Inception PR gate: EXECUTE, in that order
 
 ### 🟢 CONSTRUCTION PHASE
 - [ ] Not started
