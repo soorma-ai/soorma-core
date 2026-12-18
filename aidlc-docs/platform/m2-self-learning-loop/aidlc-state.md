@@ -4,7 +4,7 @@
 - **Project**: soorma-core: M2 self-learning loop (server side)
 - **Project Type**: Brownfield
 - **Start Date**: 2026-12-18T04:54:22Z
-- **Current Stage**: INCEPTION - Requirements Analysis (next). Reverse Engineering **approved** 2026-12-18T07:40:49Z (RE-Q1 A, RE-Q2 A, RE-Q3 A, RE-Q4 B)
+- **Current Stage**: INCEPTION - User Stories (minimal; RA-A1 A), next. Requirements Analysis **approved** 2026-12-18T08:03:24Z (RA-A2 C)
 - **Milestone**: M2, Self-learning loop (from the slice brief; matches `aiprd-docs/build-sequence.md` on soorma-prd `origin/main`)
 - **Slice brief**: soorma-prd/backlog/m2-self-learning-loop.md (`soorma-core` column of *Repositories and sessions*)
 
@@ -135,15 +135,44 @@ No gap raised by this initiative. The gaps below were raised by `aidlc-docs/plat
 
 ## Extension Configuration
 
-*Not yet decided: the opt-in questions are asked at Requirements Analysis. soorma platform invariants is offered (every PRD is kind `plane`).*
+| Extension | Enabled | Decided At | Notes |
+|---|---|---|---|
+| security-baseline | Yes | Requirements Analysis (RA-Q9 A, A2) | Opted in — deployment: local-only. *(hosted)* clauses N/A for the milestone, carried: see `## Carried Security Obligations` |
+| soorma-platform-invariants | Yes | Requirements Analysis (RA-Q10 A) | Scope inherited from PF §15, ID §15, OBS §15, MEM §15, EVAL §15: I1 to I11 all Addressed in each, none N/A. Invariants read at `prd-platform-foundations-v1.4`, `prd-identity-v1.1`, `prd-observability-v1.0`, `prd-memory-v1.1`, `prd-eval-v1.0`: text identical at all five tags (205 lines) |
+| pr-checkpoint | Yes | Requirements Analysis (RA-Q11 A; RV8-Q1 A) | The generator opens the Inception and Construction Design PRs with `gh pr create`, a departure from §4.3 decided by the human (see `## PR Checkpoint State`); the human approves and merges |
+| qa-test-cases | Yes | Requirements Analysis (RA-Q12 A, A2) | Opted in — scope: happy-path-negative |
+| tickets | Yes | Requirements Analysis (RA-Q13 B) | Opted in — target: GitHub issues: soorma-ai/soorma-core; initiative ticket → tracking issue; unit ticket → sub-issue of it |
+
+## Carried Security Obligations
+
+Written at opt-in under `local-only` (security-baseline.md, *Deployment Context and Hosted-Only Clauses*). Each is N/A for the milestone, reported at Build and Test, and owed by the first hosted deployment.
+
+| Rule | Clause | Owed by |
+|---|---|---|
+| SECURITY-01 | Encryption at rest using a managed key service or customer-managed keys (storage resources, object storage, database instances) | The first hosted deployment |
+| SECURITY-02 | Load balancers' access logs to a persistent store | The first hosted deployment |
+| SECURITY-02 | API gateways' execution and access logging to a centralized log service | The first hosted deployment |
+| SECURITY-03 | Log output directed to a centralized log service | The first hosted deployment |
+| SECURITY-07 | Private subnets have no direct internet gateway routes | The first hosted deployment |
+| SECURITY-07 | Private endpoints for cloud service access | The first hosted deployment |
+| SECURITY-10 | A Software Bill of Materials for production deployments | The first hosted deployment |
+| SECURITY-14 | Security event alerting (authentication failures, privilege escalation, unusual locations, authorization failures) | The first hosted deployment |
+| SECURITY-14 | Log integrity: append-only or tamper-evident storage; application code cannot delete or modify its own audit logs | The first hosted deployment |
+| SECURITY-14 | Log retention: at least 90 days | The first hosted deployment |
+
+## PR Checkpoint State
+
+**Departure from pr-checkpoint §4.3, decided by the human (RV8-Q1 A, audit 2026-12-18T07:54:03Z)**: §4.3 (line 130) has the Inception and Construction Design gates' instruction files avoid `gh` or any platform tooling, so the developer opens those PRs. By the human's decision, the generator opens both kinds of PR itself with `gh pr create --body-file`, after checking the description and every commit message under `common/content-validation.md`, *Closing Keywords in Text Posted to GitHub*, as §5A does for the code PR; it shows `closingIssuesReferences` before each gate. The human approves and merges. Every other part of the extension applies as written (branch confirmation, §3; the description's content, §4.2 and §5.3; state, §4.5 and §5.6; confirmation, §4.7 and §5.8).
+
+*No gate has fired yet.*
 
 ## Stage Progress
 ### 🔵 INCEPTION PHASE
 - [x] Workspace Detection (2026-12-18; brownfield; Reverse Engineering mode proposed: Baseline and delta)
 - [x] PRD Intake, run 1: **APPROVED** 2026-12-18T05:07:17Z (PI-Q1 B, PI-Q2 A, PI-Q3 B, PI-Q4 A, PI-Q5 A, PI-Q6 B)
 - [x] Reverse Engineering (Baseline and delta, base `f6a433d`): **APPROVED** 2026-12-18T07:40:49Z (RE-Q1 A, RE-Q2 A, RE-Q3 A, RE-Q4 B); `baseline.md`, divergence assessment
-- [ ] Requirements Analysis
-- [ ] User Stories: to be assessed
+- [x] Requirements Analysis (Comprehensive): **APPROVED** 2026-12-18T08:03:24Z (RA-A2 C); `inception/requirements/requirements.md`; extensions configured (RA-Q9 to RA-Q13; RV8-Q1)
+- [ ] User Stories (minimal, RA-A1 A): next
 - [ ] Workflow Planning
 - [ ] Application Design
 - [ ] Units Generation

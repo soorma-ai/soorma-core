@@ -614,3 +614,189 @@ All four Answered; file status All Answered; none deferred. Contradiction check:
 **Context**: INCEPTION - Reverse Engineering APPROVED. Next: commit and push, CI in the foreground, then Requirements Analysis.
 
 ---
+
+## Commit, Push and CI (RV7 steps 2 to 4)
+**Timestamp**: 2026-12-18T07:47:35Z
+**User Input**: (from the RV7 block, logged above)
+**AI Response**: "git fetch origin: dev = origin/dev = f6a433d742186664efd2886fb110fadc9b78bfe2; origin/main a311d12a96d2a93c37a0b4a1b1a9d19fa4822a63 is an ancestor. Committed baseline.md, divergence-assessment.md, aidlc-state.md and audit.md (the question file stays ignored), message inline and checked both ways for closing keywords, as aeebeb0bbb1a6d77c7de07156f0b939a454e439e; pushed f6a433d..aeebeb0; origin/dev after fetch = aeebeb0bbb1a6d77c7de07156f0b939a454e439e. CI run 50250171958, watched in the foreground with gh run watch --exit-status (exit 0): success. Jobs: Build, check, and test: success; Changed files: success; SBOM for main's commit: skipped; Dependency review: skipped; Images, image secret scans, stack smoke test, and the S1-stopped demonstration: skipped (only aidlc-docs/ changed)."
+**Context**: Reverse Engineering's artifacts on dev; dev green.
+
+---
+
+## Requirements Analysis: Start, Depth and Verification Questions
+**Timestamp**: 2026-12-18T07:47:35Z
+**User Input**: (from the RV7 block, step 5, logged above)
+**AI Response**: "Loaded requirements-analysis.md and depth-levels.md. Step 0: PRD Intake present; loaded the coverage map (all four stages Partial), each PRD at its Built against tag; scope is the soorma-core column; Decide at intake MEM FR-030 already decided (PI-Q1 B); 0 specification gaps; the technology classifications put to the user for confirmation (RA-Q8). Step 1: as-built context per reverse-engineering.md As-Built Context (Baseline and delta): baseline.md, its sources at f6a433d, and the divergence assessment; RE-Q2's two planned replacements carried. Step 2: request clear (from the brief and five approved PRDs); type New Feature on a brownfield platform; scope system-wide (three new planes, ID and PF extensions, two contracts); complexity Complex. Step 3: depth Comprehensive (irreversible core assignments, security perimeter, contracts another repository consumes; as M1). Step 5.1: the five *.opt-in.md prompts included verbatim (security baseline, platform invariants, PR checkpoint, QA test cases, tickets); no full rule file loaded. Step 6: wrote inception/requirements/requirement-verification-questions.md (git-ignored), 13 questions, each with the generator's recommendation, weighing the human's standards (seams for deferred scope; prove value first; agents open PRs). Stopped at the Step 6 gate; requirements.md not generated."
+**Context**: INCEPTION - Requirements Analysis. Awaiting the user's answers to RA-Q1 to RA-Q13.
+
+---
+
+## User Response (RV8): Requirements Analysis Answers
+**Timestamp**: 2026-12-18T07:54:03Z
+**User Input**: "soorma-core M2, RV8: Requirements Analysis answers; generate requirements to the approval gate
+
+VERIFIED STATE (review, 2026-12-18)
+- aeebeb0 = origin/dev (Reverse Engineering approved). CI run 50250171958 on aeebeb0: success; the image job skipped (docs only).
+- requirement-verification-questions.md is on disk with RA-Q1 to RA-Q13, all Awaiting Answer. The opt-in prompts are verbatim, and no full extension rule file has been loaded.
+- pr-checkpoint.md at ea8ce8c: §4.3 (line 130) says the Inception and Construction Design PR instruction files must not use gh or other platform tooling, so the human opens those PRs; line 334 confines that rule to those two gates; the code PR is opened by the session with the host's CLI (line 331). Your RA-Q11 recommendation's "the generator opens each PR itself" departs from §4.3 for the first two gates. RV8-Q1 asks the human.
+
+HUMAN DECISION: RA-Q1 A; RA-Q2 A; RA-Q3 A; RA-Q4 A; RA-Q5 A; RA-Q6 A; RA-Q7 A; RA-Q8 A; RA-Q9 A, A2 local-only; RA-Q10 A; RA-Q11 A; RA-Q12 A, A2 happy path and basic negatives; RA-Q13 B, GitHub issues on soorma-ai/soorma-core, a tracking issue with one sub-issue per unit; RV8-Q1 A
+
+RV8-Q1 (the review's question): if PR checkpoint is enabled, who opens the Inception and Construction Design PRs. A, the generator opens them with gh pr create after the closing-keyword check, a recorded departure from pr-checkpoint §4.3 by the human's decision, as for the code PR; the human approves and merges. B, as §4.3 says: the generator writes the instruction file and the human opens the PR.
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Quote the HUMAN DECISION line in your reply. Write each answer after its [Answer]: tag in requirement-verification-questions.md, mark each answered, and log each by question ID in audit.md.
+2. Record the extension configuration in aidlc-state.md, under Extension Configuration, as the answers give it. Record RV8-Q1's answer under PR Checkpoint State as a departure from pr-checkpoint §4.3, decided by the human, citing RV8-Q1. If RV8-Q1 is B, correct RA-Q11's recommendation text on disk with a dated note.
+3. Load the full rules file of each extension the human opted into, and log each load in audit.md (spine, Extensions Loading).
+4. Check the answers for ambiguity or contradiction under the question-format guide. If any answer is ambiguous, or the answers contradict a PRD, the brief or an enabled extension rule (for example a security-baseline clause that cannot hold for local-only), stop and ask, with a recommendation. Never pick.
+5. Generate the requirements document at Comprehensive depth, as requirements-analysis.md directs:
+   - seed it from the PRD Intake coverage map, citing PRD IDs qualified by key, and never re-deriving what the PRDs decide;
+   - include RE-Q2's two planned replacements and RE-Q3's placement constraints, carried to Application Design;
+   - give each Out item its additive path (RA-Q3 A);
+   - attach the compliance summary of each enabled extension, per rule: compliant, non-compliant or N/A with its reason, with the security baseline per clause and hosted-only clauses marked N/A for the milestone, carried.
+6. Read the whole stage first and collect every open point. Stop once, at Requirements Analysis's approval gate, with the completion message its rule file defines and every open point, most critical first, each with your recommendation, reasoning and sources, marked as yours. Commit and push nothing in this round.
+7. Report at the stop:
+   - the extension configuration as recorded;
+   - the rules files loaded;
+   - the requirements document's outline, with counts (requirements by plane, NFRs, Out items with paths);
+   - the compliance summary;
+   - files created or changed, one line each, and git status --short;
+   - audit.md entries added, with timestamps;
+   - question files and their status on disk;
+   - every network call, counted;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules: audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output (spine, Prompts Logging Requirements). Enabled extension rules are blocking, and their compliance summary goes in the stage's completion message (spine, Extensions Loading). Answers are logged by question ID (spine, Question File Format). Write "for #N", never a closing keyword (spine, Closing Keywords).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18).
+  - Every question to the human carries your recommendation, marked as yours (hazard 30).
+  - RV8-Q1, on the decision line.
+- The review's rules:
+  - Where a PRD, the brief, an extension rule or the code is silent or contradictory, stop and ask, with a recommendation. Collect every open point and stop once.
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA and timestamp is copied from its command's output (hazard 27).
+  - Report anything decided without asking.
+- Network: git fetch origin in soorma-core, soorma-prd and soorma-aidlc; read-only gh calls (pr view, pr list, issue list, api GET) against soorma-ai/soorma-core and soorma-ai/soorma-prd. Nothing else.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/; temporary folders.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, which is the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS: User Stories, Workflow Planning and every later stage; creating issues or opening any PR (those come at the end of Inception); any commit or push; any change outside Allowed writes (code, tests, contract, dependencies, CI, M1's and ci-image-job's records); package installs, builds, tests, docker or any application start; background tasks; any gh write; tags; settings and alerts; edits to soorma-prd, soorma-aidlc or memory; rebase, amend and force-push; reading ~/.claude or any agent transcript.
+"
+**AI Response**: "Received. The answers are written into requirement-verification-questions.md and logged below by question ID; RV8-Q1 A is recorded as the human's departure from pr-checkpoint §4.3."
+**Context**: INCEPTION - Requirements Analysis: the user's answers to RA-Q1 to RA-Q13 and RV8-Q1.
+
+---
+
+## Requirements Analysis: Answers Recorded
+**Timestamp**: 2026-12-18T07:54:18Z
+**User Input**: "HUMAN DECISION: RA-Q1 A; RA-Q2 A; RA-Q3 A; RA-Q4 A; RA-Q5 A; RA-Q6 A; RA-Q7 A; RA-Q8 A; RA-Q9 A, A2 local-only; RA-Q10 A; RA-Q11 A; RA-Q12 A, A2 happy path and basic negatives; RA-Q13 B, GitHub issues on soorma-ai/soorma-core, a tracking issue with one sub-issue per unit; RV8-Q1 A"
+**AI Response**: "**Answers Recorded** (inception/requirements/requirement-verification-questions.md):
+- RA-Q1 — The wire contract's new version and publication: A — 0.2.0, accepted beside 0.1.0; published in M1's two steps (the contracts' design reaches main with the Inception PR; the schemas tagged contract-v0.2.0 once Code Generation produces them, and soorma-sdk's Construction pins that tag)
+- RA-Q2 — Where span contract v1 lives: A — in contract/, beside the wire contract, with its own version (spanContractVersion: 1) declared on every submission, published under the same contract-v{version} tag
+- RA-Q3 — How Out scope gets its seam now: A — for each Out item, requirements record its additive path (record shape, contract classification, the code boundary it attaches to); nothing of an Out item built or stubbed on the wire
+- RA-Q4 — The recall ranking technique: A — PostgreSQL full-text ranking in the environment's store, behind a ranking interface inside the Memory data face
+- RA-Q5 — Where M2's records are stored: A — the same per-environment store and migration sequence; each plane's tables reachable only by the roles of the services that serve it; each plane's data access through its own package
+- RA-Q6 — Span submission's wire format: A — decided in the wire contract's unit (Functional Design) under the stated constraints; the generator's lean (OTLP/HTTP JSON body, soorma-defined response) recorded
+- RA-Q7 — Proofs and the NFR stance: A — end-to-end tests in e2e/ against the local stack in CI's image job, the test agents in those tests; each NFR budget set at the unit's NFR Requirements, measured and reported, not a CI gate
+- RA-Q8 — The technology classifications from intake: A — N-2, N-3, N-4, N-7 confirmed as technology, decided where stated
+- RA-Q9 — Security Extensions: A, with A2 — enforce all SECURITY rules; deployment context local-only (hosted clauses N/A for the milestone, carried to the first hosted deployment). Verbatim: "A, A2 local-only"
+- RA-Q10 — soorma Platform Invariants: A — enforce the platform invariants
+- RA-Q11 — Team Collaboration Review Gates: A — enable team review gates
+- RA-Q12 — QA Test Cases: A, with A2 — generate QA test case specs, scope happy path plus basic negative cases. Verbatim: "A, A2 happy path and basic negatives"
+- RA-Q13 — Tickets: B — issues on a tracker. Verbatim: "B, GitHub issues on soorma-ai/soorma-core, a tracking issue with one sub-issue per unit"
+- RV8-Q1 (the review's question) — Who opens the Inception and Construction Design PRs: A — the generator opens them with gh pr create after the closing-keyword check, a recorded departure from pr-checkpoint §4.3 by the human's decision, as for the code PR; the human approves and merges
+All thirteen RA questions Answered; file status All Answered; none deferred."
+**Context**: INCEPTION - Requirements Analysis. Next: extension rules loaded, configuration recorded, answers checked, requirements.md generated.
+
+---
+
+## Requirements Analysis: Extension Rules Loaded, Configuration Recorded, Answers Checked
+**Timestamp**: 2026-12-18T07:55:25Z
+**User Input**: (from the RV8 block, steps 2 to 4, logged above)
+**AI Response**: "Deferred rule loading (spine, Extensions Loading; requirements-analysis.md Step 5.1): loaded the full rules file of each extension opted in, from soorma-aidlc @ bdd8c535cd9a670375403c08cf4fdb1b024135e3: extensions/security/baseline/security-baseline.md; extensions/soorma-platform-invariants/soorma-platform-invariants.md; extensions/pr-checkpoint/pr-checkpoint.md; extensions/qa-test-cases/qa-test-cases.md; extensions/tickets/tickets.md. Platform invariants: references/platform/invariants.md read at all five PRD tags; the text is identical at each (no halt); PF, ID, OBS, MEM and EVAL §15 mark I1 to I11 Addressed, none N/A. aidlc-state.md: Extension Configuration recorded (security-baseline Yes, local-only; soorma-platform-invariants Yes; pr-checkpoint Yes, with RV8-Q1's departure; qa-test-cases Yes, happy-path-negative; tickets Yes, GitHub issues on soorma-ai/soorma-core, tracking issue and sub-issues); Carried Security Obligations written (10 hosted clauses across SECURITY-01, 02, 03, 07, 10, 14); PR Checkpoint State records the departure from pr-checkpoint §4.3 by RV8-Q1 A. Step 4 check (question-format-guide.md, Contradiction and Ambiguity Detection): no answer is ambiguous; the answers contradict no PRD, the brief, or an enabled extension rule. Every untagged security clause can hold on the local stack (SECURITY-12's MFA and session rules are M1's ID FR-006 and FR-011 build; SECURITY-14's monitoring dashboards are untagged and owed in M2's design). RV8-Q1 A departs from pr-checkpoint §4.3 by the human's recorded decision, which RV8 names as the one permitted exception."
+**Context**: INCEPTION - Requirements Analysis. Next: requirements.md.
+
+---
+
+## Requirements Analysis: Requirements Document Generated
+**Timestamp**: 2026-12-18T07:59:10Z
+**User Input**: (from the RV8 block, step 5, logged above)
+**AI Response**: "Wrote inception/requirements/requirements.md at Comprehensive depth: intent analysis; done when 1 to 9 mapped to requirements; 39 functional requirements (contracts 2, PF 3, ID 5, OBS 7, MEM 12, EVAL 9, the proof 1), each building the cited PRD requirements as stated, key-qualified, seeded from the coverage map; RE-Q2's two planned replacements (M2-FR-03, M2-FR-05); 27 Out items, each with its additive path (RA-Q3 A); 14 non-functional requirements; 9 technology decisions (M1-TECH-01 to 04 carried; RA-Q1, Q2, Q4, Q5, Q6, Q8; PI-Q1 B); RE-Q3's placement constraints carried to Application Design; specification gaps: none raised, M1's carried; traceability of every brief In row; compliance: security baseline per clause (none blocking; ten hosted clauses N/A for the milestone, carried), platform invariants I1 to I11 (none blocking). Verified against the code before writing: only the gateways publish ports in deploy/local/compose.yaml; the stores use hostssl (deploy/local/db/pg_hba.conf); deploy/monitoring/ holds alert and dashboard configuration."
+**Context**: INCEPTION - Requirements Analysis. Approval gate next.
+
+---
+
+## Requirements Analysis: Approval Prompt
+**Timestamp**: 2026-12-18T07:59:10Z
+**User Input**: (prompt logged before asking)
+**AI Response**: "Presented the Requirements Analysis completion message (requirements-analysis.md Step 9) with two questions in inception/requirements/requirements-approval-questions.md, each with the generator's recommendation: RA-A1 run User Stories at minimal depth (recommended A); RA-A2 approve and continue to User Stories (recommended C)."
+**Context**: INCEPTION - Requirements Analysis. Awaiting the user's answers.
+
+---
+
+## User Response (RV9): Requirements Approved
+**Timestamp**: 2026-12-18T08:03:24Z
+**User Input**: "soorma-core M2, RV9: requirements approved; commit, CI in the foreground, then User Stories planning to its questions
+
+VERIFIED STATE (review, 2026-12-18)
+- origin/dev = aeebeb0 = local dev. Uncommitted: inception/requirements/requirements.md (new), aidlc-state.md and audit.md. The question files are git-ignored. No network calls in RV8.
+- The review scripted a check of the brief's In FRs against requirements.md: every In FR of PF (6), ID (5), OBS (20), MEM (25) and EVAL (24) is cited. ID FR-016 is in the brief's Out — identity row, as your Out table says.
+- The extension configuration in aidlc-state.md matches RA-Q9 to RA-Q13 and RV8-Q1.
+
+HUMAN DECISION: RA-A1 A; RA-A2 C
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Quote the HUMAN DECISION line in your reply. Write each answer after its [Answer]: tag in requirements-approval-questions.md, mark each answered, log each by question ID in audit.md, and complete the stage's approval records as requirements-analysis.md directs.
+2. git fetch origin. Confirm that dev equals origin/dev and that git merge-base --is-ancestor origin/main origin/dev succeeds. If either fails, stop.
+3. Commit on dev the initiative's tracked files: requirements.md, aidlc-state.md and audit.md. The question files stay ignored. Put the message in the command (a heredoc to git commit -F -), end it with your Co-Authored-By trailer, check it for closing keywords, and write "for #N" only. Push to origin dev. Report the SHA and origin/dev after a fetch.
+4. Wait for the push's CI run in the foreground: take the run ID from gh run list --branch dev --repo soorma-ai/soorma-core --limit 1, then run gh run watch <run-id> --repo soorma-ai/soorma-core --exit-status with the Bash timeout 600000. If it times out before the run ends, run the same watch once more. Report the run ID and each job's conclusion. A failed job is a stop; never rerun it.
+5. Run User Stories Part 1, Planning (inception/user-stories.md), at minimal depth (RA-A1 A):
+   - Do the stage's assessment step.
+   - Load the as-built context and requirements.md.
+   - Take personas from the PRDs' principals.
+   - Write the story plan and its questions in the question format, with a recommendation, its reasoning and sources on each, marked as yours.
+6. Read the whole of Part 1 first and collect every open point. Stop once the plan and its question file are written, before Part 2 (Generation). Commit nothing further in this round.
+7. Report at the stop:
+   - step 3's SHA and origin/dev after a fetch;
+   - the CI run ID with each job's conclusion;
+   - the assessment's result;
+   - the plan in outline (personas, story groups, how they map to done-when 1 to 9);
+   - the questions in a table with your recommendations;
+   - files created or changed, one line each, and git status --short;
+   - audit.md entries added, with timestamps;
+   - question files and their status on disk;
+   - every network call, counted;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules: audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output (spine, Prompts Logging Requirements). User Stories has two parts, and Part 2 follows the plan's approval (spine, User Stories). Enabled extension rules are blocking, with a compliance summary at the stage's completion (spine). Write "for #N", never a closing keyword (spine, Closing Keywords).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18).
+  - Every question to the human carries your recommendation, marked as yours (hazard 30).
+- The review's rules:
+  - Where a PRD, the brief, the requirements or an extension rule is silent or contradictory, stop and ask, with a recommendation. Collect every open point and stop once.
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, timestamp and run ID is copied from its command's output (hazard 27).
+  - Report anything decided without asking.
+- Network: git fetch origin in soorma-core, soorma-prd and soorma-aidlc; git push origin dev in soorma-core; read-only gh calls (run list, run view, run watch, pr view, pr list, issue list, api GET) against soorma-ai/soorma-core and soorma-ai/soorma-prd. Nothing else.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/; temporary folders.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, which is the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS: User Stories Part 2, Workflow Planning and every later stage; answering any question yourself; any change outside Allowed writes (code, tests, contract, dependencies, CI, M1's and ci-image-job's records); package installs, builds, tests, docker or any application start; background tasks; creating issues, any PR action or any gh write; tags; settings and alerts; edits to soorma-prd, soorma-aidlc or memory; rebase, amend and force-push; rerunning a failed CI run; reading ~/.claude or any agent transcript.
+"
+**AI Response**: "Received. RA-A1 A: User Stories runs next at minimal depth. RA-A2 C: Requirements Analysis approved; continue to User Stories."
+**Context**: INCEPTION - Requirements Analysis: the user's answers to RA-A1 and RA-A2 (the approval gate).
+
+---
+
+## Requirements Analysis: Answers Recorded and Approval
+**Timestamp**: 2026-12-18T08:03:24Z
+**User Input**: "HUMAN DECISION: RA-A1 A; RA-A2 C"
+**AI Response**: "**Answers Recorded** (inception/requirements/requirements-approval-questions.md):
+- RA-A1 — Whether User Stories runs next, and at what depth: A — run User Stories at minimal depth: personas taken from the PRDs' principals, stories carried from the three traces, no persona invented; then Workflow Planning
+- RA-A2 — Requirements Analysis approval: C — approve and continue to User Stories
+Both Answered; file status All Answered; none deferred. Approval records (requirements-analysis.md Step 8 and Step 9): aidlc-state.md marks Requirements Analysis complete with its approval time; Current Stage moves to User Stories."
+**Context**: INCEPTION - Requirements Analysis APPROVED. Next: commit and push, CI in the foreground, then User Stories Part 1.
+
+---
