@@ -4,7 +4,7 @@
 - **Project**: soorma-core: M2 self-learning loop (server side)
 - **Project Type**: Brownfield
 - **Start Date**: 2026-12-18T04:54:22Z
-- **Current Stage**: INCEPTION - User Stories (minimal; RA-A1 A), next. Requirements Analysis **approved** 2026-12-18T08:03:24Z (RA-A2 C)
+- **Current Stage**: INCEPTION - Workflow Planning (next). User Stories **approved** 2026-12-18T08:21:07Z (US-A1 B)
 - **Milestone**: M2, Self-learning loop (from the slice brief; matches `aiprd-docs/build-sequence.md` on soorma-prd `origin/main`)
 - **Slice brief**: soorma-prd/backlog/m2-self-learning-loop.md (`soorma-core` column of *Repositories and sessions*)
 
@@ -172,8 +172,8 @@ Written at opt-in under `local-only` (security-baseline.md, *Deployment Context 
 - [x] PRD Intake, run 1: **APPROVED** 2026-12-18T05:07:17Z (PI-Q1 B, PI-Q2 A, PI-Q3 B, PI-Q4 A, PI-Q5 A, PI-Q6 B)
 - [x] Reverse Engineering (Baseline and delta, base `f6a433d`): **APPROVED** 2026-12-18T07:40:49Z (RE-Q1 A, RE-Q2 A, RE-Q3 A, RE-Q4 B); `baseline.md`, divergence assessment
 - [x] Requirements Analysis (Comprehensive): **APPROVED** 2026-12-18T08:03:24Z (RA-A2 C); `inception/requirements/requirements.md`; extensions configured (RA-Q9 to RA-Q13; RV8-Q1)
-- [ ] User Stories (minimal, RA-A1 A): next
-- [ ] Workflow Planning
+- [x] User Stories (minimal, RA-A1 A): **APPROVED** 2026-12-18T08:21:07Z (US-A1 B); `inception/user-stories/personas.md` (8 personas), `stories.md` (28 stories)
+- [ ] Workflow Planning: next
 - [ ] Application Design
 - [ ] Units Generation
 

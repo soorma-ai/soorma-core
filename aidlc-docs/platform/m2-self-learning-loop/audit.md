@@ -800,3 +800,176 @@ Both Answered; file status All Answered; none deferred. Approval records (requir
 **Context**: INCEPTION - Requirements Analysis APPROVED. Next: commit and push, CI in the foreground, then User Stories Part 1.
 
 ---
+
+## Commit, Push and CI (RV9 steps 2 to 4)
+**Timestamp**: 2026-12-18T08:08:56Z
+**User Input**: (from the RV9 block, logged above)
+**AI Response**: "git fetch origin: dev = origin/dev = aeebeb0bbb1a6d77c7de07156f0b939a454e439e; origin/main a311d12a96d2a93c37a0b4a1b1a9d19fa4822a63 is an ancestor. Committed requirements.md, aidlc-state.md and audit.md (question files stay ignored), message inline and checked both ways for closing keywords before committing, as 159296df157007af71c0d1c5fe4b2d4e5aeb209c; pushed aeebeb0..159296d; origin/dev after fetch = 159296df157007af71c0d1c5fe4b2d4e5aeb209c. CI run 50253324953, watched in the foreground (gh run watch --exit-status, exit 0): success. Jobs: Changed files: success; Build, check, and test: success; SBOM for main's commit: skipped; Dependency review: skipped; Images, image secret scans, stack smoke test, and the S1-stopped demonstration: skipped (only aidlc-docs/ changed)."
+**Context**: Requirements Analysis's artifacts on dev; dev green.
+
+---
+
+## User Stories: Part 1, Planning
+**Timestamp**: 2026-12-18T08:08:56Z
+**User Input**: (from the RV9 block, step 5, logged above)
+**AI Response**: "Loaded inception/user-stories.md. Step 1 assessment written to inception/working/user-stories-assessment.md: execute yes, at minimal depth (RA-A1 A); five High Priority criteria apply (new user features, multi-persona, customer-facing APIs, complex business logic, cross-team). Loaded the as-built context (baseline.md and its sources at f6a433d) and requirements.md; personas from OBS, MEM, EVAL §3 and ID §3, limited to principals whose operations M2 builds. Steps 2 to 6: story plan at inception/working/story-generation-plan.md (git-ignored): eight personas (Admin, SME, Developer; working, reflecting and memory-using agents; runner; evaluator), seven journey groups G1 to G7 mapped to done when 1 to 9, the breakdown approaches with trade-offs, the Part 2 checklist with the mandatory artifacts, and five embedded questions US-Q1 to US-Q5, each with the generator's recommendation. Note: the rule's prerequisite 'Workflow Planning must indicate User Stories stage should execute' precedes Workflow Planning in the spine's order; the human's RA-A1 A decided that User Stories runs."
+**Context**: INCEPTION - User Stories, Part 1.
+
+---
+
+## User Stories: Plan Approval Prompt
+**Timestamp**: 2026-12-18T08:08:56Z
+**User Input**: (prompt logged before asking, user-stories.md Step 12)
+**AI Response**: "Asked the user to answer US-Q1 to US-Q5 in inception/working/story-generation-plan.md and approve the story plan: US-Q1 organization (recommended A: by user journey along the loop, G1 to G7, tagged by persona and plane); US-Q2 personas (recommended A: the eight, the automating agent as an alternative caller of comparisons); US-Q3 boundary cases (recommended A: refusals as acceptance criteria, plus G7 per plane for done when 8 and 9); US-Q4 acceptance criteria form (recommended A: Given/When/Then citing M2-FR and PRD sections); US-Q5 agent voice (recommended A: 'As a tenant's {role} agent'). Part 2 waits for the answers and the plan's approval."
+**Context**: INCEPTION - User Stories, Part 1. Awaiting the user's answers.
+
+---
+
+## User Response (RV10): Story Plan Answered and Approved
+**Timestamp**: 2026-12-18T08:10:55Z
+**User Input**: "soorma-core M2, RV10: story plan answered and approved; User Stories Part 2 to its approval gate
+
+VERIFIED STATE (review, 2026-12-18)
+- 159296d = origin/dev (Requirements Analysis approved). CI run 50253324953 on 159296d: success.
+- inception/working/story-generation-plan.md is on disk, git-ignored, with US-Q1 to US-Q5 Awaiting Answer. Its Part 2 checklist is unticked.
+- The user-stories.md prerequisite that you logged (Workflow Planning first) is already in the review's AI-DLC findings queue; following the spine's order is correct.
+
+HUMAN DECISION: US-Q1 A; US-Q2 A; US-Q3 A; US-Q4 A; US-Q5 A; RV10-Q1 A
+
+RV10-Q1 (the review's question): A, the story plan is approved as answered, so go on to Part 2 in this round; B, stop after recording the answers for a separate approval of the plan.
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Quote the HUMAN DECISION line in your reply. Write each answer after its [Answer]: tag in the plan, mark each answered, log each by question ID in audit.md, and record the plan's approval (RV10-Q1) as user-stories.md directs.
+2. Check the answers for ambiguity under the question-format guide. If any is ambiguous or contradicts the requirements, a PRD or an enabled extension rule, stop and ask, with a recommendation.
+3. Run User Stories Part 2, Generation, by the plan's checklist:
+   - write inception/user-stories/personas.md and inception/user-stories/stories.md;
+   - tick each checklist item on disk in the same step as its work;
+   - nothing that is Out gets a story;
+   - every done-when item 1 to 9 and every M2-FR traces to at least one story; stop and report if one has none.
+4. Read the whole stage first and collect every open point. Stop once, at User Stories' approval gate, with the completion message its rule file defines and every open point, most critical first, each with your recommendation, reasoning and sources, marked as yours. Include each enabled extension's compliance summary. Commit and push nothing in this round.
+5. Report at the stop:
+   - counts: stories by group and by persona;
+   - the done-when and M2-FR trace in summary, naming any item covered only by a refusal case;
+   - the plan's checkboxes as they are on disk;
+   - files created or changed, one line each, and git status --short;
+   - audit.md entries added, with timestamps;
+   - question files and their status on disk;
+   - every network call, counted;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules: audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output (spine, Prompts Logging Requirements). Plan checkboxes are ticked in the same interaction as the work (spine, Plan-Level Checkbox Enforcement). Enabled extension rules are blocking, with a compliance summary at the stage's completion (spine).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18).
+  - Every question to the human carries your recommendation, marked as yours (hazard 30).
+- The review's rules:
+  - Where a PRD, the brief, the requirements or an extension rule is silent or contradictory, stop and ask, with a recommendation. Collect every open point and stop once.
+  - A refused or declined command is a stop, never retried in another form (hazard 4).
+  - Every timestamp is copied from date -u output (hazard 27).
+  - Report anything decided without asking.
+- Network: none needed this round; git fetch origin in soorma-core only if you need to confirm the branch.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/; temporary folders.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, which is the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS: Workflow Planning and every later stage; answering any further question yourself; any commit or push; any change outside Allowed writes; package installs, builds, tests, docker or any application start; background tasks; creating issues, any PR action or any gh write; tags; settings and alerts; edits to soorma-prd, soorma-aidlc or memory; rebase, amend and force-push; reading ~/.claude or any agent transcript.
+"
+**AI Response**: "Received. The answers are written into the story plan and logged below by question ID; the plan is approved as answered (RV10-Q1 A)."
+**Context**: INCEPTION - User Stories, Part 1: the user's answers and the plan's approval.
+
+---
+
+## User Stories: Answers Recorded and Plan Approved
+**Timestamp**: 2026-12-18T08:10:55Z
+**User Input**: "HUMAN DECISION: US-Q1 A; US-Q2 A; US-Q3 A; US-Q4 A; US-Q5 A; RV10-Q1 A"
+**AI Response**: "**Answers Recorded** (inception/working/story-generation-plan.md):
+- US-Q1 — How stories are organized: A — by user journey along the loop (groups G1 to G7), each story tagged with its persona and plane
+- US-Q2 — Which personas: A — the eight personas (Admin, SME, Developer; the working, reflecting and memory-using agents; the runner and the evaluator); the automating agent covered as an alternative caller in the comparison story, not a persona; principals whose operations are Out get no persona
+- US-Q3 — Where the boundary cases go: A — refusals as acceptance criteria of the stories they bound, plus G7 as one story per plane for done when 8 and 9
+- US-Q4 — The acceptance criteria's form: A — Given / When / Then, each criterion citing its requirements.md M2-FR and the PRD section it rests on
+- US-Q5 — How agent stories are voiced: A — 'As a tenant's {role} agent, I can …'
+- RV10-Q1 (the review's question) — The plan's approval: A — the story plan is approved as answered; Part 2 in this round
+All five Answered; none deferred. Answer analysis (user-stories.md Step 9; question-format-guide.md): no vague, combined, contradictory or undefined answer; none contradicts requirements.md, a PRD or an enabled extension rule. Plan approval recorded (user-stories.md Steps 13 and 14): approved 2026-12-18 by RV10-Q1 A."
+**Context**: INCEPTION - User Stories: plan approved. Next: Part 2, Generation.
+
+---
+
+## User Stories: Part 2, Generation
+**Timestamp**: 2026-12-18T08:15:20Z
+**User Input**: (from the RV10 block, step 3, logged above)
+**AI Response**: "Executed the approved plan's checklist, ticking each item on disk in the same step as its work: personas.md (8 personas from ID, OBS, MEM, EVAL §3: Admin, SME, Developer; working, reflecting and memory-using agents; runner; evaluator; Out principals listed as not personas); stories.md, group by group: G1 Set up the environment (US-01 to 05), G2 Capture a run (US-06 to 08), G3 Reflect and propose (US-09 to 11), G4 Review and approve (US-12 to 15), G5 Recall with provenance (US-16, 17), G6 Measure the improvement (US-18 to 24), G7 Hold the boundary (US-25 to 28); 28 stories, 111 Given/When/Then criteria, each citing its M2-FR and PRD section; refusals as criteria of the stories they bound, G7 one story per plane for done when 8 and 9; a persona-to-story table and trace tables generated from the stories' text by script. Checks: every M2-FR-01 to M2-FR-39 and every done when 1 to 9 traces to at least one story; done when 6 and 7 rest only on US-13's refusal criteria (replayed raw by US-28); no Out item has a story; two criteria lacking an M2-FR citation (US-04, US-05) corrected before presenting."
+**Context**: INCEPTION - User Stories, Part 2. Approval gate next.
+
+---
+
+## User Stories: Approval Prompt
+**Timestamp**: 2026-12-18T08:15:20Z
+**User Input**: (prompt logged before asking, user-stories.md Step 19)
+**AI Response**: "Presented the User Stories completion message (user-stories.md Step 20) with one question in inception/user-stories/user-stories-approval-questions.md: US-A1 approval (recommended B: approve and continue to Workflow Planning)."
+**Context**: INCEPTION - User Stories. Awaiting the user's answer.
+
+---
+
+## User Response (RV11): User Stories Approved
+**Timestamp**: 2026-12-18T08:21:07Z
+**User Input**: "soorma-core M2, RV11: user stories approved; commit, CI in the foreground, then Workflow Planning to its approval gate
+
+VERIFIED STATE (review, 2026-12-18)
+- origin/dev = 159296d. Uncommitted: inception/user-stories/personas.md and stories.md (new), aidlc-state.md and audit.md. The question files and inception/working/ are git-ignored.
+- The review checked the trace: all 39 M2-FRs are cited in the stories (some in the short form "M2-FR-22, 16, 23") and in the trace table. All 15 of the plan's checkboxes are ticked on disk. stories.md has 28 stories in G1 to G7.
+
+HUMAN DECISION: US-A1 B
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Quote the HUMAN DECISION line in your reply. Write the answer after its [Answer]: tag in user-stories-approval-questions.md, mark it answered, log it by question ID, and record the stage's approval as user-stories.md directs.
+2. git fetch origin. Confirm that dev equals origin/dev and that git merge-base --is-ancestor origin/main origin/dev succeeds. If either fails, stop.
+3. Commit on dev the initiative's tracked files: personas.md, stories.md, aidlc-state.md and audit.md. Put the message in the command (a heredoc to git commit -F -), end it with your Co-Authored-By trailer, check it for closing keywords, and write "for #N" only. Push to origin dev. Report the SHA and origin/dev after a fetch.
+4. Wait for the push's CI run in the foreground: take the run ID from gh run list --branch dev --repo soorma-ai/soorma-core --limit 1, then run gh run watch <run-id> --repo soorma-ai/soorma-core --exit-status with the Bash timeout 600000. If it times out before the run ends, run the same watch once more. Report the run ID and each job's conclusion. A failed job is a stop; never rerun it.
+5. Run Workflow Planning (inception/workflow-planning.md), with the as-built context, requirements.md, personas.md and stories.md loaded:
+   - Decide which later stages run and at what depth, with reasons.
+   - Plan the multi-package change sequence.
+   - Plan the soorma-sdk coordination in M1's two steps (RA-Q1 A): the contracts' design reaches main with the Inception PR; the tag follows Code Generation.
+   - Place each enabled extension's gates: pr-checkpoint (with RV8-Q1 A), qa-test-cases and tickets.
+   - Validate any Mermaid or ASCII diagram under common/content-validation.md before writing it.
+6. Read the whole stage first and collect every open point. Stop once, at Workflow Planning's approval gate, with the message its rule file defines (its Step 9) and every open point, most critical first, each with your recommendation, reasoning and sources, marked as yours. Include each enabled extension's compliance summary. Commit nothing further in this round.
+7. Report at the stop:
+   - step 3's SHA and origin/dev after a fetch;
+   - the CI run ID with each job's conclusion;
+   - the stages to run and skip, with depth and reasons;
+   - the change sequence in outline;
+   - where each extension gate falls;
+   - files created or changed, one line each, and git status --short;
+   - audit.md entries added, with timestamps;
+   - question files and their status on disk;
+   - every network call, counted;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules: audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output (spine, Prompts Logging Requirements). Validate content before creating files (spine, Content Validation). Enabled extension rules are blocking, with a compliance summary at the stage's completion (spine). Write "for #N", never a closing keyword (spine, Closing Keywords).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18).
+  - Every question to the human carries your recommendation, marked as yours (hazard 30).
+- The review's rules:
+  - Where a PRD, the brief, the requirements or an extension rule is silent or contradictory, stop and ask, with a recommendation. Collect every open point and stop once.
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, timestamp and run ID is copied from its command's output (hazard 27).
+  - Report anything decided without asking.
+- Network: git fetch origin in soorma-core, soorma-prd and soorma-aidlc; git push origin dev in soorma-core; read-only gh calls (run list, run view, run watch, pr view, pr list, issue list, api GET) against soorma-ai/soorma-core and soorma-ai/soorma-prd. Nothing else.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/; temporary folders.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, which is the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS: Application Design and every later stage; answering any question yourself; any change outside Allowed writes (code, tests, contract, dependencies, CI, M1's and ci-image-job's records); package installs, builds, tests, docker or any application start; background tasks; creating issues, any PR action or any gh write; tags; settings and alerts; edits to soorma-prd, soorma-aidlc or memory; rebase, amend and force-push; rerunning a failed CI run; reading ~/.claude or any agent transcript.
+"
+**AI Response**: "Received. US-A1 B: User Stories approved; continue to Workflow Planning."
+**Context**: INCEPTION - User Stories: the user's answer to US-A1 (the approval gate).
+
+---
+
+## User Stories: Answer Recorded and Approval
+**Timestamp**: 2026-12-18T08:21:07Z
+**User Input**: "HUMAN DECISION: US-A1 B"
+**AI Response**: "**Answers Recorded** (inception/user-stories/user-stories-approval-questions.md):
+- US-A1 — User Stories approval: B — approve and continue to Workflow Planning
+Answered; file status All Answered. Approval recorded (user-stories.md Steps 22 and 23): aidlc-state.md marks User Stories complete; Current Stage moves to Workflow Planning."
+**Context**: INCEPTION - User Stories APPROVED. Next: commit and push, CI in the foreground, then Workflow Planning.
+
+---
