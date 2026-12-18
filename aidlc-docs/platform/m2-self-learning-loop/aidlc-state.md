@@ -4,7 +4,7 @@
 - **Project**: soorma-core: M2 self-learning loop (server side)
 - **Project Type**: Brownfield
 - **Start Date**: 2026-12-18T04:54:22Z
-- **Current Stage**: INCEPTION - Application Design (comprehensive), next. Workflow Planning **approved** 2026-12-18T08:39:17Z (WP-Q3 C)
+- **Current Stage**: INCEPTION - Units Generation: plan and questions being written (`inception/working/unit-of-work-plan.md`)
 - **Milestone**: M2, Self-learning loop (from the slice brief; matches `aiprd-docs/build-sequence.md` on soorma-prd `origin/main`)
 - **Slice brief**: soorma-prd/backlog/m2-self-learning-loop.md (`soorma-core` column of *Repositories and sessions*)
 
@@ -133,6 +133,14 @@ No gap raised by this initiative. The gaps below were raised by `aidlc-docs/plat
 
 *None. No PRD question is deferred to engineering AI-DLC (each PRD's open-questions files, read at its tag, are all Answered).*
 
+## Design Obligations Carried to Units
+
+| ID | Obligation | Carried to | Discharged when | Source | Status |
+|---|---|---|---|---|---|
+| DO-1 | State how a retried `registerHuman` (S2 → S1's internal listener) behaves, consistent with enrollment material returned once (ID FR-002, FR-007) | The Identity control-face unit's Functional Design | That unit's Functional Design is approved with the retry behaviour stated, before its Code Generation | AD-A2 A; `services.md` §4 | Open |
+| DO-2 | Finalize the working names: surface `plane-gateway`, path shapes, five new error codes, the `soorma.` namespace, `0.2.0` required for M2's operations; any change returns to the human | The wire contract unit's Functional Design | That unit's Functional Design is approved | AD-A1 A; `contract-design.md` | Open |
+| DO-3 | Add `@soorma/trace,@soorma/memory,@soorma/eval` to S3's image `--forbid` list | The Code Generation of the first unit that adds a plane package | The CI check runs with the list | AD-A4 A; `component-dependency.md` §2 | Open |
+
 ## Extension Configuration
 
 | Extension | Enabled | Decided At | Notes |
@@ -183,7 +191,7 @@ Written at opt-in under `local-only` (security-baseline.md, *Deployment Context 
 - [x] Requirements Analysis (Comprehensive): **APPROVED** 2026-12-18T08:03:24Z (RA-A2 C); `inception/requirements/requirements.md`; extensions configured (RA-Q9 to RA-Q13; RV8-Q1)
 - [x] User Stories (minimal, RA-A1 A): **APPROVED** 2026-12-18T08:21:07Z (US-A1 B); `inception/user-stories/personas.md` (8 personas), `stories.md` (28 stories)
 - [x] Workflow Planning: **APPROVED** 2026-12-18T08:39:17Z (WP-Q1 A, WP-Q2 A, WP-Q3 C)
-- [ ] Application Design: EXECUTE (comprehensive; the contracts' design)
+- [x] Application Design (comprehensive; the contracts' design): **APPROVED** 2026-12-18T23:43:30Z (AD-A1 A, AD-A2 A, AD-A3 A, AD-A4 A, AD-A5 B; RV14-Q1 A); six artifacts under `inception/application-design/`
 - [ ] Units Generation: EXECUTE
 - [ ] Tickets (GitHub issues), QA inception specs, Inception PR gate: EXECUTE, in that order
 

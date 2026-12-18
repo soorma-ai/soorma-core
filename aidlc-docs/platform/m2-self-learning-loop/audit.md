@@ -1070,3 +1070,196 @@ OUT OF BOUNDS: generating design artifacts, Units Generation and every later sta
 All three Answered; none deferred. The answers are carried into aidlc-state.md's Execution Plan Summary.
 
 ---
+
+## Commit, Push and CI (RV12 steps 2 to 4)
+**Timestamp**: 2026-12-18T08:50:08Z
+**User Input**: (from the RV12 block, logged above)
+**AI Response**: "git fetch origin: dev = origin/dev = b39b715a5dc37cdf73b7a0395630014adf406d8b; origin/main a311d12a96d2a93c37a0b4a1b1a9d19fa4822a63 is an ancestor. Committed aidlc-state.md and audit.md, files and message checked both ways for closing keywords before committing, as 305184f04263fc93e8d8e789fefd622385fa9cef; pushed b39b715..305184f; origin/dev after fetch = 305184f04263fc93e8d8e789fefd622385fa9cef. CI run 50259540734, watched in the foreground (gh run watch --exit-status, exit 0): success. Jobs: Build, check, and test: success; Changed files: success; Dependency review: skipped; SBOM for main's commit: skipped; Images, image secret scans, stack smoke test, and the S1-stopped demonstration: skipped (only aidlc-docs/ changed)."
+**Context**: Workflow Planning's records on dev; dev green.
+
+---
+
+## Application Design: Plan and Questions
+**Timestamp**: 2026-12-18T08:50:08Z
+**User Input**: (from the RV12 block, step 5, logged above)
+**AI Response**: "Loaded application-design.md. Loaded the as-built context (baseline.md at f6a433d and M1's application design as its source), requirements.md, personas.md, stories.md, the approved execution plan; read each service's production dependencies at 305184f (S3 has no @soorma/authority; only S1 links @soorma/org-identity). Wrote inception/working/application-design-plan.md (git-ignored): context; check (a) settled by the sources (MEM FR-025, EVAL FR-016, PF §8b: human-only by family shape; validity separate, ID FR-015 v1.1), met by one shape-based predicate in packages/authority used on every human-only path (registration, standing set, the act; grants ask validity), no stop; check (b): all 27 Out items mapped to the component or interface each attaches to, no stop; the plan's checklist with the five mandatory artifacts plus the contracts' design and validation; five questions with the generator's recommendations: AD-Q1 placement (A: a new per-environment data-face S5 for all agent operations), AD-Q2 registering a human (A: S2 receives, the organization level creates through an internal call), AD-Q3 internal paths (A: in-process package calls on E's store under per-plane roles), AD-Q4 the contracts' design (A: contract-design.md in application-design, no contract/ file in Inception; checked: M1's Inception PR merge d348c34 held no contract/ file), AD-Q5 package boundaries (A: one package per plane). No design artifact generated."
+**Context**: INCEPTION - Application Design. Awaiting the user's answers to AD-Q1 to AD-Q5.
+
+---
+
+## User Response (RV13): Application Design Answers
+**Timestamp**: 2026-12-18T19:53:59Z
+**User Input**: "soorma-core M2, RV13: Application Design answers; generate the design to its approval gate
+
+VERIFIED STATE (review, 2026-12-18)
+- 305184f = origin/dev (Workflow Planning approved). CI run 50259540734 on 305184f: success.
+- inception/working/application-design-plan.md holds AD-Q1 to AD-Q5, Awaiting Answer. Uncommitted: aidlc-state.md and audit.md.
+- Checked by the review: ci.yml line 229 forbids @soorma/authority in S3's image; NP-AC-10 is M1's rule (TC-AC-083); services/control-gateway calls principalExists at the organization level; M1's Inception merge d348c34 changed no file under contract/.
+
+HUMAN DECISION: AD-Q1 A; AD-Q2 A; AD-Q3 A; AD-Q4 A; AD-Q5 A
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Quote the HUMAN DECISION line in your reply. Write each answer after its [Answer]: tag in the plan, mark each answered, and log each by question ID.
+2. Check the answers for ambiguity or contradiction under the question-format guide. If any answer is ambiguous or contradicts a PRD, the requirements or an enabled extension rule, stop and ask, with a recommendation.
+3. Generate the design artifacts by the plan's checklist (application-design.md):
+   - components.md, with its Seams for Out scope section re-checked against the answers;
+   - component-methods.md, services.md and component-dependency.md, with the diagram validated and a text alternative;
+   - contract-design.md (AD-Q4 A), covering the wire contract 0.2.0's new operations and span contract v1 at design level;
+   - application-design.md, consolidating them.
+   Tick each checklist item on disk in the same step as its work. Then validate against every M2-FR and every story, and stop and report if any has no home in the design.
+4. The design must state:
+   - check (a), the shape-based isHumanOnly predicate and every path it applies on;
+   - S5's closure, the packages it links and those it must never link, as a CI image check like S2 to S4's;
+   - for every operation, its surface, face and authority path.
+5. Read the whole stage first and collect every open point. Stop once, at Application Design's approval gate, with the completion message its rule file defines and every open point, most critical first, each with your recommendation, reasoning and sources, marked as yours. Include each enabled extension's compliance summary, per rule. Commit and push nothing in this round.
+6. Report at the stop:
+   - the artifacts written, one line each, with sizes;
+   - the operation placement table in summary (surface, face, count);
+   - check (a) and S5's closure as designed;
+   - the Out-seam table's count, and any item whose attachment changed with the answers;
+   - the validation result (M2-FRs and stories without a home: expected none);
+   - the plan's checkboxes as they are on disk;
+   - git status --short;
+   - audit.md entries added, with timestamps;
+   - question files and their status on disk;
+   - every network call, counted;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules: audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output (spine, Prompts Logging Requirements). Validate content, diagrams included, before creating files (spine, Content Validation). Plan checkboxes are ticked in the same interaction as the work (spine). Enabled extension rules are blocking, with a compliance summary at the stage's completion (spine).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18).
+  - Deferred scope gets a seam now (2026-11-28).
+  - Every question to the human carries your recommendation, marked as yours (hazard 30).
+- The review's rules:
+  - Where a PRD, the brief, the requirements or an extension rule is silent or contradictory, stop and ask, with a recommendation. Collect every open point and stop once.
+  - A change to a public interface, or a refusal or rule no design states, is a question for the human, not a choice made without asking.
+  - A refused or declined command is a stop, never retried in another form (hazard 4).
+  - Every timestamp is copied from date -u output (hazard 27).
+  - Report anything decided without asking.
+- Network: none needed this round; git fetch origin in soorma-core only to confirm the branch.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/; temporary folders.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, which is the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS: Units Generation and every later stage; any change under contract/ or to code, tests, dependencies or CI; any commit or push; any change outside Allowed writes; package installs, builds, tests, docker or any application start; background tasks; creating issues, any PR action or any gh write; tags; settings and alerts; edits to soorma-prd, soorma-aidlc or memory; rebase, amend and force-push; reading ~/.claude or any agent transcript.
+"
+**AI Response**: "Received. The answers are written into the application design plan and logged below by question ID."
+**Context**: INCEPTION - Application Design: the user's answers to AD-Q1 to AD-Q5.
+
+---
+
+## Application Design: Answers Recorded
+**Timestamp**: 2026-12-18T19:53:59Z
+**User Input**: "HUMAN DECISION: AD-Q1 A; AD-Q2 A; AD-Q3 A; AD-Q4 A; AD-Q5 A"
+**AI Response**: "**Answers Recorded** (inception/working/application-design-plan.md):
+- AD-Q1 — Where M2's operations live: A — a new per-environment data-face deployable, S5, for all of M2's agent operations, span submission included; S3 unchanged; S2 for the human operations; S5 links @soorma/authority and never @soorma/org-identity, checked by CI as S2 to S4 are
+- AD-Q2 — Where registering a human is received: A — S2 receives it from a human presenting E's environment credential and holding human:manage in E; S2 asks the organization level, through an internal synchronous call like principalExists, to create the pending principal with enrollment material and write the organization-scoped record; S2 writes E's record
+- AD-Q3 — How the internal paths run: A — in-process package calls against E's store, under a database role granted exactly that read; no network hop; a database error is no answer, which refuses
+- AD-Q4 — How the contracts' design is laid out: A — contract-design.md in inception/application-design/; no file under contract/ changes in Inception
+- AD-Q5 — Package boundaries: A — one package per plane (packages/trace, packages/memory, packages/eval), the promotion-approval seam as seams/promotion-approval (type-only), its single-actor default in packages/memory, the ranking interface inside packages/memory
+All five Answered; none deferred. Answer analysis (application-design.md Step 8): no vague, combined or contradictory answer; none contradicts a PRD, requirements.md or an enabled extension rule (AD-Q1 A keeps NP-AC-10 and I6; AD-Q3 A is RA-Q5 A's store; AD-Q4 A keeps contract/ unchanged in Inception)."
+**Context**: INCEPTION - Application Design. Next: the design artifacts.
+
+---
+
+## Application Design: Design Generated and Validated
+**Timestamp**: 2026-12-18T20:03:18Z
+**User Input**: (none; continuing RV13)
+**AI Response**: "Generated the Application Design artifacts under inception/application-design/, following the plan's checklist (each item ticked on disk with its work): components.md (14425 bytes), component-methods.md (10149), services.md (10400), component-dependency.md (7283), contract-design.md (14013), application-design.md (12387). Placement: S5 plane-gateway (new; data face) has 11 operations (CO for span submission, AE for the rest); S2 control-gateway (control face, HC) has 21 (19 new, 2 M1 operations extended); S1's internal listener gains registerHuman (1, writing); 7 internal paths, in-process (IN). Check (a): isHumanOnly(identifier) by shape in P3, applied on registration (standing set and re-broadening), sponsorship and the act; a grant asks validity through P4's FamilyValidity instead. S5's closure never links @soorma/org-identity, @soorma/identity-resolution, @soorma/agent-identity or @soorma/abuse-bound, checked in CI's image job, with a no-migrations check. Validation (scripted): 39 of 39 M2-FRs have a home; 28 of 28 stories have operations (US-01 to US-24 in services.md §2; US-25 to US-28 in application-design.md §6); 32 of 32 operations name a surface, face and authority path; the Out-seam table has 27 rows, matching requirements.md's 27, each naming its attachment (check (b)); no attachment changed by the answers. Seven Out-row labels in components.md were abbreviated; aligned to requirements.md's wording. Closing-keyword check on every new file: no match, as is and with line breaks joined. Mermaid diagram validated under common/content-validation.md, with a text alternative. Compliance: security baseline per rule and platform invariants I1 to I11, none blocking (application-design.md §7)."
+**Context**: INCEPTION - Application Design, generation (plan steps 10 to Validate)
+
+---
+
+## Application Design: Approval Prompt
+**Timestamp**: 2026-12-18T20:03:18Z
+**User Input**: (none)
+**AI Response**: "Presented the Application Design completion message (application-design.md Step 12) with the open points in inception/application-design/application-design-approval-questions.md, most critical first, each with the generator's marked recommendation: AD-A1 the proposed public-interface names (surface plane-gateway, path shapes, five new error codes, the soorma. namespace, 0.2.0 required for M2's operations), recommendation A (working names, final in the contract unit, any change back to the human); AD-A2 widening BR-OL-01 to a writing registerHuman, retry left to the Identity unit's Functional Design as an obligation, recommendation A; AD-A3 a grant's refusal when a plane gives no answer, recommendation A (follow EVAL FR-019 literally: Memory's no answer makes Eval answer no, unknown_permission; a plane's own no answer, unavailable); AD-A4 adding trace, memory and eval to S3's forbid list, recommendation A; AD-A5 approval: Request Changes, or Approve and continue to Units Generation, recommendation B. Nothing committed or pushed."
+**Context**: INCEPTION - Application Design, approval gate (Step 11); awaiting AD-A1 to AD-A5
+
+---
+
+## User Response (RV14): Application Design Approval
+**Timestamp**: 2026-12-18T23:43:30Z
+**User Input**: "soorma-core M2, RV14: Application Design approved with one amendment; commit, CI in the foreground, then Units Generation to its questions
+
+VERIFIED STATE (review, 2026-12-18)
+- Your RV13 turn (ended 2026-12-18T20:04:00Z) was reviewed from the transcript. The six artifacts are on disk under inception/application-design/ with the sizes you reported. The plan has 7 checkboxes ticked and none open. origin/dev = 305184f; nothing is committed.
+- components.md §3: isHumanOnly leaves out memory:inspect, which MEM FR-025 makes human-only, "added with its Out operations".
+- EVAL FR-019 at prd-eval-v1.0 reads: Eval answers "no otherwise or when Memory gives no answer".
+
+HUMAN DECISION: AD-A1 A; AD-A2 A; AD-A3 A; AD-A4 A; AD-A5 B; RV14-Q1 A
+
+RV14-Q1 (the review's question): A, add memory:inspect to isHumanOnly now (MEM FR-025), so that a later milestone accepting it cannot leave it agent-holdable; it stays absent from the accepted set (M2-FR-05). B, as designed: add it with its operations.
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Quote the HUMAN DECISION line in your reply. Write each answer after its [Answer]: tag in application-design-approval-questions.md, mark each answered, and log each by question ID.
+2. Apply the answers to the design:
+   - RV14-Q1 A: memory:inspect joins isHumanOnly's flat set in components.md §3, with a note that it stays outside the accepted set. Update the MEM FR-009 seam row to match.
+   - AD-A2 A: record the registerHuman retry obligation where the Identity unit will pick it up.
+   - AD-A4 A: record S3's added never-link packages.
+   - AD-A1 A: mark the names as working names, to be finalised by the contract unit.
+   Re-run your validation script, and stop if anything fails. Record the approval as application-design.md directs.
+3. git fetch origin. Confirm that dev equals origin/dev and that git merge-base --is-ancestor origin/main origin/dev succeeds. If either fails, stop.
+4. Commit on dev the design artifacts (not the question file), aidlc-state.md and audit.md. Put the message in the command (a heredoc to git commit -F -), end it with your Co-Authored-By trailer, check it for closing keywords, and write "for #N" only. Push to origin dev. Report the SHA and origin/dev after a fetch.
+5. Wait for the push's CI run in the foreground: take the run ID from gh run list --branch dev --repo soorma-ai/soorma-core --limit 1, then run gh run watch <run-id> --repo soorma-ai/soorma-core --exit-status with the Bash timeout 600000. If it times out before the run ends, run the same watch once more. Report the run ID and each job's conclusion. A failed job is a stop; never rerun it.
+6. Start Units Generation (inception/units-generation.md):
+   - Load the as-built context, requirements, stories and the approved design.
+   - Write its plan with the questions it needs, each with a recommendation, reasoning and sources, marked as yours.
+   - Apply the unit shapes from PI-Q3 B (plane faces, PF work inside each face unit, contract units), each plane face carrying exactly one NFR profile (units-generation.md Step 2.5).
+   - Check, per proposed unit, that its tests can pass with only earlier units built, and name each later-unit dependency.
+7. Read the whole plan first and collect every open point. Stop once the plan and its questions are written, before generating unit artifacts. Commit nothing further in this round.
+8. Report at the stop:
+   - step 2's changes, one line each;
+   - step 4's SHA, origin/dev after a fetch, and the CI run ID with each job's conclusion;
+   - the proposed units with shape, face, NFR profile and order;
+   - the per-unit dependency check;
+   - the questions in a table with your recommendations;
+   - git status --short;
+   - audit.md entries added, with timestamps;
+   - question files and their status on disk;
+   - every network call, counted;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules: audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output (spine, Prompts Logging Requirements). Validate content before creating files (spine, Content Validation). Plan checkboxes are ticked in the same interaction as the work (spine). Enabled extension rules are blocking, with a compliance summary at the stage's completion (spine). Write "for #N", never a closing keyword (spine, Closing Keywords).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18).
+  - Deferred scope gets a seam now (2026-11-28).
+  - Every question to the human carries your recommendation, marked as yours (hazard 30).
+- The review's rules:
+  - Where a PRD, the brief, the requirements, the design or an extension rule is silent or contradictory, stop and ask, with a recommendation. Collect every open point and stop once.
+  - A change to a public interface, or a refusal or rule no design states, is a question for the human.
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, timestamp and run ID is copied from its command's output (hazard 27).
+  - Report anything decided without asking.
+- Network: git fetch origin in soorma-core, soorma-prd and soorma-aidlc; git push origin dev in soorma-core; read-only gh calls (run list, run view, run watch, pr view, pr list, issue list, api GET) against soorma-ai/soorma-core and soorma-ai/soorma-prd. Nothing else.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/; temporary folders.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, which is the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS: generating unit artifacts; tickets, QA specs and the Inception PR (they follow Units Generation's approval); every later stage; any change under contract/ or to code, tests, dependencies or CI; any change outside Allowed writes; package installs, builds, tests, docker or any application start; background tasks; creating issues, any PR action or any gh write; tags; settings and alerts; edits to soorma-prd, soorma-aidlc or memory; rebase, amend and force-push; rerunning a failed CI run; reading ~/.claude or any agent transcript."
+**AI Response**: "Recording AD-A1 to AD-A5 and RV14-Q1; applying them to the design; then commit, CI, and Units Generation to its questions."
+**Context**: INCEPTION - Application Design, approval received
+
+---
+
+## Application Design: Answers Recorded (RV14)
+**Timestamp**: 2026-12-18T23:45:06Z
+**User Input**: "HUMAN DECISION: AD-A1 A; AD-A2 A; AD-A3 A; AD-A4 A; AD-A5 B; RV14-Q1 A"
+**AI Response**: "Recorded in inception/application-design/application-design-approval-questions.md (each marked Answered; File status All Answered), by question ID:
+- AD-A1: A (the proposed public-interface names are working names, finalized by the wire contract unit's Functional Design; any change comes back to the human)
+- AD-A2: A (BR-OL-01 widened to a writing registerHuman; its retry behaviour is an obligation of the Identity control-face unit's Functional Design, before its Code Generation)
+- AD-A3: A (EVAL FR-019 followed literally: Memory's no answer makes Eval answer no, unknown_permission; a plane's own no answer, unavailable)
+- AD-A4: A (S3's forbid list gains the three plane packages)
+- AD-A5: B (Application Design approved; continue to Units Generation)
+- RV14-Q1 (the review's question): A (memory:inspect joins isHumanOnly's flat set now; it stays outside the accepted set, M2-FR-05)"
+**Context**: INCEPTION - Application Design, answers logged by question ID
+
+---
+
+## Application Design: Answers Applied and Approval Recorded
+**Timestamp**: 2026-12-18T23:45:06Z
+**User Input**: (none; continuing RV14)
+**AI Response**: "Applied the answers: components.md §3, memory:inspect added to isHumanOnly's flat set with a note that it stays outside the accepted set (on a grant P4 refuses it as unknown_permission; on registration or sponsorship isHumanOnly runs first, human_only_permission); components.md §4, the MEM FR-009 seam row now reads: memory:inspect added to P4's accepted set (already in isHumanOnly). services.md §4, the registerHuman retry obligation for the Identity control-face unit (AD-A2 A). component-dependency.md §2, S3's forbid list gains @soorma/trace, @soorma/memory, @soorma/eval (AD-A4 A). contract-design.md, the names marked (final in the unit) are stated as working names (AD-A1 A), and AD-A3 A recorded in the error section. application-design.md §5, five decision rows added (AD-A1 to AD-A4, RV14-Q1). aidlc-state.md: Application Design APPROVED 2026-12-18T23:43:30Z; a new section, Design Obligations Carried to Units (DO-1 retry, DO-2 working names, DO-3 S3 forbid list), each Open. Validation re-run: 39 of 39 M2-FRs, 28 of 28 stories, 32 of 32 operations with surface, face and authority path, 27 of 27 Out rows with attachment and matching labels, check (a) paths present; closing-keyword check on every design file: no match. Also: the RV14 entry's quotes were first written escaped (a backslash before each quote, from the heredoc); corrected in place within that entry only, 8 occurrences, no other line touched."
+**Context**: INCEPTION - Application Design, APPROVED; next: Units Generation
+
+---
