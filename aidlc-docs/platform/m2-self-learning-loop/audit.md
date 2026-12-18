@@ -464,3 +464,153 @@ OUT OF BOUNDS: further package changes; Requirements Analysis and every later st
 **Context**: Dependency fix committed; records commit next, then push and CI.
 
 ---
+
+## RV5 Step 6: Push, and Stop on the Declined CI Watch
+**Timestamp**: 2026-12-18T07:29:13Z
+**User Input**: (the reason, as the RV6 block states it: "The human declined your two earlier calls (gate.sh, then gh run watch) because they ran in the background.")
+**AI Response**: "After commit (b) f6a433d742186664efd2886fb110fadc9b78bfe2: git push origin dev (601422e..f6a433d); origin/dev after fetch = f6a433d742186664efd2886fb110fadc9b78bfe2; gh run list gave run 50246054719 (CI, push, f6a433d), in_progress. The single gh run watch 50246054719 --repo soorma-ai/soorma-core --exit-status --interval 30, started as a background task, was held by the harness gate and declined by the human. Stopped without retrying it in any form. Per the RV6 block, the review then watched the run in the foreground: conclusion success, every job passed."
+**Context**: RV5 step 6. The human's standing decision from RV6: every command in the foreground, Bash timeout 600000, no background tasks.
+
+---
+
+## User Response (RV6): Reverse Engineering from f6a433d to Its Gate
+**Timestamp**: 2026-12-18T07:29:13Z
+**User Input**: "soorma-core M2, RV6: Reverse Engineering (Baseline and delta) from f6a433d to its approval gate
+
+VERIFIED STATE (review, 2026-12-18)
+- origin/dev = f6a433d (dependency fix 921feae, records f6a433d); origin/main = a311d12. The working tree is clean.
+- CI run 50246054719 on head f6a433d: conclusion success. The review watched it in the foreground (gh run watch ... --exit-status, exit 0). "Changed files", "Build, check, and test" (pnpm audit included) and the image job ("Images, image secret scans, stack smoke test, and the S1-stopped demonstration") all passed. dev is green.
+- Both commits carry the Co-Authored-By trailer and contain no closing keywords. The aidlc-state.md note records the Reverse Engineering base move.
+- Docker Desktop's engine is stopped (your osascript quit; docker info shows no server).
+- The human declined your two earlier calls (gate.sh, then gh run watch) because they ran in the background.
+
+HUMAN DECISION: Run every command in the foreground, never as a background task. Use the Bash timeout 600000; if a gh run watch times out before the run ends, run the same watch once more and report. Watching again is not a rerun of CI.
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Append also an entry for RV5's stop: the declined background gh run watch, and the human's reason, as stated in this block. Quote the HUMAN DECISION line in your reply.
+2. git fetch origin. Confirm that dev equals origin/dev at f6a433d and that git merge-base --is-ancestor origin/main origin/dev succeeds. If either fails, stop.
+3. Run Reverse Engineering (inception/reverse-engineering.md) in Baseline and delta mode, with base f6a433d. The baseline is m1-walking-skeleton at 0b19457, plus what Step 0 finds from ci-image-job.
+   - Write baseline.md with each source, its commit and what it covers.
+   - Analyse only the delta 0b19457..f6a433d outside aidlc-docs/: M1's merge #29, the eleven later merges, and 921feae.
+   - Check each reused artifact against the code. Record contradictions under Corrections, never editing M1's or ci-image-job's files.
+   - Produce the stage's artifacts as the rule file lists them.
+4. Run the retrofit divergence assessment (prd-intake.md Step 6), which Reverse Engineering presents. It covers what M2's In requirements need against what the code at f6a433d does. You noted some of it in RV2; record it in the assessment now, with its sources.
+5. Read the whole stage first and collect every open point. Stop once, at Reverse Engineering's approval gate, with the mode for confirmation and every open point, most critical first, each with your recommendation, reasoning and sources, marked as yours. Commit and push nothing in this round: the artifacts stay uncommitted until the human approves the stage.
+6. Report at the stop:
+   - files created or changed, one line each, and git status --short;
+   - baseline.md's sources and commits, and what was re-derived;
+   - the Corrections found;
+   - the divergence assessment in summary, by plane;
+   - audit.md entries added, with timestamps;
+   - question files and their status on disk;
+   - every network call, counted;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules: audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output (spine, Prompts Logging Requirements). Reused Reverse Engineering artifacts are claims checked against the code, with contradictions recorded under Corrections (reverse-engineering.md). Questions use the question-format guide (spine).
+- The human's decisions and preferences:
+  - Every command in the foreground, with the Bash timeout 600000; no background tasks (the decision line, 2026-12-18).
+  - Every question to the human carries your recommendation, marked as yours (hazard 30).
+- The review's rules:
+  - Where the code, the baseline or a PRD is silent or contradictory, stop and ask, with a recommendation. Collect every open point and stop once.
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA and timestamp is copied from its command's output (hazard 27).
+  - Report anything decided without asking.
+- Network: git fetch origin in soorma-core, soorma-prd and soorma-aidlc; read-only gh calls (pr view, pr list, api GET) against soorma-ai/soorma-core and soorma-ai/soorma-prd, to map merges to PRs. Nothing else.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/; temporary folders.
+- Precedence: where this block conflicts with your rules, the rules win. Stop and report the conflict rather than silently following either.
+
+OUT OF BOUNDS: Requirements Analysis and every later stage; extension opt-ins; any commit or push; background tasks; any change outside Allowed writes (code, tests, contract, dependencies, CI, M1's and ci-image-job's records); package installs, builds, tests, docker or any application start; any PR action or gh write; tags; settings and alerts; edits to soorma-prd, soorma-aidlc or memory; rebase, amend and force-push; reading ~/.claude or any agent transcript.
+"
+**AI Response**: "Received. Every command runs in the foreground with the Bash timeout 600000; no background tasks. Reverse Engineering in Baseline and delta mode, base f6a433d, to its approval gate; nothing committed."
+**Context**: INCEPTION - Reverse Engineering.
+
+---
+
+## Reverse Engineering: Baseline and Delta at f6a433d
+**Timestamp**: 2026-12-18T07:35:27Z
+**User Input**: (from the RV6 block, logged above)
+**AI Response**: "git fetch origin: dev = origin/dev = f6a433d742186664efd2886fb110fadc9b78bfe2; origin/main a311d12a96d2a93c37a0b4a1b1a9d19fa4822a63 is an ancestor. Step 0.1: sources m1-walking-skeleton (complete; whole repository; covered to 0b19457 per its aidlc-state.md) and ci-image-job (complete; CI tooling; covered to 596376c per its aidlc-state.md; 596376c and its close-out 4119ac0 are ancestors of 0b19457). Step 0.3: 15 first-parent commits 0b19457..f6a433d; ea96012 (#29) attributed to M1 (code host and M1's audit) but after its covered-to; the other merges to no source; 601422e, 921feae, f6a433d are this initiative's; all uncovered; the delta is 33 files outside aidlc-docs/ (810 insertions, 247 deletions), analysed in 7 areas in baseline.md. Reused statements bearing on M2 verified against the code at f6a433d; no Correction found. Divergence assessment (prd-intake.md Step 6): 25 rows, 6 Partial, 17 Absent, 2 Contradictory (literal-only permission matching; the attribution constraint 0005), with constraints on placement, a migration sequence and irreversibility warnings. Files: inception/reverse-engineering/baseline.md, inception/prd-intake/divergence-assessment.md, reverse-engineering-questions.md (git-ignored); aidlc-state.md updated. Nothing committed."
+**Context**: INCEPTION - Reverse Engineering, artifacts written; Step 11 completion message next.
+
+---
+
+## Reverse Engineering: Approval Prompt
+**Timestamp**: 2026-12-18T07:35:27Z
+**User Input**: (prompt logged before asking)
+**AI Response**: "Presented the Reverse Engineering approval gate (Step 11 and 12) with four questions in reverse-engineering-questions.md, most critical first, each with the generator's recommendation: RE-Q1 confirm Baseline and delta at f6a433d (recommended A); RE-Q2 carry the two contradictory findings into Requirements Analysis as planned replacements (recommended A); RE-Q3 defer agent-operation placement to Application Design with the constraints recorded (recommended A); RE-Q4 approve and continue to Requirements Analysis (recommended B)."
+**Context**: INCEPTION - Reverse Engineering. Awaiting the user's answers.
+
+---
+
+## User Response (RV7): Reverse Engineering Approved
+**Timestamp**: 2026-12-18T07:40:36Z
+**User Input**: "soorma-core M2, RV7: Reverse Engineering approved; commit, CI in the foreground, then Requirements Analysis to its question file
+
+VERIFIED STATE (review, 2026-12-18)
+- origin/dev = f6a433d = local dev. Untracked: inception/reverse-engineering/baseline.md and inception/prd-intake/divergence-assessment.md. Modified: aidlc-state.md and audit.md. The question file reverse-engineering-questions.md is git-ignored.
+- The delta 0b19457..f6a433d is 15 first-parent commits and 33 files outside aidlc-docs/, as baseline.md says. Baseline and delta mode requires baseline.md (reverse-engineering.md line 39).
+- Code facts checked by the review: accepted.ts and human-only.ts say "Matched literally, never by pattern"; migration 0005's CHECK admits an agent record without a chain only for exchangeBootstrap and renewAgentCredential; services/data-gateway/package.json has no @soorma/authority dependency.
+
+HUMAN DECISION: RE-Q1 A; RE-Q2 A; RE-Q3 A; RE-Q4 B
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Quote the HUMAN DECISION line in your reply. Write each answer after its [Answer]: tag in reverse-engineering-questions.md, mark each question answered, log each answer in audit.md by question ID, and complete the stage's approval records as reverse-engineering.md directs.
+2. git fetch origin. Confirm that dev equals origin/dev and that git merge-base --is-ancestor origin/main origin/dev succeeds. If either fails, stop.
+3. Commit on dev the initiative's tracked files: baseline.md, divergence-assessment.md, aidlc-state.md and audit.md. The question file stays ignored. Put the message in the command (a heredoc to git commit -F -), end it with your Co-Authored-By trailer, check it for closing keywords, and write "for #N" only. Push to origin dev. Report the SHA and origin/dev after a fetch.
+4. Wait for the push's CI run in the foreground: take the run ID from gh run list --branch dev --repo soorma-ai/soorma-core --limit 1, then run gh run watch <run-id> --repo soorma-ai/soorma-core --exit-status with the Bash timeout 600000. If it times out before the run ends, run the same watch once more. Report the run ID and each job's conclusion. A failed job is a stop; never rerun it.
+5. Start Requirements Analysis (inception/requirements-analysis.md):
+   - Load the as-built context: baseline.md and its sources at f6a433d, plus your commit.
+   - Seed it from the PRD Intake coverage map (Partial) and carry RE-Q2's two planned replacements.
+   - Choose the depth and give your reasoning.
+   - Present the extension opt-in prompts from each *.opt-in.md under extensions/. Load no full rule file before an opt-in answer.
+   - Write the clarifying questions the PRDs and the brief leave to this repository, in the question format with a recommendation, its reasoning and sources on each, marked as yours.
+   - Weigh these standards of the human's in your recommendations, citing them as the human's:
+     - deferred scope gets an interface or seam now (2026-11-28);
+     - prove value first, at minimal scope, without failing open (2026-11-29);
+     - agents open PRs, while approval and merge stay the human's gates (2026-11-27, from the harness build). Recommend from it; don't pre-answer the opt-in.
+6. Read the whole of Requirements Analysis's question-gathering first and collect every open point. Stop once the question file is written, before generating the requirements document. Commit nothing further in this round.
+7. Report at the stop:
+   - step 3's SHA and origin/dev after a fetch, and the CI run ID with each job's conclusion;
+   - the depth chosen and why;
+   - the opt-in prompts as presented;
+   - the questions in a table with your recommendations;
+   - files created or changed, one line each, and git status --short;
+   - audit.md entries added, with timestamps;
+   - question files and their status on disk;
+   - every network call, counted;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules: audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output (spine, Prompts Logging Requirements). Extension opt-ins are deferred to Requirements Analysis, and full rule files load only after an opt-in (spine, Extensions Loading). Questions use the question-format guide, and answers are logged by ID (spine). Write "for #N", never a closing keyword (spine, Closing Keywords).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18).
+  - Every question to the human carries your recommendation, marked as yours (hazard 30).
+- The review's rules:
+  - Where a PRD, the brief or the code is silent or contradictory, stop and ask, with a recommendation. Collect every open point and stop once.
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, timestamp and run ID is copied from its command's output (hazard 27).
+  - Report anything decided without asking.
+- Network: git fetch origin in soorma-core, soorma-prd and soorma-aidlc; git push origin dev in soorma-core; read-only gh calls (run list, run view, run watch, pr view, pr list, issue list, api GET) against soorma-ai/soorma-core and soorma-ai/soorma-prd. Nothing else.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/; temporary folders.
+- Precedence: where this block conflicts with your rules, the rules win. Stop and report the conflict rather than silently following either.
+
+OUT OF BOUNDS: generating the requirements document, and every later stage; answering any question yourself; any change outside Allowed writes (code, tests, contract, dependencies, CI, M1's and ci-image-job's records); package installs, builds, tests, docker or any application start; background tasks; any PR action or gh write; tags; settings and alerts; edits to soorma-prd, soorma-aidlc or memory; rebase, amend and force-push; rerunning a failed CI run; reading ~/.claude or any agent transcript.
+"
+**AI Response**: "Received. The answers are recorded in reverse-engineering-questions.md and logged below by question ID."
+**Context**: INCEPTION - Reverse Engineering: the user's answers to RE-Q1 to RE-Q4 (the approval gate).
+
+---
+
+## Reverse Engineering: Answers Recorded and Approval
+**Timestamp**: 2026-12-18T07:40:49Z
+**User Input**: "HUMAN DECISION: RE-Q1 A; RE-Q2 A; RE-Q3 A; RE-Q4 B"
+**AI Response**: "**Answers Recorded** (reverse-engineering-questions.md):
+- RE-Q1 — The mode and its base: A — confirm Baseline and delta at f6a433d, as recorded
+- RE-Q2 — The two contradictory findings: A — carry both into Requirements Analysis as planned replacements: families checked by asking the declaring plane, tenant-defined permissions still refused (#24 open); 0005 widened by a new migration, never edited
+- RE-Q3 — Where M2's agent operations land: A — defer placement to Application Design, with the constraints recorded in the divergence assessment
+- RE-Q4 — Reverse Engineering approval: B — approve and continue to Requirements Analysis
+All four Answered; file status All Answered; none deferred. Contradiction check: none. Approval records: aidlc-state.md's Reverse Engineering Status records the mode confirmed and the stage completed; Stage Progress marks it approved; Current Stage moves to Requirements Analysis."
+**Context**: INCEPTION - Reverse Engineering APPROVED. Next: commit and push, CI in the foreground, then Requirements Analysis.
+
+---

@@ -4,7 +4,7 @@
 - **Project**: soorma-core: M2 self-learning loop (server side)
 - **Project Type**: Brownfield
 - **Start Date**: 2026-12-18T04:54:22Z
-- **Current Stage**: INCEPTION - PRD Intake run 1 **approved** (2026-12-18T05:07:17Z); next: Reverse Engineering (Baseline and delta)
+- **Current Stage**: INCEPTION - Requirements Analysis (next). Reverse Engineering **approved** 2026-12-18T07:40:49Z (RE-Q1 A, RE-Q2 A, RE-Q3 A, RE-Q4 B)
 - **Milestone**: M2, Self-learning loop (from the slice brief; matches `aiprd-docs/build-sequence.md` on soorma-prd `origin/main`)
 - **Slice brief**: soorma-prd/backlog/m2-self-learning-loop.md (`soorma-core` column of *Repositories and sessions*)
 
@@ -25,6 +25,15 @@
 - **Documentation**: aidlc-docs/platform/m2-self-learning-loop/ only
 - **Structure patterns**: See code-generation.md Critical Rules
 - **Path Convention**: All paths are relative to repo root; never use absolute or machine-specific paths
+
+## Reverse Engineering Status
+- **Mode**: Baseline and delta (confirmed, RE-Q1 A)
+- **Analyzed at**: `f6a433d742186664efd2886fb110fadc9b78bfe2`
+- **Sources**: `aidlc-docs/platform/m1-walking-skeleton/` @ `0b19457` (whole repository); `aidlc-docs/tooling/ci-image-job/` @ `596376c` (CI tooling)
+- **Artifacts Location**: aidlc-docs/platform/m2-self-learning-loop/inception/reverse-engineering/ (`baseline.md`); divergence assessment in `inception/prd-intake/divergence-assessment.md`
+- **Completed**: 2026-12-18T07:40:49Z (approved, RE-Q4 B; artifacts written 2026-12-18T07:32:42Z)
+- **Carried into Requirements Analysis** (RE-Q2 A): literal-only permission matching replaced for plane-declared families, asked of the declaring plane (tenant-defined permissions still refused, #24 open); migration `0005`'s constraint widened for span submission by a new migration, never edited
+- **Deferred to Application Design** (RE-Q3 A): where M2's agent operations land, under the constraints in the divergence assessment (S3 never links `@soorma/authority`; S1 holds the organization's records)
 
 ## PRD Intake
 
@@ -132,7 +141,7 @@ No gap raised by this initiative. The gaps below were raised by `aidlc-docs/plat
 ### 🔵 INCEPTION PHASE
 - [x] Workspace Detection (2026-12-18; brownfield; Reverse Engineering mode proposed: Baseline and delta)
 - [x] PRD Intake, run 1: **APPROVED** 2026-12-18T05:07:17Z (PI-Q1 B, PI-Q2 A, PI-Q3 B, PI-Q4 A, PI-Q5 A, PI-Q6 B)
-- [ ] Reverse Engineering (Baseline and delta): next
+- [x] Reverse Engineering (Baseline and delta, base `f6a433d`): **APPROVED** 2026-12-18T07:40:49Z (RE-Q1 A, RE-Q2 A, RE-Q3 A, RE-Q4 B); `baseline.md`, divergence assessment
 - [ ] Requirements Analysis
 - [ ] User Stories: to be assessed
 - [ ] Workflow Planning
