@@ -1,0 +1,145 @@
+# AI-DLC State Tracking
+
+## Project Information
+- **Project**: soorma-core: M2 self-learning loop (server side)
+- **Project Type**: Brownfield
+- **Start Date**: 2026-12-18T04:54:22Z
+- **Current Stage**: INCEPTION - PRD Intake run 1 **approved** (2026-12-18T05:07:17Z); next: Reverse Engineering (Baseline and delta)
+- **Milestone**: M2, Self-learning loop (from the slice brief; matches `aiprd-docs/build-sequence.md` on soorma-prd `origin/main`)
+- **Slice brief**: soorma-prd/backlog/m2-self-learning-loop.md (`soorma-core` column of *Repositories and sessions*)
+
+## Workspace State
+- **Existing Code**: Yes
+- **Programming Languages**: TypeScript (Node, ESM)
+- **Build System**: pnpm workspace, tsc
+- **Project Structure**: Monorepo (services/, packages/, seams/, contract/, tools/, deploy/, e2e/)
+- **Reverse Engineering Needed**: Yes: mode chosen at Reverse Engineering Step 0. Proposed at Workspace Detection: **Baseline and delta**, anchored at `aidlc-docs/platform/m1-walking-skeleton/` @ `0b19457` (see audit.md, *Workspace Detection: Findings*). Not *scope read in full*: M2's scope spans services, packages, seams and the contract
+- **Base commit**: `a311d12a96d2a93c37a0b4a1b1a9d19fa4822a63` (`origin/dev` after fetch, 2026-12-18; `origin/main` is the same commit)
+- **Earlier initiatives**: `aidlc-docs/platform/m1-walking-skeleton/` (complete @ `0b19457`, #28; greenfield, whole repository), `aidlc-docs/tooling/ci-image-job/` (complete @ `596376c`, #27; CI tooling). Both from each `aidlc-state.md` at the base commit
+- **Workspace Root**: . (repo root: soorma-core)
+- **Context-only repositories**: soorma-prd (PRDs and the brief), soorma-aidlc (the workflow)
+
+## Code Location Rules
+- **Application Code**: . (repo root; NEVER in aidlc-docs/)
+- **Documentation**: aidlc-docs/platform/m2-self-learning-loop/ only
+- **Structure patterns**: See code-generation.md Critical Rules
+- **Path Convention**: All paths are relative to repo root; never use absolute or machine-specific paths
+
+## PRD Intake
+
+- **Entry point**: slice brief
+- **Slice brief**: soorma-prd/backlog/m2-self-learning-loop.md @ `57b1cf607c6c96589b6cc3d0b5de38053948dd4c` (Status: Ready)
+- **Scope**: `soorma-core` column of *Repositories and sessions*
+- **Coverage map**: inception/prd-intake/prd-coverage-map.md
+- **Specification gaps**: none raised at intake (no `specification-gaps.md`)
+- **Stages satisfied**: None. Requirements Analysis, User Stories, Application Design and Units Generation are Partial, across all five PRDs
+- **Intake approval**: run 1 approved, PI-Q6 B (audit, *PRD Intake: Answers Recorded*, 2026-12-18T05:07:17Z)
+- **Unit shapes**: confirmed, PI-Q3 B: plane faces for Observability (data, control), Memory (data, control), Eval (data, control) and Identity (control); the PF part is cross-cutting work inside each face unit (O1 to O12 and attribution at each new operation; the credential-only class with span ingest); contracts: the wire contract at a new version, and span contract v1
+- **Gap classification**: `inception/prd-gap-classification.md` loaded and active for every later stage (spine, PRD Intake step 15; audit 2026-12-18)
+- **Classifications**: confirmed, PI-Q2 A
+
+### PRD: PF — platform-foundations
+
+- **PRD**: soorma-prd/aiprd-docs/platform-foundations/requirements/prd.md
+- **Version**: 1.4
+- **Built against**: `prd-platform-foundations-v1.4` (commit `3bba87f5e7b390fe8795ca1909fb7e8e6b56e704`)
+- **Kind**: plane (declared)
+- **Status verified**: Approved (2026-09-10, via soorma-prd PR #4; amendments v1.1 PR #5, v1.2 PR #19, v1.3 PR #21, v1.4 PR #46)
+- **Upstream check**: none declared
+- **L1 sources**: PF §6, PF §7a, PF §7b, PF §8a, PF §8b, PF FR-025, PF §25
+
+### PRD: ID — identity
+
+- **PRD**: soorma-prd/aiprd-docs/identity/requirements/prd.md
+- **Version**: 1.1
+- **Built against**: `prd-identity-v1.1` (commit `f16e179e54cc81cccd57cefec3ac10928f96fa7f`)
+- **Kind**: plane (declared)
+- **Status verified**: Approved (2026-10-26, via soorma-prd PR #21; amendment v1.1 PR #49)
+- **Upstream check**: declares PF @ `prd-platform-foundations-v1.3`, brief draws on `prd-platform-foundations-v1.4`: accepted, PI-Q4 A (audit 2026-12-18T05:07:17Z). Correction note on O9 and ID FR-011 in the coverage map's *Cross-PRD Checks*
+- **L1 sources**: ID §7a, ID FR-002, ID FR-007, ID FR-015, ID §18, ID §8a, ID §22
+
+### PRD: OBS — observability
+
+- **PRD**: soorma-prd/aiprd-docs/observability/requirements/prd.md
+- **Version**: 1.0
+- **Built against**: `prd-observability-v1.0` (commit `3bba87f5e7b390fe8795ca1909fb7e8e6b56e704`)
+- **Kind**: plane (declared)
+- **Status verified**: Approved (2026-11-22, via soorma-prd PR #46)
+- **Upstream check**: declares PF @ `prd-platform-foundations-v1.4`: consistent; declares ID @ `prd-identity-v1.0`, brief draws on `prd-identity-v1.1`: accepted, PI-Q5 A (audit 2026-12-18T05:07:17Z)
+- **L1 sources**: OBS §6, OBS §7a, OBS §7b, OBS §8a, OBS §17
+
+### PRD: MEM — memory
+
+- **PRD**: soorma-prd/aiprd-docs/memory/requirements/prd.md
+- **Version**: 1.1
+- **Built against**: `prd-memory-v1.1` (commit `1758908ad5b45bd814d01162b8dd85efeea2eb7e`)
+- **Kind**: plane (declared)
+- **Status verified**: Approved (2026-11-24, via soorma-prd PR #49; amendment v1.1 PR #51)
+- **Upstream check**: declares PF @ v1.4, ID @ v1.1, OBS @ v1.0: consistent
+- **L1 sources**: MEM §6, MEM §7a, MEM §7b, MEM §8a, MEM §12 (*Seam: Promotion Approval*), MEM §17
+
+### PRD: EVAL — eval
+
+- **PRD**: soorma-prd/aiprd-docs/eval/requirements/prd.md
+- **Version**: 1.0
+- **Built against**: `prd-eval-v1.0` (commit `1758908ad5b45bd814d01162b8dd85efeea2eb7e`)
+- **Kind**: plane (declared)
+- **Status verified**: Approved (2026-11-24, via soorma-prd PR #51)
+- **Upstream check**: declares PF @ v1.4, ID @ v1.1, OBS @ v1.0, MEM @ v1.1: consistent
+- **L1 sources**: EVAL §6, EVAL §7a, EVAL §7b, EVAL §8a, EVAL §17
+
+### Intake History
+
+| Run | Date | Trigger | PRDs @ tags | Brief @ |
+|---|---|---|---|---|
+| 1 | 2026-12-18 | Initiative start | PF @ `prd-platform-foundations-v1.4`, ID @ `prd-identity-v1.1`, OBS @ `prd-observability-v1.0`, MEM @ `prd-memory-v1.1`, EVAL @ `prd-eval-v1.0` | `57b1cf6` |
+
+## Decide at Intake
+
+| Item | Status |
+|---|---|
+| MEM FR-030: how far the promotion-approval seam is published | **Decided, PI-Q1 B** (audit 2026-12-18T05:07:17Z): code shaped at the seam line as M1 did for PF FR-026; a type-only, unpublished interface package beside `seams/policy-decision`; every approve and reject act through it after authorization; only the built-in single-actor default; no configuration selection; *Decided by* names the default with a stable identifier. Carried into requirements.md at Requirements Analysis |
+
+## PRD Specification Gaps
+
+No gap raised by this initiative. The gaps below were raised by `aidlc-docs/platform/m1-walking-skeleton/` and are carried, under M1's IDs, because M2 builds around their work-arounds (coverage map, *Carried from M1* and C-1 to C-5).
+
+| ID | Unit | Summary | Status | Raised Against | Resolved By | Issue |
+|---|---|---|---|---|---|---|
+| M1 GAP-INT-003 | (pre-unit) | Event delivery guarantees | Awaiting PRD: Event. Worked around (live subscribers only), extended to M2 (C-5) | PF @ `prd-platform-foundations-v1.1` | — | soorma-prd#13 |
+| M1 GAP-INT-006 | (pre-unit) | Which permissions are valid in E | Open. Worked around (plane-declared identifiers only), widened for `memory:approve:{D}` and `eval:reference:{D}` under ID FR-015 v1.1 (C-3) | ID @ `prd-identity-v1.0` | Partly: ID @ `prd-identity-v1.1` FR-015 (§22), for plane-declared families | soorma-prd#24 |
+| M1 GAP-INT-007 | (pre-unit) | Origin at an autonomous first hop | Open. Worked around (reject and stamp), extended to M2 (C-4) | PF @ `prd-platform-foundations-v1.3` | — | soorma-prd#25 |
+| M1 GAP-INT-009 | (pre-unit) | Attribution of internal paths | Open. Worked around (no record), extended to M2's internal paths (C-2) | PF @ `prd-platform-foundations-v1.3` | — | soorma-prd#28 |
+| M1 GAP-AE-001 | (pre-unit) | Origin for a forwarded autonomous envelope when the presenter has not declared autonomy | Open. Worked around (deny under O12), extended to M2 (C-4) | PF @ `prd-platform-foundations-v1.3` | — | soorma-prd#30 |
+| M1 GAP-ET-001 | (pre-unit) | The attribution store as the data face's availability floor | Open. Worked around (synchronous record, fail closed), extended to M2's operations (C-1) | PF @ `prd-platform-foundations-v1.3` | — | soorma-prd#31 |
+| M1 GAP-INT-008 | — | Do bootstrap and renewal carry an envelope | Resolved — PRD amended (M1's register still reads Open) | PF @ `prd-platform-foundations-v1.3` | PF @ `prd-platform-foundations-v1.4` FR-001, §8b O9, O12 (§25) | soorma-prd#27 (closed 2026-11-22) |
+
+**Counts**: Open 5 (all worked around) · Awaiting PRD 1 (worked around) · Open — contract 0 · Resolved 1.
+
+## Deferred Questions
+
+| ID | Question | Deferred To | Reason | Source | Status |
+|---|---|---|---|---|---|
+
+*None. No PRD question is deferred to engineering AI-DLC (each PRD's open-questions files, read at its tag, are all Answered).*
+
+## Extension Configuration
+
+*Not yet decided: the opt-in questions are asked at Requirements Analysis. soorma platform invariants is offered (every PRD is kind `plane`).*
+
+## Stage Progress
+### 🔵 INCEPTION PHASE
+- [x] Workspace Detection (2026-12-18; brownfield; Reverse Engineering mode proposed: Baseline and delta)
+- [x] PRD Intake, run 1: **APPROVED** 2026-12-18T05:07:17Z (PI-Q1 B, PI-Q2 A, PI-Q3 B, PI-Q4 A, PI-Q5 A, PI-Q6 B)
+- [ ] Reverse Engineering (Baseline and delta): next
+- [ ] Requirements Analysis
+- [ ] User Stories: to be assessed
+- [ ] Workflow Planning
+- [ ] Application Design
+- [ ] Units Generation
+
+### 🟢 CONSTRUCTION PHASE
+- [ ] Not started
+
+### 🟡 OPERATIONS PHASE
+- [ ] Operations: placeholder
