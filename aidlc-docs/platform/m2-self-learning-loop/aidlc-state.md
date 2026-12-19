@@ -4,7 +4,7 @@
 - **Project**: soorma-core: M2 self-learning loop (server side)
 - **Project Type**: Brownfield
 - **Start Date**: 2026-12-18T04:54:22Z
-- **Current Stage**: CONSTRUCTION - U1 `wire-contract`: QA enrichment, then the Construction Design PR gate
+- **Current Stage**: CONSTRUCTION - U1 `wire-contract`: QA enrichment complete; the Construction Design PR gate next
 - **Milestone**: M2, Self-learning loop (from the slice brief; matches `aiprd-docs/build-sequence.md` on soorma-prd `origin/main`)
 - **Slice brief**: soorma-prd/backlog/m2-self-learning-loop.md (`soorma-core` column of *Repositories and sessions*)
 
@@ -230,7 +230,8 @@ Written at opt-in under `local-only` (security-baseline.md, *Deployment Context 
   - [x] NFR Requirements: **APPROVED** 2026-12-19T08:12:37Z (Continue to Next Stage); plan WC-NFR-Q1 A to WC-NFR-Q5 A; `construction/wire-contract/nfr-requirements/` (nfr-requirements, tech-stack-decisions); DO-4 carried to U3
   - [ ] NFR Design: SKIP (WC-Q11 A: U1 deploys nothing)
   - [ ] Infrastructure Design: SKIP (WC-Q11 A)
-  - [ ] QA enrichment (`qa-test-cases.md` §2), then the Construction Design PR gate (RV8-Q1 A), then Code Generation with its code PR
+  - [x] QA enrichment (2026-12-19T08:18:50Z): TC-WC-001 to 007 refined in place, TC-WC-008 to 023 added (23 cases: 10 happy path, 13 negative)
+  - [ ] Construction Design PR gate (RV8-Q1 A), then Code Generation with its code PR
 
 ### 🟡 OPERATIONS PHASE
 - [ ] Operations: placeholder
