@@ -4,7 +4,7 @@
 - **Project**: soorma-core: M2 self-learning loop (server side)
 - **Project Type**: Brownfield
 - **Start Date**: 2026-12-18T04:54:22Z
-- **Current Stage**: CONSTRUCTION - U1 `wire-contract`, Code Generation Part 2: G2 complete; G3-1 to G3-8 answered (RV31); CG-WC-A11 to A15 A (RV32); G3 complete; RV33-Q1 A, RV33-Q2 A; **G4 in progress: G4.1 records written (code summary, L1 and invariant matrices, QA traceability)**
+- **Current Stage**: CONSTRUCTION - U1 `wire-contract`, Code Generation Part 2: G2 complete; G3-1 to G3-8 answered (RV31); CG-WC-A11 to A15 A (RV32); G3 complete; RV33-Q1 A, RV33-Q2 A; G4.1 records written; G4.2 records `488eeaa`, push CI run 50532927256 green; **G4.3 code PR 72 opened (dev → main), checks green, `closingIssuesReferences` `[]`; awaiting the human's merge**
 - **Milestone**: M2, Self-learning loop (from the slice brief; matches `aiprd-docs/build-sequence.md` on soorma-prd `origin/main`)
 - **Slice brief**: soorma-prd/backlog/m2-self-learning-loop.md (`soorma-core` column of *Repositories and sessions*)
 
@@ -210,6 +210,15 @@ Written at opt-in under `local-only` (security-baseline.md, *Deployment Context 
 - **Approved**: 2026-12-19T08:29:47Z (merged by the review on the human's confirmation: merge commit `17f2c1935a46dd316d7c87109827e9d919a63adc`, 2026-12-19T08:27:04Z; `closingIssuesReferences` `[]` after the merge)
 - **Code Generation cadence (RV22-Q1 A)**: stop for review after each group of U1's Code Generation plan
 
+### Code PR — wire-contract
+- **Status**: CHECKS_GREEN
+- **Branch**: `dev` → `main` (WP-Q2 A; `origin/main` `17f2c19` an ancestor of `dev`, confirmed 2026-12-19)
+- **PR**: https://github.com/soorma-ai/soorma-core/pull/72, opened by the generator with `gh pr create --body-file` (RV8-Q1 A; pr-checkpoint §5A)
+- **Created**: 2026-12-19T20:02:44Z
+- **Head**: `488eeaa258d298349b0276d94fa1b88815784463` at opening; `closingIssuesReferences` `[]`; `baseRefName` `main`
+- **Checks**: green on `488eeaa` (2026-12-19T20:09:05Z): CI run 50533319592 (Build, check, and test; Changed files; Dependency review; Images, image secret scans, stack smoke test, and the S1-stopped demonstration: pass; SBOM for main's commit: skipped), CLA run 50533319831 (cla-assistant: pass); `mergeStateStatus` CLEAN. The records commit that adds this entry moves the head; its checks are waited for again and reported in the completion message (RV33 step 6)
+- **Merged**: —
+
 ## Execution Plan Summary
 *Approved at Workflow Planning (2026-12-18T08:39:17Z; WP-Q1 A, WP-Q2 A, WP-Q3 C). Full plan: `inception/working/execution-plan.md` (git-ignored).*
 - **Risk**: High (irreversible core assignments across three planes; the security perimeter at every new entry point; two contracts `soorma-sdk` consumes)
@@ -242,7 +251,7 @@ Written at opt-in under `local-only` (security-baseline.md, *Deployment Context 
   - [ ] Infrastructure Design: SKIP (WC-Q11 A)
   - [x] QA enrichment (2026-12-19T08:18:50Z): TC-WC-001 to 007 refined in place, TC-WC-008 to 023 added (23 cases: 10 happy path, 13 negative)
   - [x] Construction Design PR gate: **APPROVED** 2026-12-19T08:29:47Z (PR 71, merge `17f2c19`)
-  - [ ] Code Generation: Part 1 **APPROVED** 2026-12-19T08:42:17Z (CG-WC-A1 to A4 A; RV23-Q1 A); CG-WC-A5 A, CG-WC-A6 A (RV24); RV25-Q1 A, RV25-Q2 A; RV26-Q1 A; Part 2: **G1 complete** 2026-12-19T09:36:40Z (records `cff9184`, code `8bd4dc3`, CI run 50470943545 green, TC-AR-059 passed in CI); CG-WC-A7 A, CG-WC-A8 A, RV28-Q1 A (RV28); CG-WC-A9 A, RV29-Q1 A (RV29); G2 built (G2.0 to G2.4); gate stopped at `pnpm test` (CG-WC-A10); CG-WC-A10 A (RV30): five codes added to M1's `PROBLEM_TABLE`, data only; G2 gate rerun green 2026-12-19T18:13:25Z (TC-AR-059 timeout locally, gated by CI, RV26-Q1 A); **G2 complete** (records `dea2ab7`, code `7cb245d`, CI run 50522178289 green); G3-1 to G3-8 as recommended (RV31); G3 stopped before code, awaiting CG-WC-A11 to A15; CG-WC-A11 to A15 A (RV32); G3 built test-first (G3.1 to G3.4); G3 gate green 2026-12-19T19:05:27Z, image and stack steps included; the diff against `contract-v0.1.0+core.2`: 29 differences, none breaking, each recorded compatible; **G3 complete** (records `4c0fcc1`, code `0ac0d18`, CI run 50527592711 green); RV33-Q1 A, RV33-Q2 A (RV33); G4.1 records: `construction/wire-contract/code/code-summary.md`; L1 rows Verified 3 (4, 5, 8), Implemented 5 (1, 2, 3, 6, 7), N/A 1; invariant rows I1, I2, I3, I6, I7, I8, I9 Implemented, NFR-WC2-01 to 09 added as I6 and I7 targets; QA automation map added to the TC index, no TC renumbered
+  - [ ] Code Generation: Part 1 **APPROVED** 2026-12-19T08:42:17Z (CG-WC-A1 to A4 A; RV23-Q1 A); CG-WC-A5 A, CG-WC-A6 A (RV24); RV25-Q1 A, RV25-Q2 A; RV26-Q1 A; Part 2: **G1 complete** 2026-12-19T09:36:40Z (records `cff9184`, code `8bd4dc3`, CI run 50470943545 green, TC-AR-059 passed in CI); CG-WC-A7 A, CG-WC-A8 A, RV28-Q1 A (RV28); CG-WC-A9 A, RV29-Q1 A (RV29); G2 built (G2.0 to G2.4); gate stopped at `pnpm test` (CG-WC-A10); CG-WC-A10 A (RV30): five codes added to M1's `PROBLEM_TABLE`, data only; G2 gate rerun green 2026-12-19T18:13:25Z (TC-AR-059 timeout locally, gated by CI, RV26-Q1 A); **G2 complete** (records `dea2ab7`, code `7cb245d`, CI run 50522178289 green); G3-1 to G3-8 as recommended (RV31); G3 stopped before code, awaiting CG-WC-A11 to A15; CG-WC-A11 to A15 A (RV32); G3 built test-first (G3.1 to G3.4); G3 gate green 2026-12-19T19:05:27Z, image and stack steps included; the diff against `contract-v0.1.0+core.2`: 29 differences, none breaking, each recorded compatible; **G3 complete** (records `4c0fcc1`, code `0ac0d18`, CI run 50527592711 green); RV33-Q1 A, RV33-Q2 A (RV33); G4.1 records: `construction/wire-contract/code/code-summary.md`; L1 rows Verified 3 (4, 5, 8), Implemented 5 (1, 2, 3, 6, 7), N/A 1; invariant rows I1, I2, I3, I6, I7, I8, I9 Implemented, NFR-WC2-01 to 09 added as I6 and I7 targets; QA automation map added to the TC index, no TC renumbered; G4.2 records gate green, records `488eeaa`, CI run 50532927256 green; G4.3 **code PR 72** (dev → main) opened 2026-12-19T20:02:44Z, `closingIssuesReferences` `[]`, every required check green on `488eeaa` (runs 50533319592, 50533319831), `mergeStateStatus` CLEAN; not merged (the human's)
 
 ### 🟡 OPERATIONS PHASE
 - [ ] Operations: placeholder
