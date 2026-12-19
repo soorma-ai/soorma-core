@@ -2,7 +2,7 @@
 
 # soorma Wire Contract
 
-**Contract version**: `0.1.0` · **Status**: pre-release · **Licence**: Apache 2.0 ([`LICENSE`](LICENSE))
+**Contract version**: `0.2.0` · **Status**: pre-release · **Licence**: Apache 2.0 ([`LICENSE`](LICENSE))
 
 The contract between soorma clients (the SDK, or any raw HTTP caller) and the soorma-core
 platform. It is language-neutral: JSON Schema 2020-12 and OpenAPI 3.1, with written conventions.

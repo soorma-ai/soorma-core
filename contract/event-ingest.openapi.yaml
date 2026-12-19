@@ -11,7 +11,7 @@
 openapi: 3.1.1
 info:
   title: soorma event-ingest (S4)
-  version: 0.1.0
+  version: 0.2.0
   description: >-
     Publish an event to an environment, and subscribe to the events published
     in it. Pre-release (0.y.z): see conventions/pre-release.md. Event delivery
@@ -24,6 +24,7 @@ paths:
   /events:
     post:
       operationId: publish
+      x-soorma-since: 0.1.0
       summary: Publish an event
       description: >-
         An agent instance publishes a payload with a draft. The platform stamps
@@ -65,6 +66,7 @@ paths:
   /subscriptions:
     post:
       operationId: subscribe
+      x-soorma-since: 0.1.0
       summary: Subscribe to the events published in this environment
       description: >-
         An agent instance opens a stream with a draft. The platform records the

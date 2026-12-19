@@ -36,6 +36,22 @@ per fixture, in exactly this form:
 - **An automated OpenAPI diff is added with the first change after `contract-v0.1.0` is tagged**,
   once a second contract version exists to compare against (NFR-WC-03)
 
+## 0.2.0 (unreleased: tagged `contract-v0.2.0` after M2's last unit adds its operations)
+
+M2's additions. Each M2 unit adds its rows under its own heading. Every change is compatible: no
+version is removed and envelope v1 is unchanged.
+
+### Added by M2 U1 `wire-contract` (for #61)
+
+| Change                                                                                                                                                           | Classification                                                                                  |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| The contract version is `0.2.0`, and the accepted set is `{0.1.0, 0.2.0}`; `0.1.0` stays accepted                                                                | Compatible: a version added, none removed                                                       |
+| Every operation states the version it was added in, as `x-soorma-since`: `0.1.0` on each of the fifteen `0.1.0` operations                                       | Compatible: an annotation; no operation's behaviour changes for a `0.1.0` client                |
+| A declared version earlier than an operation's `x-soorma-since` is refused with `unsupported_contract_version`, listing the versions accepted for that operation | Compatible: it applies only to operations added at `0.2.0`, which a `0.1.0` client never called |
+| Every response's `Soorma-Contract-Version` is `0.2.0`, the server's version, whatever the client declared                                                        | Compatible: the header keeps its meaning, the server's version                                  |
+| New document `plane-gateway.openapi.yaml` (S5), with no operation yet and the `agentCredential` scheme; `agentCredential`'s description names S5                 | Compatible: a new document; a description                                                       |
+| `info.version` is `0.2.0` in every OpenAPI document                                                                                                              | Compatible: text                                                                                |
+
 ## 0.1.0 (tagged `contract-v0.1.0` on `c1e3d7f`)
 
 The baseline. Every element is new, so each is classified **compatible (initial)**. The fixtures

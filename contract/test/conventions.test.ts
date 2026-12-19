@@ -14,7 +14,7 @@ const preRelease = convention('pre-release.md');
 
 describe('TC-WC-004: the contract declares its pre-release status', () => {
   it('states the version, the status, and what pre-release covers', () => {
-    expect(readme).toContain('Contract version: `0.1.0` · Status: pre-release');
+    expect(readme).toContain('Contract version: `0.2.0` · Status: pre-release');
     expect(preRelease).toContain(
       'The operations, error codes, and credential presentation may change between `0.y` versions',
     );
@@ -201,7 +201,7 @@ describe('TC-WC-022 and 028: identifiers and versioning', () => {
     expect(versioning).toContain(
       'The first published version is `0.1.0`, at the git tag `contract-v0.1.0`',
     );
-    expect(versioning).toContain('The accepted set in this version is `{0.1.0}`');
+    expect(versioning).toContain('The accepted set in this version is `{0.1.0, 0.2.0}`');
     expect(versioning).toContain('exact; no ranges');
     expect(versioning).toContain(
       'A version once accepted stays accepted until a published deprecation window, longer than zero, elapses',

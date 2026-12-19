@@ -57,6 +57,11 @@ export const generatedDocuments: readonly { document: string; output: string; so
     output: resolve(contractRoot, 'generated/event-ingest.ts'),
     source: 'contract/event-ingest.openapi.yaml',
   },
+  {
+    document: resolve(contractRoot, 'plane-gateway.openapi.yaml'),
+    output: resolve(contractRoot, 'generated/plane-gateway.ts'),
+    source: 'contract/plane-gateway.openapi.yaml',
+  },
 ];
 
 const ANNOTATION_KEYS = new Set(['description', 'title', '$comment']);

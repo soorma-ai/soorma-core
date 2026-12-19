@@ -9,7 +9,7 @@
 openapi: 3.1.1
 info:
   title: soorma org-gateway (S1)
-  version: 0.1.0
+  version: 0.2.0
   description: >-
     The organization sign-in, first authentication, and self-service material
     change. Pre-release (0.y.z): see conventions/pre-release.md.
@@ -20,6 +20,7 @@ paths:
   /first-authentication:
     post:
       operationId: firstAuthenticate
+      x-soorma-since: 0.1.0
       summary: First authentication with enrollment material
       description: >-
         A pending human presents their single-use enrollment material and sets
@@ -62,6 +63,7 @@ paths:
   /sign-ins:
     post:
       operationId: authenticate
+      x-soorma-since: 0.1.0
       summary: Sign in with K, or K and P
       description: >-
         Names no security scheme: a presented Authorization or Soorma-Delegation
@@ -101,6 +103,7 @@ paths:
   /sign-ins/current/renewal:
     post:
       operationId: renewSignIn
+      x-soorma-since: 0.1.0
       summary: Renew one's own sign-in
       description: >-
         A new sign-in for the same authentication, never past the absolute
@@ -136,6 +139,7 @@ paths:
   /sign-ins/current/end:
     post:
       operationId: endSignIn
+      x-soorma-since: 0.1.0
       summary: End one's own sign-in
       description: The sign-in is ended and refused from then on. Takes no request body.
       security:
@@ -163,6 +167,7 @@ paths:
   /material-changes:
     post:
       operationId: changeMaterial
+      x-soorma-since: 0.1.0
       summary: Change one's own material by presenting the current material
       description: >-
         Replace K, or begin or confirm a second factor (P). Needs no sign-in, so

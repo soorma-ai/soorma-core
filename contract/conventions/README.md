@@ -2,7 +2,7 @@
 
 # soorma Wire Contract Conventions
 
-**Contract version**: `0.1.0` · **Status**: pre-release
+**Contract version**: `0.2.0` · **Status**: pre-release
 
 This directory is the written half of the soorma wire contract. The machine-readable half is
 [`../envelope.schema.json`](../envelope.schema.json), [`../delivery.schema.json`](../delivery.schema.json),

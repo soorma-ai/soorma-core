@@ -6,7 +6,7 @@
 openapi: 3.1.1
 info:
   title: soorma wire contract, shared components
-  version: 0.1.0
+  version: 0.2.0
   description: >-
     Pre-release (0.y.z). The operations, error codes, and credential
     presentation may change between 0.y versions. Envelope v1 does not.
@@ -240,8 +240,8 @@ components:
       type: http
       scheme: bearer
       description: >-
-        An agent credential, typed prefix soorma_ac_. Accepted at S3 renewal and
-        S4 publish and subscribe.
+        An agent credential, typed prefix soorma_ac_. Accepted at S3 renewal, S4
+        publish and subscribe, and S5 plane-gateway.
     environmentCredential:
       type: http
       scheme: bearer

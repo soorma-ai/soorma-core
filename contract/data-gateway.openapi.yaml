@@ -10,7 +10,7 @@
 openapi: 3.1.1
 info:
   title: soorma data-gateway (S3)
-  version: 0.1.0
+  version: 0.2.0
   description: >-
     An agent instance's credential: the bootstrap exchange of a registration
     secret, and renewal. Pre-release (0.y.z): see conventions/pre-release.md.
@@ -21,6 +21,7 @@ paths:
   /agent-credentials:
     post:
       operationId: exchangeBootstrap
+      x-soorma-since: 0.1.0
       summary: Exchange a registration secret for an agent credential
       description: >-
         An instance presents its logical agent's registration secret and asserts
@@ -68,6 +69,7 @@ paths:
   /agent-credentials/current/renewal:
     post:
       operationId: renewAgentCredential
+      x-soorma-since: 0.1.0
       summary: Renew one's own agent credential
       description: >-
         A new token for the same credential: the same agent, environment, and

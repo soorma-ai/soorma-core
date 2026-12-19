@@ -356,6 +356,118 @@ export function checkShared(contract: Contract): Finding[] {
   return findings;
 }
 
+/** The accepted client contract versions (conventions/versioning.md; BR-WC2-01). */
+export const ACCEPTED_VERSIONS: readonly string[] = Object.freeze(['0.1.0', '0.2.0']);
+
+const METHODS = ['get', 'put', 'post', 'delete', 'patch', 'head', 'options', 'trace'];
+
+function pointerSegment(segment: string): string {
+  return segment.replace(/~/g, '~0').replace(/\//g, '~1');
+}
+
+/** Every operation of an OpenAPI document, with its JSON Pointer. */
+function operationsOf(data: unknown): { pointer: string; operation: JsonObject }[] {
+  const out: { pointer: string; operation: JsonObject }[] = [];
+  const paths = isObject(data) && isObject(data.paths) ? data.paths : {};
+  for (const [path, item] of Object.entries(paths)) {
+    if (!isObject(item)) continue;
+    for (const method of METHODS) {
+      const operation = item[method];
+      if (isObject(operation))
+        out.push({ pointer: `/paths/${pointerSegment(path)}/${method}`, operation });
+    }
+  }
+  return out;
+}
+
+/** NFR-WC2-07; TC-WC-008, 023: every operation states the accepted version it was added in. */
+export function checkSince(contract: Contract): Finding[] {
+  const findings: Finding[] = [];
+  for (const doc of contract.documents) {
+    if (!doc.path.endsWith('.openapi.yaml')) continue;
+    for (const { pointer, operation } of operationsOf(doc.data)) {
+      const since = operation['x-soorma-since'];
+      if (since === undefined) {
+        findings.push({
+          check: 'since',
+          location: loc(doc.path, pointer),
+          message: 'has no x-soorma-since',
+        });
+      } else if (typeof since !== 'string' || !ACCEPTED_VERSIONS.includes(since)) {
+        findings.push({
+          check: 'since',
+          location: loc(doc.path, pointer),
+          message: `x-soorma-since ${typeof since === 'string' ? since : JSON.stringify(since)} is not an accepted version`,
+        });
+      }
+    }
+  }
+  return findings;
+}
+
+/** The face of each surface document (I6; NFR-WC2-09 as amended by CG-WC-A5 A). */
+const DATA_FACE = new Set([
+  'data-gateway.openapi.yaml',
+  'event-ingest.openapi.yaml',
+  'plane-gateway.openapi.yaml',
+]);
+const CONTROL_FACE = new Set(['org-gateway.openapi.yaml', 'control-gateway.openapi.yaml']);
+const HUMAN_SCHEMES = ['environmentCredential', 'signIn'];
+const AGENT_SCHEMES = ['agentCredential'];
+
+/** Every security scheme a document names: in its components and in any security requirement. */
+function schemesNamed(data: unknown): Set<string> {
+  const names = new Set<string>();
+  if (!isObject(data)) return names;
+  const add = (requirements: unknown): void => {
+    if (!Array.isArray(requirements)) return;
+    for (const r of requirements)
+      if (isObject(r)) for (const name of Object.keys(r)) names.add(name);
+  };
+  add(data.security);
+  for (const { operation } of operationsOf(data)) add(operation.security);
+  const components = isObject(data.components) ? data.components : {};
+  const schemes = isObject(components.securitySchemes) ? components.securitySchemes : {};
+  for (const name of Object.keys(schemes)) names.add(name);
+  return names;
+}
+
+/**
+ * NFR-WC2-09 (amended, CG-WC-A5 A); TC-WC-014: a data-face document names no human scheme,
+ * a control-face document no agent scheme, and every surface document has a face.
+ */
+export function checkOneFace(contract: Contract): Finding[] {
+  const findings: Finding[] = [];
+  for (const doc of contract.documents) {
+    if (!doc.path.endsWith('.openapi.yaml') || doc.path === COMPONENTS) continue;
+    const named = schemesNamed(doc.data);
+    if (DATA_FACE.has(doc.path)) {
+      for (const s of HUMAN_SCHEMES.filter((n) => named.has(n))) {
+        findings.push({
+          check: 'face',
+          location: doc.path,
+          message: `a data-face document names the human scheme ${s}`,
+        });
+      }
+    } else if (CONTROL_FACE.has(doc.path)) {
+      for (const s of AGENT_SCHEMES.filter((n) => named.has(n))) {
+        findings.push({
+          check: 'face',
+          location: doc.path,
+          message: `a control-face document names the agent scheme ${s}`,
+        });
+      }
+    } else {
+      findings.push({
+        check: 'face',
+        location: doc.path,
+        message: 'a surface document with no face; classify it as data or control',
+      });
+    }
+  }
+  return findings;
+}
+
 /** Every structural contract check. */
 export function contractFindings(contract: Contract): Finding[] {
   documentAt(contract, COMPONENTS);
@@ -368,5 +480,7 @@ export function contractFindings(contract: Contract): Finding[] {
     ...checkNoFormat(contract),
     ...checkRefs(contract),
     ...checkShared(contract),
+    ...checkSince(contract),
+    ...checkOneFace(contract),
   ];
 }
