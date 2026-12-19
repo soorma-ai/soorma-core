@@ -4,7 +4,7 @@
 - **Project**: soorma-core: M2 self-learning loop (server side)
 - **Project Type**: Brownfield
 - **Start Date**: 2026-12-18T04:54:22Z
-- **Current Stage**: INCEPTION - end of Inception: tickets and QA inception specs complete; the Inception PR gate next (dev to main, opened by the generator, RV8-Q1 A)
+- **Current Stage**: CONSTRUCTION - U1 `wire-contract`: QA enrichment complete; the Construction Design PR gate next
 - **Milestone**: M2, Self-learning loop (from the slice brief; matches `aiprd-docs/build-sequence.md` on soorma-prd `origin/main`)
 - **Slice brief**: soorma-prd/backlog/m2-self-learning-loop.md (`soorma-core` column of *Repositories and sessions*)
 
@@ -138,8 +138,9 @@ No gap raised by this initiative. Units assigned at Units Generation (2026-12-18
 | ID | Obligation | Carried to | Discharged when | Source | Status |
 |---|---|---|---|---|---|
 | DO-1 | State how a retried `registerHuman` (S2 → S1's internal listener) behaves, consistent with enrollment material returned once (ID FR-002, FR-007) | The Identity control-face unit's Functional Design | That unit's Functional Design is approved with the retry behaviour stated, before its Code Generation | AD-A2 A; `services.md` §4 | Open |
-| DO-2 | Finalize the working names: surface `plane-gateway`, path shapes, five new error codes, the `soorma.` namespace, `0.2.0` required for M2's operations; any change returns to the human | The wire contract unit's Functional Design | That unit's Functional Design is approved | AD-A1 A; `contract-design.md` | Open |
+| DO-2 | Finalize the working names: surface `plane-gateway`, path shapes, five new error codes, the `soorma.` namespace, `0.2.0` required for M2's operations; any change returns to the human | The wire contract unit's Functional Design | That unit's Functional Design is approved | AD-A1 A; `contract-design.md` | **Discharged** 2026-12-19T07:27:11Z: U1 Functional Design; the final names are in `construction/wire-contract/functional-design/business-rules.md`, *Final Names (DO-2)*, with the departures from `contract-design.md` listed there |
 | DO-3 | Add `@soorma/trace,@soorma/memory,@soorma/eval` to S3's image `--forbid` list | The Code Generation of the first unit that adds a plane package | The CI check runs with the list | AD-A4 A; `component-dependency.md` §2 | Open |
+| DO-4 | Build the per-operation contract version gate: refuse a client declaring a version earlier than the operation's `x-soorma-since` with `unsupported_contract_version`, `supportedVersions` the operation's accepted versions (BR-WC2-03), generic, reading `x-soorma-since` from the contract, in M1's version check (`packages/envelope/src/version.ts` and the services' edge handlers) | U3 `identity-control` (its first M2 operation, `registerHuman`); every later unit inherits it | U3's Code Generation, with tests on an M1 operation (both versions accepted) and an M2 operation (`0.1.0` refused); QA TC-WC-007's runtime half | WC-NFR-Q4 A; U1 `nfr-requirements.md` NFR-WC2-08 | Open |
 
 ## Extension Configuration
 
@@ -190,7 +191,14 @@ Written at opt-in under `local-only` (security-baseline.md, *Deployment Context 
 
 **Departure from pr-checkpoint §4.3, decided by the human (RV8-Q1 A, audit 2026-12-18T07:54:03Z)**: §4.3 (line 130) has the Inception and Construction Design gates' instruction files avoid `gh` or any platform tooling, so the developer opens those PRs. By the human's decision, the generator opens both kinds of PR itself with `gh pr create --body-file`, after checking the description and every commit message under `common/content-validation.md`, *Closing Keywords in Text Posted to GitHub*, as §5A does for the code PR; it shows `closingIssuesReferences` before each gate. The human approves and merges. Every other part of the extension applies as written (branch confirmation, §3; the description's content, §4.2 and §5.3; state, §4.5 and §5.6; confirmation, §4.7 and §5.8).
 
-*No gate has fired yet.*
+### Inception PR Gate
+- **Status**: APPROVED
+- **Branch**: `dev` → `main` (WP-Q2 A)
+- **Instructions**: aidlc-docs/platform/m2-self-learning-loop/inception/working/pr-checkpoint-instructions.md
+- **PR**: soorma-ai/soorma-core PR 70, opened by the generator (RV8-Q1 A); head `2d358867f8b0ecb55a3ee7baa1293f09b34587bc`; `closingIssuesReferences` `[]`; checks green
+- **Created**: 2026-12-19T00:41:01Z
+- **Approved**: 2026-12-19T07:00:04Z (merged by the review on the human's confirmation: merge commit `5437660a36755b3419120fff271ff6acfcd790fb`, 2026-12-19T00:48:53Z; `closingIssuesReferences` `[]` after the merge; the review reports #60 to #69 open)
+- **First unit (§4.7)**: U1 `wire-contract`, the human's answer RV17-Q1 U1
 
 ## Execution Plan Summary
 *Approved at Workflow Planning (2026-12-18T08:39:17Z; WP-Q1 A, WP-Q2 A, WP-Q3 C). Full plan: `inception/working/execution-plan.md` (git-ignored).*
@@ -211,10 +219,19 @@ Written at opt-in under `local-only` (security-baseline.md, *Deployment Context 
 - [x] Workflow Planning: **APPROVED** 2026-12-18T08:39:17Z (WP-Q1 A, WP-Q2 A, WP-Q3 C)
 - [x] Application Design (comprehensive; the contracts' design): **APPROVED** 2026-12-18T23:43:30Z (AD-A1 A, AD-A2 A, AD-A3 A, AD-A4 A, AD-A5 B; RV14-Q1 A); six artifacts under `inception/application-design/`
 - [x] Units Generation: **APPROVED** 2026-12-19T00:07:24Z (UG-A1 B); plan approved 2026-12-18T23:58:50Z (UG-Q1 A, UG-Q2 A, UG-Q3 A, UG-Q4 B); 9 units (`inception/application-design/unit-of-work.md`, `unit-of-work-dependency.md`, `unit-of-work-story-map.md`)
-- [ ] End of Inception: Tickets **COMPLETE** 2026-12-19 (tracking soorma-core#60; sub-issues #61 to #69; `## Tickets`); QA inception specs **COMPLETE** 2026-12-19 (`inception/test-cases/`, 9 units, 108 cases, happy-path-negative); Inception PR gate: pending
+- [x] End of Inception: Tickets **COMPLETE** 2026-12-19 (tracking soorma-core#60; sub-issues #61 to #69; `## Tickets`); QA inception specs **COMPLETE** 2026-12-19 (`inception/test-cases/`, 9 units, 108 cases, happy-path-negative); Inception PR gate **APPROVED** 2026-12-19T07:00:04Z (PR 70, merge `5437660`)
 
 ### 🟢 CONSTRUCTION PHASE
-- [ ] Not started
+- [x] Construction Phase Initialization (2026-12-19T07:03:27Z): extension rules loaded; `prd-gap-classification.md` loaded
+- U1 `wire-contract` (first, RV17-Q1):
+  - [x] Unit Initialization (2026-12-19T07:03:27Z)
+  - [x] L1 Domain Coverage Gate (2026-12-19T07:05:21Z): covered 8, non-applicable 1, missing 0
+  - [x] Functional Design: **APPROVED** 2026-12-19T07:56:49Z (FD-WC-A1 A, FD-WC-A2 B, FD-WC-A3 A; Continue to Next Stage); plan WC-Q1 A, WC-Q2 A, WC-Q3 B, WC-Q4 A to WC-Q11 A; `construction/wire-contract/functional-design/` (five artifacts); DO-2 discharged
+  - [x] NFR Requirements: **APPROVED** 2026-12-19T08:12:37Z (Continue to Next Stage); plan WC-NFR-Q1 A to WC-NFR-Q5 A; `construction/wire-contract/nfr-requirements/` (nfr-requirements, tech-stack-decisions); DO-4 carried to U3
+  - [ ] NFR Design: SKIP (WC-Q11 A: U1 deploys nothing)
+  - [ ] Infrastructure Design: SKIP (WC-Q11 A)
+  - [x] QA enrichment (2026-12-19T08:18:50Z): TC-WC-001 to 007 refined in place, TC-WC-008 to 023 added (23 cases: 10 happy path, 13 negative)
+  - [ ] Construction Design PR gate (RV8-Q1 A), then Code Generation with its code PR
 
 ### 🟡 OPERATIONS PHASE
 - [ ] Operations: placeholder
