@@ -1457,3 +1457,94 @@ OUT OF BOUNDS: merging, approving or closing the PR; editing issues after creati
 **Context**: End of Inception: QA inception specs (§1.5 Step 6 completion announcement)
 
 ---
+
+## Inception PR Gate: PR Opened
+**Timestamp**: 2026-12-19T00:41:01Z
+**User Input**: (none; continuing RV16)
+**AI Response**: "Committed on dev as 2d358867f8b0ecb55a3ee7baa1293f09b34587bc, 'aidlc(m2-self-learning-loop): tickets and QA inception specs' (aidlc-state.md, audit.md, the 18 QA spec files), message inline, closing-keyword check clean; pushed 0e1b310..2d35886; origin/dev = 2d358867f8b0ecb55a3ee7baa1293f09b34587bc after a fetch; its push CI run 50417731982: success (Build, check, and test success; Changed files success; the rest skipped). Inception PR gate (pr-checkpoint §4, with RV8-Q1 A): branch dev → main confirmed by WP-Q2 A (git branch --show-current = dev); the artifacts of §4.1 present; all ten commit messages in origin/main..origin/dev checked for closing keywords, as written and with line breaks joined (no match); the description built per §4.2, naming the dependency fix 921feae as riding with this PR, issues referred to only as 'for #N', checked likewise (no match). Opened with gh pr create --repo soorma-ai/soorma-core --base main --head dev: PR 70, 'feat(inception): platform/m2-self-learning-loop — inception phase complete'. gh pr view: headRefOid 2d358867f8b0ecb55a3ee7baa1293f09b34587bc, baseRefName main, mergeStateStatus BLOCKED at opening and CLEAN after the checks, closingIssuesReferences []. gh pr checks 70 --watch (exit 0): PR run 50419012587: Build, check, and test SUCCESS; Changed files SUCCESS; Dependency review SUCCESS; Images, image secret scans, stack smoke test, and the S1-stopped demonstration SUCCESS; SBOM for main's commit SKIPPED. cla-assistant (run 50419012835) SUCCESS. Push run 50417731982 as above. Instructions written to inception/working/pr-checkpoint-instructions.md (git-ignored); ## PR Checkpoint State records the gate PENDING. Presented the §4.6 blocking message; the human approves and merges."
+**Context**: End of Inception: Inception PR gate (pr-checkpoint §4.4 to §4.6); awaiting the human
+
+---
+
+## User Response (RV17): Inception PR Merged; First Unit
+**Timestamp**: 2026-12-19T06:59:32Z
+**User Input**: "soorma-core M2, RV17: Inception PR merged; sync dev, record the gate, start Construction with U1 through its Functional Design questions
+
+VERIFIED STATE (review, 2026-12-19)
+- soorma-ai/soorma-core#70 was merged by the review on the human's confirmation: merge commit 5437660a36755b3419120fff271ff6acfcd790fb at 2026-12-19T00:48:53Z, parents a311d12 and 2d35886, on origin/main. Its tree equals the reviewed head 2d35886, and no issue closed (#60 to #69 stay open).
+- Before the merge the review checked: CLEAN; every required check passed on 2d35886 (PR run 50419012587 plus cla-assistant); base a311d12 was main's head; closingIssuesReferences []; no closing keyword in the body or the 10 commit messages; Co-Authored-By on every commit.
+- Your uncommitted aidlc-state.md and audit.md hold the gate's PENDING record and the PR entry.
+
+HUMAN DECISION: Inception PR approved and merged; RV17-Q1 U1
+
+RV17-Q1 (pr-checkpoint §4.7's question, answered here): which unit of work starts Construction. The recommendation is U1 wire-contract, Units Generation's first, which also discharges DO-2.
+
+STEPS
+1. Sync first, before anything else: git fetch origin; git merge --ff-only origin/main on dev; git push origin dev. If the fast-forward fails, stop and report; never make a merge commit. Your uncommitted record files must survive the fast-forward; if git refuses because of them, stop and report.
+2. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Quote the HUMAN DECISION line in your reply.
+3. Complete pr-checkpoint §4.7:
+   - show #70's closingIssuesReferences with gh pr view 70 --repo soorma-ai/soorma-core --json closingIssuesReferences;
+   - set the Inception gate to APPROVED with the merge commit and a timestamp from date -u;
+   - record RV17-Q1 as the human's answer to the unit question.
+4. Commit on dev aidlc-state.md and audit.md. Put the message in the command (a heredoc to git commit -F -), end it with your Co-Authored-By trailer, check it for closing keywords, and write "for #N" only. Push to origin dev. Wait for the push's CI run in the foreground: take the run ID from gh run list --branch dev --repo soorma-ai/soorma-core --limit 1, then run gh run watch <run-id> --repo soorma-ai/soorma-core --exit-status with the Bash timeout 600000, once more if it times out. A failed job is a stop; never rerun it.
+5. Run Construction Phase Initialization:
+   - load the full rules of every enabled extension and log it (spine);
+   - load inception/prd-gap-classification.md as the spine's step 6 directs, and log it.
+6. For U1 wire-contract, run in order:
+   - Unit Initialization: reload the extension rules, and log it.
+   - The L1 Domain Coverage Gate, with each PRD's sections at its Built against tag, and log the result.
+   - Functional Design (construction/functional-design.md), as far as its plan and questions. It covers:
+     - DO-2: finalise the working names (the plane-gateway surface document, path shapes, the five new error codes, the soorma. span namespace, the 0.2.0 declaration), each as a question to the human, since they are public interface;
+     - the 0.2.0 compatibility rules against 0.1.0 (contract/conventions/versioning.md);
+     - the operations' schemas at design level.
+     Each question carries your recommendation, reasoning and sources, marked as yours.
+7. Read the whole of U1's Functional Design plan first and collect every open point. Stop once the plan and its questions are written, before generating any functional design artifact. Commit nothing further in this round.
+8. Report at the stop:
+   - the sync result (origin/dev after a fetch, equal to or ahead of 5437660);
+   - step 4's SHA, and the CI run ID with each job's conclusion;
+   - the extension rules loaded;
+   - the L1 coverage result for U1 (covered, non-applicable, missing);
+   - U1's plan in outline;
+   - the questions in a table with your recommendations;
+   - git status --short;
+   - audit.md entries added, with timestamps;
+   - question files and their status on disk;
+   - every network call, counted;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output; never rewrite earlier entries (spine, Prompts Logging Requirements).
+  - Construction Phase Initialization and Unit Initialization load the extension rules (spine).
+  - The L1 Domain Coverage Gate blocks Functional Design's completion on a missing row; a Missing row from an approved PRD is a specification gap, classified and never invented (spine).
+  - Enabled extension rules are blocking (spine).
+  - Write "for #N", never a closing keyword (spine, Closing Keywords).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18).
+  - Deferred scope gets a seam now (2026-11-28).
+  - Every question to the human carries your recommendation, marked as yours (hazard 30).
+  - RV8-Q1 A: you open the Construction Design PR when that gate comes.
+- The review's rules:
+  - Where a PRD, the brief, the requirements, the design or an extension rule is silent or contradictory, stop and ask, with a recommendation; never pick an answer. Collect every open point and stop once.
+  - A change to a public interface, or a refusal or rule no design states, is a question for the human.
+  - A change to earlier approved work (the approved Inception artifacts) is a stop unless a block names it as foreseen.
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, timestamp and run ID is copied from its command's output (hazard 27).
+  - Report anything decided without asking.
+- Network: git fetch origin in soorma-core, soorma-prd and soorma-aidlc; git push origin dev in soorma-core; read-only gh calls (run list, run view, run watch, pr view, pr list, issue view, api GET) against soorma-ai/soorma-core and soorma-ai/soorma-prd. Nothing else.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/; temporary folders.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, which is the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS: generating U1's functional design artifacts and every later stage of U1; other units; any change under contract/ or to code, tests, dependencies or CI; any change outside Allowed writes; package installs, builds, tests, docker or any application start; background tasks; any PR action, issue edit, comment or other gh write; tags; settings and alerts; edits to soorma-prd, soorma-aidlc or memory; a merge commit on dev, rebase, amend and force-push; rerunning a failed CI run; reading ~/.claude or any agent transcript."
+**AI Response**: "Synced first: git fetch origin; dev fast-forwarded 2d35886..5437660 (git merge --ff-only origin/main; the uncommitted aidlc-state.md and audit.md survived); pushed 2d35886..5437660 to origin dev; origin/dev = 5437660a36755b3419120fff271ff6acfcd790fb. Next: record the gate, commit, CI, Construction Phase Initialization, U1 to its Functional Design questions."
+**Context**: INCEPTION - Inception PR gate, approval received (pr-checkpoint §4.7)
+
+---
+
+## Inception PR Gate: Approved; First Unit
+**Timestamp**: 2026-12-19T07:00:04Z
+**User Input**: "HUMAN DECISION: Inception PR approved and merged; RV17-Q1 U1"
+**AI Response**: "pr-checkpoint §4.7: gh pr view 70 --json closingIssuesReferences: [] (state MERGED, merge commit 5437660a36755b3419120fff271ff6acfcd790fb). ## PR Checkpoint State: Inception PR Gate APPROVED 2026-12-19T07:00:04Z, with the merge commit. RV17-Q1: U1 wire-contract, recorded as the human's answer to §4.7's unit question. Stage Progress: End of Inception complete."
+**Context**: INCEPTION complete; CONSTRUCTION unlocked (pr-checkpoint §4.7)
+
+---
