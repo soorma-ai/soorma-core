@@ -4,7 +4,7 @@
 - **Project**: soorma-core: M2 self-learning loop (server side)
 - **Project Type**: Brownfield
 - **Start Date**: 2026-12-18T04:54:22Z
-- **Current Stage**: INCEPTION - end of Inception: Units Generation approved; tickets, QA inception specs and the Inception PR gate, in that order
+- **Current Stage**: INCEPTION - end of Inception: tickets and QA inception specs complete; the Inception PR gate next (dev to main, opened by the generator, RV8-Q1 A)
 - **Milestone**: M2, Self-learning loop (from the slice brief; matches `aiprd-docs/build-sequence.md` on soorma-prd `origin/main`)
 - **Slice brief**: soorma-prd/backlog/m2-self-learning-loop.md (`soorma-core` column of *Repositories and sessions*)
 
@@ -168,6 +168,24 @@ Written at opt-in under `local-only` (security-baseline.md, *Deployment Context 
 | SECURITY-14 | Log integrity: append-only or tamper-evident storage; application code cannot delete or modify its own audit logs | The first hosted deployment |
 | SECURITY-14 | Log retention: at least 90 days | The first hosted deployment |
 
+## Tickets
+- **Status**: Complete
+- **Target**: GitHub issues: soorma-ai/soorma-core
+- **Kinds**: initiative ticket → tracking issue; unit ticket → sub-issue of the tracking issue
+- **Initiative ticket**: soorma-core#60, "platform — m2-self-learning-loop" (created 2026-12-19; sub-issues linked through the sub-issues API)
+
+| Unit | Ticket | Dependencies |
+|---|---|---|
+| wire-contract (U1) | soorma-core#61 | None |
+| span-contract (U2) | soorma-core#62 | None |
+| identity-control (U3) | soorma-core#63 | #61 |
+| trace-data (U4) | soorma-core#64 | #61, #62, #63 |
+| trace-control (U5) | soorma-core#65 | #64 |
+| memory-control (U6) | soorma-core#66 | #63, #64, #65 |
+| memory-data (U7) | soorma-core#67 | #65, #66 |
+| eval-control (U8) | soorma-core#68 | #63, #65, #67 |
+| eval-data (U9) | soorma-core#69 | #64, #68 |
+
 ## PR Checkpoint State
 
 **Departure from pr-checkpoint §4.3, decided by the human (RV8-Q1 A, audit 2026-12-18T07:54:03Z)**: §4.3 (line 130) has the Inception and Construction Design gates' instruction files avoid `gh` or any platform tooling, so the developer opens those PRs. By the human's decision, the generator opens both kinds of PR itself with `gh pr create --body-file`, after checking the description and every commit message under `common/content-validation.md`, *Closing Keywords in Text Posted to GitHub*, as §5A does for the code PR; it shows `closingIssuesReferences` before each gate. The human approves and merges. Every other part of the extension applies as written (branch confirmation, §3; the description's content, §4.2 and §5.3; state, §4.5 and §5.6; confirmation, §4.7 and §5.8).
@@ -193,7 +211,7 @@ Written at opt-in under `local-only` (security-baseline.md, *Deployment Context 
 - [x] Workflow Planning: **APPROVED** 2026-12-18T08:39:17Z (WP-Q1 A, WP-Q2 A, WP-Q3 C)
 - [x] Application Design (comprehensive; the contracts' design): **APPROVED** 2026-12-18T23:43:30Z (AD-A1 A, AD-A2 A, AD-A3 A, AD-A4 A, AD-A5 B; RV14-Q1 A); six artifacts under `inception/application-design/`
 - [x] Units Generation: **APPROVED** 2026-12-19T00:07:24Z (UG-A1 B); plan approved 2026-12-18T23:58:50Z (UG-Q1 A, UG-Q2 A, UG-Q3 A, UG-Q4 B); 9 units (`inception/application-design/unit-of-work.md`, `unit-of-work-dependency.md`, `unit-of-work-story-map.md`)
-- [ ] Tickets (GitHub issues), QA inception specs, Inception PR gate: EXECUTE, in that order
+- [ ] End of Inception: Tickets **COMPLETE** 2026-12-19 (tracking soorma-core#60; sub-issues #61 to #69; `## Tickets`); QA inception specs **COMPLETE** 2026-12-19 (`inception/test-cases/`, 9 units, 108 cases, happy-path-negative); Inception PR gate: pending
 
 ### 🟢 CONSTRUCTION PHASE
 - [ ] Not started
