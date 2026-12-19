@@ -4,7 +4,7 @@
 - **Project**: soorma-core: M2 self-learning loop (server side)
 - **Project Type**: Brownfield
 - **Start Date**: 2026-12-18T04:54:22Z
-- **Current Stage**: CONSTRUCTION - U1 `wire-contract`, Code Generation Part 1: the plan
+- **Current Stage**: CONSTRUCTION - U1 `wire-contract`, Code Generation Part 2: G1 committed; its CI run gates TC-AR-059 (RV26-Q1 A)
 - **Milestone**: M2, Self-learning loop (from the slice brief; matches `aiprd-docs/build-sequence.md` on soorma-prd `origin/main`)
 - **Slice brief**: soorma-prd/backlog/m2-self-learning-loop.md (`soorma-core` column of *Repositories and sessions*)
 
@@ -140,7 +140,7 @@ No gap raised by this initiative. Units assigned at Units Generation (2026-12-18
 | DO-1 | State how a retried `registerHuman` (S2 → S1's internal listener) behaves, consistent with enrollment material returned once (ID FR-002, FR-007) | The Identity control-face unit's Functional Design | That unit's Functional Design is approved with the retry behaviour stated, before its Code Generation | AD-A2 A; `services.md` §4 | Open |
 | DO-2 | Finalize the working names: surface `plane-gateway`, path shapes, five new error codes, the `soorma.` namespace, `0.2.0` required for M2's operations; any change returns to the human | The wire contract unit's Functional Design | That unit's Functional Design is approved | AD-A1 A; `contract-design.md` | **Discharged** 2026-12-19T07:27:11Z: U1 Functional Design; the final names are in `construction/wire-contract/functional-design/business-rules.md`, *Final Names (DO-2)*, with the departures from `contract-design.md` listed there |
 | DO-3 | Add `@soorma/trace,@soorma/memory,@soorma/eval` to S3's image `--forbid` list | The Code Generation of the first unit that adds a plane package | The CI check runs with the list | AD-A4 A; `component-dependency.md` §2 | Open |
-| DO-4 | Build the per-operation contract version gate: refuse a client declaring a version earlier than the operation's `x-soorma-since` with `unsupported_contract_version`, `supportedVersions` the operation's accepted versions (BR-WC2-03), generic, reading `x-soorma-since` from the contract, in M1's version check (`packages/envelope/src/version.ts` and the services' edge handlers) | U3 `identity-control` (its first M2 operation, `registerHuman`); every later unit inherits it | U3's Code Generation, with tests on an M1 operation (both versions accepted) and an M2 operation (`0.1.0` refused); QA TC-WC-007's runtime half | WC-NFR-Q4 A; U1 `nfr-requirements.md` NFR-WC2-08 | Open |
+| DO-4 | Build the per-operation contract version gate: refuse a client declaring a version earlier than the operation's `x-soorma-since` with `unsupported_contract_version`, `supportedVersions` the operation's accepted versions (BR-WC2-03), generic, reading `x-soorma-since` from the contract, in M1's version check (`packages/envelope/src/version.ts` and the services' edge handlers); **and the server's version constants** in `packages/service-kit/src/http/problems.ts` (`CONTRACT_VERSION` to `0.2.0`, `SUPPORTED_VERSIONS` to `{0.1.0, 0.2.0}`), which stay `0.1.0` until U3 (CG-WC-A4 A) | U3 `identity-control` (its first M2 operation, `registerHuman`); every later unit inherits it | U3's Code Generation, with tests on an M1 operation (both versions accepted) and an M2 operation (`0.1.0` refused); QA TC-WC-007's runtime half | WC-NFR-Q4 A; CG-WC-A4 A; U1 `nfr-requirements.md` NFR-WC2-08 | Open |
 
 ## Extension Configuration
 
@@ -241,7 +241,7 @@ Written at opt-in under `local-only` (security-baseline.md, *Deployment Context 
   - [ ] Infrastructure Design: SKIP (WC-Q11 A)
   - [x] QA enrichment (2026-12-19T08:18:50Z): TC-WC-001 to 007 refined in place, TC-WC-008 to 023 added (23 cases: 10 happy path, 13 negative)
   - [x] Construction Design PR gate: **APPROVED** 2026-12-19T08:29:47Z (PR 71, merge `17f2c19`)
-  - [ ] Code Generation: Part 1 (the plan) in progress; then Part 2 by group, stopping after each (RV22-Q1 A); the code PR (pr-checkpoint §5A)
+  - [ ] Code Generation: Part 1 **APPROVED** 2026-12-19T08:42:17Z (CG-WC-A1 to A4 A; RV23-Q1 A); CG-WC-A5 A, CG-WC-A6 A (RV24); RV25-Q1 A, RV25-Q2 A; RV26-Q1 A (TC-AR-059 gated by CI); Part 2: G1 committed, CI pending; stop after each group (RV22-Q1 A)
 
 ### 🟡 OPERATIONS PHASE
 - [ ] Operations: placeholder
