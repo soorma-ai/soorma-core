@@ -4,7 +4,7 @@
 - **Project**: soorma-core: M2 self-learning loop (server side)
 - **Project Type**: Brownfield
 - **Start Date**: 2026-12-18T04:54:22Z
-- **Current Stage**: CONSTRUCTION - U1 `wire-contract`: QA enrichment complete; the Construction Design PR gate next
+- **Current Stage**: CONSTRUCTION - U1 `wire-contract`, Code Generation Part 2: G2 complete; G3-1 to G3-8 answered (RV31); CG-WC-A11 to A15 A (RV32); G3 complete; RV33-Q1 A, RV33-Q2 A; G4.1 records written; G4.2 records `488eeaa`, push CI run 50532927256 green; **G4.3 code PR 72 opened (dev → main), checks green, `closingIssuesReferences` `[]`; awaiting the human's merge**
 - **Milestone**: M2, Self-learning loop (from the slice brief; matches `aiprd-docs/build-sequence.md` on soorma-prd `origin/main`)
 - **Slice brief**: soorma-prd/backlog/m2-self-learning-loop.md (`soorma-core` column of *Repositories and sessions*)
 
@@ -140,7 +140,8 @@ No gap raised by this initiative. Units assigned at Units Generation (2026-12-18
 | DO-1 | State how a retried `registerHuman` (S2 → S1's internal listener) behaves, consistent with enrollment material returned once (ID FR-002, FR-007) | The Identity control-face unit's Functional Design | That unit's Functional Design is approved with the retry behaviour stated, before its Code Generation | AD-A2 A; `services.md` §4 | Open |
 | DO-2 | Finalize the working names: surface `plane-gateway`, path shapes, five new error codes, the `soorma.` namespace, `0.2.0` required for M2's operations; any change returns to the human | The wire contract unit's Functional Design | That unit's Functional Design is approved | AD-A1 A; `contract-design.md` | **Discharged** 2026-12-19T07:27:11Z: U1 Functional Design; the final names are in `construction/wire-contract/functional-design/business-rules.md`, *Final Names (DO-2)*, with the departures from `contract-design.md` listed there |
 | DO-3 | Add `@soorma/trace,@soorma/memory,@soorma/eval` to S3's image `--forbid` list | The Code Generation of the first unit that adds a plane package | The CI check runs with the list | AD-A4 A; `component-dependency.md` §2 | Open |
-| DO-4 | Build the per-operation contract version gate: refuse a client declaring a version earlier than the operation's `x-soorma-since` with `unsupported_contract_version`, `supportedVersions` the operation's accepted versions (BR-WC2-03), generic, reading `x-soorma-since` from the contract, in M1's version check (`packages/envelope/src/version.ts` and the services' edge handlers) | U3 `identity-control` (its first M2 operation, `registerHuman`); every later unit inherits it | U3's Code Generation, with tests on an M1 operation (both versions accepted) and an M2 operation (`0.1.0` refused); QA TC-WC-007's runtime half | WC-NFR-Q4 A; U1 `nfr-requirements.md` NFR-WC2-08 | Open |
+| DO-4 | Build the per-operation contract version gate: refuse a client declaring a version earlier than the operation's `x-soorma-since` with `unsupported_contract_version`, `supportedVersions` the operation's accepted versions (BR-WC2-03), generic, reading `x-soorma-since` from the contract, in M1's version check (`packages/envelope/src/version.ts` and the services' edge handlers); **and the server's version constants** in `packages/service-kit/src/http/problems.ts` (`CONTRACT_VERSION` to `0.2.0`, `SUPPORTED_VERSIONS` to `{0.1.0, 0.2.0}`), which stay `0.1.0` until U3 (CG-WC-A4 A) | U3 `identity-control` (its first M2 operation, `registerHuman`); every later unit inherits it | U3's Code Generation, with tests on an M1 operation (both versions accepted) and an M2 operation (`0.1.0` refused); QA TC-WC-007's runtime half | WC-NFR-Q4 A; CG-WC-A4 A; U1 `nfr-requirements.md` NFR-WC2-08 | Open |
+| DO-5 | Add span submission's `operationId` to `checkS5Draft`'s exemption list in `contract/scripts/checks/rules.ts` (empty in U1), so the draft rule does not apply to the one credential-only S5 operation; a foreseen change to U1's code | U4 `trace-data` (with span submission) | U4's Code Generation, with a test that the listed operation passes without a draft and an unlisted one still fails | RV28-Q1 A; U1 NFR-WC2-10 | Open |
 
 ## Extension Configuration
 
@@ -200,6 +201,24 @@ Written at opt-in under `local-only` (security-baseline.md, *Deployment Context 
 - **Approved**: 2026-12-19T07:00:04Z (merged by the review on the human's confirmation: merge commit `5437660a36755b3419120fff271ff6acfcd790fb`, 2026-12-19T00:48:53Z; `closingIssuesReferences` `[]` after the merge; the review reports #60 to #69 open)
 - **First unit (§4.7)**: U1 `wire-contract`, the human's answer RV17-Q1 U1
 
+### Construction Design PR Gate — wire-contract
+- **Status**: APPROVED
+- **Branch**: `dev` → `main` (WP-Q2 A)
+- **Instructions**: aidlc-docs/platform/m2-self-learning-loop/construction/working/wire-contract-design-pr-checkpoint-instructions.md
+- **PR**: soorma-ai/soorma-core PR 71, opened by the generator (RV8-Q1 A); head `2416d29495453f04cbe2fc4c64310dab142bbb64`; `closingIssuesReferences` `[]`; checks green; `mergeStateStatus` CLEAN
+- **Created**: 2026-12-19T08:25:42Z
+- **Approved**: 2026-12-19T08:29:47Z (merged by the review on the human's confirmation: merge commit `17f2c1935a46dd316d7c87109827e9d919a63adc`, 2026-12-19T08:27:04Z; `closingIssuesReferences` `[]` after the merge)
+- **Code Generation cadence (RV22-Q1 A)**: stop for review after each group of U1's Code Generation plan
+
+### Code PR — wire-contract
+- **Status**: CHECKS_GREEN
+- **Branch**: `dev` → `main` (WP-Q2 A; `origin/main` `17f2c19` an ancestor of `dev`, confirmed 2026-12-19)
+- **PR**: https://github.com/soorma-ai/soorma-core/pull/72, opened by the generator with `gh pr create --body-file` (RV8-Q1 A; pr-checkpoint §5A)
+- **Created**: 2026-12-19T20:02:44Z
+- **Head**: `488eeaa258d298349b0276d94fa1b88815784463` at opening; `closingIssuesReferences` `[]`; `baseRefName` `main`
+- **Checks**: green on `488eeaa` (2026-12-19T20:09:05Z): CI run 50533319592 (Build, check, and test; Changed files; Dependency review; Images, image secret scans, stack smoke test, and the S1-stopped demonstration: pass; SBOM for main's commit: skipped), CLA run 50533319831 (cla-assistant: pass); `mergeStateStatus` CLEAN. The records commit that adds this entry moves the head; its checks are waited for again and reported in the completion message (RV33 step 6)
+- **Merged**: —
+
 ## Execution Plan Summary
 *Approved at Workflow Planning (2026-12-18T08:39:17Z; WP-Q1 A, WP-Q2 A, WP-Q3 C). Full plan: `inception/working/execution-plan.md` (git-ignored).*
 - **Risk**: High (irreversible core assignments across three planes; the security perimeter at every new entry point; two contracts `soorma-sdk` consumes)
@@ -231,7 +250,8 @@ Written at opt-in under `local-only` (security-baseline.md, *Deployment Context 
   - [ ] NFR Design: SKIP (WC-Q11 A: U1 deploys nothing)
   - [ ] Infrastructure Design: SKIP (WC-Q11 A)
   - [x] QA enrichment (2026-12-19T08:18:50Z): TC-WC-001 to 007 refined in place, TC-WC-008 to 023 added (23 cases: 10 happy path, 13 negative)
-  - [ ] Construction Design PR gate (RV8-Q1 A), then Code Generation with its code PR
+  - [x] Construction Design PR gate: **APPROVED** 2026-12-19T08:29:47Z (PR 71, merge `17f2c19`)
+  - [ ] Code Generation: Part 1 **APPROVED** 2026-12-19T08:42:17Z (CG-WC-A1 to A4 A; RV23-Q1 A); CG-WC-A5 A, CG-WC-A6 A (RV24); RV25-Q1 A, RV25-Q2 A; RV26-Q1 A; Part 2: **G1 complete** 2026-12-19T09:36:40Z (records `cff9184`, code `8bd4dc3`, CI run 50470943545 green, TC-AR-059 passed in CI); CG-WC-A7 A, CG-WC-A8 A, RV28-Q1 A (RV28); CG-WC-A9 A, RV29-Q1 A (RV29); G2 built (G2.0 to G2.4); gate stopped at `pnpm test` (CG-WC-A10); CG-WC-A10 A (RV30): five codes added to M1's `PROBLEM_TABLE`, data only; G2 gate rerun green 2026-12-19T18:13:25Z (TC-AR-059 timeout locally, gated by CI, RV26-Q1 A); **G2 complete** (records `dea2ab7`, code `7cb245d`, CI run 50522178289 green); G3-1 to G3-8 as recommended (RV31); G3 stopped before code, awaiting CG-WC-A11 to A15; CG-WC-A11 to A15 A (RV32); G3 built test-first (G3.1 to G3.4); G3 gate green 2026-12-19T19:05:27Z, image and stack steps included; the diff against `contract-v0.1.0+core.2`: 29 differences, none breaking, each recorded compatible; **G3 complete** (records `4c0fcc1`, code `0ac0d18`, CI run 50527592711 green); RV33-Q1 A, RV33-Q2 A (RV33); G4.1 records: `construction/wire-contract/code/code-summary.md`; L1 rows Verified 3 (4, 5, 8), Implemented 5 (1, 2, 3, 6, 7), N/A 1; invariant rows I1, I2, I3, I6, I7, I8, I9 Implemented, NFR-WC2-01 to 09 added as I6 and I7 targets; QA automation map added to the TC index, no TC renumbered; G4.2 records gate green, records `488eeaa`, CI run 50532927256 green; G4.3 **code PR 72** (dev → main) opened 2026-12-19T20:02:44Z, `closingIssuesReferences` `[]`, every required check green on `488eeaa` (runs 50533319592, 50533319831), `mergeStateStatus` CLEAN; not merged (the human's)
 
 ### 🟡 OPERATIONS PHASE
 - [ ] Operations: placeholder

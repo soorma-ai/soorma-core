@@ -1,6 +1,7 @@
 # NFR Requirements: U1 `wire-contract`
 
 **Unit**: U1 (contract shape, no face). **Answers**: WC-NFR-Q1 A to WC-NFR-Q5 A (audit, RV20).
+**Amended 2026-12-19** (CG-WC-A5 A, at Code Generation): NFR-WC2-09 states the one-face rule by face; see the row.
 **Seeded from the shape** (nfr-requirements.md Step 1.5): no performance profile of its own. PF §7
 *Compatibility Policy* @ `prd-platform-foundations-v1.4` and I7 are carried verbatim.
 
@@ -47,7 +48,7 @@ NFR-WC2-12).
 | NFR-WC2-06 | **`0.2.0` proved compatible with `0.1.0` clients, in three places**. **U1** (schemas): the fixture check over `fixtures/0.1.0/` against `0.2.0`; the diff reporting only additions; a contract test that every M1 operation's `x-soorma-since` is `0.1.0`. **Each face unit** (behaviour): raw-call tests that M1's operations still behave for a `0.1.0` client, and that its M2 operations refuse one. **U9 and Build and Test**: a `0.1.0` client against the `0.2.0` stack end to end (US-28; M2-FR-39) | WC-NFR-Q3 A; PF §7, §17; I7 | The fixture check, the diff, the contract test (U1); per face unit; e2e at Build and Test |
 | NFR-WC2-07 | **`x-soorma-since` on every operation**, naming an accepted version: `0.1.0` on each M1 operation, `0.2.0` on each M2 operation | BR-WC2-02 | Contract rule in `rules.ts` |
 | NFR-WC2-08 | **The per-operation version gate is built by U3**, generic, reading `x-soorma-since`, in M1's version check (`packages/envelope/src/version.ts` and the services' edge handlers). U1 builds the contract text and NFR-WC2-07's rule only. Carried to U3 as **DO-4** | WC-NFR-Q4 A; BR-WC2-03 | U3's tests; QA TC-WC-007's runtime half with U3 |
-| NFR-WC2-09 | **One face per document** (I6): `plane-gateway.openapi.yaml` names only `agentCredential`; `control-gateway.openapi.yaml` only `environmentCredential` | BR-WC2-10; I6 | Contract rule |
+| NFR-WC2-09 | **One face per document** (I6). **Amended 2026-12-19, CG-WC-A5 A**: a **data-face** document (`data-gateway`, `event-ingest`, `plane-gateway`) names no human credential scheme (`environmentCredential`, `signIn`); a **control-face** document (`org-gateway`, `control-gateway`) names no agent credential scheme (`agentCredential`); an operation naming no scheme (the bootstrap exchange) is allowed on either. *Why*: the rule as first written ("`control-gateway.openapi.yaml` only `environmentCredential`") contradicts M1's contract, where S2's `issueEnvironmentCredential` accepts `signIn`; both are human credentials, so the face is what I6 separates | BR-WC2-10; I6; CG-WC-A5 A | Contract rule `checkOneFace`; QA TC-WC-014 |
 | NFR-WC2-10 | **Every S5 envelope-bearing request body requires `draft`**; span submission has no `draft` and requires `Soorma-Span-Contract-Version` | BR-WC2-12, 24, 25 | Contract rule (from U4 on, as operations are added) |
 | NFR-WC2-11 | **A family member always fits**: `eval:reference:` (15 characters) plus a 64-character `DomainName` is within `PermissionIdentifier`'s 128 | BR-WC2-27 | Contract rule over the two definitions' bounds |
 | NFR-WC2-12 | **Bounds on the new request-side strings** (NFR-WC-07): `DomainName` 1 to 64; **`cursor` 1 to 512**, `^[A-Za-z0-9_-]+$` (base64url, no padding); `TraceIdentifier` exactly 32 and `SpanIdentifier` exactly 16 lowercase hex; `Soorma-Span-Contract-Version` `^[1-9][0-9]{0,2}$`; `limit` an integer of at least 1, with each list's maximum set by the face unit that adds it. Every new `pattern` is in the linear-time subset (NFR-WC-08) | WC-NFR-Q5 A; BR-WC2-27, 29, 31 | M1's existing rules (every request string bounded; patterns linear-time); fixtures at each bound |
@@ -80,7 +81,7 @@ NFR-WC2-12).
 | Code | Status | NFR basis |
 |---|---|---|
 | **I7** | Covered, strengthened | NFR-WC2-01 to 07, 14: the diff, frozen released fixtures, the three-place compatibility proof |
-| I6 | Covered | NFR-WC2-09: one credential scheme, so one face, per document |
+| I6 | Covered | NFR-WC2-09 (amended, CG-WC-A5 A): no document names both an agent and a human credential scheme |
 | I1, I2, I3, I8, I9 | Covered, unchanged | `invariant-coverage-matrix.md` (Functional Design) |
 | I4, I5, I10 | N/A for this unit | Unchanged |
 | I11 | N/A | Construction selects technology by design |

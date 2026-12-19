@@ -31,3 +31,22 @@ Forward traceability: TC-WC-001 to 007 `aidlc-docs/platform/m2-self-learning-loo
 | TC-WC-021 | A span reference carrying an environment is rejected | wire-contract / M2-FR-01 (BR-WC2-30) | negative | High |
 | TC-WC-022 | An S5 envelope-bearing body without a draft, or a span submission without its version header, fails the contract rule | wire-contract / M2-FR-01 (NFR-WC2-10) | negative | Medium |
 | TC-WC-023 | An operation without `x-soorma-since` fails the contract rule | wire-contract / M2-FR-01 (NFR-WC2-07) | negative | High |
+
+## Automation at Code Generation (U1 G4, 2026-12-19)
+
+No TC is renumbered, reordered or reassigned, and the forward traceability links above are as
+authored. Each case's test file and group are in
+[code-summary.md](../../../construction/wire-contract/code/code-summary.md), *Test Cases*:
+
+| Test Case ID | Automated in (`contract/test/`) |
+|---|---|
+| TC-WC-001, 008, 023 | `versions.test.ts` |
+| TC-WC-002 | `versions.test.ts` (the contract half). The runtime half is U3's (DO-4) |
+| TC-WC-003 | A reviewer's read of `CHANGELOG.md` `## 0.2.0`. Its `- diff` lines are enforced by `check:contract` and `diff.test.ts` |
+| TC-WC-004, 014 | `plane-gateway.test.ts` |
+| TC-WC-005 | `conventions-m2.test.ts` |
+| TC-WC-006, 007 | Not in U1: U3, with the server's version gate (DO-4; CG-WC-A4 A) |
+| TC-WC-009 to 013 | `diff.test.ts` |
+| TC-WC-015, 016, 019, 020, 021 | `primitives.test.ts` |
+| TC-WC-017, 018 | `errors-m2.test.ts` |
+| TC-WC-022 | `rules-m2.test.ts`, on a fixture document. On real S5 operations: U4 |

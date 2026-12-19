@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# S5 plane-gateway: an environment's data face for the planes' agent operations
+# (Observability, Memory, Eval). One environment per plane-gateway, so no path or
+# body carries an environment: the endpoint names it. Created empty at 0.2.0 by
+# M2 U1 wire-contract; U4, U7 and U9 add its operations. Every envelope-bearing
+# operation here carries its draft in the body's `draft` member, as S4's do
+# (conventions/envelope.md). Shared definitions are referenced from
+# conventions/components.openapi.yaml, never copied. The written rules are in
+# conventions/*.md.
+openapi: 3.1.1
+info:
+  title: soorma plane-gateway (S5)
+  version: 0.2.0
+  description: >-
+    The planes' agent operations in an environment: span submission, trace
+    reads, memory writes, recall and proposals, and offline evaluation runs.
+    No operation yet: each is added with the unit that builds it. Pre-release
+    (0.y.z): see conventions/pre-release.md.
+  license:
+    name: Apache 2.0
+    identifier: Apache-2.0
+paths: {}
+components:
+  securitySchemes:
+    agentCredential:
+      $ref: 'conventions/components.openapi.yaml#/components/securitySchemes/agentCredential'

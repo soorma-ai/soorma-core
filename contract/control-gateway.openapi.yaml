@@ -9,7 +9,7 @@
 openapi: 3.1.1
 info:
   title: soorma control-gateway (S2)
-  version: 0.1.0
+  version: 0.2.0
   description: >-
     An environment's human environment credential, and grants to human
     principals in the environment. Pre-release (0.y.z): see
@@ -21,6 +21,7 @@ paths:
   /environment-credentials:
     post:
       operationId: issueEnvironmentCredential
+      x-soorma-since: 0.1.0
       summary: Obtain this environment's credential from an organization sign-in
       description: >-
         The only operation at an environment that accepts an organization
@@ -58,6 +59,7 @@ paths:
   /environment-credentials/current/renewal:
     post:
       operationId: renewEnvironmentCredential
+      x-soorma-since: 0.1.0
       summary: Renew one's own environment credential
       description: >-
         A new token for the same credential, never past the sign-in's current
@@ -92,6 +94,7 @@ paths:
   /environment-credentials/current/end:
     post:
       operationId: endEnvironmentCredential
+      x-soorma-since: 0.1.0
       summary: End one's own environment credential
       description: >-
         The credential is ended, and every token of it is refused from then on.
@@ -121,6 +124,7 @@ paths:
   /grants:
     post:
       operationId: grantToHuman
+      x-soorma-since: 0.1.0
       summary: Grant permissions to a human principal in this environment
       description: >-
         Requires grant:human in this environment. The actor need not hold what
@@ -163,6 +167,7 @@ paths:
   /registrations:
     post:
       operationId: registerAgent
+      x-soorma-since: 0.1.0
       summary: Register a logical agent in this environment, sponsored by the presenting human
       description: >-
         Requires agent:register in this environment. The sponsor is the presenting
@@ -209,6 +214,7 @@ paths:
   /registration-secrets:
     post:
       operationId: issueRegistrationSecret
+      x-soorma-since: 0.1.0
       summary: Issue a registration secret for a logical agent in this environment
       description: >-
         Requires agent:register in this environment, and that the presenter is the

@@ -356,6 +356,190 @@ export function checkShared(contract: Contract): Finding[] {
   return findings;
 }
 
+/** The accepted client contract versions (conventions/versioning.md; BR-WC2-01). */
+export const ACCEPTED_VERSIONS: readonly string[] = Object.freeze(['0.1.0', '0.2.0']);
+
+const METHODS = ['get', 'put', 'post', 'delete', 'patch', 'head', 'options', 'trace'];
+
+function pointerSegment(segment: string): string {
+  return segment.replace(/~/g, '~0').replace(/\//g, '~1');
+}
+
+/** Every operation of an OpenAPI document, with its JSON Pointer. */
+function operationsOf(data: unknown): { pointer: string; operation: JsonObject }[] {
+  const out: { pointer: string; operation: JsonObject }[] = [];
+  const paths = isObject(data) && isObject(data.paths) ? data.paths : {};
+  for (const [path, item] of Object.entries(paths)) {
+    if (!isObject(item)) continue;
+    for (const method of METHODS) {
+      const operation = item[method];
+      if (isObject(operation))
+        out.push({ pointer: `/paths/${pointerSegment(path)}/${method}`, operation });
+    }
+  }
+  return out;
+}
+
+/** NFR-WC2-07; TC-WC-008, 023: every operation states the accepted version it was added in. */
+export function checkSince(contract: Contract): Finding[] {
+  const findings: Finding[] = [];
+  for (const doc of contract.documents) {
+    if (!doc.path.endsWith('.openapi.yaml')) continue;
+    for (const { pointer, operation } of operationsOf(doc.data)) {
+      const since = operation['x-soorma-since'];
+      if (since === undefined) {
+        findings.push({
+          check: 'since',
+          location: loc(doc.path, pointer),
+          message: 'has no x-soorma-since',
+        });
+      } else if (typeof since !== 'string' || !ACCEPTED_VERSIONS.includes(since)) {
+        findings.push({
+          check: 'since',
+          location: loc(doc.path, pointer),
+          message: `x-soorma-since ${typeof since === 'string' ? since : JSON.stringify(since)} is not an accepted version`,
+        });
+      }
+    }
+  }
+  return findings;
+}
+
+/** The face of each surface document (I6; NFR-WC2-09 as amended by CG-WC-A5 A). */
+const DATA_FACE = new Set([
+  'data-gateway.openapi.yaml',
+  'event-ingest.openapi.yaml',
+  'plane-gateway.openapi.yaml',
+]);
+const CONTROL_FACE = new Set(['org-gateway.openapi.yaml', 'control-gateway.openapi.yaml']);
+const HUMAN_SCHEMES = ['environmentCredential', 'signIn'];
+const AGENT_SCHEMES = ['agentCredential'];
+
+/** Every security scheme a document names: in its components and in any security requirement. */
+function schemesNamed(data: unknown): Set<string> {
+  const names = new Set<string>();
+  if (!isObject(data)) return names;
+  const add = (requirements: unknown): void => {
+    if (!Array.isArray(requirements)) return;
+    for (const r of requirements)
+      if (isObject(r)) for (const name of Object.keys(r)) names.add(name);
+  };
+  add(data.security);
+  for (const { operation } of operationsOf(data)) add(operation.security);
+  const components = isObject(data.components) ? data.components : {};
+  const schemes = isObject(components.securitySchemes) ? components.securitySchemes : {};
+  for (const name of Object.keys(schemes)) names.add(name);
+  return names;
+}
+
+/**
+ * NFR-WC2-09 (amended, CG-WC-A5 A); TC-WC-014; RV27-Q1 A: per-face allowlists. A data-face
+ * document names only agent schemes, a control-face document only human schemes; a scheme on
+ * neither list is a finding until it is classified, and every surface document has a face.
+ */
+export function checkOneFace(contract: Contract): Finding[] {
+  const findings: Finding[] = [];
+  for (const doc of contract.documents) {
+    if (!doc.path.endsWith('.openapi.yaml') || doc.path === COMPONENTS) continue;
+    const face = DATA_FACE.has(doc.path)
+      ? 'data'
+      : CONTROL_FACE.has(doc.path)
+        ? 'control'
+        : undefined;
+    if (face === undefined) {
+      findings.push({
+        check: 'face',
+        location: doc.path,
+        message: 'a surface document with no face; classify it as data or control',
+      });
+      continue;
+    }
+    const allowed = face === 'data' ? AGENT_SCHEMES : HUMAN_SCHEMES;
+    const opposite = face === 'data' ? HUMAN_SCHEMES : AGENT_SCHEMES;
+    for (const s of [...schemesNamed(doc.data)].sort()) {
+      if (allowed.includes(s)) continue;
+      findings.push({
+        check: 'face',
+        location: doc.path,
+        message: opposite.includes(s)
+          ? `a ${face}-face document names the ${face === 'data' ? 'human' : 'agent'} scheme ${s}`
+          : `a ${face}-face document names the unclassified scheme ${s}; it may name only ${face === 'data' ? 'agent' : 'human'} schemes`,
+      });
+    }
+  }
+  return findings;
+}
+
+/**
+ * S5 operations exempt from the draft rule, by operationId (RV28-Q1 A). Empty in U1: U4 adds
+ * span submission's, the one credential-only S5 operation (DO-5). Nothing exempts itself.
+ */
+export const S5_DRAFT_EXEMPT: readonly string[] = Object.freeze([]);
+
+const S5_DOCUMENT = 'plane-gateway.openapi.yaml';
+
+/** NFR-WC2-10; TC-WC-022: every S5 operation's request body requires `draft`, unless exempt. */
+export function checkS5Draft(contract: Contract): Finding[] {
+  const findings: Finding[] = [];
+  const doc = contract.documents.find((d) => d.path === S5_DOCUMENT);
+  if (!doc || !isObject(doc.data)) return findings;
+  const components = isObject(doc.data.components) ? doc.data.components : {};
+  const schemas = isObject(components.schemas) ? components.schemas : {};
+  for (const { pointer, operation } of operationsOf(doc.data)) {
+    if (
+      typeof operation.operationId === 'string' &&
+      S5_DRAFT_EXEMPT.includes(operation.operationId)
+    ) {
+      continue;
+    }
+    const body = isObject(operation.requestBody) ? operation.requestBody : {};
+    const content = isObject(body.content) ? body.content : {};
+    const json = isObject(content['application/json']) ? content['application/json'] : {};
+    let schema: unknown = json.schema;
+    if (
+      isObject(schema) &&
+      typeof schema.$ref === 'string' &&
+      schema.$ref.startsWith('#/components/schemas/')
+    ) {
+      schema = schemas[schema.$ref.slice('#/components/schemas/'.length)];
+    }
+    const required = isObject(schema) && Array.isArray(schema.required) ? schema.required : [];
+    if (!required.includes('draft')) {
+      findings.push({
+        check: 's5-draft',
+        location: loc(doc.path, pointer),
+        message: 'its request body does not require draft',
+      });
+    }
+  }
+  return findings;
+}
+
+const FAMILY_PREFIXES = ['memory:approve:', 'eval:reference:'];
+
+/** NFR-WC2-11: a family member with the longest DomainName is within PermissionIdentifier's bound. */
+export function checkFamilyFits(contract: Contract): Finding[] {
+  const findings: Finding[] = [];
+  const data = documentAt(contract, COMPONENTS).data;
+  const components = isObject(data) && isObject(data.components) ? data.components : {};
+  const schemas = isObject(components.schemas) ? components.schemas : {};
+  const domain = schemas.DomainName;
+  const permission = schemas.PermissionIdentifier;
+  if (!isObject(domain) || !isObject(permission)) return findings;
+  const n = typeof domain.maxLength === 'number' ? domain.maxLength : Infinity;
+  const max = typeof permission.maxLength === 'number' ? permission.maxLength : Infinity;
+  for (const prefix of FAMILY_PREFIXES) {
+    if (prefix.length + n > max) {
+      findings.push({
+        check: 'family-fits',
+        location: loc(COMPONENTS, '/components/schemas/DomainName'),
+        message: `${prefix} plus a ${n}-character DomainName exceeds PermissionIdentifier's ${max}`,
+      });
+    }
+  }
+  return findings;
+}
+
 /** Every structural contract check. */
 export function contractFindings(contract: Contract): Finding[] {
   documentAt(contract, COMPONENTS);
@@ -368,5 +552,9 @@ export function contractFindings(contract: Contract): Finding[] {
     ...checkNoFormat(contract),
     ...checkRefs(contract),
     ...checkShared(contract),
+    ...checkSince(contract),
+    ...checkOneFace(contract),
+    ...checkS5Draft(contract),
+    ...checkFamilyFits(contract),
   ];
 }

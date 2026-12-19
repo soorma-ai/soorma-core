@@ -7,6 +7,7 @@
 The contract version is **SemVer `0.y.z`** while the contract is pre-release. **The first published
 version is `0.1.0`, at the git tag `contract-v0.1.0`** on soorma-core's `main`. It versions the
 whole contract: the envelope and Delivery schemas, these conventions, and the surface documents.
+**This version is `0.2.0`.**
 
 The **envelope version** (`envelopeVersion`, an integer, `1`) is the envelope's own version. It
 is distinct from the contract version.
@@ -34,11 +35,12 @@ A client declares the contract version it was built against:
 - On a call with a draft, the header may be sent, but then it must equal the draft's value, and
   be sent once
 
-Every response carries `Soorma-Contract-Version`, set to the server's contract version.
+Every response carries `Soorma-Contract-Version: 0.2.0`, the server's contract version, whatever
+version the client declared.
 
 ## Accepted versions
 
-- **The accepted set in this version is `{0.1.0}`**
+- **The accepted set in this version is `{0.1.0, 0.2.0}`**
 - Matching is **exact; no ranges**
 - **A version once accepted stays accepted until a published deprecation window, longer than
   zero, elapses.** The window is not exercised in this version
@@ -51,6 +53,16 @@ Every response carries `Soorma-Contract-Version`, set to the server's contract v
   the same way**: `unsupported_contract_version`, listing `supportedVersions`. A body that is not
   a JSON object is `malformed_request`. A `Soorma-Contract-Version` header sent with a draft that
   is repeated, or differs from the draft's value, is `malformed_request`, naming the header
+
+## The version each operation was added in
+
+**Every operation states the version it was added in, as the operation extension
+`x-soorma-since`**: `0.1.0` for the operations of `0.1.0`, `0.2.0` for those `0.2.0` adds. **A
+declared version earlier than the operation's `x-soorma-since` is refused with
+`unsupported_contract_version`, listing in `supportedVersions` the versions accepted for that
+operation**, at step 5 of the check order ([errors.md](errors.md)). An operation's behaviour does
+not depend on which accepted version was declared: the permission identifiers `0.2.0` accepts are
+accepted under `0.1.0` too ([pre-release.md](pre-release.md), statement 4).
 
 ## Change classification
 

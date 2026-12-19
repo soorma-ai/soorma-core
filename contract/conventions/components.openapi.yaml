@@ -6,7 +6,7 @@
 openapi: 3.1.1
 info:
   title: soorma wire contract, shared components
-  version: 0.1.0
+  version: 0.2.0
   description: >-
     Pre-release (0.y.z). The operations, error codes, and credential
     presentation may change between 0.y versions. Envelope v1 does not.
@@ -65,10 +65,15 @@ components:
           items:
             $ref: '#/components/schemas/ProblemFieldError'
         supportedVersions:
-          description: On unsupported_contract_version, the accepted contract versions.
+          description: On unsupported_contract_version, the contract versions accepted for the operation called.
           type: array
           items:
             type: string
+        supportedSpanContractVersions:
+          description: On unsupported_contract_version for span submission, the span contract versions accepted.
+          type: array
+          items:
+            type: integer
     ProblemCode:
       description: >-
         A stable, machine-readable error code. An open set: tolerate codes you
@@ -101,6 +106,11 @@ components:
             - registration_exists
             - unknown_registration
             - secret_limit_reached
+            - citation_refused
+            - record_rule_violated
+            - condition_not_met
+            - name_taken
+            - not_settled
         - type: string
     ProblemFieldError:
       type: object
@@ -119,8 +129,11 @@ components:
           type: string
         reason:
           description: >-
-            Why the field was rejected, on secret_rejected. An open set.
-          $ref: '#/components/schemas/SecretRejectedReason'
+            Why the field was rejected, on secret_rejected; or the unmet
+            condition, on condition_not_met. An open set.
+          anyOf:
+            - $ref: '#/components/schemas/SecretRejectedReason'
+            - $ref: '#/components/schemas/UnmetCondition'
     SecretRejectedReason:
       description: >-
         Why a new secret (K) was rejected, on secret_rejected. An open set:
@@ -134,6 +147,13 @@ components:
             - reused
             - context_word
         - type: string
+    UnmetCondition:
+      description: >-
+        The precondition an operation found unmet, on condition_not_met. An open
+        set, defined by each operation that can refuse with it: tolerate
+        conditions you do not know. A plain string until the first operation adds
+        a value; it then takes the open-enumeration shape (a compatible change).
+      type: string
 
     # Identifier definitions, for request inputs only (BR-ID-01 to 06). Wherever
     # an identifier is received, it is a plain string (BR-ID-11). Identifiers
@@ -204,6 +224,75 @@ components:
       minLength: 1
       maxLength: 128
       pattern: '^[a-z][a-z0-9._-]*(:[a-z][a-z0-9._-]*)+$'
+    DomainName:
+      description: >-
+        A knowledge domain name, unique within the environment. It has a
+        permission segment's syntax, so memory:approve:{name} and
+        eval:reference:{name} are valid permission identifiers.
+      type: string
+      minLength: 1
+      maxLength: 64
+      pattern: '^[a-z][a-z0-9._-]*$'
+    TraceIdentifier:
+      description: >-
+        A trace identifier: 32 lowercase hex characters (W3C Trace Context, OTLP
+        JSON). All zeros is invalid, checked in code.
+      type: string
+      minLength: 32
+      maxLength: 32
+      pattern: '^[0-9a-f]{32}$'
+    SpanIdentifier:
+      description: >-
+        A span identifier: 16 lowercase hex characters (W3C Trace Context, OTLP
+        JSON). All zeros is invalid, checked in code.
+      type: string
+      minLength: 16
+      maxLength: 16
+      pattern: '^[0-9a-f]{16}$'
+    SpanReferenceInput:
+      description: >-
+        A span, named in a request (request side). It never carries an
+        environment: that is always the presenting credential's.
+      type: object
+      additionalProperties: false
+      required:
+        - trace
+        - span
+      properties:
+        trace:
+          $ref: '#/components/schemas/TraceIdentifier'
+        span:
+          $ref: '#/components/schemas/SpanIdentifier'
+    SpanReference:
+      description: >-
+        A span, as received, with its stamped environment. Each part is an opaque
+        string; do not validate its syntax.
+      type: object
+      additionalProperties: true
+      required:
+        - environment
+        - trace
+        - span
+      properties:
+        environment:
+          type: string
+        trace:
+          type: string
+        span:
+          type: string
+    Cursor:
+      description: >-
+        An opaque list cursor (request side), valid only for the same caller,
+        environment and selection that received it.
+      type: string
+      minLength: 1
+      maxLength: 512
+      pattern: '^[A-Za-z0-9_-]+$'
+    NextCursor:
+      description: >-
+        The cursor for the next page, present when more remain (received side). An
+        opaque string: send it back unchanged.
+      type: string
 
   parameters:
     SoormaContractVersion:
@@ -216,6 +305,17 @@ components:
       required: true
       schema:
         $ref: '#/components/schemas/ContractVersion'
+    SoormaSpanContractVersion:
+      name: Soorma-Span-Contract-Version
+      in: header
+      description: >-
+        The span contract version a span submission was built against, required on
+        span submission only.
+      required: true
+      schema:
+        type: string
+        maxLength: 3
+        pattern: '^[1-9][0-9]{0,2}$'
 
   headers:
     Soorma-Contract-Version:
@@ -240,8 +340,8 @@ components:
       type: http
       scheme: bearer
       description: >-
-        An agent credential, typed prefix soorma_ac_. Accepted at S3 renewal and
-        S4 publish and subscribe.
+        An agent credential, typed prefix soorma_ac_. Accepted at S3 renewal, S4
+        publish and subscribe, and S5 plane-gateway.
     environmentCredential:
       type: http
       scheme: bearer

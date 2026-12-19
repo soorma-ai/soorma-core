@@ -19,14 +19,18 @@ earlier credential runs out.
 
 The shared definitions are in [`components.openapi.yaml`](components.openapi.yaml).
 
-| Kind                                                       | Definition                 | Pattern          | Length   |
-| ---------------------------------------------------------- | -------------------------- | ---------------- | -------- |
-| Organization, project, environment                         | `ConfiguredIdentifier`     | strict           | 1 to 64  |
-| Logical agent                                              | `LogicalAgentIdentifier`   | strict           | 1 to 64  |
-| Registration, credential, grant, secret, request reference | `PlatformReference`        | strict           | 1 to 64  |
-| Agent instance                                             | `InstanceIdentifier`       | strict, plus `:` | 1 to 128 |
-| Human principal                                            | `HumanPrincipalIdentifier` | human            | 1 to 256 |
-| Permission                                                 | `PermissionIdentifier`     | permission       | 1 to 128 |
+| Kind                                                       | Definition                 | Pattern          | Length     |
+| ---------------------------------------------------------- | -------------------------- | ---------------- | ---------- |
+| Organization, project, environment                         | `ConfiguredIdentifier`     | strict           | 1 to 64    |
+| Logical agent                                              | `LogicalAgentIdentifier`   | strict           | 1 to 64    |
+| Registration, credential, grant, secret, request reference | `PlatformReference`        | strict           | 1 to 64    |
+| Agent instance                                             | `InstanceIdentifier`       | strict, plus `:` | 1 to 128   |
+| Human principal                                            | `HumanPrincipalIdentifier` | human            | 1 to 256   |
+| Permission                                                 | `PermissionIdentifier`     | permission       | 1 to 128   |
+| Knowledge domain name                                      | `DomainName`               | domain           | 1 to 64    |
+| Trace                                                      | `TraceIdentifier`          | trace            | exactly 32 |
+| Span                                                       | `SpanIdentifier`           | span             | exactly 16 |
+| List cursor                                                | `Cursor`                   | cursor           | 1 to 512   |
 
 | Pattern          | Regular expression                         |
 | ---------------- | ------------------------------------------ |
@@ -34,6 +38,10 @@ The shared definitions are in [`components.openapi.yaml`](components.openapi.yam
 | strict, plus `:` | `^[A-Za-z0-9][A-Za-z0-9._~:-]*$`           |
 | human            | ``^[A-Za-z0-9!#$%&'*+/=?^_`{\|}~.@:-]+$``  |
 | permission       | `^[a-z][a-z0-9._-]*(:[a-z][a-z0-9._-]*)+$` |
+| domain           | `^[a-z][a-z0-9._-]*$`                      |
+| trace            | `^[0-9a-f]{32}$`                           |
+| span             | `^[0-9a-f]{16}$`                           |
+| cursor           | `^[A-Za-z0-9_-]+$`                         |
 
 In the human pattern, `\|` is the table's escape for the `|` character: the pattern itself
 contains a single `|` (the vertical bar of `issuer|subject`).
@@ -45,6 +53,25 @@ compatible.
 
 Every pattern is anchored and in the portable, linear-time subset (no lookaround, backreferences,
 or named groups), and no `format` keyword is used anywhere in the contract.
+
+## Identifiers M2 adds
+
+**A knowledge domain name has a permission segment's syntax, so every family member,
+`memory:approve:{name}` or `eval:reference:{name}`, is a valid permission identifier** (at most
+79 characters of 128). The PRDs' example domains `Tax` and `Legal` are written `tax` and `legal`
+on the wire.
+
+**An all-zero trace or span identifier is invalid, checked in code**: the portable pattern subset
+has no lookaround.
+
+**Platform-allocated record identifiers are `PlatformReference`s.**
+
+## Span references
+
+**A request names a span as `{ trace, span }` (`SpanReferenceInput`), closed: it never carries
+an environment**, which is always the presenting credential's. A citation naming another
+environment is therefore refused, as `unknown_field`. **A response's `SpanReference` is
+`{ environment, trace, span }`, its environment stamped**; its parts are opaque strings.
 
 ## Received identifiers are opaque
 

@@ -1,0 +1,8 @@
+{
+  "type": "urn:soorma:problem:name_taken",
+  "title": "Name taken",
+  "status": 409,
+  "code": "name_taken",
+  "instance": "urn:soorma:request:01JA23",
+  "errors": [{ "pointer": "/name" }]
+}

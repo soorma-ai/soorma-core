@@ -1,0 +1,8 @@
+{
+  "type": "urn:soorma:problem:record_rule_violated",
+  "title": "Record rule violated",
+  "status": 400,
+  "code": "record_rule_violated",
+  "instance": "urn:soorma:request:01JA21",
+  "errors": [{ "pointer": "/provenance" }]
+}

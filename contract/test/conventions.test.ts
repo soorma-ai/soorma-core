@@ -14,7 +14,7 @@ const preRelease = convention('pre-release.md');
 
 describe('TC-WC-004: the contract declares its pre-release status', () => {
   it('states the version, the status, and what pre-release covers', () => {
-    expect(readme).toContain('Contract version: `0.1.0` · Status: pre-release');
+    expect(readme).toContain('Contract version: `0.2.0` · Status: pre-release');
     expect(preRelease).toContain(
       'The operations, error codes, and credential presentation may change between `0.y` versions',
     );
@@ -126,11 +126,12 @@ describe('TC-WC-025: error codes, disclosure, and the check order', () => {
     expect(errors).toContain('No response carries a stack trace');
   });
 
-  it('states the ten-step check order, stamped fields first and the envelope size last', () => {
+  it('states the eleven-step check order, stamped fields first and the envelope size after authority', () => {
     const order = errors.slice(errors.indexOf('## Check order'));
-    for (let step = 1; step <= 10; step++) expect(order).toContain(`${step}. `);
+    for (let step = 1; step <= 11; step++) expect(order).toContain(`${step}. `);
     expect(order).toContain('stamped fields before unknown fields');
-    expect(order).toContain('The size of the envelope to be stamped, last');
+    expect(order).toContain('The size of the envelope to be stamped, after authority');
+    expect(order).toContain('11. Operation rules');
   });
 
   it('refuses a missing contract version at step 5, and answers an unknown path with a bare 404', () => {
@@ -201,7 +202,7 @@ describe('TC-WC-022 and 028: identifiers and versioning', () => {
     expect(versioning).toContain(
       'The first published version is `0.1.0`, at the git tag `contract-v0.1.0`',
     );
-    expect(versioning).toContain('The accepted set in this version is `{0.1.0}`');
+    expect(versioning).toContain('The accepted set in this version is `{0.1.0, 0.2.0}`');
     expect(versioning).toContain('exact; no ranges');
     expect(versioning).toContain(
       'A version once accepted stays accepted until a published deprecation window, longer than zero, elapses',
