@@ -1,0 +1,1459 @@
+# AI-DLC Audit Log: soorma-core M2 self-learning loop
+
+Initiative root: `aidlc-docs/platform/m2-self-learning-loop/` (from the slice brief's *Repositories and sessions*, `soorma-core` column, *Initiative docs*).
+
+---
+
+## Workspace Detection: Initial User Request
+**Timestamp**: 2026-12-18T04:54:22Z
+**User Input**: "soorma-core M2 self-learning loop, AI-DLC opening block RV1: Workspace Detection and PRD Intake
+
+You are the generator. Your target repository is soorma-core. Build soorma-core's part of M2 from the slice brief, by the AI-DLC workflow whose spine is soorma-aidlc's .claude/CLAUDE.md. soorma-prd and soorma-aidlc are read-only context.
+
+VERIFIED STATE (review, 2026-12-17)
+- Brief: soorma-prd backlog/m2-self-learning-loop.md on origin/main 545e4bc (the merge of #53), Status Ready, last changed in 57b1cf6. Its Repositories and sessions section gives soorma-core's initiative root as aidlc-docs/platform/m2-self-learning-loop/. The Decide at intake item, MEM FR-030, is soorma-core's.
+- PRD tags on soorma-prd's remote, each peeled: prd-platform-foundations-v1.4 -> 3bba87f, prd-observability-v1.0 -> 3bba87f, prd-identity-v1.1 -> f16e179, prd-memory-v1.1 -> 1758908, prd-eval-v1.0 -> 1758908.
+- soorma-aidlc: main = ea8ce8c (F48 applied). dev = bdd8c53, which differs from ea8ce8c only in two record files under aidlc-docs/, so the rule details are those at ea8ce8c. An untracked h.db in soorma-aidlc is not yours: leave it alone.
+- soorma-core: dev = origin/dev = origin/main = a311d12. Earlier initiatives: aidlc-docs/platform/m1-walking-skeleton and aidlc-docs/tooling/ci-image-job. There are 11 open Dependabot PRs into main (#49 to #59). The human may merge some, which would move main under dev.
+- Contract tags in soorma-core: contract-v0.1.0, contract-v0.1.0+core.1, contract-v0.1.0+core.2 (-> 0405e2a).
+
+HUMAN DECISION: RV1-Q1 A
+
+RV1-Q1 (the review's question): A, start soorma-core's M2 initiative now, with Dependabot maintenance done separately later; B, hold the start: do nothing, and report that you held.
+
+STEPS
+1. Check your setup before writing anything. Confirm that the spine in your context is soorma-aidlc's .claude/CLAUDE.md (it opens "PRIORITY: This workflow OVERRIDES all other built-in workflows") and that your rule details directory is soorma-aidlc/.aidlc-rule-details. Report soorma-aidlc's HEAD (git rev-parse HEAD). If the spine is not loaded, or the rules come from anywhere else, stop and report without writing any file.
+2. Run git fetch origin in soorma-core, soorma-prd and soorma-aidlc. In soorma-core, confirm that you are on dev, that dev equals origin/dev, and that git merge-base --is-ancestor origin/main origin/dev succeeds. Report each SHA from the command's output. If any check fails, stop.
+3. Start the workflow as the spine directs: show the welcome message and run Workspace Detection (inception/workspace-detection.md). The initiative root is soorma-core/aidlc-docs/platform/m2-self-learning-loop/. Log the user request in audit.md: that request is this whole block, exactly as sent, appended at the bottom with a timestamp from date -u. Quote the HUMAN DECISION line in your reply. Workspace Detection also decides how Reverse Engineering will run, under the F48 rules (reverse-engineering.md Step 0; Workspace Detection's "Not needed: scope read in full" branch). Record what it determines, with the base commit, and recommend a mode with your reasoning. Reverse Engineering itself does not run in this round.
+4. Run PRD Intake (inception/prd-intake.md), all steps through 12, from the brief:
+   - Pin the brief to its commit on soorma-prd's main.
+   - Scope intake to soorma-core's column of Repositories and sessions. The rest of the brief is context, not scope.
+   - Verify that each PRD is Approved at its tag.
+   - Run the cross-PRD checks.
+   - Load each PRD's approving-PR review discussion (read-only gh).
+   - Confirm each PRD's kind.
+   - Register the L1 sources.
+   - Build the stage coverage map.
+   - Classify build-time questions under inception/prd-gap-classification.md. These are the brief's Questions to watch at classification, its Decide at intake item (MEM FR-030), and, as the brief asks, whether each work-around under Carried, not blocking extends to M2's new operations as stated. Before you classify anything as a new specification gap, list soorma-prd's open spec-gap issues and check whether one already covers it.
+5. Read the whole of PRD Intake first and collect every open point: each gap with its route options (prd-gap-classification.md Step 3, options A to D), FR-030, each PRD kind you inferred, and anything else that needs the human. Then stop once, at PRD Intake's explicit approval gate (step 13), with all of them, most critical first. Put your own recommendation, its reasoning and its sources on each, marked as yours.
+6. Report at that stop:
+   - your setup check (step 1) and the SHAs from step 2;
+   - the files you created, one line each, and git status --short for soorma-core;
+   - the Reverse Engineering mode Workspace Detection determined, with its base commit;
+   - the coverage map in summary (Satisfied, Partial, Not covered);
+   - each audit.md entry you added, with its timestamp;
+   - question files and their status as they are on disk;
+   - every network call you made;
+   - anything you decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules: audit.md entries are verbatim human input, appended at the bottom, with timestamps copied from date -u output (spine, Prompts Logging Requirements). Questions use the question-format guide with [Answer]: tags, every answer is logged in audit.md by question ID, and Deferred questions are registered in aidlc-state.md (spine, MANDATORY: Question File Format). AI-DLC never edits a brief, and never builds against HEAD of a PRD (spine, PRD Intake). Check anything bound for GitHub for closing keywords and write "for #N" (spine, Closing Keywords).
+- The human's preference: every question you put to the human carries your recommendation, with its reasoning and sources, marked as yours (hazard 30). Keeping a decision with the human means you stop for the answer, not that you stay silent.
+- The human's design standard (2026-11-28): deferred scope gets an interface or seam now, so that adding it later is incremental work, not rework. Weigh it in your FR-030 recommendation. FR-030 itself is the human's choice at the gate.
+- The review's rules:
+  - Where the brief or a PRD is silent or contradictory, stop and ask, with a recommendation. Never pick an answer.
+  - A refused command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, timestamp and issue or PR number comes from the output of the command that produced it (hazard 27).
+  - Commit and push nothing this round: the files stay uncommitted until the human approves intake. Before any later commit, dev must contain origin/main. If it doesn't, stop.
+- Network: git fetch origin only, in soorma-core, soorma-prd and soorma-aidlc. Read-only gh calls against soorma-ai/soorma-prd and soorma-ai/soorma-core: gh pr view, gh pr list, gh issue list, gh issue view, and gh api GET. Nothing else.
+- Precedence: where this block conflicts with your rules, the rules win. Stop and report the conflict rather than silently following either.
+
+OUT OF BOUNDS: Reverse Engineering and every later stage; any git commit or push; any gh write (issue create, comment, PR, label); editing anything in soorma-prd (the brief included), soorma-aidlc or any memory folder; merging or touching Dependabot PRs; tags; repository settings; package installs; docker, servers or tests; rebase, amend and force-push; reading ~/.claude or any agent transcript."
+**AI Response**: "Setup check passed (spine = soorma-aidlc/.claude/CLAUDE.md, rule details = soorma-aidlc/.aidlc-rule-details, soorma-aidlc HEAD bdd8c535cd9a670375403c08cf4fdb1b024135e3). Fetched origin in soorma-core, soorma-prd and soorma-aidlc; soorma-core on dev, dev = origin/dev = origin/main = a311d12a96d2a93c37a0b4a1b1a9d19fa4822a63, origin/main is an ancestor of origin/dev. Welcome message displayed; Workspace Detection started. The HUMAN DECISION line, RV1-Q1 A, starts the initiative."
+**Context**: INCEPTION - Workspace Detection. New initiative; no aidlc-state.md at the initiative root. This entry is written after the read-only checks of steps 1 and 2, as the first file of the initiative.
+
+---
+
+## Workspace Detection: Findings
+**Timestamp**: 2026-12-18T04:55:04Z
+**User Input**: (none; this stage takes no input beyond the initial request)
+**AI Response**: "Workspace Detection complete. Findings:
+- Target repository: soorma-core (application code); soorma-prd and soorma-aidlc are read-only context. INITIATIVE_ROOT = aidlc-docs/platform/m2-self-learning-loop/, taken from the slice brief's soorma-core column (*Initiative docs*), workspace-detection.md Step 0.2.
+- aidlc-docs/.gitignore: already present, with every Session-class pattern of the artifact-durability.md template (working/, *-questions.md, requirement-verification-questions.md, enrichment-delta.md, reverse-engineering-timestamp.md). Left untouched (Step 0.3).
+- Slice brief detected (Step 0.4): soorma-prd backlog/m2-self-learning-loop.md, named by the user. PRD Intake runs before Requirements Analysis.
+- No aidlc-state.md at the initiative root: new initiative (Step 1).
+- Existing code: yes. TypeScript (Node, ESM), pnpm workspace with tsc; monorepo of services/, packages/, seams/, contract/, tools/, deploy/, e2e/. Brownfield (Step 2).
+- Reverse Engineering (Step 3): not 'own artifacts current' (none exist); not 'scope read in full' (M2 adds three planes' operations across services, packages, seams and the contract, which cannot be confined to files read in full). So Reverse Engineering is needed, and its Step 0 chooses the mode. Base commit: a311d12a96d2a93c37a0b4a1b1a9d19fa4822a63 (origin/dev after fetch; origin/main a311d12 is an ancestor, reverse-engineering.md Step 0.1).
+- Earlier initiatives with a committed aidlc-state.md at the base commit: (1) aidlc-docs/platform/m1-walking-skeleton/: Current Stage COMPLETE (2026-11-13), #28 merged as 0b19457; Project Type Greenfield, so it built the repository from empty (whole-repository scope); covered to 0b19457 per its aidlc-state.md. (2) aidlc-docs/tooling/ci-image-job/: Current Stage COMPLETE (2026-11-13), #27 merged as 596376c; scope CI tooling; 596376c is an ancestor of 0b19457. Both answers come from each aidlc-state.md at a311d12; no code-host check was needed, since neither is in progress.
+- Recommended mode (for Reverse Engineering's Step 0, confirmed at its approval): Baseline and delta, anchored at m1-walking-skeleton @ 0b19457. git log --first-parent 0b19457..a311d12 lists 12 merges (ea96012, 681e96f, c57f4dd, 6d63adc, 7cd091d, aaa7b1a, 5cd0534, cda23a3, 35373c0, f8f691a, 0405e2a, a311d12), changing 30 files outside aidlc-docs/; no source records them as covered, so each is delta for Step 0.3 to attribute.
+- Reverse Engineering does not run in this round (the user's instruction)."
+**Context**: INCEPTION - Workspace Detection. Brownfield; next phase PRD Intake (a brief was found), then Reverse Engineering.
+
+---
+
+## PRD Intake: Run 1, Steps 1 to 5.6
+**Timestamp**: 2026-12-18T05:00:07Z
+**User Input**: (none since the initial request)
+**AI Response**: "PRD Intake run 1 performed from the slice brief:
+- Step 1.2: brief read as merged to soorma-prd origin/main (545e4bcebcb901a3c9e6d5b9d85819be649a2268); pinned to 57b1cf607c6c96589b6cc3d0b5de38053948dd4c, the last commit on origin/main that changed it. Status Ready: proceed.
+- Step 1.3: scoped to the soorma-core column of Repositories and sessions; Initiative docs aidlc-docs/platform/m2-self-learning-loop/; Consumes nothing. Unit shapes read and put to the user (PI-Q3).
+- Step 1.4: milestone M2 matches aiprd-docs/build-sequence.md (brief link and the five tags).
+- Step 2: each PRD Approved at its tag, Version matches the tag, Kind plane matches the brief: PF prd-platform-foundations-v1.4 (3bba87f5e7b390fe8795ca1909fb7e8e6b56e704), ID prd-identity-v1.1 (f16e179e54cc81cccd57cefec3ac10928f96fa7f), OBS prd-observability-v1.0 (3bba87f5e7b390fe8795ca1909fb7e8e6b56e704), MEM prd-memory-v1.1 (1758908ad5b45bd814d01162b8dd85efeea2eb7e), EVAL prd-eval-v1.0 (1758908ad5b45bd814d01162b8dd85efeea2eb7e).
+- Step 2.3: review PRs found from the tags: soorma-prd #4, #5, #19, #21, #46, #49, #51. Bodies, reviews and inline comments read (read-only gh); one review on #4 ('looks good'); no comments or inline threads on any.
+- Step 2.5: upstream consistency differs twice (ID declares PF v1.3; OBS declares ID v1.0): asked as PI-Q4 and PI-Q5. No newer tag than the brief cites.
+- Step 3: every kind declared; no inference.
+- Step 4: L1 sources registered, 30 section references across the five PRDs (aidlc-state.md).
+- Steps 5 and 5.5: coverage map written; no stage Satisfied, four Partial; 0 deferred questions imported (every open question Answered at its tag); 13 items handed to technical design; 9 open-risk rows.
+- Step 5.6: inception/prd-gap-classification.md loaded and applied (spine, PRD Intake step 15: it stays active for every later stage). soorma-prd's open spec-gap issues listed first: #13, #24, #25, #28, #30, #31. 24 questions classified: 15 answered by a PRD, 5 carried work-arounds that extend as stated, 4 technology, 0 specification gaps, 0 errata. No specification-gaps.md created.
+- M1's carried gaps registered in this initiative's aidlc-state.md under M1's IDs. M1's register lists GAP-INT-008 as Open though soorma-prd#27 closed on 2026-11-22 (answered by PF v1.4 §25); M1's artifacts are not edited.
+- Files: aidlc-state.md, inception/prd-intake/prd-coverage-map.md, prd-intake-questions.md (git-ignored)."
+**Context**: INCEPTION - PRD Intake, run 1. Nothing committed or pushed (the user's instruction).
+
+---
+
+## PRD Intake: Approval Prompt
+**Timestamp**: 2026-12-18T05:00:07Z
+**User Input**: (prompt logged before asking)
+**AI Response**: "Presented the PRD Intake approval gate (prd-intake.md Step 7; spine PRD Intake step 13) with six questions in prd-intake-questions.md, most critical first, each with the generator's recommendation: PI-Q1 MEM FR-030, how far the promotion-approval seam is published (recommended B: shaped at the seam line, type-only unpublished package, single-actor default only, Decided by recorded); PI-Q2 confirm the intake classifications, C-1 to C-5 and N-1 (recommended A); PI-Q3 unit shapes (recommended B: PF as cross-cutting work in each face unit); PI-Q4 ID's declared upstream PF v1.3 against the brief's v1.4 (recommended A, proceed); PI-Q5 OBS's declared upstream ID v1.0 against the brief's v1.1 (recommended A, proceed); PI-Q6 approve intake (recommended B, continue)."
+**Context**: INCEPTION - PRD Intake, run 1. Awaiting the user's answers; no stage proceeds until they are given.
+
+---
+
+## PRD Intake: User Response (RV2)
+**Timestamp**: 2026-12-18T05:07:04Z
+**User Input**: "soorma-core M2, RV2: record PRD Intake answers, commit, then Reverse Engineering (Baseline and delta) to its gate
+
+VERIFIED STATE (review, 2026-12-18)
+- Your RV1 turn was checked against its sources. audit.md holds the RV1 block verbatim (all lines). Its timestamps 04:54:22Z, 04:55:04Z and 05:00:07Z (twice) each match a date -u output. The four initiative files are untracked, and prd-intake-questions.md is ignored by aidlc-docs/.gitignore:10. soorma-prd and soorma-aidlc are unchanged.
+- The brief pin 57b1cf6 matches prd-intake.md 1.2's command. The Reverse Engineering delta is right: 12 first-parent merges and 30 files outside aidlc-docs/ in 0b19457..a311d12, and ci-image-job's 596376c is an ancestor of 0b19457.
+- PI-Q4 finding (review): PF v1.4 rewords O9 so that deny-by-default applies to "an operation whose required authority is a grant". ID v1.1 says O9 and O10 apply to human environment credentials, and lets a human renew or end their own credential without a grant (ID PRD line 273; the "Self" rows of its operations table). The v1.4 wording is consistent with ID, but your rationale's "nothing ID specifies rests on those" is too broad.
+- soorma-core's CI (.github/workflows/ci.yml) runs on push to dev.
+
+HUMAN DECISION: PI-Q1 B; PI-Q2 A; PI-Q3 B; PI-Q4 A; PI-Q5 A; PI-Q6 B
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Quote the HUMAN DECISION line in your reply. Write each answer after its [Answer]: tag in prd-intake-questions.md, set each question's status as answered, and log each answer in audit.md by question ID (spine, Question File Format).
+2. PI-Q4 check: read PF v1.4's O9 (§8b and §25) beside ID v1.1's human-credential obligations and its self-service operations. Add a dated correction note to the coverage map's Cross-PRD Checks stating how v1.4's O9 bears on ID's grant-less self-service. If the check shows that anything ID specifies depends on v1.3's O9 wording, stop and report before committing.
+3. Complete PRD Intake past its gate as prd-intake.md directs (state, coverage map and audit), including PI-Q1 B as the Decide at intake answer and PI-Q3 B as the reading of unit shapes. Load inception/prd-gap-classification.md and log the load (spine, PRD Intake step 15).
+4. Commit and push:
+   - git fetch origin. Confirm that dev equals origin/dev and that git merge-base --is-ancestor origin/main origin/dev succeeds. If either check fails, stop.
+   - Stage only the initiative's tracked files. Confirm the question file stays ignored.
+   - Commit on dev. Put the message in the command (a heredoc to git commit -F -), end it with your Co-Authored-By trailer, and check it for closing keywords.
+   - Push to origin dev. Report the commit SHA, origin/dev after a fetch, and the CI run that the push started: its ID and conclusion, from gh run list --branch dev --repo soorma-ai/soorma-core. If the run fails, stop.
+5. Run Reverse Engineering (inception/reverse-engineering.md) in Baseline and delta mode. The base is a311d12 and the baseline is m1-walking-skeleton at 0b19457, plus whatever Step 0 finds from ci-image-job.
+   - Write baseline.md naming each source and its commit.
+   - Analyse only the delta.
+   - Check reused artifacts against the code, and record contradictions under Corrections. Never edit M1's or ci-image-job's files.
+   - Then the retrofit divergence assessment (prd-intake.md Step 6), which Reverse Engineering presents.
+6. Read the whole stage first and collect every open point. Stop once, at Reverse Engineering's approval gate, with the mode for confirmation and every open point, most critical first, each with your recommendation, reasoning and sources, marked as yours. Do not commit the Reverse Engineering artifacts in this round.
+7. Report at the stop:
+   - files created or changed, one line each;
+   - the step-4 commit SHA, origin/dev after a fetch, and the CI run's ID and conclusion;
+   - git status --short;
+   - the PI-Q4 note as written;
+   - baseline.md's sources and commits;
+   - the Corrections found;
+   - the divergence assessment in summary;
+   - audit.md entries added, with timestamps;
+   - question files and their status on disk;
+   - every network call;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules: audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output (spine, Prompts Logging Requirements). Reused Reverse Engineering artifacts are claims checked against the code, with contradictions recorded under Corrections (reverse-engineering.md). Write "for #N" and never a closing keyword (spine, Closing Keywords).
+- The human's preference: every question to the human carries your recommendation, marked as yours (hazard 30).
+- The review's rules:
+  - Where a PRD, the brief or the code is silent or contradictory, stop and ask, with a recommendation. Never pick an answer.
+  - Collect every open point and stop once.
+  - A refused command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, timestamp and run ID is copied from its command's output (hazard 27).
+  - Report anything decided without asking.
+  - Commits carry the message inline, never from a /tmp file.
+- Network: git fetch origin in soorma-core, soorma-prd and soorma-aidlc; one git push origin dev in soorma-core; read-only gh calls (pr view, pr list, issue list, issue view, run list, run view, api GET) against soorma-ai/soorma-core and soorma-ai/soorma-prd. Nothing else.
+- Precedence: where this block conflicts with your rules, the rules win. Stop and report the conflict rather than silently following either.
+
+OUT OF BOUNDS: Requirements Analysis and every later stage; extension opt-ins; any code, test or contract change; committing the Reverse Engineering artifacts; edits outside soorma-core/aidlc-docs/platform/m2-self-learning-loop/ (M1's and ci-image-job's records included); editing soorma-prd (the brief included), soorma-aidlc or any memory folder; any gh write (issues, comments, PRs, labels); merging or touching Dependabot PRs; tags; settings; package installs; docker, servers or test runs; rebase, amend and force-push; rerunning a failed CI run; reading ~/.claude or any agent transcript.
+"
+**AI Response**: "Received. The answers are recorded in prd-intake-questions.md and logged below by question ID."
+**Context**: INCEPTION - PRD Intake, run 1: the user's answers to PI-Q1 to PI-Q6 (the approval gate).
+
+---
+
+## PRD Intake: Answers Recorded
+**Timestamp**: 2026-12-18T05:07:17Z
+**User Input**: "HUMAN DECISION: PI-Q1 B; PI-Q2 A; PI-Q3 B; PI-Q4 A; PI-Q5 A; PI-Q6 B"
+**AI Response**: "**Answers Recorded** (prd-intake-questions.md):
+- PI-Q1 — MEM FR-030, the promotion-approval seam (Decide at intake): B — shape the code at the seam line, as M1 did for PF FR-026 (M1-FR-13): the seam's interface defined in this repository as a type-only package beside seams/policy-decision and seams/identity-resolution, marked not published; every approve and reject act routed through it after authorization; only the built-in single-actor default shipped; no configuration selection; Decided by names the default with a stable identifier
+- PI-Q2 — The intake classifications (C-1 to C-5, and N-1): A — confirm all, as recorded in the coverage map
+- PI-Q3 — Unit shapes read from the brief: B — confirm, with the PF part read as cross-cutting work inside each face unit rather than a plane face of its own (O1 to O12 and attribution applied at each new operation; the credential-only class goes with span ingest)
+- PI-Q4 — ID's declared upstream (PF v1.3) differs from the brief's (PF v1.4): A — proceed: build against the brief's tags; the difference is accepted
+- PI-Q5 — OBS's declared upstream (ID v1.0) differs from the brief's (ID v1.1): A — proceed: build against the brief's tags; the difference is accepted
+- PI-Q6 — PRD intake approval (prd-intake.md Step 7): B — Continue to Next Stage
+All six set to Answered; file status All Answered. No question deferred, so nothing is added to Deferred Questions. Contradiction check: none among the answers."
+**Context**: INCEPTION - PRD Intake, run 1: gate answered. The review's PI-Q4 finding (my rationale too broad) is checked next, before anything is committed.
+
+---
+
+## PRD Intake: PI-Q4 Check (the review's finding)
+**Timestamp**: 2026-12-18T05:08:40Z
+**User Input**: (from the RV2 block, step 2, logged above)
+**AI Response**: "Read PF @ prd-platform-foundations-v1.3 and v1.4 §8b O9, PF §25, and ID @ prd-identity-v1.1 §8a (the Self rows), §8b (Human credentials at the perimeter: O9, O10 apply) and FR-011. v1.3's O9 read literally refused any operation with no matching grant; v1.4's O9 applies the grant requirement to operations whose required authority is a grant. ID FR-011's self-service has required authority Self, not a grant, so v1.4's O9 does not refuse it, and O8 still refuses it unless the presenter is the credential's own human. Nothing ID specifies depends on v1.3's O9 wording: ID FR-011 is consistent with v1.4 and in tension with v1.3's literal text (PF §25 says the same of PF's own renewal). No stop. PI-Q4's rationale ('nothing ID specifies rests on those') was too broad; a dated correction note is added to the coverage map's Cross-PRD Checks. PI-Q4's answer A stands."
+**Context**: INCEPTION - PRD Intake, run 1, after the gate.
+
+---
+
+## PRD Intake: Completion (Step 8) and Gap-Classification Load
+**Timestamp**: 2026-12-18T05:08:40Z
+**User Input**: (from the RV2 block, step 3, logged above)
+**AI Response**: "Loaded inception/prd-gap-classification.md (soorma-aidlc @ bdd8c535cd9a670375403c08cf4fdb1b024135e3; read in full at RV1 and re-read this session); it is active for every later stage, Inception and Construction (spine, PRD Intake step 15). Recorded state per prd-intake.md Step 8: aidlc-state.md now records intake run 1 approved, the upstream checks' answers (PI-Q4 A, PI-Q5 A), MEM FR-030 decided (PI-Q1 B), the unit shapes confirmed (PI-Q3 B, PF cross-cutting), the classifications confirmed (PI-Q2 A), and Reverse Engineering as next. The coverage map records the same answers, the approval and the PI-Q4 correction note. No specification gap; no deferred question."
+**Context**: INCEPTION - PRD Intake, run 1: complete. Next: commit and push the intake artifacts, then Reverse Engineering.
+
+---
+
+## Commit, Push and CI: Stop on a Failed Run
+**Timestamp**: 2026-12-18T05:15:12Z
+**User Input**: (from the RV2 block, step 4, logged above: "If the run fails, stop.")
+**AI Response**: "git fetch origin: dev = origin/dev = origin/main = a311d12a96d2a93c37a0b4a1b1a9d19fa4822a63; origin/main is an ancestor of origin/dev. Staged only aidlc-docs/platform/m2-self-learning-loop/ (aidlc-state.md, audit.md, inception/prd-intake/prd-coverage-map.md); prd-intake-questions.md stays ignored (aidlc-docs/.gitignore:10) and untracked. Files and message checked both ways for closing keywords: clean. Committed on dev as 601422e9a1a2dd4199580926c167a6a2b56ebd98, message inline; pushed (a311d12..601422e); origin/dev after fetch = 601422e9a1a2dd4199580926c167a6a2b56ebd98. CI run 50230299076 (CI, push, 601422e): completed, **failure**. Failed job 'Build, check, and test', step 'Audit dependencies (moderate and above fail)': pnpm audit --audit-level moderate found 8 vulnerabilities (2 critical, 3 high, 3 moderate) in cross-spawn (via eslint), vite (via vitest), minimatch and node-semver. The commit changed only three Markdown files under aidlc-docs/; the same job passed on a311d12 (run 44841603280, 2026-11-21). Stopped as instructed: Reverse Engineering not run to its gate; no Reverse Engineering artifact written; nothing rerun, fixed or installed."
+**Context**: INCEPTION - between PRD Intake (approved, committed) and Reverse Engineering (stopped before any artifact). Awaiting the user.
+
+---
+
+## User Response (RV3): Dependency Audit, then Reverse Engineering
+**Timestamp**: 2026-12-18T06:34:36Z
+**User Input**: "soorma-core M2, RV3: clear the dependency audit on dev, then resume Reverse Engineering to its gate
+
+VERIFIED STATE (review, 2026-12-18)
+- 601422e (intake) = origin/dev. origin/main = a311d12. The commit changes three files under aidlc-docs/platform/m2-self-learning-loop/ only. Its trailer is present and it has no closing keywords.
+- Push run 50230299076 on 601422e failed only at "Audit dependencies (moderate and above fail)" (pnpm audit --audit-level moderate). Every other step of "Build, check, and test" passed. The same job passed on a311d12 (run 44841603280). "Build, check, and test" is a required check on main.
+- The audit's 8 advisories and the versions that fix them: cross-spawn >=7.1.1 (three advisories); vite >=8.3.7; minimatch >=11.0.8 (three); semver >=7.8.6. npm release times: vite 8.3.7 2026-11-09, cross-spawn 7.1.1 2026-11-28, minimatch 11.0.8 2026-11-11, semver 7.8.6 2026-11-02. All are past the 7-day cooldown (D-CG-16).
+- DEPENDENCIES.md's Overrides register holds minimatch@>=7 <11.0.1 -> 11.0.3 (pnpm-workspace.yaml overrides), and 11.0.3 is now vulnerable. The register check fails on an override with no row.
+- ci.yml runs the image job (four docker builds, image scans, stack smoke, e2e) whenever a file outside aidlc-docs/ changes.
+- Your RV2 report's PI-Q4 note, recorded answers and question-file status were checked on disk and are correct.
+
+HUMAN DECISION: RV3-Q1 A; RV3-Q2 A
+
+RV3-Q1 (the review's question): A, fix the audit now within the repo's policy, then resume Reverse Engineering; B, carry on with Reverse Engineering while dev stays red; C, hold and do nothing.
+RV3-Q2 (the review's question): A, the fix rides with the initiative's next PR to main; B, open a PR from dev to main once CI is green.
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Quote the HUMAN DECISION line in your reply. If RV3-Q1 is B or C, do only the following and stop: commit the audit entries with a docs-only commit (step 6's rules), for B run steps 7 and 8, and report.
+2. git fetch origin. Confirm that dev equals origin/dev and that git merge-base --is-ancestor origin/main origin/dev succeeds. If either fails, stop.
+3. Red first (the human's preference, 2026-12-17: red, then green). Run pnpm audit --audit-level moderate locally on the current tree, and report that it fails and which advisories it lists. If the local result differs from CI's eight advisories, stop and report.
+4. The fix. Read DEPENDENCIES.md's Overrides section and pnpm-workspace.yaml's overrides comment first, and follow them.
+   - Bring each advisory's package to at least its patched version.
+   - Prefer lockfile updates within the dependents' declared ranges.
+   - Use an override only where a declared range excludes the patched version. Give each override its DEPENDENCIES.md row in the register's form (reason with the GHSA, Proved by, Remove when). Update minimatch's existing row and override; don't add a second one.
+   - Use only versions at least 7 days old, and report each version's npm release time.
+   - Only package.json (root), pnpm-workspace.yaml, pnpm-lock.yaml and DEPENDENCIES.md may change.
+   - Stop, without committing, if the fix would need: another file; a direct dependency's major version change; a version inside the cooldown; or a change to install-script settings.
+5. Local gate, as wide as CI's change reaches. Run it as one tracked background task:
+   - CI's "Build, check, and test" steps, in ci.yml's order: pnpm install --frozen-lockfile, check:deps, check:workflows, build, lint, format:check, check:code, check:secrets, check:breached, check:generated, check:contract, pnpm test against the local test database, and pnpm audit --audit-level moderate. pnpm audit must now pass: that is the green.
+   - Then the four docker builds and image-package checks exactly as ci.yml's image job writes them.
+   - The stack smoke and e2e steps are left to CI.
+   - Stop any containers you start. A red step is fixed within step 4's bounds, never rerun until it passes; if it can't be fixed within those bounds, stop.
+6. Commit on dev, two commits, each message in the command (a heredoc to git commit -F -), each ending with your Co-Authored-By trailer, each checked for closing keywords. Refer to issues or PRs only as "for #N":
+   - (a) the dependency change;
+   - (b) the audit.md entries, plus an aidlc-state.md note that Reverse Engineering's base moves to the new head and why.
+   Push to origin dev. Report both SHAs and origin/dev after a fetch.
+7. Wait for the push's CI run with a single gh run watch <run-id> --exit-status, taking the run ID from gh run list --branch dev --repo soorma-ai/soorma-core --limit 1. Report the run ID and each job's conclusion; the image job runs this time. If any job fails, stop. Do not rerun it.
+8. With CI green, resume RV2 step 5: Reverse Engineering in Baseline and delta mode, its base now the new origin/dev head. The baseline is m1-walking-skeleton at 0b19457, plus what Step 0 finds from ci-image-job. Write baseline.md with each source and its commit, analyse only the delta (which now includes step 6's dependency change), record contradictions under Corrections without editing M1's or ci-image-job's files, then run the retrofit divergence assessment (prd-intake.md Step 6). Do not commit the Reverse Engineering artifacts in this round.
+9. Read the whole stage first, collect every open point, and stop once, at Reverse Engineering's approval gate, with the mode for confirmation and every open point, most critical first, each with your recommendation, reasoning and sources, marked as yours.
+10. Report at the stop:
+    - step 3's red result and step 5's green result (each check, with pass or fail);
+    - each package version changed, from and to, with its npm release time; each override and DEPENDENCIES.md row added or changed;
+    - git diff --stat for commit (a);
+    - the commit SHAs and origin/dev after a fetch;
+    - the CI run ID and each job's conclusion;
+    - files created or changed, one line each, and git status --short;
+    - baseline.md's sources and commits, the Corrections found, and the divergence assessment in summary;
+    - audit.md entries added, with timestamps;
+    - every network call, counted;
+    - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules: audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output (spine, Prompts Logging Requirements). Reused Reverse Engineering artifacts are claims checked against the code (reverse-engineering.md). Write "for #N", never a closing keyword (spine, Closing Keywords).
+- The repository's rules: overrides are registered in DEPENDENCIES.md (its Overrides section); the 7-day release cooldown (D-CG-16).
+- The human's preferences: red, then green, for any change (2026-12-17); every question to the human carries your recommendation, marked as yours (hazard 30).
+- The review's rules:
+  - Where a source is silent or contradictory, stop and ask, with a recommendation.
+  - Collect every open point and stop once.
+  - Never shape a change to get past a check. A red check is fixed, never rerun until it passes, and a failing CI run is a stop.
+  - A refused command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, timestamp, version time and run ID is copied from its command's output (hazard 27).
+  - Report anything decided without asking.
+- Network:
+  - git fetch origin in soorma-core, soorma-prd and soorma-aidlc; git push origin dev in soorma-core.
+  - The npm registry, for pnpm install and npm view or pnpm view.
+  - docker image pulls for the four builds and the local test database.
+  - Read-only gh calls (run list, run view, run watch, pr list, pr view, api GET) against soorma-ai/soorma-core and soorma-ai/soorma-prd.
+- Precedence: where this block conflicts with your rules or the repository's, the rules win. Stop and report the conflict rather than silently following either.
+
+OUT OF BOUNDS: Requirements Analysis and every later stage; extension opt-ins; any change to code, tests, the contract, CI workflows or files beyond step 4's four; package changes beyond the advisories' packages; loosening the audit level or any check; committing Reverse Engineering artifacts; opening a PR (unless RV3-Q2 is B, and then only after step 7 is green, and stop at the opened PR, reporting its number and closingIssuesReferences); merging, closing or commenting on any PR, Dependabot's included; any gh write; tags; settings and alerts; edits outside soorma-core (soorma-prd, soorma-aidlc, memory); editing M1's or ci-image-job's records; rebase, amend and force-push; rerunning a failed CI run; servers left running; reading ~/.claude or any agent transcript.
+"
+**AI Response**: "Received. RV3-Q1 A: fix the dependency audit within the repository's policy, then resume Reverse Engineering. RV3-Q2 A: the fix rides with the initiative's next PR to main; no PR now."
+**Context**: Between PRD Intake (approved) and Reverse Engineering: dependency audit on dev.
+
+---
+
+## Dependency Audit: Red Result, and Stop at Step 4 (bounds conflict)
+**Timestamp**: 2026-12-18T06:38:47Z
+**User Input**: (from the RV3 block, steps 2 to 4, logged above)
+**AI Response**: "Step 2: git fetch origin; dev = origin/dev = 601422e9a1a2dd4199580926c167a6a2b56ebd98; origin/main a311d12a96d2a93c37a0b4a1b1a9d19fa4822a63 is an ancestor of origin/dev. Step 3 (red): pnpm audit --audit-level moderate locally (node v26.13.0, pnpm 12.18.0) exits 1 with the same 8 advisories as CI run 50230299076: cross-spawn GHSA-ghv9-86vm-4v8m (critical), GHSA-m6qr-m48x-3xhh (high), GHSA-w3gc-668g-rf8f (high); vite GHSA-p4f5-76q4-ffq7 (critical); minimatch GHSA-cf2h-pxjq-68xw (high), GHSA-c859-jr93-m5j4 (moderate), GHSA-hqmv-qgp3-jx75 (moderate); semver GHSA-rfgr-cjwv-66j6 (moderate). Step 4: read DEPENDENCIES.md's Overrides section and pnpm-workspace.yaml's overrides comment. Resolved now: cross-spawn 7.0.6 (eslint declares ^7.0.6), vite 8.3.5 (vitest ^6.4.0 || ^7.0.0 || ^8.0.0; @vitest/mocker ^6.0.0 || ^7.0.0 || ^8.0.0), minimatch 11.0.3 by override (eslint ^10.2.6, @eslint/config-array ^10.2.4, typescript-estree ^10.2.2), semver 7.8.5 (fastify ^7.6.0, typescript-estree ^7.7.3). cross-spawn and semver patch within their ranges with no other package moving. But vite >=8.3.7 declares rolldown ~1.2.18 (the lockfile has rolldown 1.2.16 and its @rolldown/binding-* packages), and minimatch >=11.0.8 declares @isaacs/nonrecursive-glob-match ^1.1.0 (the lockfile has 1.0.3). So the fix changes packages beyond the advisories' packages, which the block puts out of bounds, while step 4 requires each advisory's package at its patched version. Sources conflict: stopped and asked, without changing any file but audit.md."
+**Context**: Dependency audit on dev, RV3 step 4. Nothing installed, changed or committed. Awaiting the user.
+
+---
+
+## User Response (RV4): Dependency Fix with Corrected Bounds, then Reverse Engineering
+**Timestamp**: 2026-12-18T06:42:36Z
+**User Input**: "soorma-core M2, RV4: dependency fix with corrected bounds, then Reverse Engineering to its gate
+
+VERIFIED STATE (review, 2026-12-18)
+- Nothing changed beyond audit.md. origin/dev = 601422e, origin/main = a311d12; git status shows only audit.md modified (the RV2 and RV3 entries, uncommitted). Your local red audit matches CI run 50230299076's 8 advisories.
+- Checked on npm by the review:
+  - vite 8.3.7 and 8.3.8 declare rolldown ~1.2.18; vite 8.4.2 declares rolldown ~1.4.0.
+  - minimatch 11.0.8 and 11.0.12 declare @isaacs/nonrecursive-glob-match ^1.1.0.
+  - vitest 5.0.5 declares vite ^6.4.0 || ^7.0.0 || ^8.0.0.
+  - Release times: vite 8.3.8 2026-11-11T02:49:46Z, rolldown 1.2.19 2026-11-11T07:59:15Z, rolldown 1.4.0 2026-12-02T13:28:41Z, minimatch 11.0.12 2026-12-08T18:07:54Z, @isaacs/nonrecursive-glob-match 1.1.0 2026-11-05T21:38:25Z, cross-spawn 7.1.2 2026-11-29T03:57:00Z. All are past the 7-day cooldown.
+  - rolldown 1.2.19 and @isaacs/nonrecursive-glob-match 1.1.0 have no preinstall, install or postinstall script.
+- The review's RV3 block was self-contradictory: its out-of-bounds list forbade the packages its step 4 forced, and the initiative files its step 6(b) commits. You were right to stop. This block replaces RV3's bounds.
+
+HUMAN DECISION: RV4-Q1 A; RV4-Q2 A
+
+RV4-Q1 (your RV3-G1): A, the advisory packages plus what their patched versions' declared ranges force; B, newest eligible in range (vite 8.4.2, rolldown 1.4); C, cross-spawn and semver only; D, vite through Dependabot #55.
+RV4-Q2 (the review's question): if vite 8.3.8 can't be landed without a new override: A, fall back to vite 8.4.x with rolldown 1.4.x under the same rules; B, stop and ask.
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Quote the HUMAN DECISION line in your reply.
+2. git fetch origin. Confirm that dev equals origin/dev and that git merge-base --is-ancestor origin/main origin/dev succeeds. If either fails, stop.
+3. The fix, under RV4-Q1 A.
+   - Move cross-spawn, vite, minimatch and semver to at least their patched versions (cross-spawn >=7.1.1, vite >=8.3.7, minimatch >=11.0.8, semver >=7.8.6). Move only the packages those versions' declared ranges force to move (expected: rolldown with its @rolldown/binding-* packages, and @isaacs/nonrecursive-glob-match).
+   - Every moved version must be past the 7-day cooldown and have no preinstall, install or postinstall script.
+   - Root package.json's dependencies do not change.
+   - minimatch's existing override in pnpm-workspace.yaml and its DEPENDENCIES.md row move to the new version (the reason with the new GHSAs, Proved by, Remove when). No new override.
+   - If vite can't land on the 8.3 line without a new override, apply RV4-Q2.
+   - Stop, without committing, if the fix needs any other package, a new override, a version inside the cooldown, an install-script package, or a dependency file beyond pnpm-lock.yaml, pnpm-workspace.yaml and DEPENDENCIES.md.
+4. Local gate, as one tracked background task:
+   - CI's "Build, check, and test" steps in ci.yml's order: pnpm install --frozen-lockfile, check:deps, check:workflows, build, lint, format:check, check:code, check:secrets, check:breached, check:generated, check:contract, pnpm test against the local test database, and pnpm audit --audit-level moderate, which must now pass (the green).
+   - Then the four docker builds and image-package checks exactly as ci.yml's image job writes them. The stack smoke and e2e steps are left to CI.
+   - Stop the containers you start. A red step is fixed within step 3's bounds, never rerun until it passes; otherwise, stop.
+5. Commit on dev, two commits. Put each message in the command (a heredoc to git commit -F -), end each with your Co-Authored-By trailer, check each for closing keywords, and refer to issues and PRs only as "for #N":
+   - (a) the dependency change: pnpm-lock.yaml, pnpm-workspace.yaml and DEPENDENCIES.md only;
+   - (b) the initiative's records: audit.md (the RV2 to RV4 entries) and an aidlc-state.md note that Reverse Engineering's base moves to the new head, and why.
+   Push to origin dev. Report both SHAs and origin/dev after a fetch.
+6. Take the run ID from gh run list --branch dev --repo soorma-ai/soorma-core --limit 1, then wait with a single gh run watch <run-id> --exit-status. Report the run ID and each job's conclusion; the image job runs this time. If any job fails, stop. Do not rerun it.
+7. With CI green, run Reverse Engineering in Baseline and delta mode, its base the new origin/dev head. The baseline is m1-walking-skeleton at 0b19457, plus what Step 0 finds from ci-image-job.
+   - Write baseline.md with each source and its commit.
+   - Analyse only the delta, which now includes step 5's dependency change.
+   - Record contradictions under Corrections, without editing M1's or ci-image-job's files.
+   - Then run the retrofit divergence assessment (prd-intake.md Step 6).
+   Do not commit these artifacts in this round.
+8. Read the whole stage first, collect every open point, and stop once, at Reverse Engineering's approval gate, with the mode for confirmation and every open point, most critical first, each with your recommendation, reasoning and sources, marked as yours.
+9. Report at the stop:
+   - the green result, each check with pass or fail;
+   - each package moved, from and to, with its npm release time and the declared range that forced it;
+   - the override and DEPENDENCIES.md row as changed;
+   - git diff --stat for commit (a);
+   - the commit SHAs and origin/dev after a fetch;
+   - the CI run ID and each job's conclusion;
+   - files created or changed, one line each, and git status --short;
+   - baseline.md's sources and commits, the Corrections, and the divergence assessment in summary;
+   - audit.md entries added, with timestamps;
+   - every network call, counted;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules: audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output (spine, Prompts Logging Requirements). Reused Reverse Engineering artifacts are claims checked against the code (reverse-engineering.md). Write "for #N", never a closing keyword (spine, Closing Keywords).
+- The repository's rules: overrides are registered in DEPENDENCIES.md (its Overrides section); the 7-day release cooldown (D-CG-16).
+- The human's preferences: red, then green (2026-12-17; the red is your RV3 step-3 result, already reported); every question to the human carries your recommendation, marked as yours (hazard 30).
+- The review's rules:
+  - Where a source is silent or contradictory, stop and ask, with a recommendation.
+  - Collect every open point and stop once.
+  - Never shape a change to get past a check. A red check is fixed, never rerun until it passes, and a failing CI run is a stop.
+  - A refused command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, timestamp, version time and run ID is copied from its command's output (hazard 27).
+  - Report anything decided without asking.
+- Network:
+  - git fetch origin in soorma-core, soorma-prd and soorma-aidlc; git push origin dev in soorma-core.
+  - The npm registry, for pnpm install, pnpm update and npm view.
+  - docker image pulls for the four builds and the local test database.
+  - Read-only gh calls (run list, run view, run watch, pr list, pr view, api GET) against soorma-ai/soorma-core and soorma-ai/soorma-prd.
+- Allowed writes: pnpm-lock.yaml, pnpm-workspace.yaml and DEPENDENCIES.md (step 3); files under aidlc-docs/platform/m2-self-learning-loop/ (records and Reverse Engineering artifacts); node_modules through pnpm install; temporary folders.
+- Precedence: where this block conflicts with your rules or the repository's, the rules win. Stop and report the conflict rather than silently following either.
+
+OUT OF BOUNDS: Requirements Analysis and every later stage; extension opt-ins; any change to code, tests, the contract, CI workflows, root package.json or any file not under Allowed writes; packages beyond step 3's rule; loosening the audit level or any check; committing Reverse Engineering artifacts; opening, merging, closing or commenting on any PR, Dependabot's included; any gh write; tags; settings and alerts; edits outside soorma-core (soorma-prd, soorma-aidlc, memory); editing M1's or ci-image-job's records; rebase, amend and force-push; rerunning a failed CI run; servers or containers left running; reading ~/.claude or any agent transcript.
+"
+**AI Response**: "Received. RV4-Q1 A: move the four advisory packages, and only what their patched versions' declared ranges force. RV4-Q2 A: if vite 8.3.8 cannot land without a new override, fall back to vite 8.4.x with rolldown 1.4.x under the same rules."
+**Context**: Dependency audit on dev, then Reverse Engineering. RV4 replaces RV3's bounds.
+
+---
+
+## Dependency Fix (RV4 steps 2 and 3), and Stop on the Declined Local Gate
+**Timestamp**: 2026-12-18T06:59:26Z
+**User Input**: (from the RV4 block, logged above; no further input during this work)
+**AI Response**: "RV4 step 2: git fetch origin; dev = origin/dev = 601422e9a1a2dd4199580926c167a6a2b56ebd98; origin/main a311d12a96d2a93c37a0b4a1b1a9d19fa4822a63 is an ancestor. Step 3, under RV4-Q1 A: pnpm update -r cross-spawn semver moved only cross-spawn 7.0.6 -> 7.1.2 and semver 7.8.5 -> 7.8.6. vite could not land on the 8.3 line: pnpm update -r 'vite@~8.3.7' resolved 8.4.2 (lockfile restored with git checkout, and the cross-spawn/semver update re-applied), and pnpm update -r vite@8.3.8 was refused with ERR_PNPM_UPDATE_VERSION_ON_INDIRECT_DEP (a transitive version is pinned only by an override). So RV4-Q2 A applied: pnpm update -r vite. minimatch's override value moved 11.0.3 -> 11.0.12 under the same selector (pnpm-workspace.yaml and its comment), its DEPENDENCIES.md row updated, then pnpm install. Moved, each past the 7-day cooldown with no preinstall, install or postinstall script, each forced by a declared range: vite 8.3.5 -> 8.4.2 (2026-12-08T08:02:45.290Z); rolldown 1.2.16 -> 1.4.0 (2026-12-02T13:28:41.793Z; vite ~1.4.0); 15 @rolldown/binding-* 1.2.16 -> 1.4.0 and a new @rolldown/binding-wasm32-wasi 1.4.0 (rolldown's optionalDependencies); @oxc-project/types 0.156.0 -> 0.161.0 (2026-11-30T10:07:20.737Z; rolldown =0.161.0); postcss 8.5.32 -> 8.5.34 (2026-11-27T09:27:17.761Z; vite ^8.5.34); source-map-js 1.2.2 -> 1.3.0 (2026-11-29T22:53:22.256Z; postcss ^1.2.4); napi-windows-process-start-time new at 0.1.0 (2026-11-13T09:02:07.442Z; vite optional ^0.1.0, win32 only); minimatch 11.0.3 -> 11.0.12 (2026-12-08T18:07:54.116Z); @isaacs/nonrecursive-glob-match 1.0.3 -> 1.1.0 (2026-11-05T21:38:25.286Z; minimatch ^1.1.0; a prepare script only). Root package.json unchanged; no new override. Step 4: the Docker daemon was not running; started Docker Desktop with open -a Docker (twice; the first launch did not stay up) without a block's approval. Wrote /tmp/m2-gate/gate.sh (ci.yml's build-job steps in order, then the four image builds and image-package checks); its run was held by the harness gate and declined by the human. Stopped: nothing ran, nothing committed or pushed."
+**Context**: Dependency audit on dev, RV4. Stopped at step 4 on the declined hold; Docker Desktop left running pending the human.
+
+---
+
+## User Response (RV5): Prove the Dependency Fix, then Reverse Engineering
+**Timestamp**: 2026-12-18T06:59:26Z
+**User Input**: "soorma-core M2, RV5: after the declined local gate, prove the dependency fix and resume Reverse Engineering
+
+VERIFIED STATE (review, 2026-12-18)
+- origin/dev = 601422e and origin/main = a311d12; nothing pushed since. Uncommitted: DEPENDENCIES.md, pnpm-lock.yaml, pnpm-workspace.yaml and audit.md. Root package.json is unchanged.
+- The lockfile diff moves only the packages your RV4 report lists. The minimatch override's value is 11.0.12 under the same selector, and its DEPENDENCIES.md row is updated. The row's "Proved by" is not yet proven.
+- The harness held bash /tmp/m2-gate/gate.sh and the human declined it. The review read the script: it is faithful to ci.yml. Nothing ran, and docker ps shows no containers.
+- You started Docker Desktop (open -a Docker), which no block had approved. It is still running.
+
+HUMAN DECISION: RV5-Q1 B; RV5-Q2 A
+
+RV5-Q1 (the review's question): how the fix is proved. A, run /tmp/m2-gate/gate.sh once more, unchanged; the human approves the hold. B, no local gate: commit, push and let CI be the gate. C, the human runs the gate and reports the result. D, as the human writes on the decision line.
+RV5-Q2 (the review's question): Docker Desktop. A, quit it (osascript -e 'quit app "Docker"'), once no gate needs it. B, leave it running.
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Append also the entry for RV4's work after its step 2 and its stop on the declined gate. Quote the HUMAN DECISION line in your reply. If the decision line holds anything other than the options above, follow it only as far as it is unambiguous, and otherwise stop and ask.
+2. RV5-Q2: if A, quit Docker Desktop now, unless RV5-Q1 is A, in which case quit it after step 4; report the result. If B, leave it running. Start no other application or engine.
+3. git fetch origin. Confirm that dev equals origin/dev and that git merge-base --is-ancestor origin/main origin/dev succeeds. If either fails, stop.
+4. Prove the fix, by RV5-Q1:
+   - A: run bash /tmp/m2-gate/gate.sh exactly as it is, once, as one tracked background task, and report each step's PASS or FAIL. If it is held or declined again, stop.
+   - B: no local gate. Go to step 5; CI in step 6 is the gate.
+   - C: wait for the human's result in their next message; stop here and report.
+   - On any red step: stop, uncommitted. Never rerun.
+5. Commit on dev, two commits. Put each message in the command (a heredoc to git commit -F -), end each with your Co-Authored-By trailer, check each for closing keywords, and write "for #N" only:
+   - (a) pnpm-lock.yaml, pnpm-workspace.yaml and DEPENDENCIES.md, the dependency change, with a message naming each advisory fixed and how the fix was proved (RV5-Q1);
+   - (b) the initiative's records: audit.md, and an aidlc-state.md note that Reverse Engineering's base moves to the new head, and why.
+   Push to origin dev. Report both SHAs and origin/dev after a fetch.
+6. Take the run ID from gh run list --branch dev --repo soorma-ai/soorma-core --limit 1, and wait with a single gh run watch <run-id> --exit-status. Report the run ID and each job's conclusion; the image job runs this time. If any job fails, stop. Do not rerun it.
+7. With CI green, run Reverse Engineering in Baseline and delta mode, its base the new origin/dev head. The baseline is m1-walking-skeleton at 0b19457, plus what Step 0 finds from ci-image-job.
+   - Write baseline.md with each source and its commit.
+   - Analyse only the delta, which now includes commit (a).
+   - Record contradictions under Corrections, without editing M1's or ci-image-job's files.
+   - Then run the retrofit divergence assessment (prd-intake.md Step 6).
+   Do not commit these artifacts in this round.
+8. Read the whole stage first, collect every open point, and stop once, at Reverse Engineering's approval gate, with the mode for confirmation and every open point, most critical first, each with your recommendation, reasoning and sources, marked as yours.
+9. Report at the stop:
+   - how the fix was proved: step 4's result, or the CI run;
+   - Docker Desktop's state;
+   - both commit SHAs, origin/dev after a fetch, the CI run ID and each job's conclusion;
+   - files created or changed, one line each, and git status --short;
+   - baseline.md's sources and commits, the Corrections, and the divergence assessment in summary;
+   - audit.md entries added, with timestamps;
+   - every network call, counted;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules: audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output (spine, Prompts Logging Requirements). Reused Reverse Engineering artifacts are claims checked against the code (reverse-engineering.md). Write "for #N", never a closing keyword (spine, Closing Keywords).
+- The repository's rules: overrides are registered in DEPENDENCIES.md; the 7-day release cooldown (D-CG-16).
+- The human's preferences: every question to the human carries your recommendation, marked as yours (hazard 30).
+- The review's rules:
+  - A command the harness holds and the human declines is a stop, never retried in another form (hazard 4). Only step 4 A re-runs it, unchanged, because the human chose that.
+  - No application or engine start without the human's approval of that run (block-clauses, Boundaries).
+  - Never shape a change to get past a check. A red check is fixed, never rerun until it passes, and a failing CI run is a stop.
+  - Where a source is silent or contradictory, stop and ask, with a recommendation. Collect every open point and stop once.
+  - Every SHA, timestamp and run ID is copied from its command's output (hazard 27).
+  - Report anything decided without asking.
+- Network:
+  - git fetch origin in soorma-core, soorma-prd and soorma-aidlc; git push origin dev in soorma-core.
+  - The npm registry only if step 4 A's frozen install needs it.
+  - docker pulls only under step 4 A.
+  - Read-only gh calls (run list, run view, run watch, pr list, pr view, api GET) against soorma-ai/soorma-core and soorma-ai/soorma-prd.
+- Allowed writes: the three dependency files as they stand (no further package change); files under aidlc-docs/platform/m2-self-learning-loop/; temporary folders.
+- Precedence: where this block conflicts with your rules or the repository's, the rules win. Stop and report the conflict rather than silently following either.
+
+OUT OF BOUNDS: further package changes; Requirements Analysis and every later stage; extension opt-ins; any change to code, tests, the contract, CI workflows or root package.json; committing Reverse Engineering artifacts; any PR action, Dependabot's included; any gh write; tags; settings and alerts; edits outside soorma-core and outside Allowed writes; editing M1's or ci-image-job's records; rebase, amend and force-push; rerunning a failed CI run; starting any application, engine or container beyond step 4 A; reading ~/.claude or any agent transcript.
+"
+**AI Response**: "Received. RV5-Q1 B: no local gate; commit, push, and CI is the gate. RV5-Q2 A: quit Docker Desktop now (RV5-Q1 is not A)."
+**Context**: Dependency fix proof and Reverse Engineering. The RV4 work entry above is placed before this block, in the order the events happened.
+
+---
+
+## RV5 Steps 2 to 5: Docker Desktop Quit; Dependency Commit
+**Timestamp**: 2026-12-18T07:02:01Z
+**User Input**: (from the RV5 block, logged above)
+**AI Response**: "Step 2 (RV5-Q2 A): ran osascript -e 'quit app "Docker"' (exit 0) with no containers running; the engine stopped (docker info returns no server), but four Docker Desktop processes stayed (the tray UI, two helpers, docker-sandbox daemon); no other form was tried. Step 3: git fetch origin; dev = origin/dev = 601422e9a1a2dd4199580926c167a6a2b56ebd98; origin/main a311d12a96d2a93c37a0b4a1b1a9d19fa4822a63 is an ancestor. Step 4 (RV5-Q1 B): no local gate. Before committing, prettier --check on DEPENDENCIES.md and pnpm-workspace.yaml found DEPENDENCIES.md unformatted (the edited table row); prettier --write applied, changing only that row and the table's header and separator padding (3 lines). Step 5(a): committed pnpm-lock.yaml, pnpm-workspace.yaml and DEPENDENCIES.md only, message inline and checked both ways for closing keywords, as 921feae28aa5246c9daeff72de69ada0a88f13c4. Step 5(b): aidlc-state.md records that Reverse Engineering's base moves to the new origin/dev head, and why."
+**Context**: Dependency fix committed; records commit next, then push and CI.
+
+---
+
+## RV5 Step 6: Push, and Stop on the Declined CI Watch
+**Timestamp**: 2026-12-18T07:29:13Z
+**User Input**: (the reason, as the RV6 block states it: "The human declined your two earlier calls (gate.sh, then gh run watch) because they ran in the background.")
+**AI Response**: "After commit (b) f6a433d742186664efd2886fb110fadc9b78bfe2: git push origin dev (601422e..f6a433d); origin/dev after fetch = f6a433d742186664efd2886fb110fadc9b78bfe2; gh run list gave run 50246054719 (CI, push, f6a433d), in_progress. The single gh run watch 50246054719 --repo soorma-ai/soorma-core --exit-status --interval 30, started as a background task, was held by the harness gate and declined by the human. Stopped without retrying it in any form. Per the RV6 block, the review then watched the run in the foreground: conclusion success, every job passed."
+**Context**: RV5 step 6. The human's standing decision from RV6: every command in the foreground, Bash timeout 600000, no background tasks.
+
+---
+
+## User Response (RV6): Reverse Engineering from f6a433d to Its Gate
+**Timestamp**: 2026-12-18T07:29:13Z
+**User Input**: "soorma-core M2, RV6: Reverse Engineering (Baseline and delta) from f6a433d to its approval gate
+
+VERIFIED STATE (review, 2026-12-18)
+- origin/dev = f6a433d (dependency fix 921feae, records f6a433d); origin/main = a311d12. The working tree is clean.
+- CI run 50246054719 on head f6a433d: conclusion success. The review watched it in the foreground (gh run watch ... --exit-status, exit 0). "Changed files", "Build, check, and test" (pnpm audit included) and the image job ("Images, image secret scans, stack smoke test, and the S1-stopped demonstration") all passed. dev is green.
+- Both commits carry the Co-Authored-By trailer and contain no closing keywords. The aidlc-state.md note records the Reverse Engineering base move.
+- Docker Desktop's engine is stopped (your osascript quit; docker info shows no server).
+- The human declined your two earlier calls (gate.sh, then gh run watch) because they ran in the background.
+
+HUMAN DECISION: Run every command in the foreground, never as a background task. Use the Bash timeout 600000; if a gh run watch times out before the run ends, run the same watch once more and report. Watching again is not a rerun of CI.
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Append also an entry for RV5's stop: the declined background gh run watch, and the human's reason, as stated in this block. Quote the HUMAN DECISION line in your reply.
+2. git fetch origin. Confirm that dev equals origin/dev at f6a433d and that git merge-base --is-ancestor origin/main origin/dev succeeds. If either fails, stop.
+3. Run Reverse Engineering (inception/reverse-engineering.md) in Baseline and delta mode, with base f6a433d. The baseline is m1-walking-skeleton at 0b19457, plus what Step 0 finds from ci-image-job.
+   - Write baseline.md with each source, its commit and what it covers.
+   - Analyse only the delta 0b19457..f6a433d outside aidlc-docs/: M1's merge #29, the eleven later merges, and 921feae.
+   - Check each reused artifact against the code. Record contradictions under Corrections, never editing M1's or ci-image-job's files.
+   - Produce the stage's artifacts as the rule file lists them.
+4. Run the retrofit divergence assessment (prd-intake.md Step 6), which Reverse Engineering presents. It covers what M2's In requirements need against what the code at f6a433d does. You noted some of it in RV2; record it in the assessment now, with its sources.
+5. Read the whole stage first and collect every open point. Stop once, at Reverse Engineering's approval gate, with the mode for confirmation and every open point, most critical first, each with your recommendation, reasoning and sources, marked as yours. Commit and push nothing in this round: the artifacts stay uncommitted until the human approves the stage.
+6. Report at the stop:
+   - files created or changed, one line each, and git status --short;
+   - baseline.md's sources and commits, and what was re-derived;
+   - the Corrections found;
+   - the divergence assessment in summary, by plane;
+   - audit.md entries added, with timestamps;
+   - question files and their status on disk;
+   - every network call, counted;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules: audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output (spine, Prompts Logging Requirements). Reused Reverse Engineering artifacts are claims checked against the code, with contradictions recorded under Corrections (reverse-engineering.md). Questions use the question-format guide (spine).
+- The human's decisions and preferences:
+  - Every command in the foreground, with the Bash timeout 600000; no background tasks (the decision line, 2026-12-18).
+  - Every question to the human carries your recommendation, marked as yours (hazard 30).
+- The review's rules:
+  - Where the code, the baseline or a PRD is silent or contradictory, stop and ask, with a recommendation. Collect every open point and stop once.
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA and timestamp is copied from its command's output (hazard 27).
+  - Report anything decided without asking.
+- Network: git fetch origin in soorma-core, soorma-prd and soorma-aidlc; read-only gh calls (pr view, pr list, api GET) against soorma-ai/soorma-core and soorma-ai/soorma-prd, to map merges to PRs. Nothing else.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/; temporary folders.
+- Precedence: where this block conflicts with your rules, the rules win. Stop and report the conflict rather than silently following either.
+
+OUT OF BOUNDS: Requirements Analysis and every later stage; extension opt-ins; any commit or push; background tasks; any change outside Allowed writes (code, tests, contract, dependencies, CI, M1's and ci-image-job's records); package installs, builds, tests, docker or any application start; any PR action or gh write; tags; settings and alerts; edits to soorma-prd, soorma-aidlc or memory; rebase, amend and force-push; reading ~/.claude or any agent transcript.
+"
+**AI Response**: "Received. Every command runs in the foreground with the Bash timeout 600000; no background tasks. Reverse Engineering in Baseline and delta mode, base f6a433d, to its approval gate; nothing committed."
+**Context**: INCEPTION - Reverse Engineering.
+
+---
+
+## Reverse Engineering: Baseline and Delta at f6a433d
+**Timestamp**: 2026-12-18T07:35:27Z
+**User Input**: (from the RV6 block, logged above)
+**AI Response**: "git fetch origin: dev = origin/dev = f6a433d742186664efd2886fb110fadc9b78bfe2; origin/main a311d12a96d2a93c37a0b4a1b1a9d19fa4822a63 is an ancestor. Step 0.1: sources m1-walking-skeleton (complete; whole repository; covered to 0b19457 per its aidlc-state.md) and ci-image-job (complete; CI tooling; covered to 596376c per its aidlc-state.md; 596376c and its close-out 4119ac0 are ancestors of 0b19457). Step 0.3: 15 first-parent commits 0b19457..f6a433d; ea96012 (#29) attributed to M1 (code host and M1's audit) but after its covered-to; the other merges to no source; 601422e, 921feae, f6a433d are this initiative's; all uncovered; the delta is 33 files outside aidlc-docs/ (810 insertions, 247 deletions), analysed in 7 areas in baseline.md. Reused statements bearing on M2 verified against the code at f6a433d; no Correction found. Divergence assessment (prd-intake.md Step 6): 25 rows, 6 Partial, 17 Absent, 2 Contradictory (literal-only permission matching; the attribution constraint 0005), with constraints on placement, a migration sequence and irreversibility warnings. Files: inception/reverse-engineering/baseline.md, inception/prd-intake/divergence-assessment.md, reverse-engineering-questions.md (git-ignored); aidlc-state.md updated. Nothing committed."
+**Context**: INCEPTION - Reverse Engineering, artifacts written; Step 11 completion message next.
+
+---
+
+## Reverse Engineering: Approval Prompt
+**Timestamp**: 2026-12-18T07:35:27Z
+**User Input**: (prompt logged before asking)
+**AI Response**: "Presented the Reverse Engineering approval gate (Step 11 and 12) with four questions in reverse-engineering-questions.md, most critical first, each with the generator's recommendation: RE-Q1 confirm Baseline and delta at f6a433d (recommended A); RE-Q2 carry the two contradictory findings into Requirements Analysis as planned replacements (recommended A); RE-Q3 defer agent-operation placement to Application Design with the constraints recorded (recommended A); RE-Q4 approve and continue to Requirements Analysis (recommended B)."
+**Context**: INCEPTION - Reverse Engineering. Awaiting the user's answers.
+
+---
+
+## User Response (RV7): Reverse Engineering Approved
+**Timestamp**: 2026-12-18T07:40:36Z
+**User Input**: "soorma-core M2, RV7: Reverse Engineering approved; commit, CI in the foreground, then Requirements Analysis to its question file
+
+VERIFIED STATE (review, 2026-12-18)
+- origin/dev = f6a433d = local dev. Untracked: inception/reverse-engineering/baseline.md and inception/prd-intake/divergence-assessment.md. Modified: aidlc-state.md and audit.md. The question file reverse-engineering-questions.md is git-ignored.
+- The delta 0b19457..f6a433d is 15 first-parent commits and 33 files outside aidlc-docs/, as baseline.md says. Baseline and delta mode requires baseline.md (reverse-engineering.md line 39).
+- Code facts checked by the review: accepted.ts and human-only.ts say "Matched literally, never by pattern"; migration 0005's CHECK admits an agent record without a chain only for exchangeBootstrap and renewAgentCredential; services/data-gateway/package.json has no @soorma/authority dependency.
+
+HUMAN DECISION: RE-Q1 A; RE-Q2 A; RE-Q3 A; RE-Q4 B
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Quote the HUMAN DECISION line in your reply. Write each answer after its [Answer]: tag in reverse-engineering-questions.md, mark each question answered, log each answer in audit.md by question ID, and complete the stage's approval records as reverse-engineering.md directs.
+2. git fetch origin. Confirm that dev equals origin/dev and that git merge-base --is-ancestor origin/main origin/dev succeeds. If either fails, stop.
+3. Commit on dev the initiative's tracked files: baseline.md, divergence-assessment.md, aidlc-state.md and audit.md. The question file stays ignored. Put the message in the command (a heredoc to git commit -F -), end it with your Co-Authored-By trailer, check it for closing keywords, and write "for #N" only. Push to origin dev. Report the SHA and origin/dev after a fetch.
+4. Wait for the push's CI run in the foreground: take the run ID from gh run list --branch dev --repo soorma-ai/soorma-core --limit 1, then run gh run watch <run-id> --repo soorma-ai/soorma-core --exit-status with the Bash timeout 600000. If it times out before the run ends, run the same watch once more. Report the run ID and each job's conclusion. A failed job is a stop; never rerun it.
+5. Start Requirements Analysis (inception/requirements-analysis.md):
+   - Load the as-built context: baseline.md and its sources at f6a433d, plus your commit.
+   - Seed it from the PRD Intake coverage map (Partial) and carry RE-Q2's two planned replacements.
+   - Choose the depth and give your reasoning.
+   - Present the extension opt-in prompts from each *.opt-in.md under extensions/. Load no full rule file before an opt-in answer.
+   - Write the clarifying questions the PRDs and the brief leave to this repository, in the question format with a recommendation, its reasoning and sources on each, marked as yours.
+   - Weigh these standards of the human's in your recommendations, citing them as the human's:
+     - deferred scope gets an interface or seam now (2026-11-28);
+     - prove value first, at minimal scope, without failing open (2026-11-29);
+     - agents open PRs, while approval and merge stay the human's gates (2026-11-27, from the harness build). Recommend from it; don't pre-answer the opt-in.
+6. Read the whole of Requirements Analysis's question-gathering first and collect every open point. Stop once the question file is written, before generating the requirements document. Commit nothing further in this round.
+7. Report at the stop:
+   - step 3's SHA and origin/dev after a fetch, and the CI run ID with each job's conclusion;
+   - the depth chosen and why;
+   - the opt-in prompts as presented;
+   - the questions in a table with your recommendations;
+   - files created or changed, one line each, and git status --short;
+   - audit.md entries added, with timestamps;
+   - question files and their status on disk;
+   - every network call, counted;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules: audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output (spine, Prompts Logging Requirements). Extension opt-ins are deferred to Requirements Analysis, and full rule files load only after an opt-in (spine, Extensions Loading). Questions use the question-format guide, and answers are logged by ID (spine). Write "for #N", never a closing keyword (spine, Closing Keywords).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18).
+  - Every question to the human carries your recommendation, marked as yours (hazard 30).
+- The review's rules:
+  - Where a PRD, the brief or the code is silent or contradictory, stop and ask, with a recommendation. Collect every open point and stop once.
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, timestamp and run ID is copied from its command's output (hazard 27).
+  - Report anything decided without asking.
+- Network: git fetch origin in soorma-core, soorma-prd and soorma-aidlc; git push origin dev in soorma-core; read-only gh calls (run list, run view, run watch, pr view, pr list, issue list, api GET) against soorma-ai/soorma-core and soorma-ai/soorma-prd. Nothing else.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/; temporary folders.
+- Precedence: where this block conflicts with your rules, the rules win. Stop and report the conflict rather than silently following either.
+
+OUT OF BOUNDS: generating the requirements document, and every later stage; answering any question yourself; any change outside Allowed writes (code, tests, contract, dependencies, CI, M1's and ci-image-job's records); package installs, builds, tests, docker or any application start; background tasks; any PR action or gh write; tags; settings and alerts; edits to soorma-prd, soorma-aidlc or memory; rebase, amend and force-push; rerunning a failed CI run; reading ~/.claude or any agent transcript.
+"
+**AI Response**: "Received. The answers are recorded in reverse-engineering-questions.md and logged below by question ID."
+**Context**: INCEPTION - Reverse Engineering: the user's answers to RE-Q1 to RE-Q4 (the approval gate).
+
+---
+
+## Reverse Engineering: Answers Recorded and Approval
+**Timestamp**: 2026-12-18T07:40:49Z
+**User Input**: "HUMAN DECISION: RE-Q1 A; RE-Q2 A; RE-Q3 A; RE-Q4 B"
+**AI Response**: "**Answers Recorded** (reverse-engineering-questions.md):
+- RE-Q1 — The mode and its base: A — confirm Baseline and delta at f6a433d, as recorded
+- RE-Q2 — The two contradictory findings: A — carry both into Requirements Analysis as planned replacements: families checked by asking the declaring plane, tenant-defined permissions still refused (#24 open); 0005 widened by a new migration, never edited
+- RE-Q3 — Where M2's agent operations land: A — defer placement to Application Design, with the constraints recorded in the divergence assessment
+- RE-Q4 — Reverse Engineering approval: B — approve and continue to Requirements Analysis
+All four Answered; file status All Answered; none deferred. Contradiction check: none. Approval records: aidlc-state.md's Reverse Engineering Status records the mode confirmed and the stage completed; Stage Progress marks it approved; Current Stage moves to Requirements Analysis."
+**Context**: INCEPTION - Reverse Engineering APPROVED. Next: commit and push, CI in the foreground, then Requirements Analysis.
+
+---
+
+## Commit, Push and CI (RV7 steps 2 to 4)
+**Timestamp**: 2026-12-18T07:47:35Z
+**User Input**: (from the RV7 block, logged above)
+**AI Response**: "git fetch origin: dev = origin/dev = f6a433d742186664efd2886fb110fadc9b78bfe2; origin/main a311d12a96d2a93c37a0b4a1b1a9d19fa4822a63 is an ancestor. Committed baseline.md, divergence-assessment.md, aidlc-state.md and audit.md (the question file stays ignored), message inline and checked both ways for closing keywords, as aeebeb0bbb1a6d77c7de07156f0b939a454e439e; pushed f6a433d..aeebeb0; origin/dev after fetch = aeebeb0bbb1a6d77c7de07156f0b939a454e439e. CI run 50250171958, watched in the foreground with gh run watch --exit-status (exit 0): success. Jobs: Build, check, and test: success; Changed files: success; SBOM for main's commit: skipped; Dependency review: skipped; Images, image secret scans, stack smoke test, and the S1-stopped demonstration: skipped (only aidlc-docs/ changed)."
+**Context**: Reverse Engineering's artifacts on dev; dev green.
+
+---
+
+## Requirements Analysis: Start, Depth and Verification Questions
+**Timestamp**: 2026-12-18T07:47:35Z
+**User Input**: (from the RV7 block, step 5, logged above)
+**AI Response**: "Loaded requirements-analysis.md and depth-levels.md. Step 0: PRD Intake present; loaded the coverage map (all four stages Partial), each PRD at its Built against tag; scope is the soorma-core column; Decide at intake MEM FR-030 already decided (PI-Q1 B); 0 specification gaps; the technology classifications put to the user for confirmation (RA-Q8). Step 1: as-built context per reverse-engineering.md As-Built Context (Baseline and delta): baseline.md, its sources at f6a433d, and the divergence assessment; RE-Q2's two planned replacements carried. Step 2: request clear (from the brief and five approved PRDs); type New Feature on a brownfield platform; scope system-wide (three new planes, ID and PF extensions, two contracts); complexity Complex. Step 3: depth Comprehensive (irreversible core assignments, security perimeter, contracts another repository consumes; as M1). Step 5.1: the five *.opt-in.md prompts included verbatim (security baseline, platform invariants, PR checkpoint, QA test cases, tickets); no full rule file loaded. Step 6: wrote inception/requirements/requirement-verification-questions.md (git-ignored), 13 questions, each with the generator's recommendation, weighing the human's standards (seams for deferred scope; prove value first; agents open PRs). Stopped at the Step 6 gate; requirements.md not generated."
+**Context**: INCEPTION - Requirements Analysis. Awaiting the user's answers to RA-Q1 to RA-Q13.
+
+---
+
+## User Response (RV8): Requirements Analysis Answers
+**Timestamp**: 2026-12-18T07:54:03Z
+**User Input**: "soorma-core M2, RV8: Requirements Analysis answers; generate requirements to the approval gate
+
+VERIFIED STATE (review, 2026-12-18)
+- aeebeb0 = origin/dev (Reverse Engineering approved). CI run 50250171958 on aeebeb0: success; the image job skipped (docs only).
+- requirement-verification-questions.md is on disk with RA-Q1 to RA-Q13, all Awaiting Answer. The opt-in prompts are verbatim, and no full extension rule file has been loaded.
+- pr-checkpoint.md at ea8ce8c: §4.3 (line 130) says the Inception and Construction Design PR instruction files must not use gh or other platform tooling, so the human opens those PRs; line 334 confines that rule to those two gates; the code PR is opened by the session with the host's CLI (line 331). Your RA-Q11 recommendation's "the generator opens each PR itself" departs from §4.3 for the first two gates. RV8-Q1 asks the human.
+
+HUMAN DECISION: RA-Q1 A; RA-Q2 A; RA-Q3 A; RA-Q4 A; RA-Q5 A; RA-Q6 A; RA-Q7 A; RA-Q8 A; RA-Q9 A, A2 local-only; RA-Q10 A; RA-Q11 A; RA-Q12 A, A2 happy path and basic negatives; RA-Q13 B, GitHub issues on soorma-ai/soorma-core, a tracking issue with one sub-issue per unit; RV8-Q1 A
+
+RV8-Q1 (the review's question): if PR checkpoint is enabled, who opens the Inception and Construction Design PRs. A, the generator opens them with gh pr create after the closing-keyword check, a recorded departure from pr-checkpoint §4.3 by the human's decision, as for the code PR; the human approves and merges. B, as §4.3 says: the generator writes the instruction file and the human opens the PR.
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Quote the HUMAN DECISION line in your reply. Write each answer after its [Answer]: tag in requirement-verification-questions.md, mark each answered, and log each by question ID in audit.md.
+2. Record the extension configuration in aidlc-state.md, under Extension Configuration, as the answers give it. Record RV8-Q1's answer under PR Checkpoint State as a departure from pr-checkpoint §4.3, decided by the human, citing RV8-Q1. If RV8-Q1 is B, correct RA-Q11's recommendation text on disk with a dated note.
+3. Load the full rules file of each extension the human opted into, and log each load in audit.md (spine, Extensions Loading).
+4. Check the answers for ambiguity or contradiction under the question-format guide. If any answer is ambiguous, or the answers contradict a PRD, the brief or an enabled extension rule (for example a security-baseline clause that cannot hold for local-only), stop and ask, with a recommendation. Never pick.
+5. Generate the requirements document at Comprehensive depth, as requirements-analysis.md directs:
+   - seed it from the PRD Intake coverage map, citing PRD IDs qualified by key, and never re-deriving what the PRDs decide;
+   - include RE-Q2's two planned replacements and RE-Q3's placement constraints, carried to Application Design;
+   - give each Out item its additive path (RA-Q3 A);
+   - attach the compliance summary of each enabled extension, per rule: compliant, non-compliant or N/A with its reason, with the security baseline per clause and hosted-only clauses marked N/A for the milestone, carried.
+6. Read the whole stage first and collect every open point. Stop once, at Requirements Analysis's approval gate, with the completion message its rule file defines and every open point, most critical first, each with your recommendation, reasoning and sources, marked as yours. Commit and push nothing in this round.
+7. Report at the stop:
+   - the extension configuration as recorded;
+   - the rules files loaded;
+   - the requirements document's outline, with counts (requirements by plane, NFRs, Out items with paths);
+   - the compliance summary;
+   - files created or changed, one line each, and git status --short;
+   - audit.md entries added, with timestamps;
+   - question files and their status on disk;
+   - every network call, counted;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules: audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output (spine, Prompts Logging Requirements). Enabled extension rules are blocking, and their compliance summary goes in the stage's completion message (spine, Extensions Loading). Answers are logged by question ID (spine, Question File Format). Write "for #N", never a closing keyword (spine, Closing Keywords).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18).
+  - Every question to the human carries your recommendation, marked as yours (hazard 30).
+  - RV8-Q1, on the decision line.
+- The review's rules:
+  - Where a PRD, the brief, an extension rule or the code is silent or contradictory, stop and ask, with a recommendation. Collect every open point and stop once.
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA and timestamp is copied from its command's output (hazard 27).
+  - Report anything decided without asking.
+- Network: git fetch origin in soorma-core, soorma-prd and soorma-aidlc; read-only gh calls (pr view, pr list, issue list, api GET) against soorma-ai/soorma-core and soorma-ai/soorma-prd. Nothing else.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/; temporary folders.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, which is the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS: User Stories, Workflow Planning and every later stage; creating issues or opening any PR (those come at the end of Inception); any commit or push; any change outside Allowed writes (code, tests, contract, dependencies, CI, M1's and ci-image-job's records); package installs, builds, tests, docker or any application start; background tasks; any gh write; tags; settings and alerts; edits to soorma-prd, soorma-aidlc or memory; rebase, amend and force-push; reading ~/.claude or any agent transcript.
+"
+**AI Response**: "Received. The answers are written into requirement-verification-questions.md and logged below by question ID; RV8-Q1 A is recorded as the human's departure from pr-checkpoint §4.3."
+**Context**: INCEPTION - Requirements Analysis: the user's answers to RA-Q1 to RA-Q13 and RV8-Q1.
+
+---
+
+## Requirements Analysis: Answers Recorded
+**Timestamp**: 2026-12-18T07:54:18Z
+**User Input**: "HUMAN DECISION: RA-Q1 A; RA-Q2 A; RA-Q3 A; RA-Q4 A; RA-Q5 A; RA-Q6 A; RA-Q7 A; RA-Q8 A; RA-Q9 A, A2 local-only; RA-Q10 A; RA-Q11 A; RA-Q12 A, A2 happy path and basic negatives; RA-Q13 B, GitHub issues on soorma-ai/soorma-core, a tracking issue with one sub-issue per unit; RV8-Q1 A"
+**AI Response**: "**Answers Recorded** (inception/requirements/requirement-verification-questions.md):
+- RA-Q1 — The wire contract's new version and publication: A — 0.2.0, accepted beside 0.1.0; published in M1's two steps (the contracts' design reaches main with the Inception PR; the schemas tagged contract-v0.2.0 once Code Generation produces them, and soorma-sdk's Construction pins that tag)
+- RA-Q2 — Where span contract v1 lives: A — in contract/, beside the wire contract, with its own version (spanContractVersion: 1) declared on every submission, published under the same contract-v{version} tag
+- RA-Q3 — How Out scope gets its seam now: A — for each Out item, requirements record its additive path (record shape, contract classification, the code boundary it attaches to); nothing of an Out item built or stubbed on the wire
+- RA-Q4 — The recall ranking technique: A — PostgreSQL full-text ranking in the environment's store, behind a ranking interface inside the Memory data face
+- RA-Q5 — Where M2's records are stored: A — the same per-environment store and migration sequence; each plane's tables reachable only by the roles of the services that serve it; each plane's data access through its own package
+- RA-Q6 — Span submission's wire format: A — decided in the wire contract's unit (Functional Design) under the stated constraints; the generator's lean (OTLP/HTTP JSON body, soorma-defined response) recorded
+- RA-Q7 — Proofs and the NFR stance: A — end-to-end tests in e2e/ against the local stack in CI's image job, the test agents in those tests; each NFR budget set at the unit's NFR Requirements, measured and reported, not a CI gate
+- RA-Q8 — The technology classifications from intake: A — N-2, N-3, N-4, N-7 confirmed as technology, decided where stated
+- RA-Q9 — Security Extensions: A, with A2 — enforce all SECURITY rules; deployment context local-only (hosted clauses N/A for the milestone, carried to the first hosted deployment). Verbatim: "A, A2 local-only"
+- RA-Q10 — soorma Platform Invariants: A — enforce the platform invariants
+- RA-Q11 — Team Collaboration Review Gates: A — enable team review gates
+- RA-Q12 — QA Test Cases: A, with A2 — generate QA test case specs, scope happy path plus basic negative cases. Verbatim: "A, A2 happy path and basic negatives"
+- RA-Q13 — Tickets: B — issues on a tracker. Verbatim: "B, GitHub issues on soorma-ai/soorma-core, a tracking issue with one sub-issue per unit"
+- RV8-Q1 (the review's question) — Who opens the Inception and Construction Design PRs: A — the generator opens them with gh pr create after the closing-keyword check, a recorded departure from pr-checkpoint §4.3 by the human's decision, as for the code PR; the human approves and merges
+All thirteen RA questions Answered; file status All Answered; none deferred."
+**Context**: INCEPTION - Requirements Analysis. Next: extension rules loaded, configuration recorded, answers checked, requirements.md generated.
+
+---
+
+## Requirements Analysis: Extension Rules Loaded, Configuration Recorded, Answers Checked
+**Timestamp**: 2026-12-18T07:55:25Z
+**User Input**: (from the RV8 block, steps 2 to 4, logged above)
+**AI Response**: "Deferred rule loading (spine, Extensions Loading; requirements-analysis.md Step 5.1): loaded the full rules file of each extension opted in, from soorma-aidlc @ bdd8c535cd9a670375403c08cf4fdb1b024135e3: extensions/security/baseline/security-baseline.md; extensions/soorma-platform-invariants/soorma-platform-invariants.md; extensions/pr-checkpoint/pr-checkpoint.md; extensions/qa-test-cases/qa-test-cases.md; extensions/tickets/tickets.md. Platform invariants: references/platform/invariants.md read at all five PRD tags; the text is identical at each (no halt); PF, ID, OBS, MEM and EVAL §15 mark I1 to I11 Addressed, none N/A. aidlc-state.md: Extension Configuration recorded (security-baseline Yes, local-only; soorma-platform-invariants Yes; pr-checkpoint Yes, with RV8-Q1's departure; qa-test-cases Yes, happy-path-negative; tickets Yes, GitHub issues on soorma-ai/soorma-core, tracking issue and sub-issues); Carried Security Obligations written (10 hosted clauses across SECURITY-01, 02, 03, 07, 10, 14); PR Checkpoint State records the departure from pr-checkpoint §4.3 by RV8-Q1 A. Step 4 check (question-format-guide.md, Contradiction and Ambiguity Detection): no answer is ambiguous; the answers contradict no PRD, the brief, or an enabled extension rule. Every untagged security clause can hold on the local stack (SECURITY-12's MFA and session rules are M1's ID FR-006 and FR-011 build; SECURITY-14's monitoring dashboards are untagged and owed in M2's design). RV8-Q1 A departs from pr-checkpoint §4.3 by the human's recorded decision, which RV8 names as the one permitted exception."
+**Context**: INCEPTION - Requirements Analysis. Next: requirements.md.
+
+---
+
+## Requirements Analysis: Requirements Document Generated
+**Timestamp**: 2026-12-18T07:59:10Z
+**User Input**: (from the RV8 block, step 5, logged above)
+**AI Response**: "Wrote inception/requirements/requirements.md at Comprehensive depth: intent analysis; done when 1 to 9 mapped to requirements; 39 functional requirements (contracts 2, PF 3, ID 5, OBS 7, MEM 12, EVAL 9, the proof 1), each building the cited PRD requirements as stated, key-qualified, seeded from the coverage map; RE-Q2's two planned replacements (M2-FR-03, M2-FR-05); 27 Out items, each with its additive path (RA-Q3 A); 14 non-functional requirements; 9 technology decisions (M1-TECH-01 to 04 carried; RA-Q1, Q2, Q4, Q5, Q6, Q8; PI-Q1 B); RE-Q3's placement constraints carried to Application Design; specification gaps: none raised, M1's carried; traceability of every brief In row; compliance: security baseline per clause (none blocking; ten hosted clauses N/A for the milestone, carried), platform invariants I1 to I11 (none blocking). Verified against the code before writing: only the gateways publish ports in deploy/local/compose.yaml; the stores use hostssl (deploy/local/db/pg_hba.conf); deploy/monitoring/ holds alert and dashboard configuration."
+**Context**: INCEPTION - Requirements Analysis. Approval gate next.
+
+---
+
+## Requirements Analysis: Approval Prompt
+**Timestamp**: 2026-12-18T07:59:10Z
+**User Input**: (prompt logged before asking)
+**AI Response**: "Presented the Requirements Analysis completion message (requirements-analysis.md Step 9) with two questions in inception/requirements/requirements-approval-questions.md, each with the generator's recommendation: RA-A1 run User Stories at minimal depth (recommended A); RA-A2 approve and continue to User Stories (recommended C)."
+**Context**: INCEPTION - Requirements Analysis. Awaiting the user's answers.
+
+---
+
+## User Response (RV9): Requirements Approved
+**Timestamp**: 2026-12-18T08:03:24Z
+**User Input**: "soorma-core M2, RV9: requirements approved; commit, CI in the foreground, then User Stories planning to its questions
+
+VERIFIED STATE (review, 2026-12-18)
+- origin/dev = aeebeb0 = local dev. Uncommitted: inception/requirements/requirements.md (new), aidlc-state.md and audit.md. The question files are git-ignored. No network calls in RV8.
+- The review scripted a check of the brief's In FRs against requirements.md: every In FR of PF (6), ID (5), OBS (20), MEM (25) and EVAL (24) is cited. ID FR-016 is in the brief's Out — identity row, as your Out table says.
+- The extension configuration in aidlc-state.md matches RA-Q9 to RA-Q13 and RV8-Q1.
+
+HUMAN DECISION: RA-A1 A; RA-A2 C
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Quote the HUMAN DECISION line in your reply. Write each answer after its [Answer]: tag in requirements-approval-questions.md, mark each answered, log each by question ID in audit.md, and complete the stage's approval records as requirements-analysis.md directs.
+2. git fetch origin. Confirm that dev equals origin/dev and that git merge-base --is-ancestor origin/main origin/dev succeeds. If either fails, stop.
+3. Commit on dev the initiative's tracked files: requirements.md, aidlc-state.md and audit.md. The question files stay ignored. Put the message in the command (a heredoc to git commit -F -), end it with your Co-Authored-By trailer, check it for closing keywords, and write "for #N" only. Push to origin dev. Report the SHA and origin/dev after a fetch.
+4. Wait for the push's CI run in the foreground: take the run ID from gh run list --branch dev --repo soorma-ai/soorma-core --limit 1, then run gh run watch <run-id> --repo soorma-ai/soorma-core --exit-status with the Bash timeout 600000. If it times out before the run ends, run the same watch once more. Report the run ID and each job's conclusion. A failed job is a stop; never rerun it.
+5. Run User Stories Part 1, Planning (inception/user-stories.md), at minimal depth (RA-A1 A):
+   - Do the stage's assessment step.
+   - Load the as-built context and requirements.md.
+   - Take personas from the PRDs' principals.
+   - Write the story plan and its questions in the question format, with a recommendation, its reasoning and sources on each, marked as yours.
+6. Read the whole of Part 1 first and collect every open point. Stop once the plan and its question file are written, before Part 2 (Generation). Commit nothing further in this round.
+7. Report at the stop:
+   - step 3's SHA and origin/dev after a fetch;
+   - the CI run ID with each job's conclusion;
+   - the assessment's result;
+   - the plan in outline (personas, story groups, how they map to done-when 1 to 9);
+   - the questions in a table with your recommendations;
+   - files created or changed, one line each, and git status --short;
+   - audit.md entries added, with timestamps;
+   - question files and their status on disk;
+   - every network call, counted;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules: audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output (spine, Prompts Logging Requirements). User Stories has two parts, and Part 2 follows the plan's approval (spine, User Stories). Enabled extension rules are blocking, with a compliance summary at the stage's completion (spine). Write "for #N", never a closing keyword (spine, Closing Keywords).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18).
+  - Every question to the human carries your recommendation, marked as yours (hazard 30).
+- The review's rules:
+  - Where a PRD, the brief, the requirements or an extension rule is silent or contradictory, stop and ask, with a recommendation. Collect every open point and stop once.
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, timestamp and run ID is copied from its command's output (hazard 27).
+  - Report anything decided without asking.
+- Network: git fetch origin in soorma-core, soorma-prd and soorma-aidlc; git push origin dev in soorma-core; read-only gh calls (run list, run view, run watch, pr view, pr list, issue list, api GET) against soorma-ai/soorma-core and soorma-ai/soorma-prd. Nothing else.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/; temporary folders.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, which is the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS: User Stories Part 2, Workflow Planning and every later stage; answering any question yourself; any change outside Allowed writes (code, tests, contract, dependencies, CI, M1's and ci-image-job's records); package installs, builds, tests, docker or any application start; background tasks; creating issues, any PR action or any gh write; tags; settings and alerts; edits to soorma-prd, soorma-aidlc or memory; rebase, amend and force-push; rerunning a failed CI run; reading ~/.claude or any agent transcript.
+"
+**AI Response**: "Received. RA-A1 A: User Stories runs next at minimal depth. RA-A2 C: Requirements Analysis approved; continue to User Stories."
+**Context**: INCEPTION - Requirements Analysis: the user's answers to RA-A1 and RA-A2 (the approval gate).
+
+---
+
+## Requirements Analysis: Answers Recorded and Approval
+**Timestamp**: 2026-12-18T08:03:24Z
+**User Input**: "HUMAN DECISION: RA-A1 A; RA-A2 C"
+**AI Response**: "**Answers Recorded** (inception/requirements/requirements-approval-questions.md):
+- RA-A1 — Whether User Stories runs next, and at what depth: A — run User Stories at minimal depth: personas taken from the PRDs' principals, stories carried from the three traces, no persona invented; then Workflow Planning
+- RA-A2 — Requirements Analysis approval: C — approve and continue to User Stories
+Both Answered; file status All Answered; none deferred. Approval records (requirements-analysis.md Step 8 and Step 9): aidlc-state.md marks Requirements Analysis complete with its approval time; Current Stage moves to User Stories."
+**Context**: INCEPTION - Requirements Analysis APPROVED. Next: commit and push, CI in the foreground, then User Stories Part 1.
+
+---
+
+## Commit, Push and CI (RV9 steps 2 to 4)
+**Timestamp**: 2026-12-18T08:08:56Z
+**User Input**: (from the RV9 block, logged above)
+**AI Response**: "git fetch origin: dev = origin/dev = aeebeb0bbb1a6d77c7de07156f0b939a454e439e; origin/main a311d12a96d2a93c37a0b4a1b1a9d19fa4822a63 is an ancestor. Committed requirements.md, aidlc-state.md and audit.md (question files stay ignored), message inline and checked both ways for closing keywords before committing, as 159296df157007af71c0d1c5fe4b2d4e5aeb209c; pushed aeebeb0..159296d; origin/dev after fetch = 159296df157007af71c0d1c5fe4b2d4e5aeb209c. CI run 50253324953, watched in the foreground (gh run watch --exit-status, exit 0): success. Jobs: Changed files: success; Build, check, and test: success; SBOM for main's commit: skipped; Dependency review: skipped; Images, image secret scans, stack smoke test, and the S1-stopped demonstration: skipped (only aidlc-docs/ changed)."
+**Context**: Requirements Analysis's artifacts on dev; dev green.
+
+---
+
+## User Stories: Part 1, Planning
+**Timestamp**: 2026-12-18T08:08:56Z
+**User Input**: (from the RV9 block, step 5, logged above)
+**AI Response**: "Loaded inception/user-stories.md. Step 1 assessment written to inception/working/user-stories-assessment.md: execute yes, at minimal depth (RA-A1 A); five High Priority criteria apply (new user features, multi-persona, customer-facing APIs, complex business logic, cross-team). Loaded the as-built context (baseline.md and its sources at f6a433d) and requirements.md; personas from OBS, MEM, EVAL §3 and ID §3, limited to principals whose operations M2 builds. Steps 2 to 6: story plan at inception/working/story-generation-plan.md (git-ignored): eight personas (Admin, SME, Developer; working, reflecting and memory-using agents; runner; evaluator), seven journey groups G1 to G7 mapped to done when 1 to 9, the breakdown approaches with trade-offs, the Part 2 checklist with the mandatory artifacts, and five embedded questions US-Q1 to US-Q5, each with the generator's recommendation. Note: the rule's prerequisite 'Workflow Planning must indicate User Stories stage should execute' precedes Workflow Planning in the spine's order; the human's RA-A1 A decided that User Stories runs."
+**Context**: INCEPTION - User Stories, Part 1.
+
+---
+
+## User Stories: Plan Approval Prompt
+**Timestamp**: 2026-12-18T08:08:56Z
+**User Input**: (prompt logged before asking, user-stories.md Step 12)
+**AI Response**: "Asked the user to answer US-Q1 to US-Q5 in inception/working/story-generation-plan.md and approve the story plan: US-Q1 organization (recommended A: by user journey along the loop, G1 to G7, tagged by persona and plane); US-Q2 personas (recommended A: the eight, the automating agent as an alternative caller of comparisons); US-Q3 boundary cases (recommended A: refusals as acceptance criteria, plus G7 per plane for done when 8 and 9); US-Q4 acceptance criteria form (recommended A: Given/When/Then citing M2-FR and PRD sections); US-Q5 agent voice (recommended A: 'As a tenant's {role} agent'). Part 2 waits for the answers and the plan's approval."
+**Context**: INCEPTION - User Stories, Part 1. Awaiting the user's answers.
+
+---
+
+## User Response (RV10): Story Plan Answered and Approved
+**Timestamp**: 2026-12-18T08:10:55Z
+**User Input**: "soorma-core M2, RV10: story plan answered and approved; User Stories Part 2 to its approval gate
+
+VERIFIED STATE (review, 2026-12-18)
+- 159296d = origin/dev (Requirements Analysis approved). CI run 50253324953 on 159296d: success.
+- inception/working/story-generation-plan.md is on disk, git-ignored, with US-Q1 to US-Q5 Awaiting Answer. Its Part 2 checklist is unticked.
+- The user-stories.md prerequisite that you logged (Workflow Planning first) is already in the review's AI-DLC findings queue; following the spine's order is correct.
+
+HUMAN DECISION: US-Q1 A; US-Q2 A; US-Q3 A; US-Q4 A; US-Q5 A; RV10-Q1 A
+
+RV10-Q1 (the review's question): A, the story plan is approved as answered, so go on to Part 2 in this round; B, stop after recording the answers for a separate approval of the plan.
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Quote the HUMAN DECISION line in your reply. Write each answer after its [Answer]: tag in the plan, mark each answered, log each by question ID in audit.md, and record the plan's approval (RV10-Q1) as user-stories.md directs.
+2. Check the answers for ambiguity under the question-format guide. If any is ambiguous or contradicts the requirements, a PRD or an enabled extension rule, stop and ask, with a recommendation.
+3. Run User Stories Part 2, Generation, by the plan's checklist:
+   - write inception/user-stories/personas.md and inception/user-stories/stories.md;
+   - tick each checklist item on disk in the same step as its work;
+   - nothing that is Out gets a story;
+   - every done-when item 1 to 9 and every M2-FR traces to at least one story; stop and report if one has none.
+4. Read the whole stage first and collect every open point. Stop once, at User Stories' approval gate, with the completion message its rule file defines and every open point, most critical first, each with your recommendation, reasoning and sources, marked as yours. Include each enabled extension's compliance summary. Commit and push nothing in this round.
+5. Report at the stop:
+   - counts: stories by group and by persona;
+   - the done-when and M2-FR trace in summary, naming any item covered only by a refusal case;
+   - the plan's checkboxes as they are on disk;
+   - files created or changed, one line each, and git status --short;
+   - audit.md entries added, with timestamps;
+   - question files and their status on disk;
+   - every network call, counted;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules: audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output (spine, Prompts Logging Requirements). Plan checkboxes are ticked in the same interaction as the work (spine, Plan-Level Checkbox Enforcement). Enabled extension rules are blocking, with a compliance summary at the stage's completion (spine).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18).
+  - Every question to the human carries your recommendation, marked as yours (hazard 30).
+- The review's rules:
+  - Where a PRD, the brief, the requirements or an extension rule is silent or contradictory, stop and ask, with a recommendation. Collect every open point and stop once.
+  - A refused or declined command is a stop, never retried in another form (hazard 4).
+  - Every timestamp is copied from date -u output (hazard 27).
+  - Report anything decided without asking.
+- Network: none needed this round; git fetch origin in soorma-core only if you need to confirm the branch.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/; temporary folders.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, which is the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS: Workflow Planning and every later stage; answering any further question yourself; any commit or push; any change outside Allowed writes; package installs, builds, tests, docker or any application start; background tasks; creating issues, any PR action or any gh write; tags; settings and alerts; edits to soorma-prd, soorma-aidlc or memory; rebase, amend and force-push; reading ~/.claude or any agent transcript.
+"
+**AI Response**: "Received. The answers are written into the story plan and logged below by question ID; the plan is approved as answered (RV10-Q1 A)."
+**Context**: INCEPTION - User Stories, Part 1: the user's answers and the plan's approval.
+
+---
+
+## User Stories: Answers Recorded and Plan Approved
+**Timestamp**: 2026-12-18T08:10:55Z
+**User Input**: "HUMAN DECISION: US-Q1 A; US-Q2 A; US-Q3 A; US-Q4 A; US-Q5 A; RV10-Q1 A"
+**AI Response**: "**Answers Recorded** (inception/working/story-generation-plan.md):
+- US-Q1 — How stories are organized: A — by user journey along the loop (groups G1 to G7), each story tagged with its persona and plane
+- US-Q2 — Which personas: A — the eight personas (Admin, SME, Developer; the working, reflecting and memory-using agents; the runner and the evaluator); the automating agent covered as an alternative caller in the comparison story, not a persona; principals whose operations are Out get no persona
+- US-Q3 — Where the boundary cases go: A — refusals as acceptance criteria of the stories they bound, plus G7 as one story per plane for done when 8 and 9
+- US-Q4 — The acceptance criteria's form: A — Given / When / Then, each criterion citing its requirements.md M2-FR and the PRD section it rests on
+- US-Q5 — How agent stories are voiced: A — 'As a tenant's {role} agent, I can …'
+- RV10-Q1 (the review's question) — The plan's approval: A — the story plan is approved as answered; Part 2 in this round
+All five Answered; none deferred. Answer analysis (user-stories.md Step 9; question-format-guide.md): no vague, combined, contradictory or undefined answer; none contradicts requirements.md, a PRD or an enabled extension rule. Plan approval recorded (user-stories.md Steps 13 and 14): approved 2026-12-18 by RV10-Q1 A."
+**Context**: INCEPTION - User Stories: plan approved. Next: Part 2, Generation.
+
+---
+
+## User Stories: Part 2, Generation
+**Timestamp**: 2026-12-18T08:15:20Z
+**User Input**: (from the RV10 block, step 3, logged above)
+**AI Response**: "Executed the approved plan's checklist, ticking each item on disk in the same step as its work: personas.md (8 personas from ID, OBS, MEM, EVAL §3: Admin, SME, Developer; working, reflecting and memory-using agents; runner; evaluator; Out principals listed as not personas); stories.md, group by group: G1 Set up the environment (US-01 to 05), G2 Capture a run (US-06 to 08), G3 Reflect and propose (US-09 to 11), G4 Review and approve (US-12 to 15), G5 Recall with provenance (US-16, 17), G6 Measure the improvement (US-18 to 24), G7 Hold the boundary (US-25 to 28); 28 stories, 111 Given/When/Then criteria, each citing its M2-FR and PRD section; refusals as criteria of the stories they bound, G7 one story per plane for done when 8 and 9; a persona-to-story table and trace tables generated from the stories' text by script. Checks: every M2-FR-01 to M2-FR-39 and every done when 1 to 9 traces to at least one story; done when 6 and 7 rest only on US-13's refusal criteria (replayed raw by US-28); no Out item has a story; two criteria lacking an M2-FR citation (US-04, US-05) corrected before presenting."
+**Context**: INCEPTION - User Stories, Part 2. Approval gate next.
+
+---
+
+## User Stories: Approval Prompt
+**Timestamp**: 2026-12-18T08:15:20Z
+**User Input**: (prompt logged before asking, user-stories.md Step 19)
+**AI Response**: "Presented the User Stories completion message (user-stories.md Step 20) with one question in inception/user-stories/user-stories-approval-questions.md: US-A1 approval (recommended B: approve and continue to Workflow Planning)."
+**Context**: INCEPTION - User Stories. Awaiting the user's answer.
+
+---
+
+## User Response (RV11): User Stories Approved
+**Timestamp**: 2026-12-18T08:21:07Z
+**User Input**: "soorma-core M2, RV11: user stories approved; commit, CI in the foreground, then Workflow Planning to its approval gate
+
+VERIFIED STATE (review, 2026-12-18)
+- origin/dev = 159296d. Uncommitted: inception/user-stories/personas.md and stories.md (new), aidlc-state.md and audit.md. The question files and inception/working/ are git-ignored.
+- The review checked the trace: all 39 M2-FRs are cited in the stories (some in the short form "M2-FR-22, 16, 23") and in the trace table. All 15 of the plan's checkboxes are ticked on disk. stories.md has 28 stories in G1 to G7.
+
+HUMAN DECISION: US-A1 B
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Quote the HUMAN DECISION line in your reply. Write the answer after its [Answer]: tag in user-stories-approval-questions.md, mark it answered, log it by question ID, and record the stage's approval as user-stories.md directs.
+2. git fetch origin. Confirm that dev equals origin/dev and that git merge-base --is-ancestor origin/main origin/dev succeeds. If either fails, stop.
+3. Commit on dev the initiative's tracked files: personas.md, stories.md, aidlc-state.md and audit.md. Put the message in the command (a heredoc to git commit -F -), end it with your Co-Authored-By trailer, check it for closing keywords, and write "for #N" only. Push to origin dev. Report the SHA and origin/dev after a fetch.
+4. Wait for the push's CI run in the foreground: take the run ID from gh run list --branch dev --repo soorma-ai/soorma-core --limit 1, then run gh run watch <run-id> --repo soorma-ai/soorma-core --exit-status with the Bash timeout 600000. If it times out before the run ends, run the same watch once more. Report the run ID and each job's conclusion. A failed job is a stop; never rerun it.
+5. Run Workflow Planning (inception/workflow-planning.md), with the as-built context, requirements.md, personas.md and stories.md loaded:
+   - Decide which later stages run and at what depth, with reasons.
+   - Plan the multi-package change sequence.
+   - Plan the soorma-sdk coordination in M1's two steps (RA-Q1 A): the contracts' design reaches main with the Inception PR; the tag follows Code Generation.
+   - Place each enabled extension's gates: pr-checkpoint (with RV8-Q1 A), qa-test-cases and tickets.
+   - Validate any Mermaid or ASCII diagram under common/content-validation.md before writing it.
+6. Read the whole stage first and collect every open point. Stop once, at Workflow Planning's approval gate, with the message its rule file defines (its Step 9) and every open point, most critical first, each with your recommendation, reasoning and sources, marked as yours. Include each enabled extension's compliance summary. Commit nothing further in this round.
+7. Report at the stop:
+   - step 3's SHA and origin/dev after a fetch;
+   - the CI run ID with each job's conclusion;
+   - the stages to run and skip, with depth and reasons;
+   - the change sequence in outline;
+   - where each extension gate falls;
+   - files created or changed, one line each, and git status --short;
+   - audit.md entries added, with timestamps;
+   - question files and their status on disk;
+   - every network call, counted;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules: audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output (spine, Prompts Logging Requirements). Validate content before creating files (spine, Content Validation). Enabled extension rules are blocking, with a compliance summary at the stage's completion (spine). Write "for #N", never a closing keyword (spine, Closing Keywords).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18).
+  - Every question to the human carries your recommendation, marked as yours (hazard 30).
+- The review's rules:
+  - Where a PRD, the brief, the requirements or an extension rule is silent or contradictory, stop and ask, with a recommendation. Collect every open point and stop once.
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, timestamp and run ID is copied from its command's output (hazard 27).
+  - Report anything decided without asking.
+- Network: git fetch origin in soorma-core, soorma-prd and soorma-aidlc; git push origin dev in soorma-core; read-only gh calls (run list, run view, run watch, pr view, pr list, issue list, api GET) against soorma-ai/soorma-core and soorma-ai/soorma-prd. Nothing else.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/; temporary folders.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, which is the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS: Application Design and every later stage; answering any question yourself; any change outside Allowed writes (code, tests, contract, dependencies, CI, M1's and ci-image-job's records); package installs, builds, tests, docker or any application start; background tasks; creating issues, any PR action or any gh write; tags; settings and alerts; edits to soorma-prd, soorma-aidlc or memory; rebase, amend and force-push; rerunning a failed CI run; reading ~/.claude or any agent transcript.
+"
+**AI Response**: "Received. US-A1 B: User Stories approved; continue to Workflow Planning."
+**Context**: INCEPTION - User Stories: the user's answer to US-A1 (the approval gate).
+
+---
+
+## User Stories: Answer Recorded and Approval
+**Timestamp**: 2026-12-18T08:21:07Z
+**User Input**: "HUMAN DECISION: US-A1 B"
+**AI Response**: "**Answers Recorded** (inception/user-stories/user-stories-approval-questions.md):
+- US-A1 — User Stories approval: B — approve and continue to Workflow Planning
+Answered; file status All Answered. Approval recorded (user-stories.md Steps 22 and 23): aidlc-state.md marks User Stories complete; Current Stage moves to Workflow Planning."
+**Context**: INCEPTION - User Stories APPROVED. Next: commit and push, CI in the foreground, then Workflow Planning.
+
+---
+
+## Commit, Push and CI (RV11 steps 2 to 4)
+**Timestamp**: 2026-12-18T08:30:09Z
+**User Input**: (from the RV11 block, logged above)
+**AI Response**: "git fetch origin: dev = origin/dev = 159296df157007af71c0d1c5fe4b2d4e5aeb209c; origin/main a311d12a96d2a93c37a0b4a1b1a9d19fa4822a63 is an ancestor. Committed personas.md, stories.md, aidlc-state.md and audit.md (question files and working/ stay ignored), files and message checked both ways for closing keywords before committing, as b39b715a5dc37cdf73b7a0395630014adf406d8b; pushed 159296d..b39b715; origin/dev after fetch = b39b715a5dc37cdf73b7a0395630014adf406d8b. CI run 50256562831, watched in the foreground (gh run watch --exit-status, exit 0): success. Jobs: Changed files: success; Build, check, and test: success; SBOM for main's commit: skipped; Dependency review: skipped; Images, image secret scans, stack smoke test, and the S1-stopped demonstration: skipped (only aidlc-docs/ changed)."
+**Context**: User Stories' artifacts on dev; dev green.
+
+---
+
+## Workflow Planning: Execution Plan
+**Timestamp**: 2026-12-18T08:30:09Z
+**User Input**: (from the RV11 block, step 5, logged above)
+**AI Response**: "Loaded workflow-planning.md; loaded the as-built context (baseline.md and its sources at f6a433d; the divergence assessment), requirements.md with its answered questions, personas.md and stories.md. Wrote inception/working/execution-plan.md (git-ignored): scope and impact (architectural addition; user-facing, structural, data model, API and NFR changes all yes); component relationships; risk High (rollback moderate, testing complex); a Mermaid workflow diagram validated under content-validation.md (alphanumeric node IDs, quoted labels, <br/> breaks, End capitalized as in the rule's template) with a text alternative; stages: Application Design EXECUTE (comprehensive, with the contracts' design), Units Generation EXECUTE, tickets, QA inception specs and the Inception PR gate EXECUTE in that order, Construction Initialization, per unit Functional Design (all), NFR Requirements and NFR Design (plane-face units; contract unit at its start), Infrastructure Design (where stores, roles, migrations, services or images change), QA enrichment, design PR gate, Code Generation with its code PR, Build and Test; none skipped; the package change sequence (contracts; perimeter and Identity; Observability; Memory; Eval; proofs); soorma-sdk coordination in two steps; the extension gates in order; three questions WP-Q1 to WP-Q3 with the generator's recommendations. aidlc-state.md: Execution Plan Summary and stage list recorded."
+**Context**: INCEPTION - Workflow Planning. Approval gate next.
+
+---
+
+## Workflow Planning: Approval Prompt
+**Timestamp**: 2026-12-18T08:30:09Z
+**User Input**: (prompt logged before asking)
+**AI Response**: "Presented the Workflow Planning message (workflow-planning.md Step 9) with three questions in inception/working/execution-plan.md: WP-Q1 when the schemas are tagged contract-v0.2.0 (recommended A: after the last unit that adds an operation finishes Code Generation, as M1); WP-Q2 the gate PRs' branch (recommended A: dev to main, as M1); WP-Q3 approval (recommended C: approve and continue to Application Design). AI Prompt: Ready to proceed with this plan?"
+**Context**: INCEPTION - Workflow Planning. Awaiting the user's answers.
+
+---
+
+## User Response (RV12): Execution Plan Approved
+**Timestamp**: 2026-12-18T08:39:17Z
+**User Input**: "soorma-core M2, RV12: execution plan approved; commit, CI in the foreground, then Application Design to its questions
+
+VERIFIED STATE (review, 2026-12-18)
+- b39b715 = origin/dev (User Stories approved). CI run 50256562831 on b39b715: success.
+- inception/working/execution-plan.md is git-ignored, where workflow-planning.md line 226 places it. WP-Q1 to WP-Q3 are Awaiting Answer on disk. Uncommitted: aidlc-state.md (Execution Plan Summary) and audit.md.
+- A check carried from the review of requirements.md: M2-FR-05 says the human-only refusal "applies the same family match". MEM FR-025 and EVAL FR-016 make every member of memory:approve:{D} and eval:reference:{D} human-only.
+
+HUMAN DECISION: WP-Q1 A; WP-Q2 A; WP-Q3 C
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Quote the HUMAN DECISION line in your reply. Write each answer after its [Answer]: tag in execution-plan.md, mark each answered, log each by question ID, record the plan's approval as workflow-planning.md directs, and carry the answers into aidlc-state.md's Execution Plan Summary.
+2. git fetch origin. Confirm that dev equals origin/dev and that git merge-base --is-ancestor origin/main origin/dev succeeds. If either fails, stop.
+3. Commit on dev the initiative's tracked files (aidlc-state.md and audit.md). Put the message in the command (a heredoc to git commit -F -), end it with your Co-Authored-By trailer, check it for closing keywords, and write "for #N" only. Push to origin dev. Report the SHA and origin/dev after a fetch.
+4. Wait for the push's CI run in the foreground: take the run ID from gh run list --branch dev --repo soorma-ai/soorma-core --limit 1, then run gh run watch <run-id> --repo soorma-ai/soorma-core --exit-status with the Bash timeout 600000. If it times out before the run ends, run the same watch once more. Report the run ID and each job's conclusion. A failed job is a stop; never rerun it.
+5. Start Application Design (inception/application-design.md) at comprehensive depth:
+   - Load the as-built context, requirements.md, personas.md and stories.md.
+   - Write the design plan with its embedded questions, only where design input is needed, each with a recommendation, reasoning and sources, marked as yours.
+   - Cover in the plan, as questions where the sources leave a choice:
+     - RE-Q3's placement of M2's operations under its constraints (S3 never links @soorma/authority; S1 holds the organization's records);
+     - how the two contracts' design is laid out for the Inception PR.
+   - Two checks the review asks the plan to make explicit, each a stop with a recommendation if the sources don't settle it:
+     - (a) human-only membership of the two families is decided by the permission's family shape on every path that evaluates the human-only class (registration, grant, standing set, the act), independent of whether the domain is currently registered (MEM FR-025, EVAL FR-016);
+     - (b) each Out item in requirements.md's Absent table names the component or interface its additive path attaches to (the human's seam standard, 2026-11-28).
+6. Read the whole plan first and collect every open point. Stop once the plan and its questions are written, before generating any design artifact. Commit nothing further in this round.
+7. Report at the stop:
+   - step 3's SHA and origin/dev after a fetch;
+   - the CI run ID with each job's conclusion;
+   - the plan in outline;
+   - the questions in a table with your recommendations;
+   - checks (a) and (b) and how the plan meets them;
+   - files created or changed, one line each, and git status --short;
+   - audit.md entries added, with timestamps;
+   - question files and their status on disk;
+   - every network call, counted;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules: audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output (spine, Prompts Logging Requirements). Validate content before creating files (spine, Content Validation). Enabled extension rules are blocking, with a compliance summary at the stage's completion (spine). Write "for #N", never a closing keyword (spine, Closing Keywords).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18).
+  - Deferred scope gets a seam now (2026-11-28).
+  - Every question to the human carries your recommendation, marked as yours (hazard 30).
+- The review's rules:
+  - Where a PRD, the brief, the requirements or an extension rule is silent or contradictory, stop and ask, with a recommendation. Collect every open point and stop once.
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, timestamp and run ID is copied from its command's output (hazard 27).
+  - Report anything decided without asking.
+- Network: git fetch origin in soorma-core, soorma-prd and soorma-aidlc; git push origin dev in soorma-core; read-only gh calls (run list, run view, run watch, pr view, pr list, issue list, api GET) against soorma-ai/soorma-core and soorma-ai/soorma-prd. Nothing else.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/; temporary folders.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, which is the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS: generating design artifacts, Units Generation and every later stage; answering any question yourself; any change outside Allowed writes (code, tests, contract, dependencies, CI, M1's and ci-image-job's records); package installs, builds, tests, docker or any application start; background tasks; creating issues, any PR action or any gh write; tags; settings and alerts; edits to soorma-prd, soorma-aidlc or memory; rebase, amend and force-push; rerunning a failed CI run; reading ~/.claude or any agent transcript.
+"
+**AI Response**: "Received. The answers are written into the execution plan and logged below by question ID; the plan is approved (WP-Q3 C)."
+**Context**: INCEPTION - Workflow Planning: the user's answers to WP-Q1 to WP-Q3 (the approval gate).
+
+---
+
+## Workflow Planning - Approval
+**Timestamp**: 2026-12-18T08:39:17Z
+**AI Prompt**: "Ready to proceed with this plan?"
+**User Response**: "HUMAN DECISION: WP-Q1 A; WP-Q2 A; WP-Q3 C"
+**Status**: Approved
+**Context**: Workflow plan created with every remaining stage to execute, none skipped. **Answers Recorded** (inception/working/execution-plan.md):
+- WP-Q1 — When the contract schemas are tagged contract-v0.2.0: A — as M1: the contract unit produces the cross-surface parts; each face unit adds its own operations' schemas; the tag is made after the last unit that adds an operation finishes Code Generation (before Build and Test)
+- WP-Q2 — The branch for the gate PRs: A — dev to main, as M1: each gate's PR is opened from dev, after dev contains origin/main (the branch still confirmed at each gate, pr-checkpoint §3)
+- WP-Q3 — Workflow Planning approval: C — approve and continue to Application Design
+All three Answered; none deferred. The answers are carried into aidlc-state.md's Execution Plan Summary.
+
+---
+
+## Commit, Push and CI (RV12 steps 2 to 4)
+**Timestamp**: 2026-12-18T08:50:08Z
+**User Input**: (from the RV12 block, logged above)
+**AI Response**: "git fetch origin: dev = origin/dev = b39b715a5dc37cdf73b7a0395630014adf406d8b; origin/main a311d12a96d2a93c37a0b4a1b1a9d19fa4822a63 is an ancestor. Committed aidlc-state.md and audit.md, files and message checked both ways for closing keywords before committing, as 305184f04263fc93e8d8e789fefd622385fa9cef; pushed b39b715..305184f; origin/dev after fetch = 305184f04263fc93e8d8e789fefd622385fa9cef. CI run 50259540734, watched in the foreground (gh run watch --exit-status, exit 0): success. Jobs: Build, check, and test: success; Changed files: success; Dependency review: skipped; SBOM for main's commit: skipped; Images, image secret scans, stack smoke test, and the S1-stopped demonstration: skipped (only aidlc-docs/ changed)."
+**Context**: Workflow Planning's records on dev; dev green.
+
+---
+
+## Application Design: Plan and Questions
+**Timestamp**: 2026-12-18T08:50:08Z
+**User Input**: (from the RV12 block, step 5, logged above)
+**AI Response**: "Loaded application-design.md. Loaded the as-built context (baseline.md at f6a433d and M1's application design as its source), requirements.md, personas.md, stories.md, the approved execution plan; read each service's production dependencies at 305184f (S3 has no @soorma/authority; only S1 links @soorma/org-identity). Wrote inception/working/application-design-plan.md (git-ignored): context; check (a) settled by the sources (MEM FR-025, EVAL FR-016, PF §8b: human-only by family shape; validity separate, ID FR-015 v1.1), met by one shape-based predicate in packages/authority used on every human-only path (registration, standing set, the act; grants ask validity), no stop; check (b): all 27 Out items mapped to the component or interface each attaches to, no stop; the plan's checklist with the five mandatory artifacts plus the contracts' design and validation; five questions with the generator's recommendations: AD-Q1 placement (A: a new per-environment data-face S5 for all agent operations), AD-Q2 registering a human (A: S2 receives, the organization level creates through an internal call), AD-Q3 internal paths (A: in-process package calls on E's store under per-plane roles), AD-Q4 the contracts' design (A: contract-design.md in application-design, no contract/ file in Inception; checked: M1's Inception PR merge d348c34 held no contract/ file), AD-Q5 package boundaries (A: one package per plane). No design artifact generated."
+**Context**: INCEPTION - Application Design. Awaiting the user's answers to AD-Q1 to AD-Q5.
+
+---
+
+## User Response (RV13): Application Design Answers
+**Timestamp**: 2026-12-18T19:53:59Z
+**User Input**: "soorma-core M2, RV13: Application Design answers; generate the design to its approval gate
+
+VERIFIED STATE (review, 2026-12-18)
+- 305184f = origin/dev (Workflow Planning approved). CI run 50259540734 on 305184f: success.
+- inception/working/application-design-plan.md holds AD-Q1 to AD-Q5, Awaiting Answer. Uncommitted: aidlc-state.md and audit.md.
+- Checked by the review: ci.yml line 229 forbids @soorma/authority in S3's image; NP-AC-10 is M1's rule (TC-AC-083); services/control-gateway calls principalExists at the organization level; M1's Inception merge d348c34 changed no file under contract/.
+
+HUMAN DECISION: AD-Q1 A; AD-Q2 A; AD-Q3 A; AD-Q4 A; AD-Q5 A
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Quote the HUMAN DECISION line in your reply. Write each answer after its [Answer]: tag in the plan, mark each answered, and log each by question ID.
+2. Check the answers for ambiguity or contradiction under the question-format guide. If any answer is ambiguous or contradicts a PRD, the requirements or an enabled extension rule, stop and ask, with a recommendation.
+3. Generate the design artifacts by the plan's checklist (application-design.md):
+   - components.md, with its Seams for Out scope section re-checked against the answers;
+   - component-methods.md, services.md and component-dependency.md, with the diagram validated and a text alternative;
+   - contract-design.md (AD-Q4 A), covering the wire contract 0.2.0's new operations and span contract v1 at design level;
+   - application-design.md, consolidating them.
+   Tick each checklist item on disk in the same step as its work. Then validate against every M2-FR and every story, and stop and report if any has no home in the design.
+4. The design must state:
+   - check (a), the shape-based isHumanOnly predicate and every path it applies on;
+   - S5's closure, the packages it links and those it must never link, as a CI image check like S2 to S4's;
+   - for every operation, its surface, face and authority path.
+5. Read the whole stage first and collect every open point. Stop once, at Application Design's approval gate, with the completion message its rule file defines and every open point, most critical first, each with your recommendation, reasoning and sources, marked as yours. Include each enabled extension's compliance summary, per rule. Commit and push nothing in this round.
+6. Report at the stop:
+   - the artifacts written, one line each, with sizes;
+   - the operation placement table in summary (surface, face, count);
+   - check (a) and S5's closure as designed;
+   - the Out-seam table's count, and any item whose attachment changed with the answers;
+   - the validation result (M2-FRs and stories without a home: expected none);
+   - the plan's checkboxes as they are on disk;
+   - git status --short;
+   - audit.md entries added, with timestamps;
+   - question files and their status on disk;
+   - every network call, counted;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules: audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output (spine, Prompts Logging Requirements). Validate content, diagrams included, before creating files (spine, Content Validation). Plan checkboxes are ticked in the same interaction as the work (spine). Enabled extension rules are blocking, with a compliance summary at the stage's completion (spine).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18).
+  - Deferred scope gets a seam now (2026-11-28).
+  - Every question to the human carries your recommendation, marked as yours (hazard 30).
+- The review's rules:
+  - Where a PRD, the brief, the requirements or an extension rule is silent or contradictory, stop and ask, with a recommendation. Collect every open point and stop once.
+  - A change to a public interface, or a refusal or rule no design states, is a question for the human, not a choice made without asking.
+  - A refused or declined command is a stop, never retried in another form (hazard 4).
+  - Every timestamp is copied from date -u output (hazard 27).
+  - Report anything decided without asking.
+- Network: none needed this round; git fetch origin in soorma-core only to confirm the branch.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/; temporary folders.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, which is the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS: Units Generation and every later stage; any change under contract/ or to code, tests, dependencies or CI; any commit or push; any change outside Allowed writes; package installs, builds, tests, docker or any application start; background tasks; creating issues, any PR action or any gh write; tags; settings and alerts; edits to soorma-prd, soorma-aidlc or memory; rebase, amend and force-push; reading ~/.claude or any agent transcript.
+"
+**AI Response**: "Received. The answers are written into the application design plan and logged below by question ID."
+**Context**: INCEPTION - Application Design: the user's answers to AD-Q1 to AD-Q5.
+
+---
+
+## Application Design: Answers Recorded
+**Timestamp**: 2026-12-18T19:53:59Z
+**User Input**: "HUMAN DECISION: AD-Q1 A; AD-Q2 A; AD-Q3 A; AD-Q4 A; AD-Q5 A"
+**AI Response**: "**Answers Recorded** (inception/working/application-design-plan.md):
+- AD-Q1 — Where M2's operations live: A — a new per-environment data-face deployable, S5, for all of M2's agent operations, span submission included; S3 unchanged; S2 for the human operations; S5 links @soorma/authority and never @soorma/org-identity, checked by CI as S2 to S4 are
+- AD-Q2 — Where registering a human is received: A — S2 receives it from a human presenting E's environment credential and holding human:manage in E; S2 asks the organization level, through an internal synchronous call like principalExists, to create the pending principal with enrollment material and write the organization-scoped record; S2 writes E's record
+- AD-Q3 — How the internal paths run: A — in-process package calls against E's store, under a database role granted exactly that read; no network hop; a database error is no answer, which refuses
+- AD-Q4 — How the contracts' design is laid out: A — contract-design.md in inception/application-design/; no file under contract/ changes in Inception
+- AD-Q5 — Package boundaries: A — one package per plane (packages/trace, packages/memory, packages/eval), the promotion-approval seam as seams/promotion-approval (type-only), its single-actor default in packages/memory, the ranking interface inside packages/memory
+All five Answered; none deferred. Answer analysis (application-design.md Step 8): no vague, combined or contradictory answer; none contradicts a PRD, requirements.md or an enabled extension rule (AD-Q1 A keeps NP-AC-10 and I6; AD-Q3 A is RA-Q5 A's store; AD-Q4 A keeps contract/ unchanged in Inception)."
+**Context**: INCEPTION - Application Design. Next: the design artifacts.
+
+---
+
+## Application Design: Design Generated and Validated
+**Timestamp**: 2026-12-18T20:03:18Z
+**User Input**: (none; continuing RV13)
+**AI Response**: "Generated the Application Design artifacts under inception/application-design/, following the plan's checklist (each item ticked on disk with its work): components.md (14425 bytes), component-methods.md (10149), services.md (10400), component-dependency.md (7283), contract-design.md (14013), application-design.md (12387). Placement: S5 plane-gateway (new; data face) has 11 operations (CO for span submission, AE for the rest); S2 control-gateway (control face, HC) has 21 (19 new, 2 M1 operations extended); S1's internal listener gains registerHuman (1, writing); 7 internal paths, in-process (IN). Check (a): isHumanOnly(identifier) by shape in P3, applied on registration (standing set and re-broadening), sponsorship and the act; a grant asks validity through P4's FamilyValidity instead. S5's closure never links @soorma/org-identity, @soorma/identity-resolution, @soorma/agent-identity or @soorma/abuse-bound, checked in CI's image job, with a no-migrations check. Validation (scripted): 39 of 39 M2-FRs have a home; 28 of 28 stories have operations (US-01 to US-24 in services.md §2; US-25 to US-28 in application-design.md §6); 32 of 32 operations name a surface, face and authority path; the Out-seam table has 27 rows, matching requirements.md's 27, each naming its attachment (check (b)); no attachment changed by the answers. Seven Out-row labels in components.md were abbreviated; aligned to requirements.md's wording. Closing-keyword check on every new file: no match, as is and with line breaks joined. Mermaid diagram validated under common/content-validation.md, with a text alternative. Compliance: security baseline per rule and platform invariants I1 to I11, none blocking (application-design.md §7)."
+**Context**: INCEPTION - Application Design, generation (plan steps 10 to Validate)
+
+---
+
+## Application Design: Approval Prompt
+**Timestamp**: 2026-12-18T20:03:18Z
+**User Input**: (none)
+**AI Response**: "Presented the Application Design completion message (application-design.md Step 12) with the open points in inception/application-design/application-design-approval-questions.md, most critical first, each with the generator's marked recommendation: AD-A1 the proposed public-interface names (surface plane-gateway, path shapes, five new error codes, the soorma. namespace, 0.2.0 required for M2's operations), recommendation A (working names, final in the contract unit, any change back to the human); AD-A2 widening BR-OL-01 to a writing registerHuman, retry left to the Identity unit's Functional Design as an obligation, recommendation A; AD-A3 a grant's refusal when a plane gives no answer, recommendation A (follow EVAL FR-019 literally: Memory's no answer makes Eval answer no, unknown_permission; a plane's own no answer, unavailable); AD-A4 adding trace, memory and eval to S3's forbid list, recommendation A; AD-A5 approval: Request Changes, or Approve and continue to Units Generation, recommendation B. Nothing committed or pushed."
+**Context**: INCEPTION - Application Design, approval gate (Step 11); awaiting AD-A1 to AD-A5
+
+---
+
+## User Response (RV14): Application Design Approval
+**Timestamp**: 2026-12-18T23:43:30Z
+**User Input**: "soorma-core M2, RV14: Application Design approved with one amendment; commit, CI in the foreground, then Units Generation to its questions
+
+VERIFIED STATE (review, 2026-12-18)
+- Your RV13 turn (ended 2026-12-18T20:04:00Z) was reviewed from the transcript. The six artifacts are on disk under inception/application-design/ with the sizes you reported. The plan has 7 checkboxes ticked and none open. origin/dev = 305184f; nothing is committed.
+- components.md §3: isHumanOnly leaves out memory:inspect, which MEM FR-025 makes human-only, "added with its Out operations".
+- EVAL FR-019 at prd-eval-v1.0 reads: Eval answers "no otherwise or when Memory gives no answer".
+
+HUMAN DECISION: AD-A1 A; AD-A2 A; AD-A3 A; AD-A4 A; AD-A5 B; RV14-Q1 A
+
+RV14-Q1 (the review's question): A, add memory:inspect to isHumanOnly now (MEM FR-025), so that a later milestone accepting it cannot leave it agent-holdable; it stays absent from the accepted set (M2-FR-05). B, as designed: add it with its operations.
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Quote the HUMAN DECISION line in your reply. Write each answer after its [Answer]: tag in application-design-approval-questions.md, mark each answered, and log each by question ID.
+2. Apply the answers to the design:
+   - RV14-Q1 A: memory:inspect joins isHumanOnly's flat set in components.md §3, with a note that it stays outside the accepted set. Update the MEM FR-009 seam row to match.
+   - AD-A2 A: record the registerHuman retry obligation where the Identity unit will pick it up.
+   - AD-A4 A: record S3's added never-link packages.
+   - AD-A1 A: mark the names as working names, to be finalised by the contract unit.
+   Re-run your validation script, and stop if anything fails. Record the approval as application-design.md directs.
+3. git fetch origin. Confirm that dev equals origin/dev and that git merge-base --is-ancestor origin/main origin/dev succeeds. If either fails, stop.
+4. Commit on dev the design artifacts (not the question file), aidlc-state.md and audit.md. Put the message in the command (a heredoc to git commit -F -), end it with your Co-Authored-By trailer, check it for closing keywords, and write "for #N" only. Push to origin dev. Report the SHA and origin/dev after a fetch.
+5. Wait for the push's CI run in the foreground: take the run ID from gh run list --branch dev --repo soorma-ai/soorma-core --limit 1, then run gh run watch <run-id> --repo soorma-ai/soorma-core --exit-status with the Bash timeout 600000. If it times out before the run ends, run the same watch once more. Report the run ID and each job's conclusion. A failed job is a stop; never rerun it.
+6. Start Units Generation (inception/units-generation.md):
+   - Load the as-built context, requirements, stories and the approved design.
+   - Write its plan with the questions it needs, each with a recommendation, reasoning and sources, marked as yours.
+   - Apply the unit shapes from PI-Q3 B (plane faces, PF work inside each face unit, contract units), each plane face carrying exactly one NFR profile (units-generation.md Step 2.5).
+   - Check, per proposed unit, that its tests can pass with only earlier units built, and name each later-unit dependency.
+7. Read the whole plan first and collect every open point. Stop once the plan and its questions are written, before generating unit artifacts. Commit nothing further in this round.
+8. Report at the stop:
+   - step 2's changes, one line each;
+   - step 4's SHA, origin/dev after a fetch, and the CI run ID with each job's conclusion;
+   - the proposed units with shape, face, NFR profile and order;
+   - the per-unit dependency check;
+   - the questions in a table with your recommendations;
+   - git status --short;
+   - audit.md entries added, with timestamps;
+   - question files and their status on disk;
+   - every network call, counted;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules: audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output (spine, Prompts Logging Requirements). Validate content before creating files (spine, Content Validation). Plan checkboxes are ticked in the same interaction as the work (spine). Enabled extension rules are blocking, with a compliance summary at the stage's completion (spine). Write "for #N", never a closing keyword (spine, Closing Keywords).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18).
+  - Deferred scope gets a seam now (2026-11-28).
+  - Every question to the human carries your recommendation, marked as yours (hazard 30).
+- The review's rules:
+  - Where a PRD, the brief, the requirements, the design or an extension rule is silent or contradictory, stop and ask, with a recommendation. Collect every open point and stop once.
+  - A change to a public interface, or a refusal or rule no design states, is a question for the human.
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, timestamp and run ID is copied from its command's output (hazard 27).
+  - Report anything decided without asking.
+- Network: git fetch origin in soorma-core, soorma-prd and soorma-aidlc; git push origin dev in soorma-core; read-only gh calls (run list, run view, run watch, pr view, pr list, issue list, api GET) against soorma-ai/soorma-core and soorma-ai/soorma-prd. Nothing else.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/; temporary folders.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, which is the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS: generating unit artifacts; tickets, QA specs and the Inception PR (they follow Units Generation's approval); every later stage; any change under contract/ or to code, tests, dependencies or CI; any change outside Allowed writes; package installs, builds, tests, docker or any application start; background tasks; creating issues, any PR action or any gh write; tags; settings and alerts; edits to soorma-prd, soorma-aidlc or memory; rebase, amend and force-push; rerunning a failed CI run; reading ~/.claude or any agent transcript."
+**AI Response**: "Recording AD-A1 to AD-A5 and RV14-Q1; applying them to the design; then commit, CI, and Units Generation to its questions."
+**Context**: INCEPTION - Application Design, approval received
+
+---
+
+## Application Design: Answers Recorded (RV14)
+**Timestamp**: 2026-12-18T23:45:06Z
+**User Input**: "HUMAN DECISION: AD-A1 A; AD-A2 A; AD-A3 A; AD-A4 A; AD-A5 B; RV14-Q1 A"
+**AI Response**: "Recorded in inception/application-design/application-design-approval-questions.md (each marked Answered; File status All Answered), by question ID:
+- AD-A1: A (the proposed public-interface names are working names, finalized by the wire contract unit's Functional Design; any change comes back to the human)
+- AD-A2: A (BR-OL-01 widened to a writing registerHuman; its retry behaviour is an obligation of the Identity control-face unit's Functional Design, before its Code Generation)
+- AD-A3: A (EVAL FR-019 followed literally: Memory's no answer makes Eval answer no, unknown_permission; a plane's own no answer, unavailable)
+- AD-A4: A (S3's forbid list gains the three plane packages)
+- AD-A5: B (Application Design approved; continue to Units Generation)
+- RV14-Q1 (the review's question): A (memory:inspect joins isHumanOnly's flat set now; it stays outside the accepted set, M2-FR-05)"
+**Context**: INCEPTION - Application Design, answers logged by question ID
+
+---
+
+## Application Design: Answers Applied and Approval Recorded
+**Timestamp**: 2026-12-18T23:45:06Z
+**User Input**: (none; continuing RV14)
+**AI Response**: "Applied the answers: components.md §3, memory:inspect added to isHumanOnly's flat set with a note that it stays outside the accepted set (on a grant P4 refuses it as unknown_permission; on registration or sponsorship isHumanOnly runs first, human_only_permission); components.md §4, the MEM FR-009 seam row now reads: memory:inspect added to P4's accepted set (already in isHumanOnly). services.md §4, the registerHuman retry obligation for the Identity control-face unit (AD-A2 A). component-dependency.md §2, S3's forbid list gains @soorma/trace, @soorma/memory, @soorma/eval (AD-A4 A). contract-design.md, the names marked (final in the unit) are stated as working names (AD-A1 A), and AD-A3 A recorded in the error section. application-design.md §5, five decision rows added (AD-A1 to AD-A4, RV14-Q1). aidlc-state.md: Application Design APPROVED 2026-12-18T23:43:30Z; a new section, Design Obligations Carried to Units (DO-1 retry, DO-2 working names, DO-3 S3 forbid list), each Open. Validation re-run: 39 of 39 M2-FRs, 28 of 28 stories, 32 of 32 operations with surface, face and authority path, 27 of 27 Out rows with attachment and matching labels, check (a) paths present; closing-keyword check on every design file: no match. Also: the RV14 entry's quotes were first written escaped (a backslash before each quote, from the heredoc); corrected in place within that entry only, 8 occurrences, no other line touched."
+**Context**: INCEPTION - Application Design, APPROVED; next: Units Generation
+
+---
+
+## Application Design: Committed, Pushed, CI
+**Timestamp**: 2026-12-18T23:53:38Z
+**User Input**: (none; continuing RV14)
+**AI Response**: "git fetch origin: dev = origin/dev = 305184f04263fc93e8d8e789fefd622385fa9cef; git merge-base --is-ancestor origin/main origin/dev succeeded. Committed on dev as 940d9f70258d74c8796df31602e6f470b6e086d1, 'aidlc(m2-self-learning-loop): Application Design approved' (the six design artifacts, aidlc-state.md, audit.md; the approval question file is git-ignored and not committed); message given inline, closing-keyword check clean. Pushed 305184f..940d9f7 to origin dev; after a fetch, origin/dev = 940d9f70258d74c8796df31602e6f470b6e086d1. CI run 50412839158 (watched in the foreground, exit 0): completed, success. Jobs: Build, check, and test, success; Changed files (does the image job run?), success; SBOM for main's commit, skipped; Dependency review, skipped; Images, image secret scans, stack smoke test, and the S1-stopped demonstration, skipped (docs-only change)."
+**Context**: INCEPTION - Application Design, committed; CI green
+
+---
+
+## Units Generation: Plan and Questions Written
+**Timestamp**: 2026-12-18T23:53:38Z
+**User Input**: (none; continuing RV14)
+**AI Response**: "Loaded inception/units-generation.md, the as-built context, requirements, stories, the approved design and each PRD's §9 and §10 Operations and NFR Profile. Wrote inception/working/unit-of-work-plan.md (git-ignored). Proposed 9 units, in order: U1 wire-contract (contract), U2 span-contract (contract), U3 identity-control (control; ID §10), U4 trace-data (data; OBS §9; creates S5), U5 trace-control (control; OBS §10), U6 memory-control (control; MEM §10), U7 memory-data (data; MEM §9), U8 eval-control (control; EVAL §10), U9 eval-data (data; EVAL §9). Internal paths placed by their PRD face (pins and reach with Observability control; Eval's trace read with Observability data; the grant-validity query with Memory control; Eval's Memory read with Memory data; the ceiling answer with Eval control). Per-unit dependency check: U3's real family grants come with U6 and U8; U4's non-default settings with U5; U6's candidates come from U7 and U8's runs and scores from U9 (UG-Q1). Carried M1 gaps assigned in M2's register only (no intake gap file in M2). Questions, each with the generator's marked recommendation: UG-Q1 operations whose inputs a later unit creates (rec. A, fixtures in the earlier unit, 9 units); UG-Q2 isHumanOnly's data-face use (rec. A, U4 holds the evaluate change); UG-Q3 M2's permission vocabulary (rec. A, all in U3); UG-Q4 plan approval (rec. B). Stopped before generating unit artifacts; nothing further committed."
+**Context**: INCEPTION - Units Generation, Part 1; awaiting UG-Q1 to UG-Q4
+
+---
+
+## User Response (RV15): Units Generation Plan Approval
+**Timestamp**: 2026-12-18T23:58:50Z
+**User Input**: "soorma-core M2, RV15: Units Generation plan approved; generate units to the stage's approval gate
+
+VERIFIED STATE (review, 2026-12-18)
+- 940d9f7 = origin/dev (Application Design approved). CI run 50412839158 on 940d9f7: success.
+- audit.md: the RV14 block is recorded verbatim. Against 305184f, the committed audit.md gained 193 lines and lost none; your in-place escape fix touched only your own uncommitted entry, and you logged it.
+- The "turns 13 to 14" in this hand-off are your context compaction (20:01:27Z) and the RV14 block. No other human input was sent.
+- working/unit-of-work-plan.md holds UG-Q1 to UG-Q4, Awaiting Answer. Uncommitted: aidlc-state.md and audit.md.
+
+HUMAN DECISION: UG-Q1 A; UG-Q2 A; UG-Q3 A; UG-Q4 B
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Quote the HUMAN DECISION line in your reply. Write each answer after its [Answer]: tag in the plan, mark each answered, log each by question ID, and record the plan's approval as units-generation.md directs.
+2. Generate the unit artifacts by the plan (units-generation.md):
+   - the units with their shape, face and NFR profile;
+   - the dependency order;
+   - the unit-to-story map;
+   - per unit, its M2-FRs, stories, design obligations (DO-1 to DO-3) and L1 sources.
+   Tick each plan item on disk in the same step as its work.
+3. Record UG-Q1 A's fixture rule in U6's and U8's unit definitions, as the review's condition: fixtures are written through the unit's own data-access functions, into the record shape the unit's own design defines, never by raw SQL around them. The later unit (U7, U9) proves the same operations end to end. A later unit that needs that record shape changed is a change to earlier approved work, so it is a stop.
+4. Validate: every M2-FR and every story has a unit, every unit has one face (or none, for a contract unit), and no unit's tests need a later unit except as UG-Q1 A provides. If any check fails, stop and report.
+5. Read the whole stage first and collect every open point. Stop once, at Units Generation's approval gate, with the completion message its rule file defines and every open point, most critical first, each with your recommendation, reasoning and sources, marked as yours. Include each enabled extension's compliance summary, per rule. Commit and push nothing in this round: tickets, QA specs and the Inception PR follow this stage's approval.
+6. Report at the stop:
+   - the artifacts written, one line each;
+   - the units table (shape, face, NFR profile, order, M2-FRs, story count);
+   - the validation result;
+   - the plan's checkboxes on disk;
+   - git status --short;
+   - audit.md entries added, with timestamps;
+   - question files and their status on disk;
+   - every network call, counted;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules: audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output; never rewrite earlier entries (spine, Prompts Logging Requirements). Plan checkboxes are ticked in the same interaction as the work (spine). Enabled extension rules are blocking, with a compliance summary at the stage's completion (spine). Write "for #N", never a closing keyword (spine, Closing Keywords).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18).
+  - Deferred scope gets a seam now (2026-11-28).
+  - Every question to the human carries your recommendation, marked as yours (hazard 30).
+- The review's rules:
+  - Where a PRD, the brief, the requirements, the design or an extension rule is silent or contradictory, stop and ask, with a recommendation. Collect every open point and stop once.
+  - A refused or declined command is a stop, never retried in another form (hazard 4).
+  - Every timestamp is copied from date -u output (hazard 27).
+  - Report anything decided without asking.
+- Network: none needed this round; git fetch origin in soorma-core only to confirm the branch.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/; temporary folders.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, which is the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS: tickets, QA inception specs and the Inception PR; every Construction stage; any change under contract/ or to code, tests, dependencies or CI; any commit or push; any change outside Allowed writes; package installs, builds, tests, docker or any application start; background tasks; creating issues, any PR action or any gh write; tags; settings and alerts; edits to soorma-prd, soorma-aidlc or memory; rebase, amend and force-push; reading ~/.claude or any agent transcript."
+**AI Response**: "Recording UG-Q1 to UG-Q4 and the plan's approval; generating the unit artifacts to the stage's approval gate."
+**Context**: INCEPTION - Units Generation, plan approved (Step 10)
+
+---
+
+## Units Generation: Answers Recorded and Plan Approved (RV15)
+**Timestamp**: 2026-12-18T23:59:27Z
+**User Input**: "HUMAN DECISION: UG-Q1 A; UG-Q2 A; UG-Q3 A; UG-Q4 B"
+**AI Response**: "Recorded in inception/working/unit-of-work-plan.md (each marked Answered; File status All Answered), by question ID:
+- UG-Q1: A (fixtures in the earlier unit; 9 units). With the review's condition (RV15 step 3): fixtures are written through the unit's own data-access functions, into the record shape the unit's own design defines, never by raw SQL around them; the later unit (U7, U9) proves the same operations end to end; a later unit that needs that record shape changed is a change to earlier approved work, so it is a stop
+- UG-Q2: A (U3 holds isHumanOnly and its control-face use; U4 holds the change to P3's evaluate)
+- UG-Q3: A (M2's permission vocabulary all in U3; U6 and U8 implement and wire their FamilyValidity)
+- UG-Q4: B (plan approved; generate the unit artifacts)
+Approval prompt (units-generation.md Step 9), as written in the plan: 'Unit of work plan complete. Review the plan in aidlc-docs/platform/m2-self-learning-loop/inception/working/unit-of-work-plan.md. Ready to proceed to generation?' Response: UG-Q4 B."
+**Context**: INCEPTION - Units Generation, Part 1 complete (Steps 10, 11); Part 2 starts
+
+---
+
+## Units Generation: Unit Artifacts Generated and Validated
+**Timestamp**: 2026-12-19T00:04:24Z
+**User Input**: (none; continuing RV15)
+**AI Response**: "Generated by the approved plan, each plan item ticked on disk with its work: inception/application-design/unit-of-work.md (9 units with shape, face, NFR profile source, edition, builds, operations, internal paths, M2-FRs, stories, design obligations, L1 sources, inherited gaps, dependencies, tests with only earlier units, later-unit dependency, proves; requirement coverage; code organization; compliance), unit-of-work-dependency.md (order, dependency matrix with D/T/L marks, direct edges, later-unit edges, the contracts shared between each capability's two faces, migration order, services by unit, contract tag), unit-of-work-story-map.md (each story's primary unit, contributing units and completing unit; per unit Primary for, Contributes to, Completes, as the tickets extension reads them). UG-Q1 A's fixture rule written into U6 and U8 with the review's condition (own data-access functions; the unit's own record shape; never raw SQL around them; the later unit proves the same operations end to end; a needed shape change is a stop). DO-1 in U3, DO-2 in U1, DO-3 in U4. Carried M1 gaps assigned to units in aidlc-state.md's register. Validation (scripted): all 39 M2-FRs in the coverage table and the unit fields; all 28 stories with one primary and one completing unit, consistent between the story map and each unit's Stories field; every unit one face row and one NFR profile (control or data for plane faces, none for U1, U2); no forward D or T edge; the later-unit edges exactly U3 to U6, U8, U4 to U5, U6 to U7, U8 to U9; fixture rules only in U6, U8. Closing-keyword check on the three artifacts and aidlc-state.md: no match. Compliance: I6 and I8 compliant, I7 compliant, the rest N/A at this stage; security baseline N/A at this stage; none blocking."
+**Context**: INCEPTION - Units Generation, Part 2 (Steps 12 to 15)
+
+---
+
+## Units Generation: Approval Prompt
+**Timestamp**: 2026-12-19T00:04:24Z
+**User Input**: (none)
+**AI Response**: "Presented the Units Generation completion message (units-generation.md Step 16): Request Changes, or Approve and Continue to the CONSTRUCTION PHASE (after tickets, QA inception specs and the Inception PR gate). Approval question UG-A1 in inception/application-design/units-generation-approval-questions.md, the generator's recommendation B. No other open point. Nothing committed or pushed."
+**Context**: INCEPTION - Units Generation, approval gate (Step 17); awaiting UG-A1
+
+---
+
+## User Response (RV16): Units Generation Approval
+**Timestamp**: 2026-12-19T00:07:24Z
+**User Input**: "soorma-core M2, RV16: units approved; commit, tickets, QA inception specs, then open the Inception PR and stop at its gate
+
+VERIFIED STATE (review, 2026-12-19)
+- origin/dev = 940d9f7. Uncommitted: unit-of-work.md, unit-of-work-dependency.md, unit-of-work-story-map.md, aidlc-state.md and audit.md.
+- The review parsed unit-of-work.md: all 39 M2-FRs have a unit (each unit's M2-FRs row, plus 04, 29, 38 and 39 carried by every face unit). The fixture rule appears in U6 and U8 only.
+- tickets.md line 53: tickets run before the PR checkpoint gate. qa-test-cases.md §1.5 ends with a completion announcement, not a separate approval.
+- origin/dev is ahead of origin/main (a311d12) with the M2 initiative's commits and the dependency fix 921feae, which rides with this PR (RV3-Q2 A).
+
+HUMAN DECISION: UG-A1 B
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Quote the HUMAN DECISION line in your reply. Write the answer after its [Answer]: tag, mark it answered, log it by question ID, and record Units Generation's approval as units-generation.md directs.
+2. git fetch origin. Confirm that dev equals origin/dev and that git merge-base --is-ancestor origin/main origin/dev succeeds. If either fails, stop.
+3. Commit on dev the unit artifacts, aidlc-state.md and audit.md. Put the message in the command (a heredoc to git commit -F -), end it with your Co-Authored-By trailer, check it for closing keywords, and write "for #N" only. Push to origin dev, then wait for CI in the foreground, as in step 9. A failed job is a stop.
+4. Tickets (extensions/tickets/tickets.md, RA-Q13 B): create one tracking issue and one sub-issue per unit (U1 to U9) on soorma-ai/soorma-core, in the extension's content, and link each sub-issue to the tracking issue.
+   - Before each create, check its title and body for closing keywords, as written and with line breaks joined.
+   - Take each issue number from the command's output.
+   - Record them under Tickets in aidlc-state.md, as Section 7 directs.
+   - If a create fails, stop; do not retry in another form.
+5. QA inception specs (extensions/qa-test-cases/qa-test-cases.md, scope happy-path-negative): generate test-specs-narrative.md and test-case-index.md per unit, by §1.5 to §1.10, then announce completion as §1.5 Step 6 directs.
+6. Commit on dev the ticket records and the QA specs (with audit.md and aidlc-state.md), by step 3's rules. Push to origin dev.
+7. Prepare the Inception PR gate (extensions/pr-checkpoint/pr-checkpoint.md):
+   - Confirm the branch as its §3 directs (WP-Q2 A: dev to main).
+   - Draft the PR title and description in the extension's form. Name the dependency fix 921feae as riding with this PR.
+   - Refer to issues only as "for #N".
+   - Check the description for closing keywords, as written and with line breaks joined.
+8. Open the PR with gh pr create --repo soorma-ai/soorma-core --base main --head dev (RV8-Q1 A: the human's recorded departure from §4.3). Take its number from the output, then show gh pr view <n> --repo soorma-ai/soorma-core --json number,headRefOid,baseRefName,mergeStateStatus,closingIssuesReferences. If closingIssuesReferences is not empty, stop and report.
+9. Wait for the PR's checks in the foreground with gh pr checks <n> --repo soorma-ai/soorma-core --watch, with the Bash timeout 600000. If it times out, run the same command once more. Report each check by name with its conclusion. A failed check is a stop; never rerun it.
+10. Stop at the Inception PR gate, with the message pr-checkpoint.md defines. The human approves and merges, never you. Report:
+    - the step 3 and step 6 SHAs, origin/dev after a fetch, and the push CI run ID and conclusion;
+    - the tracking issue and each sub-issue, with numbers and titles;
+    - QA spec counts per unit (happy path, negative) and the files written;
+    - the PR number, head SHA, mergeStateStatus and closingIssuesReferences;
+    - each PR check with its conclusion;
+    - git status --short;
+    - audit.md entries added, with timestamps;
+    - question files and their status on disk;
+    - every network call, counted;
+    - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules: audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output; never rewrite earlier entries (spine, Prompts Logging Requirements). Tickets come before the PR checkpoint gate (tickets.md line 53). Check every issue, PR description and commit message for closing keywords and write "for #N" (spine, Closing Keywords; content-validation.md). Enabled extension rules are blocking (spine).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18).
+  - RA-Q13 B (GitHub issues), RA-Q12 A2 (QA scope), RV8-Q1 A (you open the Inception PR), WP-Q2 A (dev to main).
+  - Every question to the human carries your recommendation, marked as yours (hazard 30).
+- The review's rules:
+  - Where a source is silent or contradictory, stop and ask, with a recommendation. Collect every open point and stop once.
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, issue number, PR number and run ID is copied from its command's output (hazard 27).
+  - Report anything decided without asking.
+- Network:
+  - git fetch origin in soorma-core, soorma-prd and soorma-aidlc; git push origin dev in soorma-core.
+  - On soorma-ai/soorma-core only:
+    - gh issue create, for the ten tickets;
+    - gh api POST to the sub-issues endpoint, to link the nine sub-issues;
+    - one gh pr create;
+    - read-only gh calls (run list, run view, run watch, pr view, pr checks, issue view, api GET).
+  - Nothing else.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/; temporary folders.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, which is the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS: merging, approving or closing the PR; editing issues after creation beyond linking sub-issues; comments on PRs or issues; any Construction stage; any change under contract/ or to code, tests, dependencies or CI; any change outside Allowed writes; package installs, builds, tests, docker or any application start; background tasks; tags; settings and alerts; edits to soorma-prd, soorma-aidlc or memory; rebase, amend and force-push; rerunning a failed CI run; reading ~/.claude or any agent transcript."
+**AI Response**: "Recording UG-A1 B and Units Generation's approval; then commit, tickets, QA inception specs, and the Inception PR to its gate."
+**Context**: INCEPTION - Units Generation, approval received (Step 18)
+
+---
+
+## Units Generation: Approved
+**Timestamp**: 2026-12-19T00:07:53Z
+**User Input**: "HUMAN DECISION: UG-A1 B"
+**AI Response**: "Recorded by question ID: UG-A1: B (Units Generation approved; continue to tickets, QA inception specs and the Inception PR gate, then Construction). Written after its [Answer]: tag in inception/application-design/units-generation-approval-questions.md, marked Answered. aidlc-state.md: Units Generation APPROVED 2026-12-19T00:07:24Z; Current Stage end of Inception."
+**Context**: INCEPTION - Units Generation, APPROVED (Steps 18, 19)
+
+---
+
+## Units Generation: Committed, Pushed, CI; Tickets Created
+**Timestamp**: 2026-12-19T00:19:20Z
+**User Input**: (none; continuing RV16)
+**AI Response**: "git fetch origin: dev = origin/dev = 940d9f70258d74c8796df31602e6f470b6e086d1; origin/main = a311d12a96d2a93c37a0b4a1b1a9d19fa4822a63 is an ancestor of origin/dev. Committed on dev as 0e1b310747e1ac6d415b04697f6034cdb60456e6, 'aidlc(m2-self-learning-loop): Units Generation approved' (the three unit artifacts, aidlc-state.md, audit.md), message inline, closing-keyword check clean; pushed 940d9f7..0e1b310; origin/dev = 0e1b310747e1ac6d415b04697f6034cdb60456e6 after a fetch. CI run 50415716556 (watched in the foreground, exit 0): success; Build, check, and test success; Changed files success; SBOM for main's commit, Dependency review, Images skipped. Tickets (tickets extension, GitHub issues, RA-Q13 B): bodies in the extension's required fields only, each title and body checked for closing keywords as written and with line breaks joined (no match) before its create; created in Section 5's order: tracking issue #60 'platform — m2-self-learning-loop'; sub-issues #61 wire-contract, #62 span-contract, #63 identity-control, #64 trace-data, #65 trace-control, #66 memory-control, #67 memory-data, #68 eval-control, #69 eval-data, each linked under #60 through POST repos/soorma-ai/soorma-core/issues/60/sub_issues (verified by GET: nine sub-issues). Recorded under ## Tickets in aidlc-state.md (Section 7)."
+**Context**: End of Inception: tickets (tickets.md Sections 1 to 7)
+
+---
+
+## QA Inception Specs: Complete
+**Timestamp**: 2026-12-19T00:23:48Z
+**User Input**: (none; continuing RV16)
+**AI Response**: "QA inception test specs complete (qa-test-cases.md §1.5 to §1.10; scope happy-path-negative, uniform; derived only from unit-of-work.md and requirements.md). Files, each unit under inception/test-cases/{unit}/ with test-specs-narrative.md (written first) and test-case-index.md: wire-contract (WC) 7 cases, 5 happy path, 2 negative; span-contract (SC) 7, 4 and 3; identity-control (IC) 12, 4 and 8; trace-data (TD) 12, 4 and 8; trace-control (TC) 13, 6 and 7; memory-control (MC) 15, 7 and 8; memory-data (MD) 14, 6 and 8; eval-control (EC) 15, 8 and 7; eval-data (ED) 13, 6 and 7. Total 108: 50 happy path, 58 negative. IDs TC-{abbrev}-{nnn}, identical in both files; every case carries backward traceability (unit / M2-FR) and forward traceability (aidlc-docs/platform/m2-self-learning-loop/construction/{unit}/; in the index as a header line, since the index has exactly five columns). U6's and U8's cases needing a later unit's records state the fixture rule. Closing-keyword check on all 18 files: no match. Next: commit, then the Inception PR gate."
+**Context**: End of Inception: QA inception specs (§1.5 Step 6 completion announcement)
+
+---

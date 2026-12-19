@@ -1,0 +1,220 @@
+# AI-DLC State Tracking
+
+## Project Information
+- **Project**: soorma-core: M2 self-learning loop (server side)
+- **Project Type**: Brownfield
+- **Start Date**: 2026-12-18T04:54:22Z
+- **Current Stage**: INCEPTION - end of Inception: tickets and QA inception specs complete; the Inception PR gate next (dev to main, opened by the generator, RV8-Q1 A)
+- **Milestone**: M2, Self-learning loop (from the slice brief; matches `aiprd-docs/build-sequence.md` on soorma-prd `origin/main`)
+- **Slice brief**: soorma-prd/backlog/m2-self-learning-loop.md (`soorma-core` column of *Repositories and sessions*)
+
+## Workspace State
+- **Existing Code**: Yes
+- **Programming Languages**: TypeScript (Node, ESM)
+- **Build System**: pnpm workspace, tsc
+- **Project Structure**: Monorepo (services/, packages/, seams/, contract/, tools/, deploy/, e2e/)
+- **Reverse Engineering Needed**: Yes: mode chosen at Reverse Engineering Step 0. Proposed at Workspace Detection: **Baseline and delta**, anchored at `aidlc-docs/platform/m1-walking-skeleton/` @ `0b19457` (see audit.md, *Workspace Detection: Findings*). Not *scope read in full*: M2's scope spans services, packages, seams and the contract
+- **Base commit**: `a311d12a96d2a93c37a0b4a1b1a9d19fa4822a63` (`origin/dev` after fetch, 2026-12-18; `origin/main` is the same commit)
+- **Base commit moves (2026-12-18)**: Reverse Engineering's base moves from `a311d12` to the `origin/dev` head after the dependency fix `921feae28aa5246c9daeff72de69ada0a88f13c4` and this record commit are pushed. Why: CI's required *Build, check, and test* job failed on dev at `pnpm audit` (run 50230299076, eight advisories published after `a311d12`), and the human chose to clear the audit on dev before Reverse Engineering (RV3-Q1 A, RV4-Q1 A, RV5-Q1 B). The as-built context must describe the code this initiative builds on, so the delta includes `921feae`. The exact base is recorded in `inception/reverse-engineering/baseline.md`
+- **Earlier initiatives**: `aidlc-docs/platform/m1-walking-skeleton/` (complete @ `0b19457`, #28; greenfield, whole repository), `aidlc-docs/tooling/ci-image-job/` (complete @ `596376c`, #27; CI tooling). Both from each `aidlc-state.md` at the base commit
+- **Workspace Root**: . (repo root: soorma-core)
+- **Context-only repositories**: soorma-prd (PRDs and the brief), soorma-aidlc (the workflow)
+
+## Code Location Rules
+- **Application Code**: . (repo root; NEVER in aidlc-docs/)
+- **Documentation**: aidlc-docs/platform/m2-self-learning-loop/ only
+- **Structure patterns**: See code-generation.md Critical Rules
+- **Path Convention**: All paths are relative to repo root; never use absolute or machine-specific paths
+
+## Reverse Engineering Status
+- **Mode**: Baseline and delta (confirmed, RE-Q1 A)
+- **Analyzed at**: `f6a433d742186664efd2886fb110fadc9b78bfe2`
+- **Sources**: `aidlc-docs/platform/m1-walking-skeleton/` @ `0b19457` (whole repository); `aidlc-docs/tooling/ci-image-job/` @ `596376c` (CI tooling)
+- **Artifacts Location**: aidlc-docs/platform/m2-self-learning-loop/inception/reverse-engineering/ (`baseline.md`); divergence assessment in `inception/prd-intake/divergence-assessment.md`
+- **Completed**: 2026-12-18T07:40:49Z (approved, RE-Q4 B; artifacts written 2026-12-18T07:32:42Z)
+- **Carried into Requirements Analysis** (RE-Q2 A): literal-only permission matching replaced for plane-declared families, asked of the declaring plane (tenant-defined permissions still refused, #24 open); migration `0005`'s constraint widened for span submission by a new migration, never edited
+- **Deferred to Application Design** (RE-Q3 A): where M2's agent operations land, under the constraints in the divergence assessment (S3 never links `@soorma/authority`; S1 holds the organization's records)
+
+## PRD Intake
+
+- **Entry point**: slice brief
+- **Slice brief**: soorma-prd/backlog/m2-self-learning-loop.md @ `57b1cf607c6c96589b6cc3d0b5de38053948dd4c` (Status: Ready)
+- **Scope**: `soorma-core` column of *Repositories and sessions*
+- **Coverage map**: inception/prd-intake/prd-coverage-map.md
+- **Specification gaps**: none raised at intake (no `specification-gaps.md`)
+- **Stages satisfied**: None. Requirements Analysis, User Stories, Application Design and Units Generation are Partial, across all five PRDs
+- **Intake approval**: run 1 approved, PI-Q6 B (audit, *PRD Intake: Answers Recorded*, 2026-12-18T05:07:17Z)
+- **Unit shapes**: confirmed, PI-Q3 B: plane faces for Observability (data, control), Memory (data, control), Eval (data, control) and Identity (control); the PF part is cross-cutting work inside each face unit (O1 to O12 and attribution at each new operation; the credential-only class with span ingest); contracts: the wire contract at a new version, and span contract v1
+- **Gap classification**: `inception/prd-gap-classification.md` loaded and active for every later stage (spine, PRD Intake step 15; audit 2026-12-18)
+- **Classifications**: confirmed, PI-Q2 A
+
+### PRD: PF — platform-foundations
+
+- **PRD**: soorma-prd/aiprd-docs/platform-foundations/requirements/prd.md
+- **Version**: 1.4
+- **Built against**: `prd-platform-foundations-v1.4` (commit `3bba87f5e7b390fe8795ca1909fb7e8e6b56e704`)
+- **Kind**: plane (declared)
+- **Status verified**: Approved (2026-09-10, via soorma-prd PR #4; amendments v1.1 PR #5, v1.2 PR #19, v1.3 PR #21, v1.4 PR #46)
+- **Upstream check**: none declared
+- **L1 sources**: PF §6, PF §7a, PF §7b, PF §8a, PF §8b, PF FR-025, PF §25
+
+### PRD: ID — identity
+
+- **PRD**: soorma-prd/aiprd-docs/identity/requirements/prd.md
+- **Version**: 1.1
+- **Built against**: `prd-identity-v1.1` (commit `f16e179e54cc81cccd57cefec3ac10928f96fa7f`)
+- **Kind**: plane (declared)
+- **Status verified**: Approved (2026-10-26, via soorma-prd PR #21; amendment v1.1 PR #49)
+- **Upstream check**: declares PF @ `prd-platform-foundations-v1.3`, brief draws on `prd-platform-foundations-v1.4`: accepted, PI-Q4 A (audit 2026-12-18T05:07:17Z). Correction note on O9 and ID FR-011 in the coverage map's *Cross-PRD Checks*
+- **L1 sources**: ID §7a, ID FR-002, ID FR-007, ID FR-015, ID §18, ID §8a, ID §22
+
+### PRD: OBS — observability
+
+- **PRD**: soorma-prd/aiprd-docs/observability/requirements/prd.md
+- **Version**: 1.0
+- **Built against**: `prd-observability-v1.0` (commit `3bba87f5e7b390fe8795ca1909fb7e8e6b56e704`)
+- **Kind**: plane (declared)
+- **Status verified**: Approved (2026-11-22, via soorma-prd PR #46)
+- **Upstream check**: declares PF @ `prd-platform-foundations-v1.4`: consistent; declares ID @ `prd-identity-v1.0`, brief draws on `prd-identity-v1.1`: accepted, PI-Q5 A (audit 2026-12-18T05:07:17Z)
+- **L1 sources**: OBS §6, OBS §7a, OBS §7b, OBS §8a, OBS §17
+
+### PRD: MEM — memory
+
+- **PRD**: soorma-prd/aiprd-docs/memory/requirements/prd.md
+- **Version**: 1.1
+- **Built against**: `prd-memory-v1.1` (commit `1758908ad5b45bd814d01162b8dd85efeea2eb7e`)
+- **Kind**: plane (declared)
+- **Status verified**: Approved (2026-11-24, via soorma-prd PR #49; amendment v1.1 PR #51)
+- **Upstream check**: declares PF @ v1.4, ID @ v1.1, OBS @ v1.0: consistent
+- **L1 sources**: MEM §6, MEM §7a, MEM §7b, MEM §8a, MEM §12 (*Seam: Promotion Approval*), MEM §17
+
+### PRD: EVAL — eval
+
+- **PRD**: soorma-prd/aiprd-docs/eval/requirements/prd.md
+- **Version**: 1.0
+- **Built against**: `prd-eval-v1.0` (commit `1758908ad5b45bd814d01162b8dd85efeea2eb7e`)
+- **Kind**: plane (declared)
+- **Status verified**: Approved (2026-11-24, via soorma-prd PR #51)
+- **Upstream check**: declares PF @ v1.4, ID @ v1.1, OBS @ v1.0, MEM @ v1.1: consistent
+- **L1 sources**: EVAL §6, EVAL §7a, EVAL §7b, EVAL §8a, EVAL §17
+
+### Intake History
+
+| Run | Date | Trigger | PRDs @ tags | Brief @ |
+|---|---|---|---|---|
+| 1 | 2026-12-18 | Initiative start | PF @ `prd-platform-foundations-v1.4`, ID @ `prd-identity-v1.1`, OBS @ `prd-observability-v1.0`, MEM @ `prd-memory-v1.1`, EVAL @ `prd-eval-v1.0` | `57b1cf6` |
+
+## Decide at Intake
+
+| Item | Status |
+|---|---|
+| MEM FR-030: how far the promotion-approval seam is published | **Decided, PI-Q1 B** (audit 2026-12-18T05:07:17Z): code shaped at the seam line as M1 did for PF FR-026; a type-only, unpublished interface package beside `seams/policy-decision`; every approve and reject act through it after authorization; only the built-in single-actor default; no configuration selection; *Decided by* names the default with a stable identifier. Carried into requirements.md at Requirements Analysis |
+
+## PRD Specification Gaps
+
+No gap raised by this initiative. Units assigned at Units Generation (2026-12-18, Step 2.4; in this register only, since M2 has no intake gap file). The gaps below were raised by `aidlc-docs/platform/m1-walking-skeleton/` and are carried, under M1's IDs, because M2 builds around their work-arounds (coverage map, *Carried from M1* and C-1 to C-5).
+
+| ID | Unit | Summary | Status | Raised Against | Resolved By | Issue |
+|---|---|---|---|---|---|---|
+| M1 GAP-INT-003 | U4 | Event delivery guarantees | Awaiting PRD: Event. Worked around (live subscribers only), extended to M2 (C-5) | PF @ `prd-platform-foundations-v1.1` | — | soorma-prd#13 |
+| M1 GAP-INT-006 | U3; U6, U8 (their families) | Which permissions are valid in E | Open. Worked around (plane-declared identifiers only), widened for `memory:approve:{D}` and `eval:reference:{D}` under ID FR-015 v1.1 (C-3) | ID @ `prd-identity-v1.0` | Partly: ID @ `prd-identity-v1.1` FR-015 (§22), for plane-declared families | soorma-prd#24 |
+| M1 GAP-INT-007 | U4, U7, U9 | Origin at an autonomous first hop | Open. Worked around (reject and stamp), extended to M2 (C-4) | PF @ `prd-platform-foundations-v1.3` | — | soorma-prd#25 |
+| M1 GAP-INT-009 | U3, U4, U5, U6, U7, U8 | Attribution of internal paths | Open. Worked around (no record), extended to M2's internal paths (C-2) | PF @ `prd-platform-foundations-v1.3` | — | soorma-prd#28 |
+| M1 GAP-AE-001 | U4, U7, U9 | Origin for a forwarded autonomous envelope when the presenter has not declared autonomy | Open. Worked around (deny under O12), extended to M2 (C-4) | PF @ `prd-platform-foundations-v1.3` | — | soorma-prd#30 |
+| M1 GAP-ET-001 | U3 to U9 | The attribution store as the data face's availability floor | Open. Worked around (synchronous record, fail closed), extended to M2's operations (C-1) | PF @ `prd-platform-foundations-v1.3` | — | soorma-prd#31 |
+| M1 GAP-INT-008 | — | Do bootstrap and renewal carry an envelope | Resolved — PRD amended (M1's register still reads Open) | PF @ `prd-platform-foundations-v1.3` | PF @ `prd-platform-foundations-v1.4` FR-001, §8b O9, O12 (§25) | soorma-prd#27 (closed 2026-11-22) |
+
+**Counts**: Open 5 (all worked around) · Awaiting PRD 1 (worked around) · Open — contract 0 · Resolved 1.
+
+## Deferred Questions
+
+| ID | Question | Deferred To | Reason | Source | Status |
+|---|---|---|---|---|---|
+
+*None. No PRD question is deferred to engineering AI-DLC (each PRD's open-questions files, read at its tag, are all Answered).*
+
+## Design Obligations Carried to Units
+
+| ID | Obligation | Carried to | Discharged when | Source | Status |
+|---|---|---|---|---|---|
+| DO-1 | State how a retried `registerHuman` (S2 → S1's internal listener) behaves, consistent with enrollment material returned once (ID FR-002, FR-007) | The Identity control-face unit's Functional Design | That unit's Functional Design is approved with the retry behaviour stated, before its Code Generation | AD-A2 A; `services.md` §4 | Open |
+| DO-2 | Finalize the working names: surface `plane-gateway`, path shapes, five new error codes, the `soorma.` namespace, `0.2.0` required for M2's operations; any change returns to the human | The wire contract unit's Functional Design | That unit's Functional Design is approved | AD-A1 A; `contract-design.md` | Open |
+| DO-3 | Add `@soorma/trace,@soorma/memory,@soorma/eval` to S3's image `--forbid` list | The Code Generation of the first unit that adds a plane package | The CI check runs with the list | AD-A4 A; `component-dependency.md` §2 | Open |
+
+## Extension Configuration
+
+| Extension | Enabled | Decided At | Notes |
+|---|---|---|---|
+| security-baseline | Yes | Requirements Analysis (RA-Q9 A, A2) | Opted in — deployment: local-only. *(hosted)* clauses N/A for the milestone, carried: see `## Carried Security Obligations` |
+| soorma-platform-invariants | Yes | Requirements Analysis (RA-Q10 A) | Scope inherited from PF §15, ID §15, OBS §15, MEM §15, EVAL §15: I1 to I11 all Addressed in each, none N/A. Invariants read at `prd-platform-foundations-v1.4`, `prd-identity-v1.1`, `prd-observability-v1.0`, `prd-memory-v1.1`, `prd-eval-v1.0`: text identical at all five tags (205 lines) |
+| pr-checkpoint | Yes | Requirements Analysis (RA-Q11 A; RV8-Q1 A) | The generator opens the Inception and Construction Design PRs with `gh pr create`, a departure from §4.3 decided by the human (see `## PR Checkpoint State`); the human approves and merges |
+| qa-test-cases | Yes | Requirements Analysis (RA-Q12 A, A2) | Opted in — scope: happy-path-negative |
+| tickets | Yes | Requirements Analysis (RA-Q13 B) | Opted in — target: GitHub issues: soorma-ai/soorma-core; initiative ticket → tracking issue; unit ticket → sub-issue of it |
+
+## Carried Security Obligations
+
+Written at opt-in under `local-only` (security-baseline.md, *Deployment Context and Hosted-Only Clauses*). Each is N/A for the milestone, reported at Build and Test, and owed by the first hosted deployment.
+
+| Rule | Clause | Owed by |
+|---|---|---|
+| SECURITY-01 | Encryption at rest using a managed key service or customer-managed keys (storage resources, object storage, database instances) | The first hosted deployment |
+| SECURITY-02 | Load balancers' access logs to a persistent store | The first hosted deployment |
+| SECURITY-02 | API gateways' execution and access logging to a centralized log service | The first hosted deployment |
+| SECURITY-03 | Log output directed to a centralized log service | The first hosted deployment |
+| SECURITY-07 | Private subnets have no direct internet gateway routes | The first hosted deployment |
+| SECURITY-07 | Private endpoints for cloud service access | The first hosted deployment |
+| SECURITY-10 | A Software Bill of Materials for production deployments | The first hosted deployment |
+| SECURITY-14 | Security event alerting (authentication failures, privilege escalation, unusual locations, authorization failures) | The first hosted deployment |
+| SECURITY-14 | Log integrity: append-only or tamper-evident storage; application code cannot delete or modify its own audit logs | The first hosted deployment |
+| SECURITY-14 | Log retention: at least 90 days | The first hosted deployment |
+
+## Tickets
+- **Status**: Complete
+- **Target**: GitHub issues: soorma-ai/soorma-core
+- **Kinds**: initiative ticket → tracking issue; unit ticket → sub-issue of the tracking issue
+- **Initiative ticket**: soorma-core#60, "platform — m2-self-learning-loop" (created 2026-12-19; sub-issues linked through the sub-issues API)
+
+| Unit | Ticket | Dependencies |
+|---|---|---|
+| wire-contract (U1) | soorma-core#61 | None |
+| span-contract (U2) | soorma-core#62 | None |
+| identity-control (U3) | soorma-core#63 | #61 |
+| trace-data (U4) | soorma-core#64 | #61, #62, #63 |
+| trace-control (U5) | soorma-core#65 | #64 |
+| memory-control (U6) | soorma-core#66 | #63, #64, #65 |
+| memory-data (U7) | soorma-core#67 | #65, #66 |
+| eval-control (U8) | soorma-core#68 | #63, #65, #67 |
+| eval-data (U9) | soorma-core#69 | #64, #68 |
+
+## PR Checkpoint State
+
+**Departure from pr-checkpoint §4.3, decided by the human (RV8-Q1 A, audit 2026-12-18T07:54:03Z)**: §4.3 (line 130) has the Inception and Construction Design gates' instruction files avoid `gh` or any platform tooling, so the developer opens those PRs. By the human's decision, the generator opens both kinds of PR itself with `gh pr create --body-file`, after checking the description and every commit message under `common/content-validation.md`, *Closing Keywords in Text Posted to GitHub*, as §5A does for the code PR; it shows `closingIssuesReferences` before each gate. The human approves and merges. Every other part of the extension applies as written (branch confirmation, §3; the description's content, §4.2 and §5.3; state, §4.5 and §5.6; confirmation, §4.7 and §5.8).
+
+*No gate has fired yet.*
+
+## Execution Plan Summary
+*Approved at Workflow Planning (2026-12-18T08:39:17Z; WP-Q1 A, WP-Q2 A, WP-Q3 C). Full plan: `inception/working/execution-plan.md` (git-ignored).*
+- **Risk**: High (irreversible core assignments across three planes; the security perimeter at every new entry point; two contracts `soorma-sdk` consumes)
+- **Stages to execute**: Application Design (comprehensive; includes the contracts' design); Units Generation (plane-face units for OBS, MEM, EVAL data and control and ID control; contract-shaped work for the wire contract `0.2.0` and span contract v1; PI-Q3 B); tickets as GitHub issues; QA inception specs (happy-path-negative); the Inception PR gate (opened by the generator, RV8-Q1 A); Construction Initialization; per unit, Functional Design (every unit), NFR Requirements and NFR Design (each plane-face unit; the contract unit decided at its start), Infrastructure Design (where a unit changes stores, roles, migrations, services or images), QA enrichment, the Construction Design PR gate, Code Generation with its code PR; Build and Test
+- **Stages skipped**: none
+- **Package change sequence**: the contracts; the perimeter and Identity; Observability; Memory; Eval; the end-to-end proofs
+- **soorma-sdk coordination**, in two steps (RA-Q1 A): (a) the contracts' design reaches `main` with the Inception PR; (b) the schemas are tagged `contract-v0.2.0` after the **last unit that adds an operation finishes Code Generation**, before Build and Test (WP-Q1 A, as M1); the contract unit produces the cross-surface parts and each face unit adds its own operations' schemas; `soorma-sdk`'s Construction pins that tag
+- **Gate PR branch**: `dev` → `main` (WP-Q2 A, as M1); each gate's PR opened from `dev` after `dev` contains `origin/main`; the branch still confirmed at each gate (pr-checkpoint §3)
+
+## Stage Progress
+### 🔵 INCEPTION PHASE
+- [x] Workspace Detection (2026-12-18; brownfield; Reverse Engineering mode proposed: Baseline and delta)
+- [x] PRD Intake, run 1: **APPROVED** 2026-12-18T05:07:17Z (PI-Q1 B, PI-Q2 A, PI-Q3 B, PI-Q4 A, PI-Q5 A, PI-Q6 B)
+- [x] Reverse Engineering (Baseline and delta, base `f6a433d`): **APPROVED** 2026-12-18T07:40:49Z (RE-Q1 A, RE-Q2 A, RE-Q3 A, RE-Q4 B); `baseline.md`, divergence assessment
+- [x] Requirements Analysis (Comprehensive): **APPROVED** 2026-12-18T08:03:24Z (RA-A2 C); `inception/requirements/requirements.md`; extensions configured (RA-Q9 to RA-Q13; RV8-Q1)
+- [x] User Stories (minimal, RA-A1 A): **APPROVED** 2026-12-18T08:21:07Z (US-A1 B); `inception/user-stories/personas.md` (8 personas), `stories.md` (28 stories)
+- [x] Workflow Planning: **APPROVED** 2026-12-18T08:39:17Z (WP-Q1 A, WP-Q2 A, WP-Q3 C)
+- [x] Application Design (comprehensive; the contracts' design): **APPROVED** 2026-12-18T23:43:30Z (AD-A1 A, AD-A2 A, AD-A3 A, AD-A4 A, AD-A5 B; RV14-Q1 A); six artifacts under `inception/application-design/`
+- [x] Units Generation: **APPROVED** 2026-12-19T00:07:24Z (UG-A1 B); plan approved 2026-12-18T23:58:50Z (UG-Q1 A, UG-Q2 A, UG-Q3 A, UG-Q4 B); 9 units (`inception/application-design/unit-of-work.md`, `unit-of-work-dependency.md`, `unit-of-work-story-map.md`)
+- [ ] End of Inception: Tickets **COMPLETE** 2026-12-19 (tracking soorma-core#60; sub-issues #61 to #69; `## Tickets`); QA inception specs **COMPLETE** 2026-12-19 (`inception/test-cases/`, 9 units, 108 cases, happy-path-negative); Inception PR gate: pending
+
+### 🟢 CONSTRUCTION PHASE
+- [ ] Not started
+
+### 🟡 OPERATIONS PHASE
+- [ ] Operations: placeholder
