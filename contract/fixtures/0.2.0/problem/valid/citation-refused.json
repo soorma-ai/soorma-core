@@ -1,0 +1,8 @@
+{
+  "type": "urn:soorma:problem:citation_refused",
+  "title": "Citation refused",
+  "status": 400,
+  "code": "citation_refused",
+  "instance": "urn:soorma:request:01JA20",
+  "errors": [{ "pointer": "/citations/0" }]
+}

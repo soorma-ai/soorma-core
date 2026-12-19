@@ -116,7 +116,7 @@ describe('TC-WC-032: the generated types keep the contract openness (golden outp
     }
     const problem = /Problem: \{([\s\S]*?)\} & \{/.exec(committed)?.[1] ?? '';
     const members = problem.split('\n').filter((line) => /^\s+\w+\??:/.test(line));
-    expect(members.length).toBe(7);
+    expect(members.length).toBe(8);
     for (const member of members) expect(member).toMatch(/^\s+\w+\?:/);
   });
 });

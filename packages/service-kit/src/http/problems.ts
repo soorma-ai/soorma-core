@@ -33,6 +33,8 @@ export type ProblemCode =
   | 'human_only_permission'
   | 'declaration_outside_standing'
   | 'unknown_registration'
+  | 'citation_refused'
+  | 'record_rule_violated'
   | 'credential_refused'
   | 'credential_expired'
   | 'forbidden'
@@ -42,6 +44,9 @@ export type ProblemCode =
   | 'second_factor_not_confirmed'
   | 'registration_exists'
   | 'secret_limit_reached'
+  | 'condition_not_met'
+  | 'name_taken'
+  | 'not_settled'
   | 'payload_too_large'
   | 'too_many_attempts'
   | 'unavailable'
@@ -67,6 +72,8 @@ export const PROBLEM_TABLE: Readonly<Record<ProblemCode, Entry>> = Object.freeze
   human_only_permission: { status: 400, title: 'Human-only permission' },
   declaration_outside_standing: { status: 400, title: 'Declaration outside standing set' },
   unknown_registration: { status: 400, title: 'Unknown registration' },
+  citation_refused: { status: 400, title: 'Citation refused' },
+  record_rule_violated: { status: 400, title: 'Record rule violated' },
   credential_refused: { status: 401, title: 'Credential refused' },
   credential_expired: { status: 401, title: 'Credential expired' },
   forbidden: { status: 403, title: 'Forbidden' },
@@ -76,6 +83,9 @@ export const PROBLEM_TABLE: Readonly<Record<ProblemCode, Entry>> = Object.freeze
   second_factor_not_confirmed: { status: 403, title: 'Second factor not confirmed' },
   registration_exists: { status: 409, title: 'Registration exists' },
   secret_limit_reached: { status: 409, title: 'Secret limit reached' },
+  condition_not_met: { status: 409, title: 'Condition not met' },
+  name_taken: { status: 409, title: 'Name taken' },
+  not_settled: { status: 409, title: 'Not settled' },
   payload_too_large: { status: 413, title: 'Payload too large' },
   too_many_attempts: { status: 429, title: 'Too many attempts' },
   unavailable: { status: 503, title: 'Unavailable' },

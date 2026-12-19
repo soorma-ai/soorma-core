@@ -1,0 +1,7 @@
+{
+  "type": "urn:soorma:problem:not_settled",
+  "title": "Not settled",
+  "status": 409,
+  "code": "not_settled",
+  "instance": "urn:soorma:request:01JA24"
+}

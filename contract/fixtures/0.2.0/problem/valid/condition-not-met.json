@@ -1,0 +1,8 @@
+{
+  "type": "urn:soorma:problem:condition_not_met",
+  "title": "Condition not met",
+  "status": 409,
+  "code": "condition_not_met",
+  "instance": "urn:soorma:request:01JA22",
+  "errors": [{ "reason": "an_example_condition" }]
+}

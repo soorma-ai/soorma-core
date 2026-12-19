@@ -99,6 +99,10 @@ carry none either.
   are closed: any other member is `unknown_field`. The body and the draft are checked together,
   at steps 5 and 6 of [errors.md](errors.md) _Check order_, with pointers from the body's root
   (`/draft/traceContext/traceparent`)
+- **On S5, as on S4, an envelope-bearing operation's draft is the `draft` member of the request
+  body** ([`../plane-gateway.openapi.yaml`](../plane-gateway.openapi.yaml)), with the same
+  checks and pointers. S5's operations, and their rows in the table above, are added by the units
+  that build them
 
 ## The Delivery
 

@@ -93,6 +93,24 @@ describe('TC-WC-014: a surface document naming both an agent and a human scheme 
     ]);
   });
 
+  it('flags an unclassified scheme on a data-face document (RV27-Q1 A)', () => {
+    const findings = checkOneFace(mutated(PATH, (d) => (d.security = [{ mutualTls: [] }])));
+    expect(findings.map((f) => `${f.location}: ${f.message}`)).toEqual([
+      'plane-gateway.openapi.yaml: a data-face document names the unclassified scheme mutualTls; it may name only agent schemes',
+    ]);
+  });
+
+  it('flags an unclassified scheme on a control-face document (RV27-Q1 A)', () => {
+    const findings = checkOneFace(
+      mutated('control-gateway.openapi.yaml', (d) => {
+        d.paths['/grants'].post.security = [{ mutualTls: [] }];
+      }),
+    );
+    expect(findings.map((f) => `${f.location}: ${f.message}`)).toEqual([
+      'control-gateway.openapi.yaml: a control-face document names the unclassified scheme mutualTls; it may name only human schemes',
+    ]);
+  });
+
   it('flags a surface document whose face is not classified', () => {
     const c = cloneContract(contract);
     c.documents.push({

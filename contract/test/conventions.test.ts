@@ -126,11 +126,12 @@ describe('TC-WC-025: error codes, disclosure, and the check order', () => {
     expect(errors).toContain('No response carries a stack trace');
   });
 
-  it('states the ten-step check order, stamped fields first and the envelope size last', () => {
+  it('states the eleven-step check order, stamped fields first and the envelope size after authority', () => {
     const order = errors.slice(errors.indexOf('## Check order'));
-    for (let step = 1; step <= 10; step++) expect(order).toContain(`${step}. `);
+    for (let step = 1; step <= 11; step++) expect(order).toContain(`${step}. `);
     expect(order).toContain('stamped fields before unknown fields');
-    expect(order).toContain('The size of the envelope to be stamped, last');
+    expect(order).toContain('The size of the envelope to be stamped, after authority');
+    expect(order).toContain('11. Operation rules');
   });
 
   it('refuses a missing contract version at step 5, and answers an unknown path with a bare 404', () => {

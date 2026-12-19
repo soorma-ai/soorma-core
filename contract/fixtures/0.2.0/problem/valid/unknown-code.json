@@ -1,0 +1,7 @@
+{
+  "type": "urn:soorma:problem:a_future_code",
+  "title": "A code this client does not know",
+  "status": 409,
+  "code": "a_future_code",
+  "instance": "urn:soorma:request:01JA25"
+}

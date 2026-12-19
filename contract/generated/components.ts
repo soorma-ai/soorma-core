@@ -64,26 +64,30 @@ export interface components {
             instance?: string;
             /** @description On validation errors. Each entry names what failed: a JSON Pointer into the request body (pointer), or a request header (header). */
             errors?: components["schemas"]["ProblemFieldError"][];
-            /** @description On unsupported_contract_version, the accepted contract versions. */
+            /** @description On unsupported_contract_version, the contract versions accepted for the operation called. */
             supportedVersions?: string[];
+            /** @description On unsupported_contract_version for span submission, the span contract versions accepted. */
+            supportedSpanContractVersions?: number[];
         } & {
             [key: string]: unknown;
         };
         /** @description A stable, machine-readable error code. An open set: tolerate codes you do not know, and problems with none. */
-        ProblemCode: "malformed_request" | "unknown_field" | "stamped_field_set" | "invalid_inbound_context" | "chain_too_deep" | "envelope_too_large" | "unsupported_contract_version" | "credential_refused" | "credential_expired" | "forbidden" | "payload_too_large" | "too_many_attempts" | "unavailable" | "internal_error" | "authentication_failed" | "second_factor_enrollment_required" | "second_factor_not_confirmed" | "secret_rejected" | "unknown_permission" | "unknown_principal" | "human_only_permission" | "declaration_outside_standing" | "exceeds_sponsor_ceiling" | "registration_exists" | "unknown_registration" | "secret_limit_reached" | (string & {});
+        ProblemCode: "malformed_request" | "unknown_field" | "stamped_field_set" | "invalid_inbound_context" | "chain_too_deep" | "envelope_too_large" | "unsupported_contract_version" | "credential_refused" | "credential_expired" | "forbidden" | "payload_too_large" | "too_many_attempts" | "unavailable" | "internal_error" | "authentication_failed" | "second_factor_enrollment_required" | "second_factor_not_confirmed" | "secret_rejected" | "unknown_permission" | "unknown_principal" | "human_only_permission" | "declaration_outside_standing" | "exceeds_sponsor_ceiling" | "registration_exists" | "unknown_registration" | "secret_limit_reached" | "citation_refused" | "record_rule_violated" | "condition_not_met" | "name_taken" | "not_settled" | (string & {});
         ProblemFieldError: {
             /** @description A JSON Pointer into the request body. */
             pointer?: string;
             /** @description The name of a request header, on malformed_request when an operation that names no security scheme receives an Authorization or Soorma-Delegation header. Never the header's value. */
             header?: string;
             detail?: string;
-            /** @description Why the field was rejected, on secret_rejected. An open set. */
-            reason?: components["schemas"]["SecretRejectedReason"];
+            /** @description Why the field was rejected, on secret_rejected; or the unmet condition, on condition_not_met. An open set. */
+            reason?: components["schemas"]["SecretRejectedReason"] | components["schemas"]["UnmetCondition"];
         } & {
             [key: string]: unknown;
         };
         /** @description Why a new secret (K) was rejected, on secret_rejected. An open set: tolerate reasons you do not know. */
         SecretRejectedReason: "too_short" | "too_long" | "disallowed_character" | "breached" | "reused" | "context_word" | (string & {});
+        /** @description The precondition an operation found unmet, on condition_not_met. An open set, defined by each operation that can refuse with it: tolerate conditions you do not know. A plain string until the first operation adds a value; it then takes the open-enumeration shape (a compatible change). */
+        UnmetCondition: string;
         /** @description An organization, project, or environment identifier. */
         ConfiguredIdentifier: string;
         /** @description A logical agent identifier. */
@@ -108,6 +112,29 @@ export interface components {
         };
         /** @description A permission identifier. The accepted set may widen in a compatible version. */
         PermissionIdentifier: string;
+        /** @description A knowledge domain name, unique within the environment. It has a permission segment's syntax, so memory:approve:{name} and eval:reference:{name} are valid permission identifiers. */
+        DomainName: string;
+        /** @description A trace identifier: 32 lowercase hex characters (W3C Trace Context, OTLP JSON). All zeros is invalid, checked in code. */
+        TraceIdentifier: string;
+        /** @description A span identifier: 16 lowercase hex characters (W3C Trace Context, OTLP JSON). All zeros is invalid, checked in code. */
+        SpanIdentifier: string;
+        /** @description A span, named in a request (request side). It never carries an environment: that is always the presenting credential's. */
+        SpanReferenceInput: {
+            trace: components["schemas"]["TraceIdentifier"];
+            span: components["schemas"]["SpanIdentifier"];
+        };
+        /** @description A span, as received, with its stamped environment. Each part is an opaque string; do not validate its syntax. */
+        SpanReference: {
+            environment: string;
+            trace: string;
+            span: string;
+        } & {
+            [key: string]: unknown;
+        };
+        /** @description An opaque list cursor (request side), valid only for the same caller, environment and selection that received it. */
+        Cursor: string;
+        /** @description The cursor for the next page, present when more remain (received side). An opaque string: send it back unchanged. */
+        NextCursor: string;
         /** @description An identifier as received: an opaque string, compared exactly. Never validate its syntax: identifier patterns and lengths constrain only what the platform accepts (BR-ID-11). */
         ReceivedIdentifier: string;
         /** @description The environment the envelope belongs to: its identity composed with its organization and project. Two scopes are equal only when all three parts are equal. Every part is configured, never inferred. */
@@ -160,6 +187,8 @@ export interface components {
     parameters: {
         /** @description The client contract version, required on every call without a draft. On a call with a draft it may be sent, and must then equal the draft's clientContractVersion. */
         SoormaContractVersion: components["schemas"]["ContractVersion"];
+        /** @description The span contract version a span submission was built against, required on span submission only. */
+        SoormaSpanContractVersion: string;
     };
     requestBodies: never;
     headers: {
