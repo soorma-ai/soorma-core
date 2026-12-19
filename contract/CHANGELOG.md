@@ -31,10 +31,26 @@ per fixture, in exactly this form:
 - fixture `0.1.0/envelope/valid/sample.json`: breaking
 ```
 
+## Diff classifications
+
+The automated OpenAPI diff, `scripts/checks/diff.ts`, run by `check:contract`, compares each
+`*.openapi.yaml` document with its copy at the baseline: the highest `contract-v*` tag reachable
+from `HEAD`. Record every difference it reports under the version that makes it, one line per
+difference, citing the `versioning.md` row or section it follows, in exactly this form:
+
+```text
+- diff `{document}` `{pointer}`: compatible (versioning.md row 1, Add an optional field, a new operation, a new error code, or a new credential kind)
+```
+
+Only lines under a version later than the baseline's are read. A difference with no line, a line
+whose class disagrees with the diff's, and a line that matches no difference each fail the check. A
+difference the diff cannot classify fails until its line classifies it.
+
 ## Obligations carried forward
 
 - **An automated OpenAPI diff is added with the first change after `contract-v0.1.0` is tagged**,
-  once a second contract version exists to compare against (NFR-WC-03)
+  once a second contract version exists to compare against (NFR-WC-03). **Discharged at `0.2.0`**:
+  the diff is `scripts/checks/diff.ts` (see _Diff classifications_)
 
 ## 0.2.0 (unreleased: tagged `contract-v0.2.0` after M2's last unit adds its operations)
 
@@ -60,6 +76,38 @@ version is removed and envelope v1 is unchanged.
 | Conventions: paths, lists and the cursor, closed request bodies (conventions/README.md); S5's draft carried as on S4 (envelope.md); the new identifier kinds and span references (identifiers.md); new spans.md (the reserved `soorma.` namespace, span submission's format, header and response) | Compatible: text for additions                                                                  |
 | Pre-release statements hold for `0.2.0`: statement 3 extends to span submission, statement 4 is exercised, and statements 10 to 13 are new                                                                                                                                                        | Compatible: statements extended, none contradicted                                              |
 | `fixtures/0.2.0/problem/valid/`: one Problem per new code, and one with an unknown code                                                                                                                                                                                                           | Compatible (initial): the `0.2.0` additions to the corpus                                       |
+
+The OpenAPI diff against `contract-v0.1.0+core.2`: no difference is breaking.
+
+- diff `control-gateway.openapi.yaml` `/paths/~1environment-credentials/post/x-soorma-since`: compatible (versioning.md, The version each operation was added in)
+- diff `control-gateway.openapi.yaml` `/paths/~1environment-credentials~1current~1renewal/post/x-soorma-since`: compatible (versioning.md, The version each operation was added in)
+- diff `control-gateway.openapi.yaml` `/paths/~1environment-credentials~1current~1end/post/x-soorma-since`: compatible (versioning.md, The version each operation was added in)
+- diff `control-gateway.openapi.yaml` `/paths/~1grants/post/x-soorma-since`: compatible (versioning.md, The version each operation was added in)
+- diff `control-gateway.openapi.yaml` `/paths/~1registrations/post/x-soorma-since`: compatible (versioning.md, The version each operation was added in)
+- diff `control-gateway.openapi.yaml` `/paths/~1registration-secrets/post/x-soorma-since`: compatible (versioning.md, The version each operation was added in)
+- diff `conventions/components.openapi.yaml` `/components/schemas/Problem/properties/supportedSpanContractVersions`: compatible (versioning.md row 1, Add an optional field, a new operation, a new error code, or a new credential kind)
+- diff `conventions/components.openapi.yaml` `/components/schemas/ProblemCode/anyOf/0/enum`: compatible (versioning.md row 2, Widen a value set)
+- diff `conventions/components.openapi.yaml` `/components/schemas/ProblemFieldError/properties/reason/$ref`: compatible (versioning.md row 2, Widen a value set)
+- diff `conventions/components.openapi.yaml` `/components/schemas/ProblemFieldError/properties/reason/anyOf`: compatible (versioning.md row 2, Widen a value set)
+- diff `conventions/components.openapi.yaml` `/components/schemas/UnmetCondition`: compatible (versioning.md row 1, Add an optional field, a new operation, a new error code, or a new credential kind)
+- diff `conventions/components.openapi.yaml` `/components/schemas/DomainName`: compatible (versioning.md row 1, Add an optional field, a new operation, a new error code, or a new credential kind)
+- diff `conventions/components.openapi.yaml` `/components/schemas/TraceIdentifier`: compatible (versioning.md row 1, Add an optional field, a new operation, a new error code, or a new credential kind)
+- diff `conventions/components.openapi.yaml` `/components/schemas/SpanIdentifier`: compatible (versioning.md row 1, Add an optional field, a new operation, a new error code, or a new credential kind)
+- diff `conventions/components.openapi.yaml` `/components/schemas/SpanReferenceInput`: compatible (versioning.md row 1, Add an optional field, a new operation, a new error code, or a new credential kind)
+- diff `conventions/components.openapi.yaml` `/components/schemas/SpanReference`: compatible (versioning.md row 1, Add an optional field, a new operation, a new error code, or a new credential kind)
+- diff `conventions/components.openapi.yaml` `/components/schemas/Cursor`: compatible (versioning.md row 1, Add an optional field, a new operation, a new error code, or a new credential kind)
+- diff `conventions/components.openapi.yaml` `/components/schemas/NextCursor`: compatible (versioning.md row 1, Add an optional field, a new operation, a new error code, or a new credential kind)
+- diff `conventions/components.openapi.yaml` `/components/parameters/SoormaSpanContractVersion`: compatible (versioning.md row 1, Add an optional field, a new operation, a new error code, or a new credential kind)
+- diff `data-gateway.openapi.yaml` `/paths/~1agent-credentials/post/x-soorma-since`: compatible (versioning.md, The version each operation was added in)
+- diff `data-gateway.openapi.yaml` `/paths/~1agent-credentials~1current~1renewal/post/x-soorma-since`: compatible (versioning.md, The version each operation was added in)
+- diff `event-ingest.openapi.yaml` `/paths/~1events/post/x-soorma-since`: compatible (versioning.md, The version each operation was added in)
+- diff `event-ingest.openapi.yaml` `/paths/~1subscriptions/post/x-soorma-since`: compatible (versioning.md, The version each operation was added in)
+- diff `org-gateway.openapi.yaml` `/paths/~1first-authentication/post/x-soorma-since`: compatible (versioning.md, The version each operation was added in)
+- diff `org-gateway.openapi.yaml` `/paths/~1sign-ins/post/x-soorma-since`: compatible (versioning.md, The version each operation was added in)
+- diff `org-gateway.openapi.yaml` `/paths/~1sign-ins~1current~1renewal/post/x-soorma-since`: compatible (versioning.md, The version each operation was added in)
+- diff `org-gateway.openapi.yaml` `/paths/~1sign-ins~1current~1end/post/x-soorma-since`: compatible (versioning.md, The version each operation was added in)
+- diff `org-gateway.openapi.yaml` `/paths/~1material-changes/post/x-soorma-since`: compatible (versioning.md, The version each operation was added in)
+- diff `plane-gateway.openapi.yaml` `/`: compatible (versioning.md row 1, Add an optional field, a new operation, a new error code, or a new credential kind)
 
 ## 0.1.0 (tagged `contract-v0.1.0` on `c1e3d7f`)
 
