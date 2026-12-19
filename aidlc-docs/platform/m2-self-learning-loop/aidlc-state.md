@@ -4,7 +4,7 @@
 - **Project**: soorma-core: M2 self-learning loop (server side)
 - **Project Type**: Brownfield
 - **Start Date**: 2026-12-18T04:54:22Z
-- **Current Stage**: CONSTRUCTION - U1 `wire-contract`: Construction Phase Initialization, Unit Initialization, the L1 gate, Functional Design (plan and questions)
+- **Current Stage**: CONSTRUCTION - U1 `wire-contract`, NFR Requirements: plan and questions
 - **Milestone**: M2, Self-learning loop (from the slice brief; matches `aiprd-docs/build-sequence.md` on soorma-prd `origin/main`)
 - **Slice brief**: soorma-prd/backlog/m2-self-learning-loop.md (`soorma-core` column of *Repositories and sessions*)
 
@@ -138,7 +138,7 @@ No gap raised by this initiative. Units assigned at Units Generation (2026-12-18
 | ID | Obligation | Carried to | Discharged when | Source | Status |
 |---|---|---|---|---|---|
 | DO-1 | State how a retried `registerHuman` (S2 → S1's internal listener) behaves, consistent with enrollment material returned once (ID FR-002, FR-007) | The Identity control-face unit's Functional Design | That unit's Functional Design is approved with the retry behaviour stated, before its Code Generation | AD-A2 A; `services.md` §4 | Open |
-| DO-2 | Finalize the working names: surface `plane-gateway`, path shapes, five new error codes, the `soorma.` namespace, `0.2.0` required for M2's operations; any change returns to the human | The wire contract unit's Functional Design | That unit's Functional Design is approved | AD-A1 A; `contract-design.md` | Open |
+| DO-2 | Finalize the working names: surface `plane-gateway`, path shapes, five new error codes, the `soorma.` namespace, `0.2.0` required for M2's operations; any change returns to the human | The wire contract unit's Functional Design | That unit's Functional Design is approved | AD-A1 A; `contract-design.md` | **Discharged** 2026-12-19T07:27:11Z: U1 Functional Design; the final names are in `construction/wire-contract/functional-design/business-rules.md`, *Final Names (DO-2)*, with the departures from `contract-design.md` listed there |
 | DO-3 | Add `@soorma/trace,@soorma/memory,@soorma/eval` to S3's image `--forbid` list | The Code Generation of the first unit that adds a plane package | The CI check runs with the list | AD-A4 A; `component-dependency.md` §2 | Open |
 
 ## Extension Configuration
@@ -221,7 +221,15 @@ Written at opt-in under `local-only` (security-baseline.md, *Deployment Context 
 - [x] End of Inception: Tickets **COMPLETE** 2026-12-19 (tracking soorma-core#60; sub-issues #61 to #69; `## Tickets`); QA inception specs **COMPLETE** 2026-12-19 (`inception/test-cases/`, 9 units, 108 cases, happy-path-negative); Inception PR gate **APPROVED** 2026-12-19T07:00:04Z (PR 70, merge `5437660`)
 
 ### 🟢 CONSTRUCTION PHASE
-- [ ] Not started
+- [x] Construction Phase Initialization (2026-12-19T07:03:27Z): extension rules loaded; `prd-gap-classification.md` loaded
+- U1 `wire-contract` (first, RV17-Q1):
+  - [x] Unit Initialization (2026-12-19T07:03:27Z)
+  - [x] L1 Domain Coverage Gate (2026-12-19T07:05:21Z): covered 8, non-applicable 1, missing 0
+  - [x] Functional Design: **APPROVED** 2026-12-19T07:56:49Z (FD-WC-A1 A, FD-WC-A2 B, FD-WC-A3 A; Continue to Next Stage); plan WC-Q1 A, WC-Q2 A, WC-Q3 B, WC-Q4 A to WC-Q11 A; `construction/wire-contract/functional-design/` (five artifacts); DO-2 discharged
+  - [ ] NFR Requirements: EXECUTE (WC-Q11 A): in progress, plan and questions next
+  - [ ] NFR Design: SKIP (WC-Q11 A: U1 deploys nothing)
+  - [ ] Infrastructure Design: SKIP (WC-Q11 A)
+  - [ ] QA enrichment (`qa-test-cases.md` §2), then the Construction Design PR gate (RV8-Q1 A), then Code Generation with its code PR
 
 ### 🟡 OPERATIONS PHASE
 - [ ] Operations: placeholder

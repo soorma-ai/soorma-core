@@ -1548,3 +1548,187 @@ OUT OF BOUNDS: generating U1's functional design artifacts and every later stage
 **Context**: INCEPTION complete; CONSTRUCTION unlocked (pr-checkpoint §4.7)
 
 ---
+
+## Inception PR Gate: Committed, Pushed, CI
+**Timestamp**: 2026-12-19T07:03:27Z
+**User Input**: (none; continuing RV17)
+**AI Response**: "Committed on dev as cf403cc0fa06560c1cd6bdd255965f2310524e8c, 'aidlc(m2-self-learning-loop): Inception PR gate approved; U1 first' (aidlc-state.md +10/-3, audit.md +91/-0), message inline, closing-keyword check clean; pushed 5437660..cf403cc; origin/dev = cf403cc0fa06560c1cd6bdd255965f2310524e8c after a fetch. CI run 50457354145 (watched in the foreground, exit 0): success; Changed files success; Build, check, and test success; SBOM for main's commit, Dependency review, Images skipped."
+**Context**: CONSTRUCTION - start
+
+---
+
+## Construction Phase Initialization
+**Timestamp**: 2026-12-19T07:03:27Z
+**User Input**: (none; continuing RV17)
+**AI Response**: "Construction Phase Initialization: loaded extension rules for [security-baseline (extensions/security/baseline/security-baseline.md; local-only, hosted clauses carried), soorma-platform-invariants (extensions/soorma-platform-invariants/soorma-platform-invariants.md), pr-checkpoint (extensions/pr-checkpoint/pr-checkpoint.md; RV8-Q1 A departure), qa-test-cases (extensions/qa-test-cases/qa-test-cases.md; happy-path-negative), tickets (extensions/tickets/tickets.md)]. ## PRD Intake exists: loaded inception/prd-gap-classification.md (spine, Construction Phase Initialization step 6), active for every construction stage."
+**Context**: CONSTRUCTION - Construction Phase Initialization
+
+---
+
+## Unit Initialization (U1 wire-contract)
+**Timestamp**: 2026-12-19T07:03:27Z
+**User Input**: (none; continuing RV17)
+**AI Response**: "Unit Initialization: loaded extension rules for [security-baseline, soorma-platform-invariants, pr-checkpoint, qa-test-cases, tickets] (unit: wire-contract)."
+**Context**: CONSTRUCTION - U1 wire-contract, Unit Initialization
+
+---
+
+## L1 Domain Coverage Gate (U1 wire-contract)
+**Timestamp**: 2026-12-19T07:05:21Z
+**User Input**: (none; continuing RV17)
+**AI Response**: "L1 sources for U1 (unit-of-work.md): PF §6, §7a, §7b, read at prd-platform-foundations-v1.4 (git show prd-platform-foundations-v1.4:aiprd-docs/platform-foundations/requirements/prd.md, commit 3bba87f), with §7b's Compatibility Policy and §17 (the tenant-facing contract appendix, which extracts §7b). Assessment: covered 8, non-applicable 1, missing 0. Covered: (1) PF §7b the client contract version is distinct from the envelope version; (2) PF §17 every accepted client contract version stays accepted until a published deprecation window; (3) PF §7b a credential-only operation carries no envelope (v1.4), for span submission; (4) PF §7b envelope fields and compatibility policy: envelope v1 unchanged by M2; (5) PF §7b consumers tolerate unknown values in enumerated fields: the new error codes widen an open code set; (6) PF §7b never set a platform-stamped field, preserve unknown fields: M1's draft rules carried to S5's drafts; (7) PF §6 identifiers unique within the environment, global uniqueness composed with scope, never allocated: the identifier kinds U1 adds; (8) PF §6 the envelope contract keys on the platform: one envelope definition, referenced by the new surface. Non-applicable: PF §7a platform-owned records (registration, credential, revocation state, grant, secret): U1 changes no record schema; the widened identifiers in grants and registrations are U3's. Each row gets its implementation and verification targets in U1's l1-coverage-matrix.md at Functional Design."
+**Context**: CONSTRUCTION - U1 wire-contract, L1 Domain Coverage Gate
+
+---
+
+## Functional Design (U1 wire-contract): Plan and Questions Written
+**Timestamp**: 2026-12-19T07:07:06Z
+**User Input**: (none; continuing RV17)
+**AI Response**: "Loaded construction/functional-design.md. Read U1's definition and story map, contract/ at 5437660 (conventions, components.openapi.yaml, CHANGELOG.md) and contract-design.md. Wrote construction/working/wire-contract-functional-design-plan.md (git-ignored): Part A analysis (done), Part B artifacts (business-logic-model, business-rules, domain-entities, l1-coverage-matrix, invariant-coverage-matrix, security per clause, the NFR-WC-03 automated OpenAPI diff obligation carried in CHANGELOG.md, DO-2's discharge). Every open point classified under prd-gap-classification.md as technology (no specification gap, no contract-backed question), each asked because it is public interface. Questions, each with the generator's marked recommendation: WC-Q1 the S5 surface document's name (rec. A, plane-gateway); WC-Q2 path shapes and draft carriage (rec. A); WC-Q3 the five new error codes and their check-order placement (rec. B: A's placement after authorization, invalid_request renamed record_rule_violated); WC-Q4 the reserved span namespace (rec. A, soorma.); WC-Q5 what a 0.1.0 client reaches (rec. A, per-operation minimum version); WC-Q6 span submission's wire format (rec. A, OTLP/HTTP JSON, Soorma-Span-Contract-Version header, soorma response); WC-Q7 a memory write naming a session (rec. A, closed body, unknown_field); WC-Q8 domain names and the permission pattern (rec. A, the permission segment syntax, 1 to 64); WC-Q9 which unit defines which schemas (rec. A, U1 the cross-surface primitives only); WC-Q10 lists and paging (rec. A, opaque cursor); WC-Q11 U1's later design stages (rec. A, NFR Requirements run, NFR Design and Infrastructure Design skipped). Stopped before any functional design artifact; nothing further committed."
+**Context**: CONSTRUCTION - U1 wire-contract, Functional Design Steps 1 to 4; awaiting WC-Q1 to WC-Q11
+
+---
+
+## User Response (RV18): U1 Functional Design Answers
+**Timestamp**: 2026-12-19T07:22:51Z
+**User Input**: "soorma-core M2, RV18: U1 wire-contract Functional Design answers; generate its artifacts to the stage's completion
+
+VERIFIED STATE (review, 2026-12-19)
+- origin/dev = cf403cc (Inception gate approved; U1 first), which fast-forwarded from main's 5437660, with no merge commit. CI run 50457354145 on cf403cc: success.
+- construction/working/wire-contract-functional-design-plan.md is git-ignored and holds WC-Q1 to WC-Q11, Awaiting Answer. Uncommitted: aidlc-state.md and audit.md.
+- U1's L1 gate: 8 covered, 1 not applicable, 0 missing (PF at prd-platform-foundations-v1.4).
+
+HUMAN DECISION: WC-Q1 A; WC-Q2 A; WC-Q3 B; WC-Q4 A; WC-Q5 A; WC-Q6 A; WC-Q7 A; WC-Q8 A; WC-Q9 A; WC-Q10 A; WC-Q11 A
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Quote the HUMAN DECISION line in your reply. Write each answer after its [Answer]: tag in the plan, mark each answered, and log each by question ID.
+2. Check the answers for ambiguity or contradiction under the question-format guide. If any answer is ambiguous or contradicts a PRD, the requirements, the approved design or an enabled extension rule, stop and ask, with a recommendation.
+3. Generate U1's functional design artifacts by Part B of the plan (construction/functional-design.md):
+   - business-logic-model.md, business-rules.md, domain-entities.md;
+   - l1-coverage-matrix.md, with each row mapped to its implementation target and its verification target;
+   - invariant-coverage-matrix.md;
+   - the security-baseline compliance per clause;
+   - DO-2 discharged with the final names, recorded where the later units will read them;
+   - the OpenAPI-diff obligation stated as a U1 deliverable, with the tool choice left to Code Generation.
+   Tick each plan item on disk in the same step as its work.
+4. Record which later approved artifacts change because of the final names: contract-design.md's working names and the QA spec TC-WC-007. Change nothing in them this round. List each change and stop if any goes beyond a name substitution.
+5. Read the whole stage first and collect every open point. Stop once, at Functional Design's completion, with the standardized 2-option completion message functional-design.md defines (no other menu), and name the next stage as the spine's Resolving [next-stage-name] rule gives it (WC-Q11 A: NFR Requirements). Include each enabled extension's compliance summary, per rule. Commit and push nothing in this round.
+6. Report at the stop:
+   - the artifacts written, one line each, with sizes;
+   - the final public names (the surface document, error codes and their place in the check order, the namespace, the version rule, the domain-name syntax, the span submission format);
+   - the L1 and invariant coverage matrices in summary;
+   - step 4's list of affected approved artifacts;
+   - the plan's checkboxes on disk;
+   - git status --short;
+   - audit.md entries added, with timestamps;
+   - question files and their status on disk;
+   - every network call, counted;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output; never rewrite earlier entries (spine, Prompts Logging Requirements).
+  - Plan checkboxes are ticked in the same interaction as the work (spine).
+  - The L1 gate blocks Functional Design's completion on a missing row, and a Missing row from an approved PRD is a specification gap, classified and never invented (spine).
+  - Construction stages use the standardized 2-option completion message, with no emergent menus (spine).
+  - Enabled extension rules are blocking (spine).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18).
+  - Deferred scope gets a seam now (2026-11-28).
+  - Every question to the human carries your recommendation, marked as yours (hazard 30).
+- The review's rules:
+  - Where a source is silent or contradictory, stop and ask, with a recommendation; never pick an answer. Collect every open point and stop once.
+  - A change to a public interface, or a refusal or rule no design states, is a question for the human.
+  - A change to earlier approved work is a stop unless a block names it as foreseen; step 4's name substitutions are foreseen, and nothing else is.
+  - A refused or declined command is a stop, never retried in another form (hazard 4).
+  - Every timestamp is copied from date -u output (hazard 27).
+  - Report anything decided without asking.
+- Network: none needed this round; git fetch origin in soorma-core only to confirm the branch.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/; temporary folders.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, which is the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS: NFR Requirements and every later stage of U1; other units; editing contract-design.md, the QA specs or any other approved Inception artifact; any change under contract/ or to code, tests, dependencies or CI; any commit or push; any change outside Allowed writes; package installs, builds, tests, docker or any application start; background tasks; any PR action, issue edit, comment or other gh write; tags; settings and alerts; edits to soorma-prd, soorma-aidlc or memory; rebase, amend and force-push; reading ~/.claude or any agent transcript."
+**AI Response**: "Recording WC-Q1 to WC-Q11; checking them for ambiguity; generating U1's functional design artifacts."
+**Context**: CONSTRUCTION - U1 wire-contract, Functional Design, answers received (Step 5)
+
+---
+
+## Functional Design (U1 wire-contract): Answers Recorded
+**Timestamp**: 2026-12-19T07:28:03Z
+**User Input**: "HUMAN DECISION: WC-Q1 A; WC-Q2 A; WC-Q3 B; WC-Q4 A; WC-Q5 A; WC-Q6 A; WC-Q7 A; WC-Q8 A; WC-Q9 A; WC-Q10 A; WC-Q11 A"
+**AI Response**: "Recorded after each [Answer]: tag in construction/working/wire-contract-functional-design-plan.md, each marked Answered, by question ID: WC-Q1 A (plane-gateway.openapi.yaml, service plane-gateway); WC-Q2 A (S5 envelope-bearing operations POST with { draft, ... }; S5 selections POST; S2 simple reads GET, S2 trace and Eval reads POST like S5's; face units refine within the rules); WC-Q3 B (the five codes after authorization, invalid_request renamed record_rule_violated; the seam's no answer is unavailable; condition_not_met names its condition); WC-Q4 A (soorma., the whole prefix); WC-Q5 A (per-operation minimum version; M1 operations accept both versions with the widened identifiers; responses carry 0.2.0); WC-Q6 A (OTLP/HTTP JSON, Soorma-Span-Contract-Version header, soorma-defined response); WC-Q7 A (closed body, unknown_field; a pre-release statement for sessions); WC-Q8 A (DomainName ^[a-z][a-z0-9._-]*$, 1 to 64); WC-Q9 A (U1 cross-surface primitives only); WC-Q10 A (opaque cursor; recall keeps its bound); WC-Q11 A (NFR Requirements run; NFR Design and Infrastructure Design skipped). Step 2 check (question-format guide): no answer ambiguous; none contradicts a PRD, the requirements, the approved design or an enabled extension rule. One instruction conflict found: WC-Q11 A puts the OpenAPI diff's tool choice at NFR Requirements, RV18 step 3 at Code Generation; raised as FD-WC-A3, not decided."
+**Context**: CONSTRUCTION - U1 wire-contract, Functional Design Step 5
+
+---
+
+## Functional Design (U1 wire-contract): Artifacts Generated; Completion Presented
+**Timestamp**: 2026-12-19T07:28:03Z
+**User Input**: (none; continuing RV18)
+**AI Response**: "Generated under construction/wire-contract/functional-design/: business-rules.md (BR-WC2-01 to 37, with Final Names (DO-2) and the Departures from contract-design.md), business-logic-model.md (version negotiation, the check order with the new step 11, classification, who adds what, misuse cases, security compliance per clause), domain-entities.md, l1-coverage-matrix.md (Covered 8, N/A 1, Missing 0, each covered row with its implementation and verification target), invariant-coverage-matrix.md (I1, I2, I3, I6, I7, I8, I9 Covered; I4, I5, I10 N/A for this unit; I11 N/A by design; no finding). Six details the answers did not name are marked Proposed (x-soorma-since; the order within step 11; UnmetCondition; the span contract version refusal; TraceIdentifier and SpanIdentifier syntax; SpanReferenceInput without environment), raised as FD-WC-A1. DO-2 discharged in aidlc-state.md. RV18 step 4, affected approved artifacts (none edited): contract-design.md (invalid_request to record_rule_violated, a substitution; qualifiers, wording; S2 readEval GET /eval/... to POST /eval/reads, beyond a substitution; the span submission format filled with a new header, beyond a substitution); application-design.md §7 SECURITY-05 row (substitution); QA TC-WC-007 (no change; refined by QA enrichment); QA specs of U3, U4, U6, U7, U8 (24 literals) and stories.md (14) Tax and Legal to tax and legal on the wire (substitution). Two changes go beyond a name substitution, so the stop is taken: raised as FD-WC-A2 (rec. B: contract-design.md designates U1's Functional Design as the record of changes; nothing approved is edited). Open points in construction/wire-contract/functional-design/wire-contract-functional-design-approval-questions.md (git-ignored): FD-WC-A1 (rec. A), FD-WC-A2 (rec. B), FD-WC-A3 (rec. A). Presented the standardized 2-option completion message (functional-design.md Step 7); next stage NFR Requirements (WC-Q11 A). Nothing committed or pushed."
+**Context**: CONSTRUCTION - U1 wire-contract, Functional Design Steps 6 and 7; awaiting approval
+
+---
+
+## User Response (RV19): U1 Functional Design Approved
+**Timestamp**: 2026-12-19T07:56:49Z
+**User Input**: "soorma-core M2, RV19: U1 Functional Design approved; commit, CI in the foreground, then U1 NFR Requirements to its questions
+
+VERIFIED STATE (review, 2026-12-19)
+- origin/dev = cf403cc. Uncommitted: construction/wire-contract/functional-design/ (five artifacts plus the git-ignored question file), aidlc-state.md and audit.md. git diff under inception/ is empty: no approved Inception artifact was edited.
+- The plan has 12 checkboxes ticked and none open.
+- contract-design.md lines 10 to 12 make U1's Functional Design the record of any change from its working names (the basis of FD-WC-A2 B).
+- FD-WC-A3: the review's RV18 step 3 contradicted the human's WC-Q11 A on where the OpenAPI diff tool is chosen. WC-Q11 A holds: NFR Requirements.
+
+HUMAN DECISION: FD-WC-A1 A; FD-WC-A2 B; FD-WC-A3 A; Continue to Next Stage
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Quote the HUMAN DECISION line in your reply. Write each answer after its [Answer]: tag, mark each answered, log each by question ID, and record Functional Design's approval for U1 as functional-design.md directs. FD-WC-A1 A turns the six Proposed details into final rules; update business-rules.md's markers to match.
+2. git fetch origin. Confirm that dev equals origin/dev and that git merge-base --is-ancestor origin/main origin/dev succeeds. If either fails, stop.
+3. Commit on dev U1's functional design artifacts (not the question file), aidlc-state.md and audit.md. Put the message in the command (a heredoc to git commit -F -), end it with your Co-Authored-By trailer, check it for closing keywords, and write "for #N" only. Push to origin dev. Wait for the push's CI run in the foreground: take the run ID from gh run list --branch dev --repo soorma-ai/soorma-core --limit 1, then run gh run watch <run-id> --repo soorma-ai/soorma-core --exit-status with the Bash timeout 600000, once more if it times out. A failed job is a stop; never rerun it.
+4. Run U1's NFR Requirements (construction/nfr-requirements.md), as far as its plan and questions:
+   - U1 has no NFR profile of its own (PF §7, I7), so the stage covers the contract's own quality requirements: compatibility testing of 0.2.0 against 0.1.0 clients, the automated OpenAPI diff and its tool (FD-WC-A3 A), and the contract checks CI runs.
+   - Each question carries your recommendation, reasoning and sources, marked as yours.
+   - Weigh the human's prove-value-first standard (2026-11-29) in tool choices: prefer what the repository already runs.
+   - A new package is a question for the human, never a choice made without asking.
+5. Read the whole plan first and collect every open point. Stop once the plan and its questions are written, before generating NFR artifacts. Commit nothing further in this round.
+6. Report at the stop:
+   - step 3's SHA, origin/dev after a fetch, and the CI run ID with each job's conclusion;
+   - U1's NFR plan in outline;
+   - the questions in a table with your recommendations;
+   - git status --short;
+   - audit.md entries added, with timestamps;
+   - question files and their status on disk;
+   - every network call, counted;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules: audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output; never rewrite earlier entries (spine, Prompts Logging Requirements). Construction stages use the standardized 2-option completion message (spine). Enabled extension rules are blocking (spine). Write "for #N", never a closing keyword (spine, Closing Keywords).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18).
+  - Prove value first, at minimal scope, failing closed (2026-11-29).
+  - Every question to the human carries your recommendation, marked as yours (hazard 30).
+  - WC-Q11 A: U1 runs NFR Requirements and skips NFR Design and Infrastructure Design.
+- The review's rules:
+  - Where a source is silent or contradictory, stop and ask, with a recommendation; never pick an answer. Collect every open point and stop once.
+  - A change to a public interface, a new package, or a refusal or rule no design states, is a question for the human.
+  - A change to earlier approved work is a stop unless a block names it as foreseen.
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, timestamp and run ID is copied from its command's output (hazard 27).
+  - Report anything decided without asking.
+- Network: git fetch origin in soorma-core, soorma-prd and soorma-aidlc; git push origin dev in soorma-core; read-only gh calls (run list, run view, run watch, pr view, pr list, api GET) against soorma-ai/soorma-core and soorma-ai/soorma-prd; read-only npm view, to check a candidate tool's release date and licence. Nothing else.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/; temporary folders.
+- Precedence: where this block conflicts with your rules or the human's earlier answers, those win. Stop and report the conflict rather than silently following either.
+
+OUT OF BOUNDS: generating NFR artifacts; QA enrichment, the Construction Design PR and Code Generation; other units; editing contract-design.md, application-design.md, the QA specs or any other approved artifact; any change under contract/ or to code, tests, dependencies or CI; any change outside Allowed writes; package installs, builds, tests, docker or any application start; background tasks; any PR action, issue edit, comment or other gh write; tags; settings and alerts; edits to soorma-prd, soorma-aidlc or memory; rebase, amend and force-push; rerunning a failed CI run; reading ~/.claude or any agent transcript."
+**AI Response**: "Recording FD-WC-A1 to A3 and U1 Functional Design's approval; then commit, CI, and U1 NFR Requirements to its questions."
+**Context**: CONSTRUCTION - U1 wire-contract, Functional Design approval received (Step 8)
+
+---
+
+## Functional Design (U1 wire-contract): Approved
+**Timestamp**: 2026-12-19T07:57:33Z
+**User Input**: "HUMAN DECISION: FD-WC-A1 A; FD-WC-A2 B; FD-WC-A3 A; Continue to Next Stage"
+**AI Response**: "Recorded after each [Answer]: tag in construction/wire-contract/functional-design/wire-contract-functional-design-approval-questions.md (git-ignored), each marked Answered, by question ID: FD-WC-A1 A (the six details final: x-soorma-since; the order within step 11; UnmetCondition; the span contract version refusal; TraceIdentifier and SpanIdentifier; SpanReferenceInput without environment); FD-WC-A2 B (contract-design.md and application-design.md stay the Inception record; U1's Functional Design records the changes; announced in CHANGELOG.md before the tag); FD-WC-A3 A (the OpenAPI diff's tool chosen at NFR Requirements). business-rules.md: the Proposed markers become Final (FD-WC-A1 A) (BR-WC2-02, 17, 18, 25, 29, 30; and in BR-WC2-37), the header note rewritten, BR-WC2-09 now states the tool is chosen at NFR Requirements; '(proposed)' removed from domain-entities.md (4), invariant-coverage-matrix.md (1), and business-logic-model.md's step-11 order marked (FD-WC-A1 A). Functional Design approved for U1 (functional-design.md Step 9); aidlc-state.md updated."
+**Context**: CONSTRUCTION - U1 wire-contract, Functional Design APPROVED; next: NFR Requirements
+
+---
