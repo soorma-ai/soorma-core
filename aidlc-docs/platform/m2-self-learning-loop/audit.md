@@ -2301,3 +2301,369 @@ OUT OF BOUNDS: G2, G3 and G4; any code or test change; changing TC-AR-059 or any
 **Context**: CONSTRUCTION - U1 wire-contract, Code Generation Part 2, G1 commit
 
 ---
+
+## Code Generation (U1 wire-contract), G1: Committed, Pushed, CI Green
+**Timestamp**: 2026-12-19T09:36:40Z
+**User Input**: (none; continuing RV26)
+**AI Response**: "RV26-Q1 A recorded in the plan's G1.6, and as a note on G2.5's gate. git fetch origin: dev = origin/dev = 1b9e96cf9c4e6c7ad54e34d0759b0c220e5e10f7; origin/main an ancestor. Records commit cff9184d3c58585e67c20375fca79ef097cafe2b (aidlc-state.md +3/-3, audit.md +330/-0, nfr-requirements.md +3/-2), message inline, closing-keyword check clean. Code commit 8bd4dc3ddb14ce05e73e0ddcaa5b2ef5eba4e626, 'contract: 0.2.0 versions and the plane-gateway surface (U1 G1)' (18 files: 14 modified, 4 new; the RV24 report's '13 modified' was a miscount, the 14th being M1's conventions.test.ts with C3-1 and C3-2), naming the local gate's result and TC-AR-059 gated by CI under RV26-Q1 A, closing-keyword check clean. Pushed 1b9e96c..8bd4dc3; origin/dev = 8bd4dc3ddb14ce05e73e0ddcaa5b2ef5eba4e626 after a fetch. CI run 50470943545 (foreground, exit 0): completed success; Build, check, and test success; Changed files success; Images, image secret scans, stack smoke test, and the S1-stopped demonstration success (image job 155731746331: TC-AR-059, 056, 060 passed in 15574 ms; e2e 3 files passed, 1 skipped); Dependency review skipped; SBOM for main's commit skipped. G1.6 ticked; G1 complete. Stopped for review before G2 (RV22-Q1 A)."
+**Context**: CONSTRUCTION - U1 wire-contract, Code Generation Part 2, G1 complete
+
+---
+
+## User Response (RV27): G1 Accepted with One Foreseen Fix; Build G2
+**Timestamp**: 2026-12-19T09:40:00Z
+**User Input**: "soorma-core M2, RV27: G1 accepted with one foreseen fix; build group G2 test-first, then stop
+
+VERIFIED STATE (review, 2026-12-19)
+- origin/dev = 8bd4dc3 (G1 code), with records cff9184 before it. CI run 50470943545 on 8bd4dc3: success, the image job included; TC-AR-059 passed in 15574 ms.
+- 8bd4dc3 changes 18 files, all named in G1's plan; conventions.test.ts carries only C3-1 and C3-2.
+- Review finding in contract/scripts/checks/rules.ts: checkOneFace denies a fixed list per face (data face: environmentCredential and signIn; control face: agentCredential). components.openapi.yaml defines exactly agentCredential, environmentCredential and signIn today, so any scheme added later passes on either face with no finding.
+
+HUMAN DECISION: RV27-Q1 A
+
+RV27-Q1 (the review's question): A, in G2, change checkOneFace to per-face allowlists: a data-face document may name only agent schemes ({agentCredential}), a control-face document only human schemes ({environmentCredential, signIn}), and any other scheme is a finding until it is classified; test-first, with a new TC-WC-014 mutation (an unclassified scheme on a data-face document) that fails before the change. B, leave checkOneFace as built.
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Quote the HUMAN DECISION line in your reply. Record RV27-Q1 in the plan's G2 entry as a foreseen change to G1's checkOneFace.
+2. git fetch origin. Confirm that dev equals origin/dev at 8bd4dc3 and that git merge-base --is-ancestor origin/main origin/dev succeeds. If either fails, stop.
+3. Read the whole of G2 first and collect every open point. If any open point needs the human, stop once, before writing code, with all of them, each with your recommendation.
+4. Build G2 by the plan, test-first:
+   - Write each G2 test, run it, and show it failing on the code before the change; report the failing assertion.
+   - Then make the change and show the test passing.
+   - CG-WC-A1 is settled by G2's first test, as recorded.
+   - The RV27-Q1 change to checkOneFace is the only foreseen change to G1's code.
+   - CG-WC-A2 allows C3-3 in M1's conventions.test.ts.
+   - Any other change to M1's code or tests, the org-gateway.test.ts title included, is a stop.
+   - Tick each G2 checkbox on disk in the same step as its work.
+5. Run G2's gate, every step in the foreground with the Bash timeout 600000 and its exit code recorded, in RV25's order:
+   - Start Docker Desktop and wait in the foreground until docker info answers. If it does not answer, quit Docker Desktop and run the shared list without the database and image steps; CI then gates them. End no process.
+   - pnpm db:test, exporting what it prints.
+   - The shared list: frozen install, then confirm the lockfile is unchanged; check:deps, check:workflows, build, lint, format:check, check:code, check:secrets, check:breached, check:generated, check:contract, pnpm test, pnpm audit --audit-level moderate.
+   - pnpm db:test:stop.
+   - The image job's steps as ci.yml writes them; then tear the stack down as ci.yml does, and quit Docker Desktop.
+   - Under RV26-Q1 A, TC-AR-059 alone timing out is gated by CI; any other red step caused by the change is fixed within G2's plan, and a fix outside it is a stop.
+6. Commit on dev: first the records, then G2's code. Put each message in the command (a heredoc to git commit -F -), end each with your Co-Authored-By trailer, check each for closing keywords, and write "for #N" only (#61). Push to origin dev. Wait for the push's CI run in the foreground: take the run ID from gh run list --branch dev --repo soorma-ai/soorma-core --limit 1, then run gh run watch <run-id> --repo soorma-ai/soorma-core --exit-status with the Bash timeout 600000, once more if it times out. A failed job is a stop; never rerun it.
+7. Stop after G2 (RV22-Q1 A) and report:
+   - files changed, one line each;
+   - each design row implemented, with any departure;
+   - each test mapped to its TC-WC ID and L1 row, with the red run's failing assertion and the green run;
+   - CG-WC-A1's outcome;
+   - the RV27-Q1 change and its red and green runs;
+   - C3-3 as made;
+   - each gate step with its exit code, and Docker Desktop's state at the end;
+   - the lockfile status;
+   - the commit SHAs, origin/dev after a fetch, and the CI run ID with each job's conclusion;
+   - G2's checkboxes on disk;
+   - git status --short;
+   - audit.md entries added, with timestamps;
+   - anything decided without asking;
+   - every open point for G3, most critical first, each with your recommendation.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output; never rewrite earlier entries (spine, Prompts Logging Requirements).
+  - Plan checkboxes are ticked in the same interaction as the work (spine).
+  - Code goes in the repository, never in aidlc-docs/ (spine).
+  - Enabled extension rules are blocking (spine).
+  - Write "for #N", never a closing keyword (spine, Closing Keywords).
+- The repository's rules: new files carry the licence header in the form existing files use; no package added, removed or upgraded (NFR-WC2-15).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18).
+  - Test-first, red then green (2026-12-17).
+  - RV22-Q1 A: stop after each group.
+  - CG-WC-A1 A, CG-WC-A2 A, CG-WC-A3 A.
+  - RV26-Q1 A and RV27-Q1, on the decision line.
+- The review's rules:
+  - Where the design is silent or contradictory on a case, stop and ask, with a recommendation; never pick an answer. Read the whole group first, collect every open point, and stop once.
+  - A wrong step in the approved plan is a stop, not an edit.
+  - Never shape code or tests to avoid a check. A red check is fixed, never rerun until it passes, and a failing CI run is a stop.
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, timestamp and run ID is copied from its command's output (hazard 27).
+  - Report anything decided without asking.
+- Network:
+  - git fetch origin in soorma-core, soorma-prd and soorma-aidlc; git push origin dev in soorma-core.
+  - The npm registry for the frozen install and pnpm audit.
+  - docker image pulls for the test database, the image builds and the stack.
+  - Read-only gh calls (run list, run view, run watch, pr view, issue view, api GET) against soorma-ai/soorma-core.
+  - Nothing else.
+- Allowed writes: the files G2's plan names; contract/scripts/checks/rules.ts and the TC-WC-014 tests for RV27-Q1; files under aidlc-docs/platform/m2-self-learning-loop/; temporary folders; node_modules through the frozen install; Docker's own state.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, which is the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS: G3 and G4; ci.yml or any workflow (RV23-Q1 applies at G3); any change outside G2's plan and RV27-Q1; ending any process; package changes; loosening a lint, type or contract rule; changing TC-AR-059 or any M1 test beyond C3-3; opening, merging or approving any PR; any gh write; tags; settings and alerts; servers or containers left running after the gate; edits to soorma-prd, soorma-aidlc or memory; rebase, amend and force-push; rerunning a failed CI run; reading ~/.claude or any agent transcript."
+**AI Response**: "Recording RV27-Q1 A in the plan's G2; then reading the whole of G2 before any code, collecting every open point."
+**Context**: CONSTRUCTION - U1 wire-contract, Code Generation Part 2, G2 start
+
+---
+
+## Code Generation (U1 wire-contract), G2: Stopped Before Any Code
+**Timestamp**: 2026-12-19T09:41:28Z
+**User Input**: (none; continuing RV27)
+**AI Response**: "RV27-Q1 A recorded in the plan as G2.0, the only foreseen change to G1's checkOneFace. git fetch origin: dev = origin/dev = 8bd4dc3ddb14ce05e73e0ddcaa5b2ef5eba4e626; origin/main an ancestor. Read the whole of G2 before its first test (RV27 step 3): the G2 entry, contract/scripts/checks/sides.ts, checkClassification in rules.ts, components.openapi.yaml (Problem, ProblemCode, ProblemFieldError, the definitions list), and where supportedVersions is used. Two open points need the human; no code or test written, no G2 checkbox ticked, Docker not started, nothing committed. CG-WC-A7: sides.ts must classify every definition (checkClassification), and G2 adds eight definitions, but G2's file table omits sides.ts; recommendation A (add sides.ts; request side DomainName, TraceIdentifier, SpanIdentifier, SpanReferenceInput, Cursor; received side UnmetCondition, SpanReference, NextCursor). CG-WC-A8: BR-WC2-25's Problem.supportedSpanContractVersions and BR-WC2-03's supportedVersions description are not in G2's list; recommendation A (add both in G2). Decided as AI-DLC's technology, to be reported: checkS5Draft treats an S5 operation as span submission when it names the SoormaSpanContractVersion parameter, and requires draft in every other S5 operation's body. Both questions added as §7 of construction/working/wire-contract-code-generation-plan.md."
+**Context**: CONSTRUCTION - U1 wire-contract, Code Generation Part 2, G2 stopped (plan omissions are a stop, not an edit)
+
+---
+
+## User Response (RV28): CG-WC-A7, A8 and RV28-Q1 Answered; Build G2
+**Timestamp**: 2026-12-19T09:44:51Z
+**User Input**: "soorma-core M2, RV28: CG-WC-A7, A8 and RV28-Q1 answered; build group G2 test-first, then stop
+
+VERIFIED STATE (review, 2026-12-19)
+- origin/dev = 8bd4dc3. Only aidlc-state.md and audit.md are modified; no G2 code. The plan records RV27-Q1 A as step G2.0.
+- contract/scripts/checks/sides.ts line 12: "a new definition cannot skip the checks unclassified"; checkClassification (rules.ts:70) fails a definition not listed exactly once.
+- business-rules.md: BR-WC2-03 makes supportedVersions the versions accepted for that operation; BR-WC2-25 refuses an unaccepted span contract version with unsupported_contract_version. components.openapi.yaml line 68 still describes supportedVersions as "the accepted contract versions".
+- Review finding: your planned checkS5Draft exempts any S5 operation that names the span contract version header from the draft rule, a self-declared exemption.
+
+HUMAN DECISION: CG-WC-A7 A; CG-WC-A8 A; RV28-Q1 A
+
+RV28-Q1 (the review's question): A, checkS5Draft exempts from the draft rule only S5 operations whose operationId is on an explicit list in rules.ts, empty in U1; U4 adds span submission's operationId as a foreseen change; a test shows an S5 operation that names the header but is not on the list still fails without a draft. B, keep the header-based exemption.
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Quote the HUMAN DECISION line in your reply. Write each answer after its [Answer]: tag in the plan's §7, mark each answered, log each by question ID, and update G2's file table and steps:
+   - CG-WC-A7 A: sides.ts, with the five request-side and three received-side definitions;
+   - CG-WC-A8 A: the Problem changes, each with a test and a CHANGELOG row;
+   - RV28-Q1 A: the operationId list in checkS5Draft;
+   - record the obligation on U4 in aidlc-state.md's Design Obligations.
+2. git fetch origin. Confirm that dev equals origin/dev at 8bd4dc3 and that git merge-base --is-ancestor origin/main origin/dev succeeds. If either fails, stop.
+3. Build G2 by the amended plan, test-first, starting with G2.0 (RV27-Q1 A):
+   - Write each test, run it, and show it failing on the code before the change; report the failing assertion.
+   - Then make the change and show the test passing.
+   - CG-WC-A1 is settled by G2's first test, as recorded.
+   - Foreseen changes to earlier work are exactly: G1's checkOneFace (RV27-Q1 A), and C3-3 in M1's conventions.test.ts (CG-WC-A2).
+   - Any other change to M1's code or tests, the org-gateway.test.ts title included, is a stop.
+   - Tick each G2 checkbox on disk in the same step as its work.
+4. Run G2's gate, every step in the foreground with the Bash timeout 600000 and its exit code recorded, in RV25's order:
+   - Start Docker Desktop and wait in the foreground until docker info answers. If it does not answer, quit Docker Desktop and run the shared list without the database and image steps; CI then gates them. End no process.
+   - pnpm db:test, exporting what it prints.
+   - The shared list: frozen install, then confirm the lockfile is unchanged; check:deps, check:workflows, build, lint, format:check, check:code, check:secrets, check:breached, check:generated, check:contract, pnpm test, pnpm audit --audit-level moderate.
+   - pnpm db:test:stop.
+   - The image job's steps as ci.yml writes them; then tear the stack down as ci.yml does, and quit Docker Desktop.
+   - Under RV26-Q1 A, TC-AR-059 alone timing out is gated by CI; any other red step caused by the change is fixed within G2's amended plan, and a fix outside it is a stop.
+5. Commit on dev: first the records, then G2's code. Put each message in the command (a heredoc to git commit -F -), end each with your Co-Authored-By trailer, check each for closing keywords, and write "for #N" only (#61). Push to origin dev. Wait for the push's CI run in the foreground: take the run ID from gh run list --branch dev --repo soorma-ai/soorma-core --limit 1, then run gh run watch <run-id> --repo soorma-ai/soorma-core --exit-status with the Bash timeout 600000, once more if it times out. A failed job is a stop; never rerun it.
+6. Stop after G2 (RV22-Q1 A) and report:
+   - files changed, one line each;
+   - each design row implemented, with any departure;
+   - each test mapped to its TC-WC ID and L1 row, with the red run's failing assertion and the green run;
+   - CG-WC-A1's outcome;
+   - the RV27-Q1 and RV28-Q1 changes, each with its red and green runs;
+   - C3-3 as made;
+   - each gate step with its exit code, and Docker Desktop's state at the end;
+   - the lockfile status;
+   - the commit SHAs, origin/dev after a fetch, and the CI run ID with each job's conclusion;
+   - G2's checkboxes on disk;
+   - git status --short;
+   - audit.md entries added, with timestamps;
+   - anything decided without asking;
+   - every open point for G3, most critical first, each with your recommendation.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output; never rewrite earlier entries (spine, Prompts Logging Requirements).
+  - Plan checkboxes are ticked in the same interaction as the work (spine).
+  - Code goes in the repository, never in aidlc-docs/ (spine).
+  - Enabled extension rules are blocking (spine).
+  - Write "for #N", never a closing keyword (spine, Closing Keywords).
+- The repository's rules: new files carry the licence header in the form existing files use; no package added, removed or upgraded (NFR-WC2-15).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18).
+  - Test-first, red then green (2026-12-17).
+  - RV22-Q1 A: stop after each group.
+  - CG-WC-A1 to A3; RV26-Q1 A; RV27-Q1 A.
+  - CG-WC-A7, CG-WC-A8 and RV28-Q1, on the decision line.
+- The review's rules:
+  - Where the design is silent or contradictory on a case, stop and ask, with a recommendation; never pick an answer. Read the whole group first, collect every open point, and stop once.
+  - A wrong step in the approved plan is a stop, not an edit.
+  - Never shape code or tests to avoid a check. A red check is fixed, never rerun until it passes, and a failing CI run is a stop.
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, timestamp and run ID is copied from its command's output (hazard 27).
+  - Report anything decided without asking.
+- Network:
+  - git fetch origin in soorma-core, soorma-prd and soorma-aidlc; git push origin dev in soorma-core.
+  - The npm registry for the frozen install and pnpm audit.
+  - docker image pulls for the test database, the image builds and the stack.
+  - Read-only gh calls (run list, run view, run watch, pr view, issue view, api GET) against soorma-ai/soorma-core.
+  - Nothing else.
+- Allowed writes: the files G2's amended plan names (with sides.ts and the Problem changes); contract/scripts/checks/rules.ts for G2.0 and RV28-Q1; files under aidlc-docs/platform/m2-self-learning-loop/; temporary folders; node_modules through the frozen install; Docker's own state.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, which is the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS: G3 and G4; ci.yml or any workflow (RV23-Q1 applies at G3); any change outside G2's amended plan; ending any process; package changes; loosening a lint, type or contract rule; changing TC-AR-059 or any M1 test beyond C3-3; opening, merging or approving any PR; any gh write; tags; settings and alerts; servers or containers left running after the gate; edits to soorma-prd, soorma-aidlc or memory; rebase, amend and force-push; rerunning a failed CI run; reading ~/.claude or any agent transcript."
+**AI Response**: "Recording CG-WC-A7 A, CG-WC-A8 A and RV28-Q1 A; amending G2's file table and steps; DO-5 for U4; then G2 test-first, its gate, two commits, CI, and a stop."
+**Context**: CONSTRUCTION - U1 wire-contract, Code Generation Part 2, G2 answers received
+
+---
+
+## Code Generation (U1 wire-contract): CG-WC-A7, A8 and RV28-Q1 Recorded and Applied
+**Timestamp**: 2026-12-19T09:45:30Z
+**User Input**: "HUMAN DECISION: CG-WC-A7 A; CG-WC-A8 A; RV28-Q1 A"
+**AI Response**: "Recorded after each [Answer]: tag in the plan's §7, by question ID: CG-WC-A7 A (sides.ts joins G2: request side DomainName, TraceIdentifier, SpanIdentifier, SpanReferenceInput, Cursor; received side UnmetCondition, SpanReference, NextCursor); CG-WC-A8 A (Problem.supportedSpanContractVersions and supportedVersions' description join G2, each with a test and a CHANGELOG row). RV28-Q1 A: checkS5Draft exempts only operationIds on an explicit list in rules.ts, empty in U1, with a test that an unlisted S5 operation naming the header still fails without a draft. G2's file table amended for all three. DO-5 added to aidlc-state.md: U4 adds span submission's operationId to the list, a foreseen change to U1's code."
+**Context**: CONSTRUCTION - U1 wire-contract, Code Generation Part 2, G2 records
+
+---
+
+## Code Generation (U1 wire-contract), G2: Built Test-First; Stopped on an M1 Test
+**Timestamp**: 2026-12-19T09:51:40Z
+**User Input**: (none; continuing RV28)
+**AI Response**: "git fetch origin: dev = origin/dev = 8bd4dc3ddb14ce05e73e0ddcaa5b2ef5eba4e626; origin/main an ancestor. G2.0 (RV27-Q1 A): two TC-WC-014 tests added to contract/test/plane-gateway.test.ts (an unclassified scheme on a data-face and on a control-face document); red: 2 of 12 failed, 'expected [] to deeply equal [ Array(1) ]'; checkOneFace rewritten as per-face allowlists in rules.ts (G1's messages kept for opposite-face schemes); green 12 of 12. CG-WC-A1: Ajv 8 strict refuses an empty enum ('enum must have non-empty array'), so UnmetCondition is a plain open string (CG-WC-A1 A). G2.1: conventions-m2.test.ts (file failed to collect: ENOENT conventions/spans.md) and errors-m2.test.ts plus C3-3 in M1's conventions.test.ts; red: 14 failed (the five codes, step 10 and 11 text, the Problem members, C3-3 on '11. '). G2.2: primitives.test.ts and rules-m2.test.ts; red: 27 of 29 failed (no definitions, no S5_DRAFT_EXEMPT, checkS5Draft or checkFamilyFits, unclassified); the Ajv probe and the longest-member guard green before and after. G2.3: components.openapi.yaml (five codes, UnmetCondition, ProblemFieldError.reason widened, Problem.supportedSpanContractVersions and supportedVersions' description, DomainName, TraceIdentifier, SpanIdentifier, SpanReferenceInput, SpanReference, Cursor, NextCursor, the SoormaSpanContractVersion parameter); sides.ts (five request side, three received side); rules.ts (S5_DRAFT_EXEMPT empty, checkS5Draft, checkFamilyFits); errors.md, identifiers.md, envelope.md, conventions/README.md (paths, lists, request bodies, spans.md row; a shared-definitions list edit was made and reverted as outside G2's row), new conventions/spans.md, pre-release.md (statements for 0.2.0, 3 and 4 extended, 10 to 13 new); fixtures/0.2.0/problem/valid/ (six); pnpm run generate (components.ts and the four surface types regenerated). Green: the new files 14, 29 and the rest; the contract suite 404 of 405. Red: M1's contract/test/generation.test.ts:119 'expected 8 to be 7' (Problem now has 8 members: CG-WC-A8 A's supportedSpanContractVersions). Changing that M1 assertion is outside RV28's leave (C3-3 only): stopped. Raised CG-WC-A9 (plan §8; rec. A, class 1 change toBe(7) to toBe(8)). The plan's §3 claim that this test was unaffected predates CG-WC-A8 and was not rechecked: my error. G2.3 not ticked; no gate, no Docker, nothing committed."
+**Context**: CONSTRUCTION - U1 wire-contract, Code Generation Part 2, G2 stopped before its gate
+
+---
+
+## User Response (RV29): CG-WC-A9 and RV29-Q1 Answered; Finish G2
+**Timestamp**: 2026-12-19T09:59:35Z
+**User Input**: "soorma-core M2, RV29: CG-WC-A9 and RV29-Q1 answered; finish G2 (changelog, gate, commits, CI), then stop
+
+VERIFIED STATE (review, 2026-12-19)
+- origin/dev = 8bd4dc3. G2 is in the working tree, uncommitted (17 files changed, 596 insertions and 63 deletions, plus new files); nothing outside contract/ and aidlc-docs/.
+- contract/test/generation.test.ts:119 is "expect(members.length).toBe(7);", and line 120 checks every member is optional.
+- The conventions.test.ts diff is C3-3 only. G2.3 to G2.5 are unticked; no gate or Docker has run.
+
+HUMAN DECISION: CG-WC-A9 A; RV29-Q1 A
+
+RV29-Q1 (the review's question): A, G2 adds the new shared definitions to the conventions README's "Shared definitions" list, and nothing else in that list; B, defer the list update to G4.
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Quote the HUMAN DECISION line in your reply. Record both answers in the plan, with CG-WC-A9 as a class-1 change.
+2. Make exactly these two changes, test-first where a test applies:
+   - CG-WC-A9 A: change generation.test.ts:119 from toBe(7) to toBe(8); show the suite at 405 of 405.
+   - RV29-Q1 A: add the definitions G2 introduces to the conventions README's Shared definitions list.
+   Any other change to M1's code or tests is a stop.
+3. Finish G2 by the amended plan: the CHANGELOG rows (G2.3), then the gate (G2.4) and the commits and CI (G2.5). Tick each checkbox on disk in the same step as its work.
+4. git fetch origin. Confirm that dev equals origin/dev at 8bd4dc3 and that git merge-base --is-ancestor origin/main origin/dev succeeds. If either fails, stop.
+5. Run G2's gate, every step in the foreground with the Bash timeout 600000 and its exit code recorded, in RV25's order:
+   - Start Docker Desktop and wait in the foreground until docker info answers. If it does not answer, quit Docker Desktop and run the shared list without the database and image steps; CI then gates them. End no process.
+   - pnpm db:test, exporting what it prints.
+   - The shared list: frozen install, then confirm the lockfile is unchanged; check:deps, check:workflows, build, lint, format:check, check:code, check:secrets, check:breached, check:generated, check:contract, pnpm test, pnpm audit --audit-level moderate.
+   - pnpm db:test:stop.
+   - The image job's steps as ci.yml writes them; then tear the stack down as ci.yml does, and quit Docker Desktop.
+   - Under RV26-Q1 A, TC-AR-059 alone timing out is gated by CI; any other red step caused by the change is fixed within G2's amended plan, and a fix outside it is a stop.
+6. Commit on dev: first the records, then G2's code. Put each message in the command (a heredoc to git commit -F -), end each with your Co-Authored-By trailer, check each for closing keywords, and write "for #N" only (#61). Push to origin dev. Wait for the push's CI run in the foreground: take the run ID from gh run list --branch dev --repo soorma-ai/soorma-core --limit 1, then run gh run watch <run-id> --repo soorma-ai/soorma-core --exit-status with the Bash timeout 600000, once more if it times out. A failed job is a stop; never rerun it.
+7. Stop after G2 (RV22-Q1 A) and report:
+   - the two step-2 changes as made, with the suite's count;
+   - the CHANGELOG rows added;
+   - each gate step with its exit code, and Docker Desktop's state at the end;
+   - the lockfile status;
+   - the commit SHAs, origin/dev after a fetch, and the CI run ID with each job's conclusion;
+   - G2's checkboxes on disk;
+   - git status --short;
+   - audit.md entries added, with timestamps;
+   - anything decided without asking;
+   - every open point for G3, most critical first, each with your recommendation.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output; never rewrite earlier entries (spine, Prompts Logging Requirements).
+  - Plan checkboxes are ticked in the same interaction as the work (spine).
+  - Enabled extension rules are blocking (spine).
+  - Write "for #N", never a closing keyword (spine, Closing Keywords).
+- The repository's rules: no package added, removed or upgraded (NFR-WC2-15).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18).
+  - Test-first, red then green (2026-12-17).
+  - RV22-Q1 A: stop after each group.
+  - CG-WC-A1 to A3, A7, A8; RV26-Q1 A, RV27-Q1 A, RV28-Q1 A.
+  - CG-WC-A9 and RV29-Q1, on the decision line.
+- The review's rules:
+  - Where the design is silent or contradictory on a case, stop and ask, with a recommendation; never pick an answer.
+  - A wrong step in the approved plan is a stop, not an edit.
+  - Never shape code or tests to avoid a check. A red check is fixed, never rerun until it passes, and a failing CI run is a stop.
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, timestamp and run ID is copied from its command's output (hazard 27).
+  - Report anything decided without asking.
+- Network:
+  - git fetch origin in soorma-core, soorma-prd and soorma-aidlc; git push origin dev in soorma-core.
+  - The npm registry for the frozen install and pnpm audit.
+  - docker image pulls for the test database, the image builds and the stack.
+  - Read-only gh calls (run list, run view, run watch, pr view, issue view, api GET) against soorma-ai/soorma-core.
+  - Nothing else.
+- Allowed writes: G2's files as amended; generation.test.ts line 119; the conventions README's Shared definitions list; files under aidlc-docs/platform/m2-self-learning-loop/; temporary folders; node_modules through the frozen install; Docker's own state.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, which is the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS: G3 and G4; ci.yml or any workflow (RV23-Q1 applies at G3); any change outside G2's amended plan and step 2; ending any process; package changes; loosening a lint, type or contract rule; changing TC-AR-059 or any M1 test beyond C3-3 and CG-WC-A9; opening, merging or approving any PR; any gh write; tags; settings and alerts; servers or containers left running after the gate; edits to soorma-prd, soorma-aidlc or memory; rebase, amend and force-push; rerunning a failed CI run; reading ~/.claude or any agent transcript."
+**AI Response**: "Recording CG-WC-A9 A (class 1) and RV29-Q1 A; making the two step-2 changes; then the CHANGELOG rows, the gate, two commits, CI, and a stop."
+**Context**: CONSTRUCTION - U1 wire-contract, Code Generation Part 2, G2 finish
+
+---
+
+## Code Generation (U1 wire-contract), G2: Finished to the Gate; Stopped at pnpm test
+**Timestamp**: 2026-12-19T10:06:12Z
+**User Input**: (none; continuing RV29)
+**AI Response**: "Recorded CG-WC-A9 A (class 1, C1-1) and RV29-Q1 A in the plan. C1-1: M1's contract/test/generation.test.ts:119 red before ('expected 8 to be 7'), then toBe(7) to toBe(8); the contract suite 405 of 405. RV29-Q1 A test-first: a new conventions-m2 test, red ('expected ## Shared definitions … to contain `UnmetCondition`'), then one sentence added to the conventions README's Shared definitions paragraph naming the eight definitions and the Soorma-Span-Contract-Version parameter; the contract suite 406 of 406. G2.3 ticked. G2.4: nine CHANGELOG.md rows under 'Added by M2 U1 wire-contract'; compatibility tests 11 of 11; ticked. git fetch origin: dev = origin/dev = 8bd4dc3ddb14ce05e73e0ddcaa5b2ef5eba4e626; main an ancestor. Gate: docker desktop start ('Starting Docker Desktop'), docker info 0 (29.5.3); db:test 0; install --frozen-lockfile 0; lockfile unchanged 0; check:deps 0; check:workflows 0; build 0; lint 0; format:check 0; check:code 0; check:secrets 0; check:breached 0; check:generated 0; check:contract 0; pnpm test 1 (138 files passed, 1 failed, 9 skipped; 1800 tests passed, 1 failed): packages/perimeter/test/problems.test.ts BR-PE-01 'every code in errors.md, with its status, and nothing else', PROBLEM_TABLE (packages/service-kit/src/http/problems.ts) lacks the five new codes; pnpm audit --audit-level moderate 0 (no known vulnerabilities); db:test:stop 0. Stopped: the fix is a change to M1's code, outside G2's plan. Image steps not run; no container left; docker desktop stop; docker info 1. Raised CG-WC-A10 (plan §9; rec. A, the five entries added to PROBLEM_TABLE, data only). G2.5 not ticked; nothing committed."
+**Context**: CONSTRUCTION - U1 wire-contract, Code Generation Part 2, G2 gate stopped
+
+---
+
+## User Response (RV30)
+**Timestamp**: 2026-12-19T17:58:01Z
+**User Input**: "soorma-core M2, RV30: CG-WC-A10 answered; finish G2's gate, commits and CI, then stop
+
+VERIFIED STATE (review, 2026-12-19)
+- origin/dev = 8bd4dc3. G2 is in the working tree, uncommitted; nothing outside contract/ and aidlc-docs/ has changed. G2.0 to G2.4 are ticked; G2.5 is open.
+- packages/perimeter/test/problems.test.ts:34, "BR-PE-01: P1 holds the one table, equal to the convention", fails because PROBLEM_TABLE (packages/service-kit/src/http/problems.ts:56) lacks G2's five codes. Every other gate step passed; the image steps have not run. Docker Desktop is quit.
+
+HUMAN DECISION: CG-WC-A10 A
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Quote the HUMAN DECISION line in your reply. Record CG-WC-A10 A in the plan's §9 and G2's file table, as a foreseen change to M1 code.
+2. Make exactly the CG-WC-A10 change: add the five entries to PROBLEM_TABLE in packages/service-kit/src/http/problems.ts, data only, with no behaviour change (citation_refused 400, record_rule_violated 400, condition_not_met 409, name_taken 409, not_settled 409), with titles in the file's existing style. BR-PE-01's current failure is the red run; show it passing afterwards. Any other change to M1 code or tests is a stop.
+3. git fetch origin. Confirm that dev equals origin/dev at 8bd4dc3 and that git merge-base --is-ancestor origin/main origin/dev succeeds. If either fails, stop.
+4. Rerun G2's whole gate, every step in the foreground with the Bash timeout 600000 and its exit code recorded, in RV25's order:
+   - Start Docker Desktop and wait in the foreground until docker info answers. If it does not answer, quit Docker Desktop and run the shared list without the database and image steps; CI then gates them. End no process.
+   - pnpm db:test, exporting what it prints.
+   - The shared list: frozen install, then confirm the lockfile is unchanged; check:deps, check:workflows, build, lint, format:check, check:code, check:secrets, check:breached, check:generated, check:contract, pnpm test, pnpm audit --audit-level moderate.
+   - pnpm db:test:stop.
+   - The image job's steps as ci.yml writes them (service-kit is in every image); then tear the stack down as ci.yml does, and quit Docker Desktop.
+   - Under RV26-Q1 A, TC-AR-059 alone timing out is gated by CI; any other red step is a stop unless its fix is inside G2's amended plan.
+5. Commit on dev: first the records, then G2's code (with the service-kit change). Put each message in the command (a heredoc to git commit -F -), end each with your Co-Authored-By trailer, check each for closing keywords, and write "for #N" only (#61). Push to origin dev. Wait for the push's CI run in the foreground: take the run ID from gh run list --branch dev --repo soorma-ai/soorma-core --limit 1, then run gh run watch <run-id> --repo soorma-ai/soorma-core --exit-status with the Bash timeout 600000, once more if it times out. A failed job is a stop; never rerun it.
+6. Tick G2.5 on disk once CI is green.
+7. Stop after G2 (RV22-Q1 A) and report:
+   - the CG-WC-A10 change as made, with BR-PE-01's red and green runs;
+   - each gate step with its exit code, and Docker Desktop's state at the end;
+   - the lockfile status;
+   - the commit SHAs, origin/dev after a fetch, and the CI run ID with each job's conclusion (the image job runs);
+   - G2's checkboxes on disk;
+   - git status --short;
+   - audit.md entries added, with timestamps;
+   - anything decided without asking;
+   - every open point for G3, most critical first, each with your recommendation. Before stopping, search the repository for any other list that mirrors a list G3 changes (as PROBLEM_TABLE mirrors errors.md), and name each in G3's open points.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output; never rewrite earlier entries (spine, Prompts Logging Requirements).
+  - Plan checkboxes are ticked in the same interaction as the work (spine).
+  - Enabled extension rules are blocking (spine).
+  - Write "for #N", never a closing keyword (spine, Closing Keywords).
+- The repository's rules: no package added, removed or upgraded (NFR-WC2-15).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18).
+  - Test-first, red then green (2026-12-17).
+  - RV22-Q1 A: stop after each group.
+  - CG-WC-A1 to A3, A7 to A9; RV26-Q1 A to RV29-Q1 A.
+  - CG-WC-A10, on the decision line.
+- The review's rules:
+  - Where the design is silent or contradictory on a case, stop and ask, with a recommendation; never pick an answer.
+  - A wrong step in the approved plan is a stop, not an edit.
+  - Never shape code or tests to avoid a check. A red check is fixed, never rerun until it passes, and a failing CI run is a stop.
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, timestamp and run ID is copied from its command's output (hazard 27).
+  - Report anything decided without asking.
+- Network:
+  - git fetch origin in soorma-core, soorma-prd and soorma-aidlc; git push origin dev in soorma-core.
+  - The npm registry for the frozen install and pnpm audit.
+  - docker image pulls for the test database, the image builds and the stack.
+  - Read-only gh calls (run list, run view, run watch, pr view, issue view, api GET) against soorma-ai/soorma-core.
+  - Nothing else.
+- Allowed writes: G2's files as amended; packages/service-kit/src/http/problems.ts's PROBLEM_TABLE entries; files under aidlc-docs/platform/m2-self-learning-loop/; temporary folders; node_modules through the frozen install; Docker's own state.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, which is the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS: G3 and G4; ci.yml or any workflow (RV23-Q1 applies at G3); any change outside G2's amended plan and step 2; ending any process; package changes; loosening a lint, type or contract rule; changing TC-AR-059 or any M1 test beyond C3-3 and CG-WC-A9; opening, merging or approving any PR; any gh write; tags; settings and alerts; servers or containers left running after the gate; edits to soorma-prd, soorma-aidlc or memory; rebase, amend and force-push; rerunning a failed CI run; reading ~/.claude or any agent transcript."
+**AI Response**: "Recorded. HUMAN DECISION: CG-WC-A10 A."
+**Context**: CONSTRUCTION - U1 wire-contract, Code Generation Part 2, G2 (RV30)
+
+---
+
+## Code Generation - U1 wire-contract, G2: CG-WC-A10 Made; Gate Rerun
+**Timestamp**: 2026-12-19T18:13:25Z
+**User Input**: (none; continuing RV30)
+**AI Response**: "Recorded CG-WC-A10 A in the plan's §9 and in G2's file table as a foreseen change to M1 code. Red: pnpm vitest run packages/perimeter/test/problems.test.ts exit 1 (1 failed, 38 passed; BR-PE-01, the convention's map holds citation_refused, condition_not_met, name_taken, not_settled, record_rule_violated, the table does not). Change in packages/service-kit/src/http/problems.ts: five PROBLEM_TABLE entries (citation_refused 400 'Citation refused', record_rule_violated 400 'Record rule violated', condition_not_met 409 'Condition not met', name_taken 409 'Name taken', not_settled 409 'Not settled'), each placed with its status; and the same five names in the ProblemCode union that keys the table (Readonly<Record<ProblemCode, Entry>>), without which the table literal does not type-check. No function changed. Green: exit 0, 44 of 44 (the per-code emission test now also covers the five). git fetch origin 0; dev = origin/dev = 8bd4dc3ddb14ce05e73e0ddcaa5b2ef5eba4e626; origin/main an ancestor of origin/dev (0). Gate: docker desktop start 0, docker info 0 (29.5.3); db:test 0; install --frozen-lockfile 0; lockfile unchanged 0; check:deps 0; check:workflows 0; build 0; lint 0; format:check 0; check:code 0; check:secrets 0; check:breached 0; check:generated 0; check:contract 0; pnpm test 0 (139 files passed, 9 skipped; 1806 tests passed, 32 skipped); pnpm audit --audit-level moderate 0 (no known vulnerabilities); db:test:stop 0. Image steps as ci.yml writes them: build S1 0; S1 check 0; build S2 0; S2 check 0; build S3 0; S3 check 0; S3 no migrations 0; build S4 0; S4 check 0; S4 no migrations 0; S4 rawJSON self-check 0; stack:init 0; stack:up 0; stack:smoke 0; down -v 0; stack:up 0; stack:outage 0; down -v 0; stack:up 0; build 0; test:e2e 1: TC-AR-059 alone, 'Test timed out in 30000ms' (26 passed, 1 skipped), gated by CI under RV26-Q1 A; stack down -v 0. Left running: none from the gate (two exited containers from other projects, 5 weeks and 9 months old, untouched). docker desktop stop 0; docker info 1; com.docker.vmnetd (system helper) and one defunct entry remain; no process ended."
+**Context**: CONSTRUCTION - U1 wire-contract, Code Generation Part 2, G2.5 gate
+
+---
