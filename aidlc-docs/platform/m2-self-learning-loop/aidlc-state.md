@@ -4,7 +4,7 @@
 - **Project**: soorma-core: M2 self-learning loop (server side)
 - **Project Type**: Brownfield
 - **Start Date**: 2026-12-18T04:54:22Z
-- **Current Stage**: CONSTRUCTION - U1 `wire-contract`, Code Generation Part 2: G2 gate green (CG-WC-A10 A, RV30); G2 committed and pushed, awaiting CI
+- **Current Stage**: CONSTRUCTION - U1 `wire-contract`, Code Generation Part 2: G2 complete; G3-1 to G3-8 answered (RV31); CG-WC-A11 to A15 A (RV32); **G3 built and gated, committed; awaiting CI, then stop for review**
 - **Milestone**: M2, Self-learning loop (from the slice brief; matches `aiprd-docs/build-sequence.md` on soorma-prd `origin/main`)
 - **Slice brief**: soorma-prd/backlog/m2-self-learning-loop.md (`soorma-core` column of *Repositories and sessions*)
 
@@ -242,7 +242,7 @@ Written at opt-in under `local-only` (security-baseline.md, *Deployment Context 
   - [ ] Infrastructure Design: SKIP (WC-Q11 A)
   - [x] QA enrichment (2026-12-19T08:18:50Z): TC-WC-001 to 007 refined in place, TC-WC-008 to 023 added (23 cases: 10 happy path, 13 negative)
   - [x] Construction Design PR gate: **APPROVED** 2026-12-19T08:29:47Z (PR 71, merge `17f2c19`)
-  - [ ] Code Generation: Part 1 **APPROVED** 2026-12-19T08:42:17Z (CG-WC-A1 to A4 A; RV23-Q1 A); CG-WC-A5 A, CG-WC-A6 A (RV24); RV25-Q1 A, RV25-Q2 A; RV26-Q1 A; Part 2: **G1 complete** 2026-12-19T09:36:40Z (records `cff9184`, code `8bd4dc3`, CI run 50470943545 green, TC-AR-059 passed in CI); CG-WC-A7 A, CG-WC-A8 A, RV28-Q1 A (RV28); CG-WC-A9 A, RV29-Q1 A (RV29); G2 built (G2.0 to G2.4); gate stopped at `pnpm test` (CG-WC-A10); CG-WC-A10 A (RV30): five codes added to M1's `PROBLEM_TABLE`, data only; G2 gate rerun green 2026-12-19T18:13:25Z (TC-AR-059 timeout locally, gated by CI, RV26-Q1 A); G2 committed, CI pending
+  - [ ] Code Generation: Part 1 **APPROVED** 2026-12-19T08:42:17Z (CG-WC-A1 to A4 A; RV23-Q1 A); CG-WC-A5 A, CG-WC-A6 A (RV24); RV25-Q1 A, RV25-Q2 A; RV26-Q1 A; Part 2: **G1 complete** 2026-12-19T09:36:40Z (records `cff9184`, code `8bd4dc3`, CI run 50470943545 green, TC-AR-059 passed in CI); CG-WC-A7 A, CG-WC-A8 A, RV28-Q1 A (RV28); CG-WC-A9 A, RV29-Q1 A (RV29); G2 built (G2.0 to G2.4); gate stopped at `pnpm test` (CG-WC-A10); CG-WC-A10 A (RV30): five codes added to M1's `PROBLEM_TABLE`, data only; G2 gate rerun green 2026-12-19T18:13:25Z (TC-AR-059 timeout locally, gated by CI, RV26-Q1 A); **G2 complete** (records `dea2ab7`, code `7cb245d`, CI run 50522178289 green); G3-1 to G3-8 as recommended (RV31); G3 stopped before code, awaiting CG-WC-A11 to A15; CG-WC-A11 to A15 A (RV32); G3 built test-first (G3.1 to G3.4); G3 gate green 2026-12-19T19:05:27Z, image and stack steps included; the diff against `contract-v0.1.0+core.2`: 29 differences, none breaking, each recorded compatible
 
 ### 🟡 OPERATIONS PHASE
 - [ ] Operations: placeholder
