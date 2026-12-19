@@ -4,7 +4,7 @@
 - **Project**: soorma-core: M2 self-learning loop (server side)
 - **Project Type**: Brownfield
 - **Start Date**: 2026-12-18T04:54:22Z
-- **Current Stage**: INCEPTION - Units Generation: plan and questions being written (`inception/working/unit-of-work-plan.md`)
+- **Current Stage**: INCEPTION - end of Inception: Units Generation approved; tickets, QA inception specs and the Inception PR gate, in that order
 - **Milestone**: M2, Self-learning loop (from the slice brief; matches `aiprd-docs/build-sequence.md` on soorma-prd `origin/main`)
 - **Slice brief**: soorma-prd/backlog/m2-self-learning-loop.md (`soorma-core` column of *Repositories and sessions*)
 
@@ -112,16 +112,16 @@
 
 ## PRD Specification Gaps
 
-No gap raised by this initiative. The gaps below were raised by `aidlc-docs/platform/m1-walking-skeleton/` and are carried, under M1's IDs, because M2 builds around their work-arounds (coverage map, *Carried from M1* and C-1 to C-5).
+No gap raised by this initiative. Units assigned at Units Generation (2026-12-18, Step 2.4; in this register only, since M2 has no intake gap file). The gaps below were raised by `aidlc-docs/platform/m1-walking-skeleton/` and are carried, under M1's IDs, because M2 builds around their work-arounds (coverage map, *Carried from M1* and C-1 to C-5).
 
 | ID | Unit | Summary | Status | Raised Against | Resolved By | Issue |
 |---|---|---|---|---|---|---|
-| M1 GAP-INT-003 | (pre-unit) | Event delivery guarantees | Awaiting PRD: Event. Worked around (live subscribers only), extended to M2 (C-5) | PF @ `prd-platform-foundations-v1.1` | — | soorma-prd#13 |
-| M1 GAP-INT-006 | (pre-unit) | Which permissions are valid in E | Open. Worked around (plane-declared identifiers only), widened for `memory:approve:{D}` and `eval:reference:{D}` under ID FR-015 v1.1 (C-3) | ID @ `prd-identity-v1.0` | Partly: ID @ `prd-identity-v1.1` FR-015 (§22), for plane-declared families | soorma-prd#24 |
-| M1 GAP-INT-007 | (pre-unit) | Origin at an autonomous first hop | Open. Worked around (reject and stamp), extended to M2 (C-4) | PF @ `prd-platform-foundations-v1.3` | — | soorma-prd#25 |
-| M1 GAP-INT-009 | (pre-unit) | Attribution of internal paths | Open. Worked around (no record), extended to M2's internal paths (C-2) | PF @ `prd-platform-foundations-v1.3` | — | soorma-prd#28 |
-| M1 GAP-AE-001 | (pre-unit) | Origin for a forwarded autonomous envelope when the presenter has not declared autonomy | Open. Worked around (deny under O12), extended to M2 (C-4) | PF @ `prd-platform-foundations-v1.3` | — | soorma-prd#30 |
-| M1 GAP-ET-001 | (pre-unit) | The attribution store as the data face's availability floor | Open. Worked around (synchronous record, fail closed), extended to M2's operations (C-1) | PF @ `prd-platform-foundations-v1.3` | — | soorma-prd#31 |
+| M1 GAP-INT-003 | U4 | Event delivery guarantees | Awaiting PRD: Event. Worked around (live subscribers only), extended to M2 (C-5) | PF @ `prd-platform-foundations-v1.1` | — | soorma-prd#13 |
+| M1 GAP-INT-006 | U3; U6, U8 (their families) | Which permissions are valid in E | Open. Worked around (plane-declared identifiers only), widened for `memory:approve:{D}` and `eval:reference:{D}` under ID FR-015 v1.1 (C-3) | ID @ `prd-identity-v1.0` | Partly: ID @ `prd-identity-v1.1` FR-015 (§22), for plane-declared families | soorma-prd#24 |
+| M1 GAP-INT-007 | U4, U7, U9 | Origin at an autonomous first hop | Open. Worked around (reject and stamp), extended to M2 (C-4) | PF @ `prd-platform-foundations-v1.3` | — | soorma-prd#25 |
+| M1 GAP-INT-009 | U3, U4, U5, U6, U7, U8 | Attribution of internal paths | Open. Worked around (no record), extended to M2's internal paths (C-2) | PF @ `prd-platform-foundations-v1.3` | — | soorma-prd#28 |
+| M1 GAP-AE-001 | U4, U7, U9 | Origin for a forwarded autonomous envelope when the presenter has not declared autonomy | Open. Worked around (deny under O12), extended to M2 (C-4) | PF @ `prd-platform-foundations-v1.3` | — | soorma-prd#30 |
+| M1 GAP-ET-001 | U3 to U9 | The attribution store as the data face's availability floor | Open. Worked around (synchronous record, fail closed), extended to M2's operations (C-1) | PF @ `prd-platform-foundations-v1.3` | — | soorma-prd#31 |
 | M1 GAP-INT-008 | — | Do bootstrap and renewal carry an envelope | Resolved — PRD amended (M1's register still reads Open) | PF @ `prd-platform-foundations-v1.3` | PF @ `prd-platform-foundations-v1.4` FR-001, §8b O9, O12 (§25) | soorma-prd#27 (closed 2026-11-22) |
 
 **Counts**: Open 5 (all worked around) · Awaiting PRD 1 (worked around) · Open — contract 0 · Resolved 1.
@@ -192,7 +192,7 @@ Written at opt-in under `local-only` (security-baseline.md, *Deployment Context 
 - [x] User Stories (minimal, RA-A1 A): **APPROVED** 2026-12-18T08:21:07Z (US-A1 B); `inception/user-stories/personas.md` (8 personas), `stories.md` (28 stories)
 - [x] Workflow Planning: **APPROVED** 2026-12-18T08:39:17Z (WP-Q1 A, WP-Q2 A, WP-Q3 C)
 - [x] Application Design (comprehensive; the contracts' design): **APPROVED** 2026-12-18T23:43:30Z (AD-A1 A, AD-A2 A, AD-A3 A, AD-A4 A, AD-A5 B; RV14-Q1 A); six artifacts under `inception/application-design/`
-- [ ] Units Generation: EXECUTE
+- [x] Units Generation: **APPROVED** 2026-12-19T00:07:24Z (UG-A1 B); plan approved 2026-12-18T23:58:50Z (UG-Q1 A, UG-Q2 A, UG-Q3 A, UG-Q4 B); 9 units (`inception/application-design/unit-of-work.md`, `unit-of-work-dependency.md`, `unit-of-work-story-map.md`)
 - [ ] Tickets (GitHub issues), QA inception specs, Inception PR gate: EXECUTE, in that order
 
 ### 🟢 CONSTRUCTION PHASE

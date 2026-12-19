@@ -1263,3 +1263,181 @@ OUT OF BOUNDS: generating unit artifacts; tickets, QA specs and the Inception PR
 **Context**: INCEPTION - Application Design, APPROVED; next: Units Generation
 
 ---
+
+## Application Design: Committed, Pushed, CI
+**Timestamp**: 2026-12-18T23:53:38Z
+**User Input**: (none; continuing RV14)
+**AI Response**: "git fetch origin: dev = origin/dev = 305184f04263fc93e8d8e789fefd622385fa9cef; git merge-base --is-ancestor origin/main origin/dev succeeded. Committed on dev as 940d9f70258d74c8796df31602e6f470b6e086d1, 'aidlc(m2-self-learning-loop): Application Design approved' (the six design artifacts, aidlc-state.md, audit.md; the approval question file is git-ignored and not committed); message given inline, closing-keyword check clean. Pushed 305184f..940d9f7 to origin dev; after a fetch, origin/dev = 940d9f70258d74c8796df31602e6f470b6e086d1. CI run 50412839158 (watched in the foreground, exit 0): completed, success. Jobs: Build, check, and test, success; Changed files (does the image job run?), success; SBOM for main's commit, skipped; Dependency review, skipped; Images, image secret scans, stack smoke test, and the S1-stopped demonstration, skipped (docs-only change)."
+**Context**: INCEPTION - Application Design, committed; CI green
+
+---
+
+## Units Generation: Plan and Questions Written
+**Timestamp**: 2026-12-18T23:53:38Z
+**User Input**: (none; continuing RV14)
+**AI Response**: "Loaded inception/units-generation.md, the as-built context, requirements, stories, the approved design and each PRD's §9 and §10 Operations and NFR Profile. Wrote inception/working/unit-of-work-plan.md (git-ignored). Proposed 9 units, in order: U1 wire-contract (contract), U2 span-contract (contract), U3 identity-control (control; ID §10), U4 trace-data (data; OBS §9; creates S5), U5 trace-control (control; OBS §10), U6 memory-control (control; MEM §10), U7 memory-data (data; MEM §9), U8 eval-control (control; EVAL §10), U9 eval-data (data; EVAL §9). Internal paths placed by their PRD face (pins and reach with Observability control; Eval's trace read with Observability data; the grant-validity query with Memory control; Eval's Memory read with Memory data; the ceiling answer with Eval control). Per-unit dependency check: U3's real family grants come with U6 and U8; U4's non-default settings with U5; U6's candidates come from U7 and U8's runs and scores from U9 (UG-Q1). Carried M1 gaps assigned in M2's register only (no intake gap file in M2). Questions, each with the generator's marked recommendation: UG-Q1 operations whose inputs a later unit creates (rec. A, fixtures in the earlier unit, 9 units); UG-Q2 isHumanOnly's data-face use (rec. A, U4 holds the evaluate change); UG-Q3 M2's permission vocabulary (rec. A, all in U3); UG-Q4 plan approval (rec. B). Stopped before generating unit artifacts; nothing further committed."
+**Context**: INCEPTION - Units Generation, Part 1; awaiting UG-Q1 to UG-Q4
+
+---
+
+## User Response (RV15): Units Generation Plan Approval
+**Timestamp**: 2026-12-18T23:58:50Z
+**User Input**: "soorma-core M2, RV15: Units Generation plan approved; generate units to the stage's approval gate
+
+VERIFIED STATE (review, 2026-12-18)
+- 940d9f7 = origin/dev (Application Design approved). CI run 50412839158 on 940d9f7: success.
+- audit.md: the RV14 block is recorded verbatim. Against 305184f, the committed audit.md gained 193 lines and lost none; your in-place escape fix touched only your own uncommitted entry, and you logged it.
+- The "turns 13 to 14" in this hand-off are your context compaction (20:01:27Z) and the RV14 block. No other human input was sent.
+- working/unit-of-work-plan.md holds UG-Q1 to UG-Q4, Awaiting Answer. Uncommitted: aidlc-state.md and audit.md.
+
+HUMAN DECISION: UG-Q1 A; UG-Q2 A; UG-Q3 A; UG-Q4 B
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Quote the HUMAN DECISION line in your reply. Write each answer after its [Answer]: tag in the plan, mark each answered, log each by question ID, and record the plan's approval as units-generation.md directs.
+2. Generate the unit artifacts by the plan (units-generation.md):
+   - the units with their shape, face and NFR profile;
+   - the dependency order;
+   - the unit-to-story map;
+   - per unit, its M2-FRs, stories, design obligations (DO-1 to DO-3) and L1 sources.
+   Tick each plan item on disk in the same step as its work.
+3. Record UG-Q1 A's fixture rule in U6's and U8's unit definitions, as the review's condition: fixtures are written through the unit's own data-access functions, into the record shape the unit's own design defines, never by raw SQL around them. The later unit (U7, U9) proves the same operations end to end. A later unit that needs that record shape changed is a change to earlier approved work, so it is a stop.
+4. Validate: every M2-FR and every story has a unit, every unit has one face (or none, for a contract unit), and no unit's tests need a later unit except as UG-Q1 A provides. If any check fails, stop and report.
+5. Read the whole stage first and collect every open point. Stop once, at Units Generation's approval gate, with the completion message its rule file defines and every open point, most critical first, each with your recommendation, reasoning and sources, marked as yours. Include each enabled extension's compliance summary, per rule. Commit and push nothing in this round: tickets, QA specs and the Inception PR follow this stage's approval.
+6. Report at the stop:
+   - the artifacts written, one line each;
+   - the units table (shape, face, NFR profile, order, M2-FRs, story count);
+   - the validation result;
+   - the plan's checkboxes on disk;
+   - git status --short;
+   - audit.md entries added, with timestamps;
+   - question files and their status on disk;
+   - every network call, counted;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules: audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output; never rewrite earlier entries (spine, Prompts Logging Requirements). Plan checkboxes are ticked in the same interaction as the work (spine). Enabled extension rules are blocking, with a compliance summary at the stage's completion (spine). Write "for #N", never a closing keyword (spine, Closing Keywords).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18).
+  - Deferred scope gets a seam now (2026-11-28).
+  - Every question to the human carries your recommendation, marked as yours (hazard 30).
+- The review's rules:
+  - Where a PRD, the brief, the requirements, the design or an extension rule is silent or contradictory, stop and ask, with a recommendation. Collect every open point and stop once.
+  - A refused or declined command is a stop, never retried in another form (hazard 4).
+  - Every timestamp is copied from date -u output (hazard 27).
+  - Report anything decided without asking.
+- Network: none needed this round; git fetch origin in soorma-core only to confirm the branch.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/; temporary folders.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, which is the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS: tickets, QA inception specs and the Inception PR; every Construction stage; any change under contract/ or to code, tests, dependencies or CI; any commit or push; any change outside Allowed writes; package installs, builds, tests, docker or any application start; background tasks; creating issues, any PR action or any gh write; tags; settings and alerts; edits to soorma-prd, soorma-aidlc or memory; rebase, amend and force-push; reading ~/.claude or any agent transcript."
+**AI Response**: "Recording UG-Q1 to UG-Q4 and the plan's approval; generating the unit artifacts to the stage's approval gate."
+**Context**: INCEPTION - Units Generation, plan approved (Step 10)
+
+---
+
+## Units Generation: Answers Recorded and Plan Approved (RV15)
+**Timestamp**: 2026-12-18T23:59:27Z
+**User Input**: "HUMAN DECISION: UG-Q1 A; UG-Q2 A; UG-Q3 A; UG-Q4 B"
+**AI Response**: "Recorded in inception/working/unit-of-work-plan.md (each marked Answered; File status All Answered), by question ID:
+- UG-Q1: A (fixtures in the earlier unit; 9 units). With the review's condition (RV15 step 3): fixtures are written through the unit's own data-access functions, into the record shape the unit's own design defines, never by raw SQL around them; the later unit (U7, U9) proves the same operations end to end; a later unit that needs that record shape changed is a change to earlier approved work, so it is a stop
+- UG-Q2: A (U3 holds isHumanOnly and its control-face use; U4 holds the change to P3's evaluate)
+- UG-Q3: A (M2's permission vocabulary all in U3; U6 and U8 implement and wire their FamilyValidity)
+- UG-Q4: B (plan approved; generate the unit artifacts)
+Approval prompt (units-generation.md Step 9), as written in the plan: 'Unit of work plan complete. Review the plan in aidlc-docs/platform/m2-self-learning-loop/inception/working/unit-of-work-plan.md. Ready to proceed to generation?' Response: UG-Q4 B."
+**Context**: INCEPTION - Units Generation, Part 1 complete (Steps 10, 11); Part 2 starts
+
+---
+
+## Units Generation: Unit Artifacts Generated and Validated
+**Timestamp**: 2026-12-19T00:04:24Z
+**User Input**: (none; continuing RV15)
+**AI Response**: "Generated by the approved plan, each plan item ticked on disk with its work: inception/application-design/unit-of-work.md (9 units with shape, face, NFR profile source, edition, builds, operations, internal paths, M2-FRs, stories, design obligations, L1 sources, inherited gaps, dependencies, tests with only earlier units, later-unit dependency, proves; requirement coverage; code organization; compliance), unit-of-work-dependency.md (order, dependency matrix with D/T/L marks, direct edges, later-unit edges, the contracts shared between each capability's two faces, migration order, services by unit, contract tag), unit-of-work-story-map.md (each story's primary unit, contributing units and completing unit; per unit Primary for, Contributes to, Completes, as the tickets extension reads them). UG-Q1 A's fixture rule written into U6 and U8 with the review's condition (own data-access functions; the unit's own record shape; never raw SQL around them; the later unit proves the same operations end to end; a needed shape change is a stop). DO-1 in U3, DO-2 in U1, DO-3 in U4. Carried M1 gaps assigned to units in aidlc-state.md's register. Validation (scripted): all 39 M2-FRs in the coverage table and the unit fields; all 28 stories with one primary and one completing unit, consistent between the story map and each unit's Stories field; every unit one face row and one NFR profile (control or data for plane faces, none for U1, U2); no forward D or T edge; the later-unit edges exactly U3 to U6, U8, U4 to U5, U6 to U7, U8 to U9; fixture rules only in U6, U8. Closing-keyword check on the three artifacts and aidlc-state.md: no match. Compliance: I6 and I8 compliant, I7 compliant, the rest N/A at this stage; security baseline N/A at this stage; none blocking."
+**Context**: INCEPTION - Units Generation, Part 2 (Steps 12 to 15)
+
+---
+
+## Units Generation: Approval Prompt
+**Timestamp**: 2026-12-19T00:04:24Z
+**User Input**: (none)
+**AI Response**: "Presented the Units Generation completion message (units-generation.md Step 16): Request Changes, or Approve and Continue to the CONSTRUCTION PHASE (after tickets, QA inception specs and the Inception PR gate). Approval question UG-A1 in inception/application-design/units-generation-approval-questions.md, the generator's recommendation B. No other open point. Nothing committed or pushed."
+**Context**: INCEPTION - Units Generation, approval gate (Step 17); awaiting UG-A1
+
+---
+
+## User Response (RV16): Units Generation Approval
+**Timestamp**: 2026-12-19T00:07:24Z
+**User Input**: "soorma-core M2, RV16: units approved; commit, tickets, QA inception specs, then open the Inception PR and stop at its gate
+
+VERIFIED STATE (review, 2026-12-19)
+- origin/dev = 940d9f7. Uncommitted: unit-of-work.md, unit-of-work-dependency.md, unit-of-work-story-map.md, aidlc-state.md and audit.md.
+- The review parsed unit-of-work.md: all 39 M2-FRs have a unit (each unit's M2-FRs row, plus 04, 29, 38 and 39 carried by every face unit). The fixture rule appears in U6 and U8 only.
+- tickets.md line 53: tickets run before the PR checkpoint gate. qa-test-cases.md §1.5 ends with a completion announcement, not a separate approval.
+- origin/dev is ahead of origin/main (a311d12) with the M2 initiative's commits and the dependency fix 921feae, which rides with this PR (RV3-Q2 A).
+
+HUMAN DECISION: UG-A1 B
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Quote the HUMAN DECISION line in your reply. Write the answer after its [Answer]: tag, mark it answered, log it by question ID, and record Units Generation's approval as units-generation.md directs.
+2. git fetch origin. Confirm that dev equals origin/dev and that git merge-base --is-ancestor origin/main origin/dev succeeds. If either fails, stop.
+3. Commit on dev the unit artifacts, aidlc-state.md and audit.md. Put the message in the command (a heredoc to git commit -F -), end it with your Co-Authored-By trailer, check it for closing keywords, and write "for #N" only. Push to origin dev, then wait for CI in the foreground, as in step 9. A failed job is a stop.
+4. Tickets (extensions/tickets/tickets.md, RA-Q13 B): create one tracking issue and one sub-issue per unit (U1 to U9) on soorma-ai/soorma-core, in the extension's content, and link each sub-issue to the tracking issue.
+   - Before each create, check its title and body for closing keywords, as written and with line breaks joined.
+   - Take each issue number from the command's output.
+   - Record them under Tickets in aidlc-state.md, as Section 7 directs.
+   - If a create fails, stop; do not retry in another form.
+5. QA inception specs (extensions/qa-test-cases/qa-test-cases.md, scope happy-path-negative): generate test-specs-narrative.md and test-case-index.md per unit, by §1.5 to §1.10, then announce completion as §1.5 Step 6 directs.
+6. Commit on dev the ticket records and the QA specs (with audit.md and aidlc-state.md), by step 3's rules. Push to origin dev.
+7. Prepare the Inception PR gate (extensions/pr-checkpoint/pr-checkpoint.md):
+   - Confirm the branch as its §3 directs (WP-Q2 A: dev to main).
+   - Draft the PR title and description in the extension's form. Name the dependency fix 921feae as riding with this PR.
+   - Refer to issues only as "for #N".
+   - Check the description for closing keywords, as written and with line breaks joined.
+8. Open the PR with gh pr create --repo soorma-ai/soorma-core --base main --head dev (RV8-Q1 A: the human's recorded departure from §4.3). Take its number from the output, then show gh pr view <n> --repo soorma-ai/soorma-core --json number,headRefOid,baseRefName,mergeStateStatus,closingIssuesReferences. If closingIssuesReferences is not empty, stop and report.
+9. Wait for the PR's checks in the foreground with gh pr checks <n> --repo soorma-ai/soorma-core --watch, with the Bash timeout 600000. If it times out, run the same command once more. Report each check by name with its conclusion. A failed check is a stop; never rerun it.
+10. Stop at the Inception PR gate, with the message pr-checkpoint.md defines. The human approves and merges, never you. Report:
+    - the step 3 and step 6 SHAs, origin/dev after a fetch, and the push CI run ID and conclusion;
+    - the tracking issue and each sub-issue, with numbers and titles;
+    - QA spec counts per unit (happy path, negative) and the files written;
+    - the PR number, head SHA, mergeStateStatus and closingIssuesReferences;
+    - each PR check with its conclusion;
+    - git status --short;
+    - audit.md entries added, with timestamps;
+    - question files and their status on disk;
+    - every network call, counted;
+    - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules: audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output; never rewrite earlier entries (spine, Prompts Logging Requirements). Tickets come before the PR checkpoint gate (tickets.md line 53). Check every issue, PR description and commit message for closing keywords and write "for #N" (spine, Closing Keywords; content-validation.md). Enabled extension rules are blocking (spine).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18).
+  - RA-Q13 B (GitHub issues), RA-Q12 A2 (QA scope), RV8-Q1 A (you open the Inception PR), WP-Q2 A (dev to main).
+  - Every question to the human carries your recommendation, marked as yours (hazard 30).
+- The review's rules:
+  - Where a source is silent or contradictory, stop and ask, with a recommendation. Collect every open point and stop once.
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, issue number, PR number and run ID is copied from its command's output (hazard 27).
+  - Report anything decided without asking.
+- Network:
+  - git fetch origin in soorma-core, soorma-prd and soorma-aidlc; git push origin dev in soorma-core.
+  - On soorma-ai/soorma-core only:
+    - gh issue create, for the ten tickets;
+    - gh api POST to the sub-issues endpoint, to link the nine sub-issues;
+    - one gh pr create;
+    - read-only gh calls (run list, run view, run watch, pr view, pr checks, issue view, api GET).
+  - Nothing else.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/; temporary folders.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, which is the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS: merging, approving or closing the PR; editing issues after creation beyond linking sub-issues; comments on PRs or issues; any Construction stage; any change under contract/ or to code, tests, dependencies or CI; any change outside Allowed writes; package installs, builds, tests, docker or any application start; background tasks; tags; settings and alerts; edits to soorma-prd, soorma-aidlc or memory; rebase, amend and force-push; rerunning a failed CI run; reading ~/.claude or any agent transcript."
+**AI Response**: "Recording UG-A1 B and Units Generation's approval; then commit, tickets, QA inception specs, and the Inception PR to its gate."
+**Context**: INCEPTION - Units Generation, approval received (Step 18)
+
+---
+
+## Units Generation: Approved
+**Timestamp**: 2026-12-19T00:07:53Z
+**User Input**: "HUMAN DECISION: UG-A1 B"
+**AI Response**: "Recorded by question ID: UG-A1: B (Units Generation approved; continue to tickets, QA inception specs and the Inception PR gate, then Construction). Written after its [Answer]: tag in inception/application-design/units-generation-approval-questions.md, marked Answered. aidlc-state.md: Units Generation APPROVED 2026-12-19T00:07:24Z; Current Stage end of Inception."
+**Context**: INCEPTION - Units Generation, APPROVED (Steps 18, 19)
+
+---
