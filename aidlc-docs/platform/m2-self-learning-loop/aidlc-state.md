@@ -4,7 +4,7 @@
 - **Project**: soorma-core: M2 self-learning loop (server side)
 - **Project Type**: Brownfield
 - **Start Date**: 2026-12-18T04:54:22Z
-- **Current Stage**: CONSTRUCTION - U1 `wire-contract`: QA enrichment complete; the Construction Design PR gate next
+- **Current Stage**: CONSTRUCTION - U1 `wire-contract`, Code Generation Part 1: the plan
 - **Milestone**: M2, Self-learning loop (from the slice brief; matches `aiprd-docs/build-sequence.md` on soorma-prd `origin/main`)
 - **Slice brief**: soorma-prd/backlog/m2-self-learning-loop.md (`soorma-core` column of *Repositories and sessions*)
 
@@ -200,6 +200,15 @@ Written at opt-in under `local-only` (security-baseline.md, *Deployment Context 
 - **Approved**: 2026-12-19T07:00:04Z (merged by the review on the human's confirmation: merge commit `5437660a36755b3419120fff271ff6acfcd790fb`, 2026-12-19T00:48:53Z; `closingIssuesReferences` `[]` after the merge; the review reports #60 to #69 open)
 - **First unit (§4.7)**: U1 `wire-contract`, the human's answer RV17-Q1 U1
 
+### Construction Design PR Gate — wire-contract
+- **Status**: APPROVED
+- **Branch**: `dev` → `main` (WP-Q2 A)
+- **Instructions**: aidlc-docs/platform/m2-self-learning-loop/construction/working/wire-contract-design-pr-checkpoint-instructions.md
+- **PR**: soorma-ai/soorma-core PR 71, opened by the generator (RV8-Q1 A); head `2416d29495453f04cbe2fc4c64310dab142bbb64`; `closingIssuesReferences` `[]`; checks green; `mergeStateStatus` CLEAN
+- **Created**: 2026-12-19T08:25:42Z
+- **Approved**: 2026-12-19T08:29:47Z (merged by the review on the human's confirmation: merge commit `17f2c1935a46dd316d7c87109827e9d919a63adc`, 2026-12-19T08:27:04Z; `closingIssuesReferences` `[]` after the merge)
+- **Code Generation cadence (RV22-Q1 A)**: stop for review after each group of U1's Code Generation plan
+
 ## Execution Plan Summary
 *Approved at Workflow Planning (2026-12-18T08:39:17Z; WP-Q1 A, WP-Q2 A, WP-Q3 C). Full plan: `inception/working/execution-plan.md` (git-ignored).*
 - **Risk**: High (irreversible core assignments across three planes; the security perimeter at every new entry point; two contracts `soorma-sdk` consumes)
@@ -231,7 +240,8 @@ Written at opt-in under `local-only` (security-baseline.md, *Deployment Context 
   - [ ] NFR Design: SKIP (WC-Q11 A: U1 deploys nothing)
   - [ ] Infrastructure Design: SKIP (WC-Q11 A)
   - [x] QA enrichment (2026-12-19T08:18:50Z): TC-WC-001 to 007 refined in place, TC-WC-008 to 023 added (23 cases: 10 happy path, 13 negative)
-  - [ ] Construction Design PR gate (RV8-Q1 A), then Code Generation with its code PR
+  - [x] Construction Design PR gate: **APPROVED** 2026-12-19T08:29:47Z (PR 71, merge `17f2c19`)
+  - [ ] Code Generation: Part 1 (the plan) in progress; then Part 2 by group, stopping after each (RV22-Q1 A); the code PR (pr-checkpoint §5A)
 
 ### 🟡 OPERATIONS PHASE
 - [ ] Operations: placeholder

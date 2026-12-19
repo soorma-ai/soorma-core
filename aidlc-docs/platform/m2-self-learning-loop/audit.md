@@ -1885,3 +1885,89 @@ OUT OF BOUNDS: merging, approving or closing the PR; comments; issue edits; Code
 **Context**: CONSTRUCTION - U1 wire-contract, QA enrichment (qa-test-cases.md §2)
 
 ---
+
+## QA Enrichment Committed; Construction Design PR Gate (U1 wire-contract): PR Opened
+**Timestamp**: 2026-12-19T08:25:42Z
+**User Input**: (none; continuing RV21)
+**AI Response**: "Committed the QA enrichment on dev as 2416d29495453f04cbe2fc4c64310dab142bbb64, 'aidlc(m2-self-learning-loop): U1 wire-contract QA enrichment' (U1's two spec files, aidlc-state.md, audit.md), message inline, closing-keyword check clean; pushed 8e8290b..2416d29; origin/dev = 2416d29495453f04cbe2fc4c64310dab142bbb64 after a fetch; CI run 50464510235 (foreground, exit 0): success; Changed files success; Build, check, and test success; Dependency review, SBOM, Images skipped. Construction Design PR gate (pr-checkpoint §5, with RV8-Q1 A): branch dev → main (WP-Q2 A; git branch --show-current = dev); no open PR from dev; the four commit messages in origin/main..dev (cf403cc, 1bfb21d, 8e8290b, 2416d29) and the description (§5.3) checked for closing keywords, as written and with line breaks joined: no match; issues referred to only as 'for #61'. Opened with gh pr create --repo soorma-ai/soorma-core --base main --head dev: PR 71, 'feat(construction): wire-contract design complete (platform/m2-self-learning-loop)'. gh pr view 71: headRefOid 2416d29495453f04cbe2fc4c64310dab142bbb64, baseRefName main, mergeStateStatus BLOCKED at opening and CLEAN after the checks, closingIssuesReferences []. gh pr checks 71 --watch (exit 0): PR run 50464821186: Build, check, and test SUCCESS; Changed files SUCCESS; Dependency review SUCCESS; Images SKIPPED; SBOM SKIPPED; cla-assistant (run 50464821304) SUCCESS. Instructions written to construction/working/wire-contract-design-pr-checkpoint-instructions.md (git-ignored); ## PR Checkpoint State records the gate PENDING. Presented the §5.7 blocking message; the human approves and merges."
+**Context**: CONSTRUCTION - U1 wire-contract, Construction Design PR gate (pr-checkpoint §5.5 to §5.7); awaiting the human
+
+---
+
+## User Response (RV22): U1 Design PR Merged; Code Generation Part 1
+**Timestamp**: 2026-12-19T08:29:11Z
+**User Input**: "soorma-core M2, RV22: U1 design PR merged; sync dev, record the gate, then U1 Code Generation Part 1 (the plan) to its approval
+
+VERIFIED STATE (review, 2026-12-19)
+- soorma-ai/soorma-core#71 was merged by the review on the human's confirmation: merge commit 17f2c1935a46dd316d7c87109827e9d919a63adc at 2026-12-19T08:27:04Z, parents 5437660 and 2416d29, on origin/main. Its tree equals the reviewed head 2416d29, and #61 stays open.
+- Before the merge the review checked: CLEAN; Build, check, and test, Dependency review, Changed files and cla-assistant passed on 2416d29, with Images skipped by design for a docs-only change; base 5437660 was main's head; closingIssuesReferences []; no closing keyword in the body or the 4 commits; Co-Authored-By on each.
+- Your uncommitted aidlc-state.md and audit.md hold the design gate's PENDING record and the PR entry.
+
+HUMAN DECISION: U1 Construction Design PR approved and merged; RV22-Q1 A
+
+RV22-Q1 (the review's question, for the code stage): A, stop for review after each group of U1's Code Generation plan; B, run every group in one turn.
+
+STEPS
+1. Sync first: git fetch origin; git merge --ff-only origin/main on dev; git push origin dev. If the fast-forward fails, stop and report; never make a merge commit. If git refuses because of your uncommitted record files, stop and report.
+2. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Quote the HUMAN DECISION line in your reply. Complete the Construction Design gate for U1 as pr-checkpoint.md directs:
+   - show #71's closingIssuesReferences;
+   - set the gate to APPROVED with the merge commit and a timestamp from date -u;
+   - record RV22-Q1.
+3. Commit on dev aidlc-state.md and audit.md. Put the message in the command (a heredoc to git commit -F -), end it with your Co-Authored-By trailer, check it for closing keywords, and write "for #N" only. Push to origin dev. Wait for the push's CI run in the foreground: take the run ID from gh run list --branch dev --repo soorma-ai/soorma-core --limit 1, then run gh run watch <run-id> --repo soorma-ai/soorma-core --exit-status with the Bash timeout 600000, once more if it times out. A failed job is a stop; never rerun it.
+4. Code Generation Part 1 for U1 (construction/code-generation.md): write the plan with checkbox steps, from U1's approved Functional Design, NFR Requirements and enriched QA specs, and its L1 coverage matrix. The plan must also hold:
+   - each group's files, its tests mapped to TC-WC IDs and L1 rows, and the local gate it runs before its commit;
+   - for each group, a check that its tests pass with only earlier groups built, listing any later-group dependency (the review's condition);
+   - test-first in every group: write each test, run it and show it failing on the code before the change, then make it pass (the human's preference, 2026-12-17);
+   - a local gate as wide as CI where the group's change reaches: for contract/ changes, at least pnpm run build, lint, format:check, check:contract and pnpm test, each run in the foreground, never as one background task;
+   - the U1 code PR step (pr-checkpoint §5A), opened by you, with every check green before the stage completes;
+   - no package added, removed or upgraded (WC-NFR-Q1 A; NFR-WC2-15).
+5. Read the whole plan first and collect every open point. Stop once, at the plan's approval point that code-generation.md defines, with every open point, most critical first, each with your recommendation, reasoning and sources, marked as yours. Write no code and commit nothing further in this round.
+6. Report at the stop:
+   - the sync result (origin/dev after a fetch);
+   - step 3's SHA and the CI run ID with each job's conclusion;
+   - the plan's groups, each with its files, TC-WC IDs, L1 rows, gate and later-group dependencies;
+   - open points in a table with your recommendations;
+   - git status --short;
+   - audit.md entries added, with timestamps;
+   - question files and their status on disk;
+   - every network call, counted;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output; never rewrite earlier entries (spine, Prompts Logging Requirements).
+  - Code Generation has two parts, and Part 2 follows the plan's approval (spine).
+  - The L1 gate blocks Code Generation's completion on a missing row (spine).
+  - Plan checkboxes are ticked in the same interaction as the work (spine).
+  - The code PR is opened inside Code Generation and the unit completes only when every check is green (pr-checkpoint §5A).
+  - Write "for #N", never a closing keyword (spine, Closing Keywords).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18).
+  - Test-first, red then green, for every code change (2026-12-17).
+  - RV22-Q1, on the decision line.
+  - Every question to the human carries your recommendation, marked as yours (hazard 30).
+- The review's rules:
+  - Where the design is silent or contradictory on a case, stop and ask, with a recommendation; never pick an answer. Collect every open point and stop once.
+  - A change to a public interface, or a refusal or rule no design states, is a question for the human.
+  - A change to earlier approved work, or to M1's code or tests, is a stop unless a block names it as foreseen.
+  - Never shape code or tests to avoid a check. A red check is fixed, never rerun until it passes, and a failing CI run is a stop.
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, timestamp and run ID is copied from its command's output (hazard 27).
+  - Report anything decided without asking.
+- Network: git fetch origin in soorma-core, soorma-prd and soorma-aidlc; git push origin dev in soorma-core; read-only gh calls (run list, run view, run watch, pr view, pr list, issue view, api GET) against soorma-ai/soorma-core and soorma-ai/soorma-prd. Nothing else.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/; temporary folders.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, which is the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS: Code Generation Part 2 (writing code or tests); any change under contract/ or to code, tests, dependencies or CI; other units; any change outside Allowed writes; package installs, builds, tests, docker or any application start; background tasks; any PR action, issue edit, comment or other gh write; tags; settings and alerts; edits to soorma-prd, soorma-aidlc or memory; a merge commit on dev, rebase, amend and force-push; rerunning a failed CI run; reading ~/.claude or any agent transcript."
+**AI Response**: "Synced first: git fetch origin; dev fast-forwarded 2416d29..17f2c19 (git merge --ff-only origin/main; the uncommitted record files survived); pushed 2416d29..17f2c19; origin/dev = 17f2c1935a46dd316d7c87109827e9d919a63adc. Next: record the design gate, commit, CI, then U1 Code Generation Part 1."
+**Context**: CONSTRUCTION - U1 wire-contract, Construction Design PR gate approval received (pr-checkpoint §5.8)
+
+---
+
+## Construction Design PR Gate (U1 wire-contract): Approved
+**Timestamp**: 2026-12-19T08:29:47Z
+**User Input**: "HUMAN DECISION: U1 Construction Design PR approved and merged; RV22-Q1 A"
+**AI Response**: "pr-checkpoint §5.8: gh pr view 71 --json closingIssuesReferences: [] (state MERGED, merge commit 17f2c1935a46dd316d7c87109827e9d919a63adc). ## PR Checkpoint State: Construction Design PR Gate — wire-contract APPROVED 2026-12-19T08:29:47Z, with the merge commit. RV22-Q1 A recorded: stop for review after each group of U1's Code Generation plan. Next: Code Generation for wire-contract."
+**Context**: CONSTRUCTION - U1 wire-contract, Construction Design PR gate APPROVED
+
+---
