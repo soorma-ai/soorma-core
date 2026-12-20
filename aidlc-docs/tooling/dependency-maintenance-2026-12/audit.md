@@ -741,3 +741,98 @@ Checking the tree is unchanged since Gate 1 first."
 **Context**: CONSTRUCTION, Code Generation Part 2, group A Step 7
 
 ---
+
+## Group A, Step 8: committed, pushed, dev run green
+**Timestamp**: 2026-12-20T04:08:51Z
+**User Input**: "(none)"
+**AI Response**: "Commit message checked both ways for closing keywords (none) and for @-mentions (only the attribution e-mail). Staged by name: the six manifests, pnpm-lock.yaml, DEPENDENCIES.md, and the initiative's audit.md, aidlc-state.md, requirements.md and code-summary.md (git diff --cached --name-only: those 12; M2's audit.md not staged). git commit -F - (inline heredoc): [dev 4da6636] 'deps: NestJS 12.6.3 and fastify 5.12.8, one fastify in the tree (for #54, #57, #58)', 12 files changed, 1263 insertions(+), 135 deletions(-); the committed message equals the checked draft. git push origin dev: 6f591cc..4da6636 dev -> dev; HEAD = origin/dev = 4da663632fc08386365ff3f3523b8d832a9b5ece. CI run 50578570413 (push, created 2026-12-20T04:01:30Z): gh run watch --exit-status exit 0; conclusion success: 'Build, check, and test' success; 'Changed files (does the image job run?)' success; 'Images, image secret scans, stack smoke test, and the S1-stopped demonstration' success; 'Dependency review' skipped and 'SBOM for main's commit' skipped (pull request and main push only). Step 8 checked. This entry and the state update are carried in group B's commit (the plan). Stopped before group B (DMR1-Q2 A)."
+**Context**: CONSTRUCTION, Code Generation Part 2, group A Step 8: stop
+
+---
+
+## Group B authorized (round 6)
+**Timestamp**: 2026-12-20T04:13:48Z
+**User Input**: "soorma-core dependency maintenance, round 6: group B (vitest 5.1.2, for #55); stop after its green dev run
+
+VERIFIED STATE (review, 2026-12-20)
+- origin/dev = 4da663632fc08386365ff3f3523b8d832a9b5ece: group A, 12 files, +1263/-135 (git show --stat). M2's audit.md is not in it.
+- The commit message has no closing keyword (closing_keywords.py exit 0) and ends with the Co-Authored-By line.
+- CI run 50578570413 (push, head 4da6636): success. Build, check, and test passed, and so did Images, image secret scans, stack smoke test, and the S1-stopped demonstration. Dependency review and the SBOM job were skipped, as on every dev push.
+- Working tree: M2's audit.md (modified before this initiative, never staged), plus this initiative's aidlc-state.md and audit.md carrying group A's result, which go into group B's commit per the plan.
+- Round 5c's count mismatch: your evidence that the tree hadn't changed is accepted. From here on, when a block names a stop condition and it is met, stop and report, even when you have evidence it is harmless.
+
+Question ID:
+- DMR6-Q1 (the review's): A = run group B now; B = hold.
+
+HUMAN DECISION: DMR6-Q1 A
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input (Edit or a quoted heredoc delimiter), with a timestamp copied from date -u output. Log the answer by question ID. Quote the decision line in your reply.
+2. Run group B, plan steps 9 to 15, checking each box as its step is done, including:
+   - the lockfile proofs after pnpm install (the closure of vitest only);
+   - the npm view publish date for vitest 5.1.2;
+   - the register row with its recount (the plan's 64 or whatever the method gives, stated).
+3. Gate B per the amended NFR-04:
+   - Gate 1 in full, with pnpm db:test under CGP-Q3 A's conditions: one shell command; the values in environment variables only, never echoed or written to a file; no set -x;
+   - then all four docker builds, each followed by its image-packages check with ci.yml's --expect or --forbid list;
+   - no stack run.
+   Each long command's output goes to its own scratchpad log from its first run, with its exit code echoed.
+4. Commit with explicit paths, including the initiative's records, and push to dev, per plan step 15. The commit message ends with \"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" and uses \"for #N\", never a closing keyword. Watch dev's push run in the foreground.
+5. Stop after the green dev run and report:
+   - the commit SHA and git rev-parse origin/dev;
+   - the run ID, its head SHA and its conclusion per job;
+   - each gate command's exit code;
+   - the lockfile proofs' output;
+   - vitest's publish date and the recount;
+   - git show --stat;
+   - git status;
+   - anything you decided without asking.
+   If a gate command or the run is red, stop and report its cause before any fix. One rerun is allowed only for an established, recorded CI-infrastructure cause (build-and-test.md L24-27).
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules: the AI-DLC spine and its rule details in soorma-aidlc govern the initiative. audit.md entries go at the bottom, verbatim, with timestamps from date -u. Plan checkboxes are updated in the same interaction as the work (spine, Plan-Level Checkbox Enforcement). The commit-group gate is from code-generation.md Steps 2 and 12a. Failed runs are recorded with their cause (build-and-test.md, Recording Runs).
+- The review's rules:
+  - Where the rules or facts are silent or contradictory, stop and ask, with a recommendation; never pick an answer.
+  - A stop condition in a block, once met, is a stop.
+  - A wrong step in the approved plan is a stop, not an edit.
+  - A change to an earlier unit's code or tests is a stop.
+  - Never shape code or tests to avoid a check.
+  - A failing gate or CI run is a stop; no fix is pushed past it.
+  - Every SHA, run ID, version and timestamp is copied from the output of the command that produced it (hazard 27).
+  - Tool or service behaviour needs a source, or it is labelled inference.
+  - A refused command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every command has a description. No 2>/dev/null. No 2>&1 piped into a filter that drops lines.
+  - No command reads standard input it isn't given: no bare cat, read or tee.
+  - A checkbox edit contains only the edit.
+  - No zsh-only syntax ($=var, ${pipestatus}); wrap shell logic that needs it in bash -c.
+  - Stage explicit paths only, never M2's files.
+- Foreground only: no background tasks, with a Bash timeout of 600000; on a watch timeout, one more watch (the human's). No build agent (the review's).
+- Security (the review's):
+  - Never read the real ~/.claude, ~/.ccw, ~/.soorma-harness or ~/.gitconfig, your own transcript and session files included, and that includes tool output Claude Code saves there. Read no soorma-dev checkout and no plugin cache. Don't read or touch the human's harness app, its clone /Users/amit/tmp/tmp/soorma-ccw, or its data folder. Never read deploy/local/.secrets/.
+  - Never ask for, accept, read or hold a credential or token-like value, beyond CGP-Q3 A's in-shell capture. If one appears in your input, a log or a file you read, stop and say so without repeating it.
+- Network: the plan's N1, N2, N3, N4, N5 and N7 for group B; N11 (git fetch, git push origin dev); and N12 (gh run list, watch and view on soorma-core). Nothing else.
+- Precedence: where this block conflicts with your rules, the rules win. Stop and report the conflict rather than following either silently.
+
+OUT OF BOUNDS:
+- starting or stopping Docker Desktop;
+- the soorma-postgres-data volume and any other project's containers;
+- groups C and D, and any file outside group B's steps;
+- pull requests, PR comments, merges, closes, tags and settings;
+- pushes to any branch but dev;
+- the M2 initiative's folder and tickets;
+- any repository other than soorma-core (soorma-aidlc is read only, for the rules);
+- the harness app, its clone and data folder."
+**AI Response**: "**Answer Recorded**:
+- DMR6-Q1 (the review's) — group B: A — run group B now (plan Steps 9 to 15)
+Noted the standing instruction: a stop condition in a block, once met, is a stop, even with evidence it is harmless."
+**Context**: CONSTRUCTION, Code Generation Part 2, group B: authorized; answer logged by question ID
+
+---
+
+## Group B, Steps 9 to 14
+**Timestamp**: 2026-12-20T04:23:58Z
+**User Input**: "(none)"
+**AI Response**: "git fetch origin; HEAD = origin/dev = 4da663632fc08386365ff3f3523b8d832a9b5ece. Step 9: package.json vitest 5.0.5 to 5.1.2 (one line). Step 10: 276 package keys saved from HEAD's lockfile; pnpm install exit 0: 'Packages: +4 -4', '- vitest 5.0.5', '+ vitest 5.1.2'; no cooldown refusal. Step 11: added @vitest/mocker@5.1.2, @vitest/spy@5.1.2, tinybench@6.2.5, vitest@5.1.2; removed @vitest/mocker@5.0.5, @vitest/spy@5.0.5, tinybench@6.2.2, vitest@5.0.5; none outside vitest's closure (exit 0); fastify package keys ['fastify@5.12.8']. npm view vitest time: 5.1.2 published 2026-11-25T11:52:10.118Z. Step 12: DEPENDENCIES.md vitest row 5.0.5 to 5.1.2 and transitive 62 to 64 (the method gives 64; 62 was stale at 6f591cc); its lightningcss note stands (lightningcss 1.33.0 and its 11 platform packages through vite 8.4.2), so no licence exception edit; prettier --write exit 0, only the two cells changed. Step 13: code-summary.md: group A's commit and dev run; group B's section. Step 14, each command to its own scratchpad log: Gate 1: install --frozen-lockfile 0, check:deps 0, check:workflows 0, build 0, lint 0, format:check 0, check:code 0, check:secrets 0, check:breached 0, check:generated 0, check:contract 0; pnpm test under CGP-Q3 A (one bash command; values in environment variables only, never echoed or written; no set -x) exit 0: Test Files 140 passed, 9 skipped (149); Tests 1862 passed, 32 skipped (1894); db:test:stop 0; the test log holds no postgres:// line (counted, not printed); pnpm audit --audit-level moderate 0. Images only: build S1 0, S1 check (--expect @soorma/org-identity) 0, build S2 0, S2 check 0, build S3 0, S3 check 0, build S4 0, S4 check 0; no stack run. Each build log has one '+ vitest 5.1.2' line: WP-Q2's inference confirmed. Steps 9 to 14 checked."
+**Context**: CONSTRUCTION, Code Generation Part 2, group B Steps 9 to 14
+
+---
