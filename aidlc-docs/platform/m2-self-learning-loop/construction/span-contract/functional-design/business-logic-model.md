@@ -15,20 +15,24 @@ for each resourceSpans[r]
   for each scopeSpans[s]
     for each spans[i]                              -> one item, pointer /resourceSpans/r/scopeSpans/s/spans/i
       1. base shape (BR-SC-01)                     -> malformed: missing member
-      2. identifiers (BR-SC-03)                    -> malformed: identifier
-      3. bounds inside the item (BR-SC-17)         -> malformed: over bound
-      4. reserved keys on span, events, links,
+      2. type (BR-SC-19)                           -> malformed: type
+      3. identifiers (BR-SC-03)                    -> malformed: identifier
+      4. bounds inside the item (BR-SC-17)         -> malformed: over bound
+      5. reserved keys on span, events, links,
          and on its resource and scope (BR-SC-10, 11)
                                                    -> rejected: reserved attribute
-      5. reserved event names (BR-SC-08)           -> malformed: reserved event name
-      6. recognised kind? (BR-SC-02, 04)
+      6. a capped key repeated (BR-SC-11b)         -> malformed: attribute key repeated
+      7. reserved event names (BR-SC-08)           -> malformed: reserved event name
+      8. recognised kind? (BR-SC-02, 04)
            yes -> its required attribute present?  -> malformed: required attribute missing
            no  -> unrecognised, recorded as asserted
-      7. otherwise well-formed                     -> accepted (U4 stamps, samples, records)
+      9. otherwise well-formed                     -> accepted (U4 stamps, samples, records)
 ```
 
-**Where `type` (BR-SC-19) and any reason SC-FD-A10 or SC-FD-A11 adds sit in this order is held on
-SC-FD-A12** (RV42). The order above is the order the fixtures name reasons in. Each invalid fixture carries exactly one
+**The order is SC-FD-A12 A** (RV43): `type` right after the base shape, since every later rule reads
+values; SC-FD-A11 B's `attribute-key-repeated` right after the reserved keys, since both are about
+attribute keys. SC-FD-A10 B adds no reason: an empty key is accepted, and U4 drops that attribute
+before recording (BR-SC-11a). The order above is the order the fixtures name reasons in. Each invalid fixture carries exactly one
 reason (SC-Q6 A), so the order decides nothing in v1's fixtures. If U4 reports one reason per rejected
 item, it uses this order; that is U4's to confirm.
 

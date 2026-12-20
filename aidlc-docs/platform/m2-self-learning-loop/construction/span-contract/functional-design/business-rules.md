@@ -9,7 +9,8 @@
 - RV39: SC-FD-A6 held, then re-presented after a verified read; SC-FD-A7 added;
 - RV40: SC-FD-A6 C, SC-FD-A7 A; SC-FD-A8 added (32-bit members);
 - RV41: SC-FD-A8 A; SC-FD-A9 added (the Profiling-only `int32` members);
-- RV42: SC-FD-A9 A; added, awaiting answer: SC-FD-A10 (an empty attribute key), SC-FD-A11 (a repeated attribute key), SC-FD-A12 (`type` in the judging order), SC-FD-A13 (`status.code`'s range), SC-FD-A14 (an event's and a link's required members).
+- RV42: SC-FD-A9 A; added: SC-FD-A10 (an empty attribute key), SC-FD-A11 (a repeated attribute key), SC-FD-A12 (`type` in the judging order), SC-FD-A13 (`status.code`'s range), SC-FD-A14 (an event's and a link's required members);
+- RV43: SC-FD-A10 B, SC-FD-A11 B, SC-FD-A12 A, SC-FD-A13 A, SC-FD-A14 A.
 
 **Governs**: span contract v1 in `contract/span-contract/v1/`, under the contract tag `contract-v0.2.0`
 (M2-TECH-03; WP-Q1 A). Each rule names its implementation target (a `contract/` file and section) and
@@ -46,9 +47,20 @@ Specification @ `0600e6cfbf0b01174c853d478395bc1a099547fa` (S1 to S4 of SC-Q3).
 - a trace identifier and a span identifier that are well-formed and non-zero (BR-SC-03);
 - a `name`, a `kind` (an OTLP integer enum, 1 to 5), a `startTimeUnixNano` and an `endTimeUnixNano`.
 
-Implementation: `span-item.schema.json` `$defs/Span` `required`. Verification: invalid fixtures, one
-per missing member; the valid fixtures. **An event's and a link's required members are held on
-SC-FD-A14** (RV42).
+**An event and a link carry their own required members** (SC-FD-A14 A, RV43): an event's `name` and
+`timeUnixNano`; a link's `traceId` and `spanId`. Missing one rejects the item (`missing-member`). An
+event's name and time are structure (BR-SC-14) and the `soorma.` events are judged by name (BR-SC-08);
+a link is only its identifiers (BR-SC-03). ProtoJSON serializers omit a field at its default value
+(<https://protobuf.dev/programming-guides/json/>, § *JSON Options*: "Fields that don't support presence
+and that have their default value are omitted by default in JSON output", read 2026-12-20), so an event
+named `""` or at time 0 arrives without that member and is rejected. **Whether a required name sent as
+`""`, or a required time sent as `0`, is accepted is held on SC-FD-A15** (RV43): a serializer that emits
+default values sends the member, and the outcome then depends on the sender's serializer option.
+
+Implementation: `span-item.schema.json` `$defs/Span`, `$defs/SpanEvent` and `$defs/SpanLink`
+`required`. Verification: invalid fixtures, one per missing member, including
+`missing-member--event-name.json`, `missing-member--event-time.json`,
+`missing-member--link-trace-id.json` and `missing-member--link-span-id.json`; the valid fixtures.
 
 **BR-SC-02: The recognised kinds.** Recognition is by the conventions' operation attribute, by role,
 at the pinned version (SC-Q8 A):
@@ -151,14 +163,51 @@ Implementation: `span-contract.md` §Item judgement; `$defs/Resource` and `$defs
 apply BR-SC-10. Verification: invalid fixtures `reserved-attribute--resource` and `--scope`, each with
 two spans under it, both listed as rejected.
 
-**Attribute keys beyond BR-SC-10: held on SC-FD-A10 and SC-FD-A11** (RV42). The design does not yet say
-what happens to an attribute whose `key` is empty (SC-FD-A10; every attribute sent with `keyStrindex`
-has one, `common.proto:88`), or to an attribute collection that repeats a key (SC-FD-A11). The
-OpenTelemetry Specification @ `0600e6cfbf0b01174c853d478395bc1a099547fa`,
-`specification/common/README.md` § *Attribute*: "The attribute key MUST be a non-`null` and non-empty
-string"; § *Attribute Collections*: "Implementation MUST by default enforce that the exported attribute
-collections contain only unique keys". Implementation and verification are written once both are
-answered.
+Sources for BR-SC-11a and 11b: the OpenTelemetry Specification @
+`0600e6cfbf0b01174c853d478395bc1a099547fa`, `specification/common/README.md` § *Attribute* (line 196):
+"The attribute key MUST be a non-`null` and non-empty string"; § *Attribute Collections* (lines 253 to
+260): "Implementation MUST by default enforce that the exported attribute collections contain only
+unique keys", and "Setting an attribute with the same key as an existing attribute SHOULD overwrite the
+existing attribute's value". OTLP 1.12.0 (opentelemetry-proto @ `0373fe874d44dc914aff4d7e9bc1e064d4a10a50`,
+`docs/specification.md`) sets no rule on either.
+
+**BR-SC-11a: An empty attribute key is dropped, not judged** (SC-FD-A10 B, RV43). The schema accepts an
+attribute whose `key` is `""`, on a span, an event, a link, the scope or the resource; the item is
+accepted. U4 drops that attribute before recording and logs a warning, as for unknown members and the
+Profiling-only members (SC-FD-A9 A), so nothing the platform records has an empty key. An attribute sent
+with `keyStrindex` has an empty `key` ("key MUST be empty if key_strindex is non-zero",
+`common.proto:88`), so it is dropped whole: `keyStrindex` (SC-FD-A9 A) and the attribute with it. No
+departure. An empty key cannot be a reserved, recognising or required key, so no judgement the schema
+makes depends on it. The attribute still counts toward the item's bounds as sent (BR-SC-17).
+Implementation: `span-contract.md` §Attributes; `$defs/KeyValue` (no `minLength` on `key`).
+Verification: valid fixtures `{nn}-attribute-key-empty.json` (an empty key on a span, an event and a
+link) and `{nn}-key-strindex.json` (an attribute sent with `keyStrindex` and an empty `key`); U4's tests
+prove the drop and the warning.
+
+**BR-SC-11b: A key the contract names appears at most once in a span's attributes** (SC-FD-A11 B, RV43).
+The capped keys are the recognising operation attributes (the GenAI operation attribute and the
+messaging operation type, BR-SC-02) and the required attributes by kind (the agent's name, the model
+requested, the tool's name, the destination name, BR-SC-02), as keys at the pin (SC-NFR-Q4). Reserved
+keys are already rejected (BR-SC-10). On every span, each capped key is bounded by `contains` (the key)
+with `minContains` 0 and `maxContains` 1, so the cap never makes a key required; whether a key is
+required stays BR-SC-02's. A second occurrence of a capped key rejects the item, with the new fixture
+reason `attribute-key-repeated` (joining SC-FD-A3 A's list). Recognition and the required checks then
+see one value. Any other repeat is accepted and recorded as sent: a key the contract does not name, in
+any attribute collection, or a capped key repeated on an event, a link, the scope or the resource, where
+no judgement reads it. No departure: the specification's uniqueness rule binds exporters, and OTLP sets no receiver rule.
+Implementation: `span-item.schema.json` `$defs/Span` (`allOf` of one `contains`/`minContains`/`maxContains`
+per capped key); `span-contract.md` §Attributes. Verification:
+- invalid: `attribute-key-repeated--operation.json` (the GenAI operation attribute twice, with two
+  values) and `attribute-key-repeated--required.json` (an agent-invocation span with the agent's name
+  twice);
+- valid: `{nn}-capped-key-absent.json` (an unrecognised span carrying none of the capped keys, proving
+  the cap requires nothing) and `{nn}-attribute-key-repeated-uncapped.json` (a key the contract does not
+  name, repeated on a span, accepted).
+
+**Proved at Code Generation, test-first**: U1's validator is Ajv2020 (`contract/scripts/validator.ts:16`,
+`103`), which has `minContains` and `maxContains`; whether U1's checks (`contract/scripts/checks/rules.ts`)
+accept them as written is unproven. A red test shows it first. If U1's checks reject them, that is a
+stop at Code Generation (a change to U1's checks is not a foreseen change, F1 to F3).
 
 **BR-SC-12: The class.** `soorma.class`, platform-set, values `asserted` and `observed`, open: readers
 tolerate unknown values (OBS §7b; I7). Implementation: `span-contract.md` §Class. Verification: review.
@@ -211,8 +260,17 @@ exclude any such count. The gap is raised against OBS (A). Left unbuilt until OB
 they hold. Implementation and verification are written once the gap is resolved.
 
 **BR-SC-19: Encodings** (OTLP 1.12.0 § *JSON Protobuf Encoding*, derived):
-- `kind` and `status.code` are integers; enum name strings are malformed. **`status.code`'s range is held
-  on SC-FD-A13** (RV42); `kind`'s is 1 to 5 (BR-SC-01);
+- `kind` and `status.code` are integers; enum name strings are malformed. `kind` is 1 to 5 (BR-SC-01).
+  **`status.code` is 0 to 2, closed** (SC-FD-A13 A, RV43): `STATUS_CODE_UNSET` 0, `STATUS_CODE_OK` 1,
+  `STATUS_CODE_ERROR` 2 (opentelemetry-proto @ `0373fe874d44dc914aff4d7e9bc1e064d4a10a50`,
+  `opentelemetry/proto/trace/v1/trace.proto:333` to `340`); a value outside is malformed (`type`); an
+  absent `code`, or an absent `status`, means 0. A code OTLP adds later is accepted from the span
+  contract version that lists it. The proto is `proto3` (`trace.proto:15`), whose enums are open: "Open
+  enums will parse the value 2 and store it directly in the field" (<https://protobuf.dev/programming-guides/enum/>,
+  § *Definitions*), and "Proto3 and editions use open enums" (§ *History*), read 2026-12-20. Both closed
+  ranges, `kind`'s and `status.code`'s, are therefore narrower than a protobuf parser, stated in
+  `span-contract.md` §Departures beside the plain-digits rule (SC-FD-A7 A), with the reason: a value the
+  platform's readers cannot interpret is a fault the sender can fix;
 - `startTimeUnixNano`, `endTimeUnixNano`, an event's `timeUnixNano` and `intValue` are 64-bit
   integers, sent as decimal strings; OTLP also accepts numbers on decoding, so the schema accepts both
   forms:
@@ -291,8 +349,8 @@ they hold. Implementation and verification are written once the gap is resolved.
       `100`). The proto's versions are OTLP's: the repository's `README.md:17` (same commit) names
       `docs/specification.md`, in that repository, as the OTLP specification, so v1.10.0 precedes the
       OTLP 1.12.0 this contract names. An attribute sent with `keyStrindex` has an empty `key` ("key
-      MUST be empty if key_strindex is non-zero", `common.proto:88`): **what happens to an attribute
-      with an empty key is held on SC-FD-A10** (RV42).
+      MUST be empty if key_strindex is non-zero", `common.proto:88`), so U4 drops that attribute whole
+      (BR-SC-11a, SC-FD-A10 B).
 
     ProtoJSON, <https://protobuf.dev/programming-guides/json/>, § *Format Description* ›
     *Representation of each type*, row `int32, fixed32, uint32`: "JSON value will be a number. Either
@@ -316,7 +374,8 @@ break existing receivers". U1 chose OTLP as the body (BR-WC2-24), so its receive
 stamped name smuggled in still fails, because stamped names are attribute keys (BR-SC-10). U4 drops
 unknown members before recording. Stated in `span-contract.md` §Departures. U4 also drops the
 Profiling-only members `stringValueStrindex` and `keyStrindex` before recording, and logs their presence
-as a warning (SC-FD-A9 A; their form is judged, BR-SC-19).
+as a warning (SC-FD-A9 A; their form is judged, BR-SC-19), and drops an attribute with an empty key, with
+a warning (BR-SC-11a, SC-FD-A10 B).
 
 Implementation: `span-item.schema.json` (`$defs` for the `int64`, `fixed64`, `int32`, `uint32` and
 `fixed32` forms, each a `oneOf` of the exact-range string and the bounded integer); `span-contract.md` §Encodings and §Departures (the
@@ -355,6 +414,9 @@ plain-digits rule). Verification, under the SC-FD-A3 A naming, the `nn` numbers 
   `type--fractional-string.json` (`"100.0"`), `type--leading-zero-string.json` (`"01"`),
   `type--plus-sign-string.json` (`"+1"`) and `type--negative-zero-string.json` (an `intValue` of `"-0"`);
 - invalid: `type` (a string `kind`).
+
+- `status.code` (SC-FD-A13 A): valid `{nn}-status-code-error.json` (`code` 2); invalid
+  `type--status-code-out-of-range.json` (`code` 3).
 
 A value out of its range or not in plain digits is not of its declared type (`int64` or `fixed64`),
 so these fixtures carry the confirmed reason `type`; `over-bound` is BR-SC-17's length and count bounds.
@@ -542,7 +604,7 @@ to the units that do (U4). Each rule below was checked clause by clause.
 
 | Rule | Clause | Outcome | Rationale |
 |---|---|---|---|
-| SECURITY-05 | Type checking | Compliant (design); `status.code`'s range held on SC-FD-A13 | The schema types every member; OTLP enums as integers (`status.code`'s range: SC-FD-A13); 64-bit integers by exact range in both forms (BR-SC-19, SC-FD-A6 C); 32-bit integers by exact range in both forms (BR-SC-19, SC-FD-A8 A). The Profiling-only `int32` members are judged by form, then dropped before recording (SC-FD-A9 A) |
+| SECURITY-05 | Type checking | Compliant (design) | The schema types every member; OTLP enums as integers in closed ranges (`kind` 1 to 5, `status.code` 0 to 2, SC-FD-A13 A); the required members of a span, an event and a link (BR-SC-01, SC-FD-A14 A; a required member sent at its default value held on SC-FD-A15); 64-bit integers by exact range in both forms (BR-SC-19, SC-FD-A6 C); 32-bit integers by exact range in both forms (BR-SC-19, SC-FD-A8 A). The Profiling-only `int32` members are judged by form, then dropped before recording (SC-FD-A9 A) |
 | SECURITY-05 | Length/size bounds: strings | Compliant (design); values at NFR | Every request-side string carries `maxLength` under `checkBounds` (BR-SC-16, 17); values SC-NFR-Q1 |
 | SECURITY-05 | Length/size bounds: arrays inside an item | Compliant (design); values at NFR | `maxItems` on attributes, events, links, `AnyValue` arrays (BR-SC-17) |
 | SECURITY-05 | Length/size bounds: submission-level arrays | **Unresolved: GAP-SC-001** | BR-SC-18 unbuilt under option D; raised against OBS; blocks the stage until OBS answers |
@@ -552,7 +614,7 @@ to the units that do (U4). Each rule below was checked clause by clause.
 | SECURITY-08 | Every clause | N/A at U2 | No endpoint. Platform-only stamping is enforced by rejecting reserved keys (BR-SC-10, 11), applied by U4 |
 | SECURITY-11 | Separation of concerns; defense in depth | Compliant | The contract states the rules once; U4 enforces them at ingest, beside U1's perimeter checks |
 | SECURITY-11 | Rate limiting | N/A at U2 | U4's operation; OBS places quotas at the hosted edge (CF-23) |
-| SECURITY-11 | Misuse cases | Compliant | Addressed: an agent choosing trace identifiers the rule keeps (costs only volume, BR-SC-20); an agent setting a stamped name (BR-SC-10, 11); oversized items (BR-SC-17); a span spoofing a reserved event (BR-SC-08); unknown members (SC-FD-A2) |
+| SECURITY-11 | Misuse cases | Compliant | Addressed: an agent choosing trace identifiers the rule keeps (costs only volume, BR-SC-20); an agent setting a stamped name (BR-SC-10, 11); oversized items (BR-SC-17); a span spoofing a reserved event (BR-SC-08); unknown members (SC-FD-A2); a span repeating a recognising or required key to be judged as two kinds (BR-SC-11b, SC-FD-A11 B); an empty attribute key, never recorded (BR-SC-11a, SC-FD-A10 B) |
 | SECURITY-13 | Deserialization safety | Compliant (design) | Untrusted OTLP JSON is validated against an allowlist schema before use (U4 applies it) |
 | SECURITY-13 | Artifact integrity; CI/CD; CDN; data integrity | N/A at U2 | No dependency, pipeline, CDN or data change in U2's design |
 | SECURITY-15 | Fail closed | Compliant | The protection check fails closed without a baseline (BR-SC-29); a missing or unaccepted version refuses the submission (BR-SC-24) |
