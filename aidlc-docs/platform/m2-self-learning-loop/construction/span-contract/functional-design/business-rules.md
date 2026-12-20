@@ -1,0 +1,423 @@
+# Business Rules: U2 `span-contract`
+
+**Unit**: U2 `span-contract` (shape contract, no face; for #62).
+**Answers**:
+- RV35: SC-Q1 A, SC-Q2 A, SC-Q4 A, SC-Q5 A, SC-Q6 A, SC-Q7 A, SC-Q8 A, SC-Q9 A, SC-Q10 A;
+- RV36: SC-Q3 D, SC-Q11 A, SC-Q12 B, SC-Q13 A;
+- RV37: SC-FD-A1 A, SC-FD-A2 B, SC-FD-A3 A, SC-FD-A4 A; GAP-SC-001 A with D; RV37-Q1 A.
+
+**Governs**: span contract v1 in `contract/span-contract/v1/`, under the contract tag `contract-v0.2.0`
+(M2-TECH-03; WP-Q1 A). Each rule names its implementation target (a `contract/` file and section) and
+its verification target (a fixture or a contract test). Every target is built at Code Generation,
+test-first. Nothing is built at this stage.
+
+**Confirmed** marks a public-interface detail the SC-Q answers did not name, proposed in Part 2 and
+confirmed by SC-FD-A3 A (RV37; `span-contract-functional-design-approval-questions.md`).
+**Held** marks a rule waiting on an open point or a specification gap.
+
+**Sources**: OBS @ `prd-observability-v1.0` (`3bba87f`): FR-004 to FR-010, FR-026, §7a and §7b. U1 as
+merged at `259593b`. OTLP Specification 1.12.0, <https://opentelemetry.io/docs/specs/otlp/>,
+§ *JSON Protobuf Encoding* (read 2026-12-20; Status: Stable for traces). The OpenTelemetry
+Specification @ `0600e6cfbf0b01174c853d478395bc1a099547fa` (S1 to S4 of SC-Q3).
+
+---
+
+## Files of span contract v1 (SC-Q2 A)
+
+| File | Holds | Checked by |
+|---|---|---|
+| `contract/span-contract/v1/span-contract.md` | The normative text: kinds, names, attributes by role, events, reserved names, the structure/content line, parenting, the sampling rule, the version and window, the conventions pin, the departures, and the span changelog | Review; the meaning-change obligation (BR-SC-30) |
+| `contract/span-contract/v1/span-item.schema.json` | JSON Schema 2020-12 of an OTLP JSON `ExportTraceServiceRequest`, judging each item in context | U1's rules as written (SC-Q11 A); the fixture test |
+| `contract/span-contract/v1/structure.json` | The structure list (SC-Q7 A) | U2's protection check (BR-SC-29) |
+| `contract/span-contract/v1/fixtures/valid/`, `fixtures/invalid/` | Whole OTLP JSON requests, one reason per invalid fixture, named in the file name (SC-Q6 A) | The fixture test; the protection check |
+| `contract/span-contract/v1/fixtures/sampling/vectors.json` (**Confirmed**, SC-FD-A3 A) | The sampling rule's test vectors (BR-SC-21) | The vectors test; the protection check |
+
+---
+
+## Kinds, names and required attributes (OBS §7a §1, §2, FR-004; SC-Q5 A, SC-Q8 A)
+
+**BR-SC-01: Every item's base shape.** An item is one span, judged in its resource and scope
+(BR-SC-11). It is well-formed only if it has:
+- a trace identifier and a span identifier that are well-formed and non-zero (BR-SC-03);
+- a `name`, a `kind` (an OTLP integer enum, 1 to 5), a `startTimeUnixNano` and an `endTimeUnixNano`.
+
+Implementation: `span-item.schema.json` `$defs/Span` `required`. Verification: invalid fixtures, one
+per missing member; the valid fixtures.
+
+**BR-SC-02: The recognised kinds.** Recognition is by the conventions' operation attribute, by role,
+at the pinned version (SC-Q8 A):
+
+| Recognised kind (OBS §7b) | Span kind | Name, by role | Recognised by | Required beyond BR-SC-01 |
+|---|---|---|---|---|
+| Agent invocation | INTERNAL | the GenAI *invoke agent* operation, then the agent's name | GenAI operation attribute = *invoke agent* | the agent's name |
+| Model call | CLIENT | the GenAI operation, then the model | GenAI operation attribute = an inference operation | the model requested |
+| Tool call | INTERNAL | the GenAI *execute tool* operation, then the tool's name | GenAI operation attribute = *execute tool* | the tool's name |
+| Publish | PRODUCER | the messaging *send* operation, then the destination name | messaging operation type = *send* | the destination name |
+| Delivery processing | CONSUMER | the messaging *receive* operation, then the destination name | messaging operation type = *receive* | the destination name |
+| Platform call | CLIENT | *subscribe* then the destination name; *acquire credential*; *renew credential*; the operation | kind CLIENT and a name from v1's list (BR-SC-04) | none |
+
+The attribute keys and enumerated values are written by role here, and as keys at the pin. Any other
+well-formed item is unrecognised and recorded as asserted (OBS §7b *Recognised Kinds*).
+
+Implementation: `span-item.schema.json` `$defs/Span` `allOf` of `if`/`then` per kind, with `contains`
+over `attributes` on the operation key and value; `span-contract.md` §Kinds. Verification: one valid
+fixture per recognised kind; one invalid fixture per required attribute; one valid fixture of an
+unrecognised kind.
+
+**Correction to the record (SC-FD-A1)**: SC-Q5's recommendation said M1's send and receive spans
+already carry the destination name. They do not: soorma-sdk @ `226a037` emits `send` and `receive`
+with only `messaging.operation.type`, `messaging.operation.name` and `messaging.system`
+(`typescript/src/tracing.ts:54` to `58`, `91` to `93`, `137` to `139`; `python/src/soorma/_tracing.py:177`
+to `178`, `206` to `211`). The rule above follows OBS §7a §1 ("then the event's destination name"),
+not M1. **SC-Q5 A stands** (SC-FD-A1 A, RV37); this correction stays on the record.
+
+**BR-SC-03: Identifiers.** A trace identifier is U1's `TraceIdentifier` and a span identifier U1's
+`SpanIdentifier`, by `$ref` (SC-Q12 B):
+`../../conventions/components.openapi.yaml#/components/schemas/TraceIdentifier` and `…/SpanIdentifier`.
+- All zeros is malformed. The schema states it as `not: { const: "000…0" }` beside the reference.
+- `parentSpanId`, when present and non-empty, is a non-zero `SpanIdentifier`. Absent or `""` marks a
+  root (**Confirmed**, SC-FD-A3 A).
+- A link's `traceId` and `spanId` follow the same rules.
+- **Hex is lowercase only** (SC-FD-A4 A, RV37), as U1's pattern states. **Departure from OTLP**, stated
+  in `span-contract.md` §Departures: OTLP 1.12.0 § *JSON Protobuf Encoding*
+  (<https://opentelemetry.io/docs/specs/otlp/>) makes `traceId` and `spanId` "case-insensitive
+  hex-encoded strings". v1 rejects an uppercase identifier per item. **Reason**: OBS FR-008 judges an
+  identifier "well-formed under the trace-context standard (PF §7b)", and W3C Trace Context writes
+  identifiers as lowercase hex (U1 BR-WC2-29 records `TraceIdentifier` and `SpanIdentifier` as "the W3C
+  and OTLP JSON forms"; the W3C section was not re-read this round, because w3.org is outside RV37's
+  network list: unverified here). One identifier definition stays (SC-Q12 B).
+
+Implementation: `span-item.schema.json` `$defs/Span`, `$defs/SpanLink`; `validator.ts:106` applying
+`toDefsRefs` (foreseen change F3). Verification: invalid fixtures `identifier-zero`,
+`identifier-malformed` (trace, span, parent, link); the F3 red test.
+
+**BR-SC-04: Platform-call names (Confirmed, SC-FD-A3 A).** v1's list: `subscribe` or `subscribe {destination}`;
+`acquire credential`; `renew credential`; and, for any other platform call, the client contract
+operation's `operationId`. Span submission's own operation is never on the list (BR-SC-06). An
+operation added in a later client contract version is recognised from the span contract version that
+lists it; until then its span is recorded as asserted. Implementation: `span-contract.md` §Platform
+calls; `span-item.schema.json` `$defs/Span` platform-call `if`. Verification: one valid fixture per
+name; an unrecognised CLIENT name recorded as asserted (valid fixture).
+
+**BR-SC-05: Attributes by role, at the pin.** The conventions' attributes for each role (operation,
+provider, model, agent name and identifier, tool name, type and call identifier, token usage, finish
+reasons, conversation identifier, error type; for messaging, destination name, operation and message
+identifier) are agent-asserted and interpreted at the pinned conventions version (SC-Q8 A). The
+version is pinned at U2's NFR Requirements (carried question SC-NFR-Q4). Implementation:
+`span-contract.md` §Attributes and §Conventions pin. Verification: review at NFR Requirements; the
+fixtures use the pinned keys.
+
+**BR-SC-06: No span for span submission** (OBS §7a §1, CF-16). The contract states it as an emitter
+obligation. Ingest cannot tell such a span apart, so it is advisory. Implementation: `span-contract.md`
+§Kinds. Verification: review.
+
+---
+
+## Span events (OBS §7a §1; SC-Q4 A)
+
+**BR-SC-07: The three events.** `soorma.decision`, `soorma.human_override`, `soorma.human_feedback`,
+recorded on the agent-invocation span, all asserted. Name and time are structure; their attributes are
+content. Implementation: `span-contract.md` §Events; `span-item.schema.json` `$defs/SpanEvent`.
+Verification: a valid fixture with each event.
+
+**BR-SC-08: Event names in the reserved prefix.** An event name starting `soorma.` is allowed only as
+one of the three. Any other is malformed and rejects its item. Implementation: `$defs/SpanEvent.name`
+`anyOf: [{ not: { pattern: "^soorma\\." } }, { enum: [the three] }]`. Verification: invalid fixture
+`reserved-event-name`.
+
+---
+
+## The reserved namespace (OBS §7a §2, §7b; FR-008; U1 BR-WC2-23; SC-Q4 A)
+
+**BR-SC-09: Stamped attributes.** `soorma.environment`, `soorma.logical_agent`, `soorma.instance`,
+`soorma.class`, `soorma.content_state`, `soorma.recorded_at`, `soorma.span_contract_version`. Set only
+by the platform at ingest (U4). Implementation: `span-contract.md` §Reserved names. Verification: the
+list is in `structure.json` (BR-SC-14); U4 stamps them.
+
+**BR-SC-10: A reserved key is rejected.** An attribute key starting `soorma.` on a span, an event, or a
+link rejects its item. Implementation: `$defs/KeyValue` in the item's attribute arrays,
+`key: { not: { pattern: "^soorma\\." } }`. Verification: invalid fixtures `reserved-attribute` (span,
+event, link).
+
+**BR-SC-11: On a resource or scope.** A reserved key on a resource or scope rejects every item under
+it. An item is judged as (resource, scope, span), so the item is well-formed only if all three are.
+Implementation: `span-contract.md` §Item judgement; `$defs/Resource` and `$defs/InstrumentationScope`
+apply BR-SC-10. Verification: invalid fixtures `reserved-attribute--resource` and `--scope`, each with
+two spans under it, both listed as rejected.
+
+**BR-SC-12: The class.** `soorma.class`, platform-set, values `asserted` and `observed`, open: readers
+tolerate unknown values (OBS §7b; I7). Implementation: `span-contract.md` §Class. Verification: review.
+
+**Departure from `contract-design.md` §6** (approved at Application Design, not edited here):
+§6 named the three events without a prefix. SC-Q4 A prefixes them with `soorma.`, following OBS §7a §1
+("in the platform's reserved namespace"). Listed at the gate.
+
+---
+
+## The structure/content line (OBS §7a; SC-Q7 A)
+
+**BR-SC-13: Structure is listed; everything else is content.** Drawn by name and role, never by a
+value (I9). Implementation: `span-contract.md` §Structure and content. Verification: review.
+
+**BR-SC-14: The list, as data.** `structure.json` lists, by OTLP member and by attribute key at the
+pin: the identifiers, parent and links; name, kind, start, end and status; every reserved name; the
+GenAI and messaging roles OBS §7a lists; an event's name and time. Its shape is **Confirmed**
+(SC-FD-A3 A). U4 applies it under the capture setting and content removal. Implementation:
+`structure.json`. Verification: the protection check (BR-SC-29): moving a key across the line fails it.
+
+---
+
+## Parenting and links (OBS §7a §3; FR-005)
+
+**BR-SC-15: Child of the received context.** The rules of OBS §7a §3's table, stated in
+`span-contract.md` §Parenting with the departure from OpenTelemetry's ambient parenting and its reason.
+Ingest cannot verify parenting, so it is an emitter obligation, advisory. Implementation:
+`span-contract.md` §Parenting. Verification: valid fixtures showing a forwarded hop (receive and send
+children of the received context, a link to the active span) and a batch (links only).
+
+---
+
+## Bounds (SC-Q11 A, SC-Q13 A)
+
+**BR-SC-16: Every request-side string and array is bounded**, under U1's `checkBounds` as written. The
+bounded members are listed in SC-Q11. The values are set at U2's NFR Requirements (SC-NFR-Q1).
+Implementation: `span-item.schema.json`. Verification: `checks.test.ts` ("the unchanged contract passes
+every check"), unedited.
+
+**BR-SC-17: A bound inside an item is part of well-formedness** (SC-Q13 A). An item over a bound
+inside it is rejected per item with its reason. Implementation: the schema's `maxLength` and `maxItems`
+inside `Span`, `SpanEvent`, `SpanLink`, `Resource`, `InstrumentationScope`. Verification: invalid
+fixtures `over-bound` (name, attribute count, string value).
+
+**BR-SC-18: Submission-level counts.** **Unbuilt under GAP-SC-001, option D (RV37).** SC-Q13 A rejects
+items beyond a count on `resourceSpans`, `scopeSpans` or `spans` per item; OBS §7a §5, §9 and §12 may
+exclude any such count. The gap is raised against OBS (A). Left unbuilt until OBS answers: the three
+`maxItems`, the invalid fixture `over-bound--submission-count`, and the L1 row 10 and SECURITY-05 clause
+they hold. Implementation and verification are written once the gap is resolved.
+
+**BR-SC-19: Encodings** (OTLP 1.12.0 § *JSON Protobuf Encoding*, derived):
+- `kind` and `status.code` are integers; enum name strings are malformed;
+- `startTimeUnixNano`, `endTimeUnixNano`, an event's `timeUnixNano` and `intValue` are 64-bit
+  integers, sent as decimal strings; OTLP also accepts numbers on decoding, so the schema accepts a
+  decimal string (pattern `^[0-9]{1,20}$`, `maxLength` 20) or a non-negative integer (**Confirmed**,
+  SC-FD-A3 A) for the timestamps. **`intValue` is held on SC-FD-A5**: it is a signed 64-bit integer in
+  OTLP (`AnyValue.int_value`, `int64`; unverified here, because the proto repository is outside RV37's
+  network list), so the confirmed non-negative pattern would reject a negative attribute value;
+- keys are lowerCamelCase.
+
+**Unknown members are ignored, never judged and never recorded** (SC-FD-A2 B, RV37). The schema allows
+members it does not define; the known members are OTLP's at the version `span-contract.md` names
+(SC-NFR-Q6). **U1's closed-body rule does not apply to the OTLP body**: `contract/conventions/README.md:59`
+("Request bodies are closed: a member a request schema does not define is `unknown_field`") yields to
+OTLP 1.12.0 § *JSON Protobuf Encoding* (<https://opentelemetry.io/docs/specs/otlp/>): "OTLP/JSON
+receivers MUST ignore message fields with unknown names and MUST unmarshal the message as if the unknown
+field was not present in the payload", which "ensures that adding new fields to OTLP messages does not
+break existing receivers". U1 chose OTLP as the body (BR-WC2-24), so its receiver rule governs. A
+stamped name smuggled in still fails, because stamped names are attribute keys (BR-SC-10). U4 drops
+unknown members before recording. Stated in `span-contract.md` §Departures.
+
+Implementation: `span-item.schema.json`. Verification: invalid fixture `type` (a string `kind`); valid
+fixtures with both timestamp forms.
+
+---
+
+## The sampling rule (OBS FR-009, §7a §4; SC-Q3 D)
+
+**BR-SC-20: The rule.**
+- `R` is the unsigned integer of the trace identifier's last 14 hex characters (its 56 least
+  significant bits).
+- The setting is an OpenTelemetry `th` value: 1 to 14 lowercase hex digits, right-padded with `0` to
+  14, read as a 56-bit unsigned integer `T`. Its syntax is named `SamplingThreshold`,
+  `^[0-9a-f]{1,14}$` (**Confirmed**, SC-FD-A3 A).
+- **Keep iff `R >= T`.** Default `th = 0` keeps every trace.
+- `p = (2^56 − T) / 2^56` is derived for display only.
+- An `rv` in the trace state is ignored.
+- "Keep none" is not representable. The lowest setting is `th = ffffffffffffff`, keeping `2^-56`.
+
+The SDK at the root and ingest apply the same rule; derived items are recorded whatever it says.
+Implementation: `span-contract.md` §Sampling. Verification: BR-SC-21's vectors.
+
+**BR-SC-21: The test vectors** are (trace identifier, `th`, decision), computed by a reference
+implementation of BR-SC-20 (`/tmp/rv36/vectors.py`, a scratch file; the vectors are re-derived
+test-first at Code Generation). The prefix `4bf92f3577b34da6a3` is 18 hex characters of W3C's example
+trace identifier.
+
+| # | Trace identifier | `th` | `T` (14 digits) | `R` | Decision | Case |
+|---|---|---|---|---|---|---|
+| V1 | `4bf92f3577b34da6a300000000000000` | `0` | `00000000000000` | `00000000000000` | keep | `th = 0` keeps every trace, even `R = 0` |
+| V2 | `4bf92f3577b34da6a3ffffffffffffff` | `0` | `00000000000000` | `ffffffffffffff` | keep | `th = 0`, largest `R` |
+| V3 | `4bf92f3577b34da6a3ffffffffffffff` | `ffffffffffffff` | `ffffffffffffff` | `ffffffffffffff` | keep | lowest setting, `R = T` |
+| V4 | `4bf92f3577b34da6a3fffffffffffffe` | `ffffffffffffff` | `ffffffffffffff` | `fffffffffffffe` | drop | lowest setting, `R = T − 1` |
+| V5 | `4bf92f3577b34da6a380000000000000` | `8` | `80000000000000` | `80000000000000` | keep | short `th` padded; `R = T` |
+| V6 | `4bf92f3577b34da6a37fffffffffffff` | `8` | `80000000000000` | `7fffffffffffff` | drop | short `th` padded; `R = T − 1` |
+| V7 | `4bf92f3577b34da6a380000000000000` | `80` | `80000000000000` | `80000000000000` | keep | trailing zeros: `80` equals `8` |
+| V8 | `4bf92f3577b34da6a3fd70a400000000` | `fd70a4` | `fd70a400000000` | `fd70a400000000` | keep | a 1% threshold, `R = T` |
+| V9 | `4bf92f3577b34da6a3fd70a3ffffffff` | `fd70a4` | `fd70a400000000` | `fd70a3ffffffff` | drop | a 1% threshold, `R = T − 1` |
+| V10 | `ffffffffffffffffff7fffffffffffff` | `8` | `80000000000000` | `7fffffffffffff` | drop | the high 72 bits are ignored |
+| V11 | `00000000000000000080000000000000` | `8` | `80000000000000` | `80000000000000` | keep | high bits zero, identifier non-zero |
+
+Display values: `th = 8` is `p = 0.5`; `fd70a4` is about `0.01` (`0.009999990…`).
+
+Implementation: `fixtures/sampling/vectors.json` (**Confirmed** location, SC-FD-A3 A). Verification: a
+contract test runs the reference rule over every vector; the protection check freezes the file, so a
+changed decision fails (a mapping change is breaking, OBS §11).
+
+**BR-SC-22: Seams.**
+- Converting a human's `p` into `T` is U5's input form, never part of the agreement: the SDK and ingest
+  both receive `T`.
+- The setting's record is U5's; the settings carried on the submission response are U4's. Each carries
+  `SamplingThreshold` by reference to `span-contract.md` §Sampling. Where its wire schema is defined is
+  **Confirmed** (SC-FD-A3 A): the first of U4 and U5 to add it adds `SamplingThreshold` to
+  `components.openapi.yaml`, as DO-7 (accepted as proposed, RV37).
+
+---
+
+## Version, window and change record (OBS §7b *Versioning*; FR-007; SC-Q9 A)
+
+**BR-SC-23: Span contract versions are integers; the first is 1.** Declared on every submission in
+`Soorma-Span-Contract-Version` (U1 BR-WC2-25; `contract/conventions/spans.md`). Distinct from the
+envelope version and the client contract version. Implementation: `span-contract.md` §Version.
+Verification: review; U4's tests refuse a missing or unaccepted header.
+
+**BR-SC-24: The accepted set is `{1}`.** A version outside the published window refuses the whole
+submission (FR-008's declared-version ground; U1's `unsupported_contract_version` with
+`supportedSpanContractVersions`). The window's length is set at NFR Requirements (SC-NFR-Q5).
+Implementation: `span-contract.md` §Version and window. Verification: U4's tests.
+
+**BR-SC-25: The span changelog** is in `span-contract.md` §Changelog, starting with v1.
+
+**BR-SC-26: `contract/CHANGELOG.md`** gets the heading `### Added by M2 U2 \`span-contract\` (for #62)`
+under `0.2.0`, with one row adding span contract v1. **`contract/conventions/README.md`**'s index gets one
+row. Verification: review; no `- diff` or `- fixture` line is expected, because no `*.openapi.yaml` and
+no file under `contract/fixtures/` changes.
+
+**BR-SC-27: The M1 shape is pre-contract** (FR-026). It declares no span contract version and is
+owed no compatibility. Where v1 and M1 overlap, v1 keeps M1's names unless the pinned conventions
+name them otherwise, and each such rename is listed as breaking in `span-contract.md` §Changelog. The
+pin's renames are checked at NFR Requirements (SC-NFR-Q4).
+
+---
+
+## Compatibility and its protection (OBS §7b *Compatibility Policy*; I7; SC-Q1 A)
+
+**BR-SC-28: The seven change rows** of OBS §7b, stated in `span-contract.md` §Compatibility.
+
+**BR-SC-29: The protection check.** A new check, `contract/scripts/checks/span-contract.ts`, run by
+`check:contract`, reusing U1's exported `resolveBaseline`, `fixtureFindings` and
+`createValidator().ajv`, unedited:
+- span fixtures and `structure.json` released at a baseline tag are frozen: an edit, addition or
+  removal fails;
+- every valid fixture validates and every invalid fixture fails, for the reason its file name states;
+- no baseline found fails closed (SECURITY-15).
+
+At `contract-v0.2.0` there is no released span baseline, so v1's files are new. Verification: the
+check's own tests, red then green (`span-contract.test.ts`).
+
+**BR-SC-30: Meaning changes are a review obligation**, as for the envelope: invisible to a syntactic
+check (OBS §7b). Stated in `span-contract.md` §Compatibility.
+
+---
+
+## U1 conventions applied (SC-Q11 A, SC-Q12 B)
+
+**BR-SC-31: Request side under U1's rules.** Every `$defs` entry of `span-item.schema.json` is listed in
+`sides.ts` `requestSide`. The schema carries `$id`
+`https://soorma.ai/contract/span-contract/v1/span-item.schema.json` and
+`"$comment": "SPDX-License-Identifier: Apache-2.0"`. The `.md` carries
+`<!-- SPDX-License-Identifier: Apache-2.0 -->`; `structure.json` carries a `$comment` header. No U1 rule
+is edited. The `$defs` names are **Confirmed** (SC-FD-A3 A): `ExportTraceServiceRequest`, `ResourceSpans`,
+`Resource`, `ScopeSpans`, `InstrumentationScope`, `Span`, `SpanEvent`, `SpanLink`, `SpanStatus`,
+`KeyValue`, `AnyValue`, `ArrayValue`, `KeyValueList`, `SamplingThreshold` if kept here.
+
+---
+
+## Foreseen changes to U1 and M1 files (made test-first at Code Generation, not now)
+
+| # | File (owner) | Change | Named by | Test first |
+|---|---|---|---|---|
+| F1 | `contract/scripts/checks/sides.ts` (U1) | One `requestSide` entry per `$defs` entry of `span-item.schema.json` | SC-Q11 A; RV36 step 3 | Red: `checks.test.ts` "the unchanged contract passes every check" fails with the schema added and no entries |
+| F2 | `REUSE.toml` (repository root, M1) | One annotation: `path = "contract/span-contract/v1/fixtures/**"`, `SPDX-License-Identifier = "Apache-2.0"`, copyright `soorma.ai` | SC-Q11 A; RV36 step 3 | Red: `spdxFindingsOnDisk` reports the first fixture |
+| F3 | `contract/scripts/validator.ts:106` (U1) | Apply the existing `toDefsRefs` to each `*.schema.json` before `addSchema` | SC-Q12 B; RV36 step 3 | Red: a schema file referring to a component fails to compile; green after the one-line change |
+
+No other U1 or M1 file's code or tests change. `contract/CHANGELOG.md` and `contract/conventions/README.md`
+are text edits U1's `0.2.0` text and SC-Q9 A provide for (BR-SC-26).
+
+---
+
+## Carried to U2's NFR Requirements (questions, not decided here)
+
+Each becomes a question at U2's NFR Requirements, with these as the generator's recommendations.
+
+**SC-NFR-Q1: The bound values (SC-Q11 A).** Recommendation (mine):
+- No bound below an OpenTelemetry SDK default where the default is finite: span attributes 128,
+  events 128, links 128, attributes per event 128, attributes per link 128 (S1 *Span Limits*;
+  `specification/common/README.md` *Attribute Limits*: `AttributeCountLimit` 128).
+- Resource attributes: larger than 128, because the specification says resource attributes "SHOULD
+  be exempt from the limits" (*Exempt Entities*).
+- String values: the SDK default is unlimited (`AttributeValueLengthLimit` Infinity), so no string
+  bound below U4's body cap (DO-6); then the string bound never binds before the body cap does.
+- Keys, names, `traceState`, scope name and version, `schemaUrl`: values proposed at NFR, each with its
+  source or labelled unverified.
+- Submission-level counts: on GAP-SC-001's answer; if permitted, at least 512, the batch span
+  processor's default `maxExportBatchSize` (S1 *Batching processor*).
+
+**SC-NFR-Q2: OpenTelemetry's SDK defaults, and soorma-sdk's span limits.** A bound below a default
+rejects spans a default SDK emits, per item (SC-Q13 A). Recommendation (mine): match the finite
+defaults; recommend that soorma-sdk set its `SpanLimits` to the contract's bounds (OpenTelemetry SDKs
+MUST truncate values over a configured length limit, *Attribute Limits*), raised as an obligation on
+soorma-sdk in `span-contract.md`, not decided for soorma-sdk here.
+
+**SC-NFR-Q3: `AnyValue` nesting depth.** `maxItems` bounds width, not depth; the SDK default is 64
+(`AttributeValueDepthLimit`). Recommendation (mine): state a depth in v1, enforced by an unrolled
+schema to that depth or by U4's code, chosen at NFR.
+
+**SC-NFR-Q4: The conventions version (SC-Q8 A).** Recommendation (mine): the latest semantic
+conventions release after a verified read. `gh api repos/open-telemetry/semantic-conventions/releases/latest`
+returned `v1.46.0`, published `2026-12-14T17:01:54Z`. Facts found for that read:
+- M1 states semantic conventions `1.45.0` (`soorma-sdk` @ `226a037`, `typescript/src/tracing.ts:5`, `23`; `python/src/soorma/_tracing.py:5`, `40`).
+- At `v1.45.0`, `messaging.system` is **deprecated, "Replaced by `messaging.system.name`"**
+  (`docs/registry/attributes/messaging.md` @ `v1.45.0`, line 130), and the messaging span tables list
+  `messaging.system.name` as Required (`docs/messaging/messaging-spans.md` @ `v1.45.0`, line 406).
+  M1 emits `messaging.system = soorma`, and OBS (§ *From M1 to v1*, @ `prd-observability-v1.0`)
+  says "`messaging.system` = `soorma`: **Kept**" and "Renames the pinned conventions require: **none
+  found**". Under FR-026, a rename the pin requires is listed as breaking. Whether this is a rename the
+  pin requires, and whether OBS's "none found" then needs the PRD's answer, is classified at NFR
+  Requirements.
+- The GenAI conventions' stability at the pin is recorded.
+
+**SC-NFR-Q5: The window's length (SC-Q9 A).** Recommendation (mine): tie it to the client contract's
+deprecation window (`contract/conventions/versioning.md` § *Accepted versions*: "stays accepted until a
+published deprecation window, longer than zero, elapses"), so one policy governs both, or propose a
+duration with its reason.
+
+**SC-NFR-Q6: The OTLP version.** The schema's members are OTLP's at a version. Recommendation (mine):
+name OTLP 1.12.0, the version read, in `span-contract.md`; a later OTLP field is ignored (SC-FD-A2 B).
+
+---
+
+## Security compliance, per clause (security-baseline, `local-only`)
+
+U2 builds a contract: a schema, a document, fixtures and a check. It runs no service, so most rules apply
+to the units that do (U4). Each rule below was checked clause by clause.
+
+| Rule | Clause | Outcome | Rationale |
+|---|---|---|---|
+| SECURITY-05 | Type checking | Compliant | The schema types every member; OTLP enums as integers (BR-SC-19) |
+| SECURITY-05 | Length/size bounds: strings | Compliant (design); values at NFR | Every request-side string carries `maxLength` under `checkBounds` (BR-SC-16, 17); values SC-NFR-Q1 |
+| SECURITY-05 | Length/size bounds: arrays inside an item | Compliant (design); values at NFR | `maxItems` on attributes, events, links, `AnyValue` arrays (BR-SC-17) |
+| SECURITY-05 | Length/size bounds: submission-level arrays | **Unresolved: GAP-SC-001** | BR-SC-18 unbuilt under option D; raised against OBS; blocks the stage until OBS answers |
+| SECURITY-05 | Length/size bounds: payloads; "Request body size limits are configured" | N/A at U2 | The operation and its body cap are U4's (DO-6) |
+| SECURITY-05 | Format validation | Compliant | Identifier patterns by reference (BR-SC-03); `th` syntax (BR-SC-20); decimal strings (BR-SC-19) |
+| SECURITY-05 | Sanitization; injection prevention | N/A at U2 | No rendering and no query in U2; content is recorded as given by U4, read by U4's readers |
+| SECURITY-08 | Every clause | N/A at U2 | No endpoint. Platform-only stamping is enforced by rejecting reserved keys (BR-SC-10, 11), applied by U4 |
+| SECURITY-11 | Separation of concerns; defense in depth | Compliant | The contract states the rules once; U4 enforces them at ingest, beside U1's perimeter checks |
+| SECURITY-11 | Rate limiting | N/A at U2 | U4's operation; OBS places quotas at the hosted edge (CF-23) |
+| SECURITY-11 | Misuse cases | Compliant | Addressed: an agent choosing trace identifiers the rule keeps (costs only volume, BR-SC-20); an agent setting a stamped name (BR-SC-10, 11); oversized items (BR-SC-17); a span spoofing a reserved event (BR-SC-08); unknown members (SC-FD-A2) |
+| SECURITY-13 | Deserialization safety | Compliant (design) | Untrusted OTLP JSON is validated against an allowlist schema before use (U4 applies it) |
+| SECURITY-13 | Artifact integrity; CI/CD; CDN; data integrity | N/A at U2 | No dependency, pipeline, CDN or data change in U2's design |
+| SECURITY-15 | Fail closed | Compliant | The protection check fails closed without a baseline (BR-SC-29); a missing or unaccepted version refuses the submission (BR-SC-24) |
+| SECURITY-15 | Catch and handle; cleanup; generic errors; global handler | N/A at U2 | No runtime code; the check's error handling is verified at Code Generation |
+| SECURITY-01 to 04, 06, 07, 09, 10, 12, 14 | Every clause | N/A at U2 | No store, log, header, IAM policy, network, deployment, dependency, credential or alerting in U2. Their *(hosted)* clauses are N/A for the milestone, carried (`aidlc-state.md`, *Carried Security Obligations*) |
+
+**Result**: SECURITY-05 is **not Compliant** while GAP-SC-001 is unresolved (one clause). The rest are
+Compliant or N/A as above.

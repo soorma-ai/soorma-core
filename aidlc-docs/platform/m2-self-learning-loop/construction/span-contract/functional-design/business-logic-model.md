@@ -1,0 +1,104 @@
+# Business Logic Model: U2 `span-contract`
+
+U2 builds a contract, not a service. The "logic" here is what span contract v1 states, which soorma-sdk
+emits under and U4's ingest applies. Rules are in `business-rules.md` (BR-SC-nn). Nothing here runs at
+this stage.
+
+---
+
+## 1. Judging one item (OBS FR-008; SC-Q4 A, SC-Q5 A, SC-Q13 A)
+
+An item is one span in its context: `(resource, scope, span)`. A submission is judged item by item.
+
+```text
+for each resourceSpans[r]
+  for each scopeSpans[s]
+    for each spans[i]                              -> one item, pointer /resourceSpans/r/scopeSpans/s/spans/i
+      1. base shape (BR-SC-01)                     -> malformed: missing member
+      2. identifiers (BR-SC-03)                    -> malformed: identifier
+      3. bounds inside the item (BR-SC-17)         -> malformed: over bound
+      4. reserved keys on span, events, links,
+         and on its resource and scope (BR-SC-10, 11)
+                                                   -> rejected: reserved attribute
+      5. reserved event names (BR-SC-08)           -> malformed: reserved event name
+      6. recognised kind? (BR-SC-02, 04)
+           yes -> its required attribute present?  -> malformed: required attribute missing
+           no  -> unrecognised, recorded as asserted
+      7. otherwise well-formed                     -> accepted (U4 stamps, samples, records)
+```
+
+The order above is the order the fixtures name reasons in. Each invalid fixture carries exactly one
+reason (SC-Q6 A), so the order decides nothing in v1's fixtures. If U4 reports one reason per rejected
+item, it uses this order; that is U4's to confirm.
+
+A reserved key on a resource or scope rejects every item under it, each listed with its own pointer.
+
+**Not judged per item**: the declared version (whole submission, BR-SC-24); the body's size and
+parse (U4, DO-6); submission-level counts (**held**, GAP-SC-001).
+
+## 2. Version declaration and the window (OBS FR-007, §7b *Versioning*; SC-Q9 A)
+
+```text
+header Soorma-Span-Contract-Version
+  missing, or not in the accepted set {1}  -> refuse the whole submission:
+                                              unsupported_contract_version, naming the header,
+                                              supportedSpanContractVersions (U1 BR-WC2-25)
+  in the set                               -> judge each item under that version (section 1)
+```
+
+When v2 ships, the set becomes `{1, 2}` for the window's length (set at NFR Requirements), then `{2}`.
+Each item is judged under the version its submission declares.
+
+## 3. The sampling rule (OBS FR-009, §7a §4; SC-Q3 D)
+
+```text
+T = int(th right-padded with "0" to 14 hex digits, base 16)     default th = "0", so T = 0
+R = int(last 14 hex characters of the trace identifier, base 16)
+keep the trace  iff  R >= T
+```
+
+- The run's root (soorma-sdk) decides with this rule and sets the sampled flag; children follow it.
+- Ingest applies the same rule to each emitted item's trace identifier and drops the items of traces
+  it does not keep, whatever their flag. A run is kept or dropped whole, because one trace follows it.
+- Derived items are recorded whatever the rule says.
+- `rv` in the trace state is ignored, so the rule stays "over the trace identifier".
+- Both sides compare two 56-bit integers; no floating point is involved. Because `th` is
+  lowercase hex right-padded to a fixed width, the comparison is also lexicographic on the
+  14-character strings.
+
+Test vectors V1 to V11 are in BR-SC-21.
+
+## 4. Parenting and links (OBS §7a §3; FR-005)
+
+| Span | Parent | Links |
+|---|---|---|
+| Delivery processing | the received context | the tenant's active span, if any and not the received context |
+| Forwarding publish | the received context | as above |
+| Agent invocation, model call, tool call within a delivery | the delivery-processing span, or the span it runs under | none |
+| Publish not acting on a delivery | the tenant's active span, if any; else a root | none |
+| Unparseable received context | none: a root | the active span, if any |
+| A batch of deliveries | none | one per received context |
+
+The received context wins over an ambient span; the ambient span becomes a link. This departs from
+OpenTelemetry's usual ambient parenting so that one trace follows the event across hops, and the
+contract states the departure and its reason. Ingest cannot check it: an emitter obligation.
+
+## 5. Classifying a change to the span contract (OBS §7b *Compatibility Policy*; SC-Q1 A)
+
+```text
+a change to contract/span-contract/
+  meaning changed (what a span, attribute or class value means)?   -> breaking; review obligation
+  required attribute added?                                         -> breaking
+  attribute, kind or event removed or renamed?                      -> breaking
+  attribute moved across the structure/content line?                -> breaking (structure.json changes)
+  conventions pin moved, renaming or removing a role's attribute?   -> breaking
+  sampling mapping changed?                                          -> breaking (vectors change)
+  a bound tightened?                                                 -> breaking (a valid fixture turns invalid)
+  optional attribute, kind or event added; class values widened;
+  a bound loosened                                                   -> compatible
+breaking -> a new span contract version, the window, a changelog row
+```
+
+U2's protection check (BR-SC-29) enforces the syntactic half: released span fixtures,
+`structure.json` and the sampling vectors cannot change silently; a valid fixture must stay valid. The
+meaning half is review.

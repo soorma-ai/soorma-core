@@ -3021,3 +3021,489 @@ OUT OF BOUNDS:
 **Context**: CONSTRUCTION - U1 wire-contract, Code Generation Part 2, G4.2 and G4.3
 
 ---
+
+## Code Generation - U1 wire-contract: completion message presented (RV33)
+**Timestamp**: 2026-12-19T20:17:44Z
+**User Input**: "(none; RV33 steps 6 and 7)"
+**AI Response**: "Records committed after the PR opened as 8338e1055e7506665d7c4e08126519e762538240 (gate rerun, all exit 0; message checked, grep exit 1 both ways), pushed (488eeaa..8338e10). PR 72's checks on 8338e10: CI pull_request run 50534150932 (Build, check, and test; Changed files; Dependency review; Images, image secret scans, stack smoke test, and the S1-stopped demonstration: pass; SBOM skipped), CLA run 50534148012 (cla-assistant: pass), push run 50534145926 success. closingIssuesReferences [], mergeStateStatus CLEAN, baseRefName main. Presented the Step 14 completion message, 'Request Changes' or 'Continue to Next Stage'; next stage U2 span-contract, after the human merges PR 72. Stopped (RV33 step 7). This entry is uncommitted."
+**Context**: CONSTRUCTION - U1 wire-contract, Code Generation Part 2, G4.4; approval prompt logged
+
+---
+
+## User Response (RV34)
+**Timestamp**: 2026-12-20T08:15:15Z
+**User Input**: "soorma-core M2, RV34 (reissued 2026-12-20): #72 and #73 merged; confirm dev; record U1; start U2 span-contract up to its Functional Design questions
+
+VERIFIED STATE (review, 2026-12-20)
+- soorma-core#72 (U1 wire-contract code) is MERGED as 6f591cc3f261e4f4fad30d48b968144724d09133 at 2026-12-19T20:20:39Z. Its tree equals the tree of the reviewed head 8338e10. #60 to #69 are open.
+- soorma-core#73 (the separate dependency-maintenance initiative, dev to main) is MERGED as 08dba2ea0925d7aceea97ab7d4bc854d82d81ca0 at 2026-12-20T07:49:06Z. Its first parent is 6f591cc. origin/main = 08dba2e.
+- origin/dev = 259593b7a3f9e0808d334cefdf033bac6d1f919a: one records commit ahead of main (aidlc-docs/tooling/dependency-maintenance-2026-12, the maintenance close-out). origin/main is an ancestor of origin/dev. dev's push CI run 50598734984 on 259593b succeeded.
+- The maintenance work changed nothing under contract/ or aidlc-docs/platform/. The three contract-v* tags are unchanged.
+- Uncommitted in your working tree: audit.md's U1 completion-message entry only.
+- The review accepts your U1 report: the records, the L1 and invariant statuses, and the eight items decided without asking.
+- Your background task bnbbfk3ei (the stray cat > /dev/null, backgrounded during G4.2 on 2026-12-19) was due to be stopped by the harness 30 minutes after it was backgrounded.
+
+DEPENDENCY CHANGES ON DEV, FOR U2 (verified by the review at source; context only, none changes U2's design inputs)
+- NestJS common, core and platform-fastify 12.6.3, with fastify 5.12.8 (one copy; platform-fastify pins it exactly).
+- vitest 5.1.2: U2's tests will use it once code begins.
+- The four service images run Node 26.15.0: build node:26.15.0@sha256:dbb2466c…, runtime distroless @sha256:98f3e558…. The local toolchain is still Node 26.13.0 (.node-version).
+- CI action pins: setup-node v7.2.0, sbom-action v0.24.4, dependency-review-action v5.0.1.
+- dependabot.yml now targets dev, with a nestjs group, so Dependabot PRs open against dev, and dev can move under M2 when the human merges one.
+- Open Dependabot PRs: #74 (fastify 5.12.9) and #50 (distroless) on dev, and #51 (postgres 19) on main. M2 takes none of them. The human handles the fastify and NestJS follow-up separately.
+- TC-AR-059 runs locally at about 28.6 to 29.6 s of its 30 s budget, on both the old and the new images, and in about 15 s in CI. RV26-Q1 A stands: CI gates it when it alone times out locally.
+
+RV34-Q1: U1 Code Generation's completion message. A) Continue to Next Stage (U2 span-contract); B) Request Changes.
+
+HUMAN DECISION: RV34-Q1 A
+
+STEPS
+1. Confirm dev. Run git fetch origin. Confirm that dev and origin/dev both equal 259593b, and that git merge-base --is-ancestor origin/main origin/dev succeeds. If either check fails, stop and report; don't merge, rebase or push. If origin/dev has moved past 259593b, fast-forward dev to it only if git merge --ff-only origin/dev succeeds, report the new SHA and what moved it, then confirm the ancestry check. Otherwise stop.
+2. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Quote the HUMAN DECISION line in your reply.
+   Then record in aidlc-state.md:
+   - U1 Code Generation APPROVED (RV34-Q1 A, Continue to Next Stage);
+   - Code PR — wire-contract MERGED as 6f591cc at 2026-12-19T20:20:39Z, which you check with gh pr view 72 --json state,mergeCommit,mergedAt;
+   - U1 complete;
+   - that dev now carries the dependency-maintenance initiative's changes (#73, 08dba2e), with no change to contract/ or this initiative.
+   Report your background task's state as your harness shows it. Do not end it yourself; if it is still running, say so and go on.
+3. U2 Unit Initialization, as the spine states: load the full rules of every enabled extension, log the load in audit.md, and keep prd-gap-classification.md active.
+   Then run the L1 Domain Coverage Gate for U2 against OBS §7a (Span Semantics §1 to §5) and §7b at prd-observability-v1.0, loading the PRD at that tag, never at HEAD. Log the assessment in audit.md.
+4. Decide U2's per-unit stages as the execution plan requires for a contract unit (NFR Requirements, NFR Design and Infrastructure Design are decided at its start). Give your recommendation, with reasons and sources, as a question in U2's Functional Design plan.
+5. U2 Functional Design, Part 1 only:
+   - Read all of U2's inputs first: unit-of-work.md's U2, M2-FR-02, M2-NFR-09, M2-TECH-03 and 07, OBS §7a and §7b, U1's contract-design and code (versioning.md, the OpenAPI diff's scope, the fixture freeze), and soorma-sdk's consumption as the brief states it.
+   - Write the Functional Design plan with its questions. Each question has A/B/X options and your recommendation, with reasoning and sources, marked as yours.
+   - The plan must include a question on how span contract v1 is protected against breaking changes, since U1's diff reads only *.openapi.yaml. The options should include its own frozen fixtures and check, extending the diff, and deferring with a seam that fails closed.
+   - It must also say which U1 surfaces U2 touches, and every `- diff` CHANGELOG line it expects to add.
+   - A specification gap is classified and routed under prd-gap-classification.md, never decided.
+   - Commit nothing.
+6. Stop at the Functional Design plan's questions, and report:
+   - step 1's output (dev, origin/dev, and the ancestry check);
+   - the L1 assessment;
+   - each question with your recommendation;
+   - the stage decisions you propose;
+   - the audit.md entries added, with their timestamps;
+   - git status --short;
+   - the background task's state;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output (spine, Prompts Logging Requirements).
+  - Unit Initialization and the L1 gate come at every unit's start (spine).
+  - A PRD is read at its recorded tag; a specification gap is raised, not decided (spine, prd-gap-classification.md).
+  - The question format follows question-format-guide.md, and every answer is logged in audit.md.
+  - Write "for #N", never a closing keyword (spine, Closing Keywords).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18). Never write a command that reads stdin with nothing piped to it.
+  - Test-first, red then green, applies when code begins (2026-12-17).
+  - Deferred scope gets a seam now (2026-11-28).
+  - RV8-Q1 A: you open the design and code PRs. WP-Q1 A: contract-v0.2.0 is tagged after the last unit that adds operations.
+  - Dependabot PRs and dependency upgrades are the human's separate maintenance work. M2 takes none of them (2026-12-20).
+- The review's rules:
+  - Where the design is silent or contradictory on a case, stop and ask, with a recommendation; never pick an answer.
+  - Read the whole of U2's inputs first, collect every open point, and stop once, most critical first.
+  - A change to U1's or M1's code or tests is a stop unless a block names it as foreseen.
+  - dev moves only by fast-forward. If it has diverged from origin/dev, or origin/main is not its ancestor, stop.
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, timestamp and run ID is copied from the output of the command that produced it (hazard 27).
+  - Report anything decided without asking.
+- Network:
+  - git fetch origin in soorma-core, soorma-prd and soorma-aidlc;
+  - read-only gh calls (pr view, run list, run view, issue view, api GET) against soorma-ai/soorma-core and soorma-ai/soorma-prd;
+  - nothing else.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/; temporary folders.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS:
+- any code, test, contract, workflow or dependency change;
+- Dependabot PRs #74, #50 and #51;
+- edits under aidlc-docs/tooling/;
+- Functional Design Part 2 (the artifacts), before the answers;
+- commits and pushes;
+- opening, merging or approving any PR; any gh write;
+- tags;
+- Docker, servers or containers;
+- ending any process, including your background task;
+- settings and alerts;
+- edits to soorma-prd, soorma-aidlc or memory;
+- rebase, amend and force-push;
+- reading ~/.claude or any agent transcript."
+**AI Response**: "RV34 received. Step 1: git fetch origin exit 0; dev = origin/dev = 259593b7a3f9e0808d334cefdf033bac6d1f919a; origin/main = 08dba2ea0925d7aceea97ab7d4bc854d82d81ca0; git merge-base --is-ancestor origin/main origin/dev exit 0. Recording RV34-Q1 A (Continue to Next Stage), then U1's merge, then U2's Unit Initialization, L1 gate and Functional Design plan."
+**Context**: CONSTRUCTION - U1 wire-contract, Code Generation approval; U2 span-contract start
+
+---
+
+## Unit Initialization - span-contract
+**Timestamp**: 2026-12-20T08:16:58Z
+**User Input**: "(none; RV34 step 3)"
+**AI Response**: "Unit Initialization: loaded extension rules for [security-baseline, soorma-platform-invariants, pr-checkpoint, qa-test-cases, tickets] (unit: span-contract). Full rules files read: extensions/security/baseline/security-baseline.md, extensions/soorma-platform-invariants/soorma-platform-invariants.md, extensions/pr-checkpoint/pr-checkpoint.md, extensions/qa-test-cases/qa-test-cases.md, extensions/tickets/tickets.md. inception/prd-gap-classification.md loaded and kept active for this unit (spine, Construction Phase Initialization step 6; ## PRD Intake exists). construction/functional-design.md loaded for the stage to come."
+**Context**: CONSTRUCTION - U2 span-contract, Unit Initialization
+
+---
+
+## L1 Domain Coverage Gate - span-contract
+**Timestamp**: 2026-12-20T08:23:12Z
+**User Input**: "(none; RV34 step 3)"
+**AI Response**: "L1 gate for U2 span-contract against OBS section 7a (Span Semantics 1 to 5) and section 7b, read at prd-observability-v1.0 (git fetch origin in soorma-prd exit 0; the tag resolves to 3bba87f5e7b390fe8795ca1909fb7e8e6b56e704; read with git show, never HEAD). Rows: (1) span-producing operations and their kinds, section 1: covered; (2) no span for span submission, section 1: covered (contract text; advisory, CF-16); (3) the decision, human override and human feedback span events on the agent-invocation span, in the reserved namespace, asserted, name and time structure and attributes content, section 1: covered; (4) names, kinds and the conventions' attributes by role at one pinned conventions version, M1's names kept (FR-026), section 2: covered, the pin open (SC-Q8); (5) the reserved namespace, seven stamped attributes, an agent-set one rejecting the item, section 2: covered; (6) the class, asserted or observed, platform-set, open values, section 2: covered; (7) the span contract version, its own, declared on every submission, v1 first, distinct from the envelope and client contract versions, the transition window, section 2 and 7b Versioning: covered, the window's length at NFR Requirements (coverage map row 165); (8) parenting on the received context, links, unparseable context a root, batch links, section 3: covered (contract text and fixtures; SDK-side, advisory); (9) the sampling rule, root decides, children follow, one deterministic rule over the trace identifier in SDK and ingest, default every trace, the mapping part of the contract, a change breaking, section 4 and 7b: covered, the mapping open (SC-Q3); (10) where spans go, section 5: N/A for U2 (U1 conventions/spans.md, BR-WC2-24 and 25; U4's operation); (11a) 7b obligations on the emitter (emit the declared shape, never set a reserved attribute, declare the version, readers tolerate unknown class values, attributes and kinds): covered; (11b) 7b obligations owned elsewhere (trace context on every envelope: PF and M1's envelope; submit under the instance's own credential: U4; Event-plane exposure for derivation: derived traces not built in M2, C-5; pin and release: U6 to U9): N/A for U2; (12) 7b envelope fields carried, no new field: N/A (no envelope change); (13) 7b namespacing rules and recognised kinds, derived kinds named, an unrecognised item recorded as asserted: covered; (14) 7b compatibility policy, seven change rows: covered (SC-Q1); (15) 7b recoverability, scope and actor as stamped reserved attributes: covered as names; the record's recoverability is U4's. Result: covered 13, non-applicable 3, missing 0. One scope point raised as SC-Q7: OBS 7a The Structure/Content Line is not among U2's listed L1 sources, but 7b's compatibility row on moving an attribute across the line and contract-design.md section 6 put the line in span contract v1. No specification gap: every open point is technology, owned by this repository as the span contract's owner (brief, Order and the shared contract; coverage map rows 164 to 166), and asked because each changes the published contract."
+**Context**: CONSTRUCTION - U2 span-contract, L1 Domain Coverage Gate
+
+---
+
+## Functional Design Part 1 - span-contract
+**Timestamp**: 2026-12-20T08:26:55Z
+**User Input**: "(none; RV34 steps 4 and 5)"
+**AI Response**: "Functional Design plan written at construction/working/span-contract-functional-design-plan.md (git-ignored), questions SC-Q1 to SC-Q10, each Awaiting Answer with A/B/X options and the generator's recommendation. Recommendations: SC-Q1 A (its own frozen fixtures and check, new files only, U1's exported functions imported unedited); SC-Q2 A (normative document, JSON Schema, structure list, fixtures); SC-Q3 A (exact rule: keep iff the trace identifier's 56 least significant bits < round(p x 2^56), default p = 1, test vectors as fixtures); SC-Q4 A (soorma.-prefixed stamped attributes and events, departing from contract-design.md section 6's unprefixed event names per OBS 7a); SC-Q5 A (minimal required attributes per recognised kind); SC-Q6 A (fixtures as whole OTLP JSON export requests); SC-Q7 A (structure/content line in span contract v1); SC-Q8 A (written by role; version pinned at NFR Requirements after a verified read); SC-Q9 A (accepted set {1}, window length at NFR Requirements, span changelog, one CHANGELOG row under a U2 heading, one conventions/README.md index row); SC-Q10 A (NFR Requirements EXECUTE, NFR Design SKIP, Infrastructure Design SKIP). U1 surfaces touched: CHANGELOG.md (foreseen), conventions/README.md (SC-Q9, not foreseen, asked). Expected '- diff' CHANGELOG lines: none under the recommended answers. Gap classification: all technology; no specification gap, no contract-backed question. Stopped at the questions (RV34 step 6)."
+**Context**: CONSTRUCTION - U2 span-contract, Functional Design Part 1, awaiting answers
+
+---
+
+## User Response (RV35)
+**Timestamp**: 2026-12-20T08:32:35Z
+**User Input**: "soorma-core M2, RV35: U2 span-contract FD answers (SC-Q3 held); raise the U1-checks question and re-present SC-Q3 after a verified read; then stop
+
+VERIFIED STATE (review, 2026-12-20)
+- dev = origin/dev = 259593b7a3f9e0808d334cefdf033bac6d1f919a, and origin/main (08dba2e) is its ancestor. Nothing is committed. aidlc-state.md and audit.md are modified (entries 08:15:15Z to 08:26:55Z).
+- The notification the app could not match was the harness reporting bnbbfk3ei stopped.
+- The plan is at construction/working/span-contract-functional-design-plan.md, with SC-Q1 to SC-Q10 Awaiting Answer.
+- U1's spans.md (lines 10 to 13) already reserves soorma. and rejects any item that sets such an attribute. soorma-sdk origin/main (3f09adf) sets no soorma.* attribute.
+- OBS FR-009 at prd-observability-v1.0 requires only "a deterministic rule over the trace identifier", applied the same way at the run's root and at ingest. The algorithm is a technical choice.
+- U1's loadContract (contract/scripts/checks/model.ts:55) scans every folder under contract/ except node_modules, dist, fixtures, meta, generated and test. So a schema at contract/span-contract/v1/ would be loaded as a contract document.
+  - checkClassification (rules.ts:70) would then require every one of its definitions to be listed in sides.ts.
+  - The request-side rules would require maxLength, maxItems and identifier patterns.
+  - spdx.ts walks every file.
+  - The plan's "nothing else in U1 changes" does not account for this.
+
+HUMAN DECISION: SC-Q1 A; SC-Q2 A; SC-Q3 held for a verified read and a re-presented question; SC-Q4 A; SC-Q5 A; SC-Q6 A; SC-Q7 A; SC-Q8 A; SC-Q9 A; SC-Q10 A
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Quote the HUMAN DECISION line in your reply. Record each answer at its [Answer]: tag in the plan, and set SC-Q3's Status to "Held (RV35)".
+2. git fetch origin. Confirm dev equals origin/dev at 259593b and git merge-base --is-ancestor origin/main origin/dev succeeds. If origin/dev moved, fast-forward only and report what moved it; if the branches have diverged, stop.
+3. The U1 checks. Read loadContract, listFiles, rules.ts's contractFindings (every check it runs), sides.ts, spdx.ts, meta.ts, generate-types.ts, validator.ts and contract/package.json at 259593b. List every U1 or M1 check and file that SC-Q2 A's new files under contract/span-contract/v1/ would meet, and what each would require.
+   Then add a new question, SC-Q11, to the plan's §2: how U1's contract rules apply to span contract v1's schema. Give A/B/X options, your recommendation, reasoning and sources.
+   - Every option must keep U1's checks running on the new files. Placing them where the scan skips is shaping files to avoid a check, so it is not an option.
+   - Name each resulting edit to U1 or M1 files (for example, sides.ts entries) as a foreseen change.
+   - Say which limits (string lengths, array counts) the request-side rules would force, and whether they are set here or at NFR Requirements.
+   Update the plan's "U1 surfaces U2 touches" to match.
+4. SC-Q3. Read, and cite by URL and section:
+   - OpenTelemetry's current probability-sampling specification: the TraceIdRatioBased sampler, the consistent-probability sampling with tracestate "ot" th/rv (OTEP 235), and how a threshold is derived from a probability, including its precision and rounding;
+   - W3C Trace Context Level 2's random trace-id flag, and which bits it makes random.
+   Rewrite SC-Q3:
+   - keep A;
+   - add an option D that adopts OpenTelemetry's standard rule exactly as the specification states it, if one exists, so that an SDK's standard sampler and ingest agree;
+   - state for each option whether a standard OpenTelemetry SDK sampler agrees with it, citing what you read;
+   - state how p maps to the comparison value exactly, so that test vectors are unambiguous;
+   - recommend again, with reasoning.
+   Anything you could not verify at its source stays labelled unverified. Set the Status back to Awaiting Answer.
+5. If reading turns up any other open point, add it to the plan as a question with your recommendation. A specification gap is classified and routed under prd-gap-classification.md, never decided.
+6. Do not write Functional Design Part 2 (the artifacts) yet. Commit nothing.
+7. Stop and report:
+   - step 2's output;
+   - SC-Q11 and the rewritten SC-Q3, each with your recommendation and the sources read (URLs, sections, and what each says);
+   - any new question;
+   - the audit.md entries added, with their timestamps;
+   - git status --short;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output (spine, Prompts Logging Requirements).
+  - Every answer is logged in audit.md, keyed by question ID; the question format follows question-format-guide.md.
+  - A PRD is read at its recorded tag; a specification gap is raised, not decided (spine, prd-gap-classification.md).
+  - Functional Design artifacts come only after every answer is in (functional-design.md).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18). Never write a command that reads stdin with nothing piped to it.
+  - Deferred scope gets a seam now (2026-11-28).
+  - The decision line above.
+  - Dependabot PRs and dependency upgrades are the human's separate maintenance work.
+- The review's rules:
+  - Where the design is silent or contradictory on a case, stop and ask, with a recommendation; never pick an answer.
+  - A change to U1's or M1's code or tests is a stop unless a block names it as foreseen. This round only names such changes in the plan; it makes none.
+  - Never shape files or code to avoid a check.
+  - A fact from an outside source is cited by URL and section, or labelled unverified (hazard 22).
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA and timestamp is copied from the output of the command that produced it (hazard 27).
+  - Report anything decided without asking.
+- Network:
+  - git fetch origin in soorma-core, soorma-prd, soorma-sdk and soorma-aidlc;
+  - read-only gh calls (pr view, run list, run view, issue view, api GET) against soorma-ai/soorma-core, soorma-ai/soorma-prd and soorma-ai/soorma-sdk;
+  - read-only reads of the OpenTelemetry specification and semantic conventions: opentelemetry.io, and gh api GET or a raw-file fetch from github.com/open-telemetry/opentelemetry-specification, github.com/open-telemetry/oteps and github.com/open-telemetry/semantic-conventions;
+  - W3C Trace Context Level 2 at w3.org;
+  - nothing else.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/; temporary folders.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS:
+- Functional Design Part 2;
+- any code, test, contract, workflow or dependency change;
+- commits and pushes;
+- opening, merging or approving any PR; any gh write;
+- tags;
+- Docker, servers or containers;
+- ending any process;
+- Dependabot PRs #74, #50 and #51;
+- edits under aidlc-docs/tooling/;
+- settings and alerts;
+- edits to soorma-prd, soorma-sdk, soorma-aidlc or memory;
+- rebase, amend and force-push;
+- reading ~/.claude or any agent transcript.
+"
+**AI Response**: "Block logged. Answers recorded in the plan: SC-Q1 A, SC-Q2 A, SC-Q4 A, SC-Q5 A, SC-Q6 A, SC-Q7 A, SC-Q8 A, SC-Q9 A, SC-Q10 A; SC-Q3 Held (RV35). Proceeding with steps 2 to 7."
+**Context**: CONSTRUCTION - U2 span-contract, Functional Design Part 1, answers (SC-Q3 held)
+
+---
+
+## Functional Design Part 1, RV35 (U2 span-contract): answers, verified reads, questions re-presented and added
+**Timestamp**: 2026-12-20T08:42:41Z
+**User Input**: "(RV35 block, logged in full at 2026-12-20T08:32:35Z)"
+**AI Response**: "Answers recorded, by question ID:
+- SC-Q1 A; SC-Q2 A; SC-Q4 A; SC-Q5 A; SC-Q6 A; SC-Q7 A; SC-Q8 A; SC-Q9 A; SC-Q10 A.
+- SC-Q3: held at RV35, then re-presented with Status Awaiting Answer.
+
+Step 2: git fetch origin exit 0. dev = origin/dev = 259593b7a3f9e0808d334cefdf033bac6d1f919a. origin/main = 08dba2ea0925d7aceea97ab7d4bc854d82d81ca0. merge-base --is-ancestor origin/main origin/dev exit 0. No movement.
+
+Step 3 (U1 checks), read at 259593b:
+- contract/scripts/checks/model.ts, rules.ts (contractFindings and every check), sides.ts, spdx.ts, meta.ts, compat.ts, diff.ts, run.ts;
+- contract/scripts/validator.ts, contract/scripts/generate-types.ts, contract/package.json, REUSE.toml.
+
+Probes on an in-memory contract (/tmp/sc-probe/probe.ts, probe2.ts, probe3.ts), with no repository file changed:
+- '#/components/schemas/' ref: checkRefs passes, Ajv cannot resolve.
+- '#/$defs/' ref: Ajv passes, checkRefs reports 'does not resolve'.
+- Request-side classification: bounds findings on strings and arrays.
+- toDefsRefs applied before Ajv (SC-Q12 B simulated): only the classification finding remains, and Ajv validates.
+
+Step 4 (SC-Q3) sources read:
+- OpenTelemetry Specification at 0600e6cfbf0b01174c853d478395bc1a099547fa, through gh api:
+  - specification/trace/sdk.md: TraceIdRatioBased, ProbabilitySampler, Sampling Requirements, Span Limits;
+  - specification/trace/tracestate-probability-sampling.md;
+  - specification/trace/tracestate-handling.md (th, rv);
+  - specification/common/README.md (Attribute Limits);
+  - oteps/trace/0235-sampling-threshold-in-trace-state.md.
+- W3C Trace Context Level 2 (https://www.w3.org/TR/trace-context-2/, CRD 2024-03-28), sections 3.2.2.5.2 and 8.2.
+- Local reads of soorma-sdk's installed @opentelemetry/sdk-trace 2.12.0 and opentelemetry-sdk 1.45.2 samplers (lock-pinned at soorma-sdk 3f09adf).
+- Unverified, and labelled so: the OTLP JSON encoding (the spec's otlp.md is a stub at that commit), and whether any other language SDK ships ProbabilitySampler.
+
+Plan changes (construction/working/span-contract-functional-design-plan.md):
+- SC-Q3 rewritten: A kept and made exact; D added (OpenTelemetry's consistent-probability rule: the setting is th = T, keep iff R >= T, R = the trace identifier's low 56 bits, rv ignored); agreement with a standard SDK sampler stated per option. Recommendation: D.
+- SC-Q11 added (U1's contract rules on the span schema; foreseen edits under A: sides.ts requestSide entries, a REUSE.toml annotation; the limits are listed here and their values set at NFR Requirements). Recommendation: A.
+- SC-Q12 added (no reference form passes both checkRefs and the validator; B is a one-line validator.ts change). Recommendation: B.
+- SC-Q13 added (a bound is part of v1's well-formedness, so items are rejected per item; U4's body cap is a proposed DO-6). Recommendation: A. Under an exhaustive reading of OBS FR-008 it would be a specification gap.
+- The U1 surfaces table was rewritten to match. A note under SC-Q2's answer points to SC-Q12.
+
+No Functional Design Part 2. Nothing committed."
+**Context**: CONSTRUCTION, U2 span-contract, Functional Design Part 1; RV35 steps 2 to 5. Awaiting answers to SC-Q3, SC-Q11, SC-Q12 and SC-Q13.
+
+---
+
+## User Response (RV36)
+**Timestamp**: 2026-12-20T08:50:02Z
+**User Input**: "soorma-core M2, RV36: U2 span-contract SC-Q3/Q11/Q12/Q13 answers; write Functional Design Part 2; stop at the FD approval gate
+
+VERIFIED STATE (review, 2026-12-20)
+- dev = origin/dev = 259593b7a3f9e0808d334cefdf033bac6d1f919a, and origin/main (08dba2ea0925d7aceea97ab7d4bc854d82d81ca0) is its ancestor. Nothing is committed. aidlc-state.md and audit.md are modified, with audit entries up to 2026-12-20T08:42:41Z. soorma-sdk and soorma-prd are clean.
+- In the plan on disk, SC-Q1, SC-Q2 and SC-Q4 to SC-Q10 are "A (RV35)". SC-Q3 (re-presented with D) and SC-Q11 to SC-Q13 are Awaiting Answer.
+- The review fetched OpenTelemetry's specification at 0600e6cfbf0b01174c853d478395bc1a099547fa itself:
+  - trace/sdk.md, ProbabilitySampler: keep when R >= T, with R "typically, the 7 rightmost bytes of the trace ID"; TraceIdRatioBased is deprecated and "The exact algorithm was never specified."
+  - tracestate-probability-sampling.md: T = (1-p) * 2^56; 4 digits of precision recommended; probability zero is not defined.
+  Your S1 and S2 citations match.
+- validator.ts:106 adds a *.schema.json as written. toDefsRefs (validator.ts:82) is applied only to the OpenAPI documents. envelope.schema.json and delivery.schema.json hold only #/$defs/ and envelope.schema.json#/$defs/ references, so applying toDefsRefs to schema files leaves them unchanged.
+- OBS FR-008 at prd-observability-v1.0 refuses a whole submission "only for its credential, its declared version, its environment, or a delegation credential". FR-009 says "default every trace".
+
+HUMAN DECISION: SC-Q3 D; SC-Q11 A; SC-Q12 B; SC-Q13 A
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Quote the HUMAN DECISION line in your reply. Record each answer at its [Answer]: tag in the plan, set each Status to Answered, and log each answer by question ID.
+   - If the line as sent answers SC-Q13 with "raise", or any answer that makes it a specification gap: classify and route it under prd-gap-classification.md (the gap file entry, and the issue text ready to raise against soorma-prd citing OBS FR-008 @ prd-observability-v1.0), raise nothing, and stop and report.
+   - If any answer is not one of the plan's options and you cannot act on it unambiguously, stop and ask, with your recommendation.
+2. git fetch origin. Confirm dev equals origin/dev at 259593b and git merge-base --is-ancestor origin/main origin/dev succeeds. If origin/dev moved, fast-forward only and report what moved it; if the branches have diverged, stop.
+3. Write Functional Design Part 2 for U2 as functional-design.md directs, from the answered plan:
+   - Every applicable L1 requirement traces to an implementation target and a verification target (spine, L1 Domain Coverage Gate). Any Missing row from the PRD is classified, never filled in.
+   - Name these as foreseen changes to U1 and M1 files, each to be made test-first at Code Generation, not now:
+     - contract/scripts/checks/sides.ts: one requestSide entry per span $defs entry (SC-Q11 A);
+     - REUSE.toml: an annotation for contract/span-contract/v1/fixtures/** (SC-Q11 A);
+     - contract/scripts/validator.ts:106: toDefsRefs applied to *.schema.json (SC-Q12 B).
+   - SC-Q3 D's test vectors are (trace identifier, th, decision), with the boundary cases: R = T, R = T-1, th = 0, th = ffffffffffffff, and a short th padded to 14 digits.
+   - Record the seams: converting a human's p into T belongs to U5's input form, and the body-size cap is DO-6 for U4, to be classified there under FR-008.
+4. Carry these into U2's NFR Requirements as questions with your recommendations, not decided here:
+   - the bound values (SC-Q11);
+   - how they relate to OpenTelemetry's SDK defaults (128 attributes, events and links; unlimited value length), and whether soorma-sdk should set its span limits to match, since a bound below a default rejects spans that an unconfigured SDK sends;
+   - the conventions version (SC-Q8 A) and the version window (SC-Q9 A).
+5. Update the plan's checkboxes and aidlc-state.md.
+6. If reading turns up any other open point, stop and ask, with your recommendation; collect them all first.
+7. Commit nothing. Present the Functional Design completion message exactly as functional-design.md defines it (the 2-option form), with the extension compliance summary. Then stop at that gate and report:
+   - step 2's output;
+   - the artifacts written, with paths;
+   - the L1 traceability result;
+   - the foreseen-change list;
+   - the NFR questions carried forward;
+   - the audit.md entries added, with their timestamps;
+   - git status --short;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output (spine, Prompts Logging Requirements).
+  - Every answer is logged in audit.md, keyed by question ID (question-format-guide.md).
+  - Functional Design uses the standardized 2-option completion message and waits for approval (spine, Functional Design; functional-design.md).
+  - The L1 gate blocks completion while any applicable L1 requirement lacks coverage (spine).
+  - A specification gap is classified and raised, never decided (prd-gap-classification.md).
+  - Plan checkboxes are updated in the same interaction as the work (spine).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18). Never write a command that reads stdin with nothing piped to it.
+  - Every code change is built test-first, red then green.
+  - Deferred scope gets a seam now (2026-11-28).
+  - The decision line above.
+  - Dependabot PRs and dependency upgrades are the human's separate maintenance work.
+- The review's rules:
+  - Where the design is silent or contradictory on a case, stop and ask, with a recommendation; never pick an answer.
+  - A change to U1's or M1's code or tests is a stop unless a block names it as foreseen. Only the three named in step 3 are foreseen, and this round makes none of them.
+  - Never shape files or code to avoid a check.
+  - A fact from an outside source is cited by URL and section, or labelled unverified (hazard 22).
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA and timestamp is copied from the output of the command that produced it (hazard 27).
+  - Report anything decided without asking.
+- Network:
+  - git fetch origin in soorma-core, soorma-prd, soorma-sdk and soorma-aidlc;
+  - read-only gh calls (pr view, run list, run view, issue view, api GET) against soorma-ai/soorma-core, soorma-ai/soorma-prd and soorma-ai/soorma-sdk;
+  - read-only reads of the OpenTelemetry specification and semantic conventions (opentelemetry.io; gh api GET or a raw-file fetch from github.com/open-telemetry/opentelemetry-specification and github.com/open-telemetry/semantic-conventions);
+  - W3C Trace Context Level 2 at w3.org;
+  - nothing else.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/; temporary folders.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS:
+- NFR Requirements and any later stage;
+- any code, test, contract, workflow or dependency change, including the three foreseen changes;
+- commits and pushes;
+- opening, merging or approving any PR; any gh write;
+- raising issues in soorma-prd;
+- tags;
+- Docker, servers or containers;
+- ending any process;
+- Dependabot PRs #74, #50 and #51;
+- edits under aidlc-docs/tooling/;
+- settings and alerts;
+- edits to soorma-prd, soorma-sdk, soorma-aidlc or memory;
+- rebase, amend and force-push;
+- reading ~/.claude or any agent transcript."
+**AI Response**: "Block logged. Answers: SC-Q3 D; SC-Q11 A; SC-Q12 B; SC-Q13 A, each one of the plan's options, none a specification gap. Step 2: fetch exit 0; dev = origin/dev = 259593b7a3f9e0808d334cefdf033bac6d1f919a; origin/main 08dba2ea0925d7aceea97ab7d4bc854d82d81ca0 is an ancestor (exit 0); no movement. Proceeding to Functional Design Part 2."
+**Context**: CONSTRUCTION, U2 span-contract, Functional Design: answers to SC-Q3, SC-Q11, SC-Q12, SC-Q13.
+
+---
+
+## Functional Design Part 2 - span-contract
+**Timestamp**: 2026-12-20T09:07:11Z
+**User Input**: "(none; RV36 steps 3 to 6)"
+**AI Response**: "Answers logged by question ID (RV36, repeated from 2026-12-20T08:50:02Z): SC-Q3 D; SC-Q11 A; SC-Q12 B; SC-Q13 A. Reads: OTLP Specification 1.12.0, https://opentelemetry.io/docs/specs/otlp/ section JSON Protobuf Encoding (curl, read-only; trace and span ids case-insensitive hex, enums as integers, receivers MUST ignore unknown fields, 64-bit integers and timestamps as decimal strings, numbers or strings accepted on decoding); OpenTelemetry Specification @ 0600e6cfbf0b01174c853d478395bc1a099547fa, specification/trace/sdk.md sections Span Limits and Batching processor, specification/common/README.md sections Attribute Limits and Exempt Entities; semantic-conventions @ v1.45.0 docs/messaging/messaging-spans.md (Span name) and docs/registry/attributes/messaging.md (gh api GET); semantic-conventions releases/latest = v1.46.0, published 2026-12-14T17:01:54Z (gh api GET); OBS @ prd-observability-v1.0 FR-008, FR-009, FR-026, 7a, 7b, 9 Volume, 12 Enforcement Position; soorma-sdk local dev @ 226a037 (not fetched) typescript/src/tracing.ts and python/src/soorma/_tracing.py. Artifacts written under construction/span-contract/functional-design/: business-logic-model.md; business-rules.md (BR-SC-01 to BR-SC-31; foreseen changes F1 contract/scripts/checks/sides.ts, F2 REUSE.toml, F3 contract/scripts/validator.ts:106, none made; seams: p to T is U5's input form, the body cap is DO-6 for U4; SC-Q3 D vectors V1 to V11; questions SC-NFR-Q1 to Q6 carried to NFR Requirements; per-clause security compliance); domain-entities.md; l1-coverage-matrix.md (16 rows: covered 13, N/A 3, missing 0; row 10 unresolved on GAP-SC-001); invariant-coverage-matrix.md (I2, I4, I7, I9 Covered; I8 Covered except BR-SC-18; 6 N/A); span-contract-functional-design-approval-questions.md (SC-FD-A1 SC-Q5's premise about M1 corrected, A recommended; SC-FD-A2 unknown OTLP members, B recommended; SC-FD-A3 eight proposed public-interface details, A recommended; SC-FD-A4 uppercase identifiers, A recommended). Specification gap GAP-SC-001 recorded in construction/span-contract/prd-gaps/specification-gaps.md (raised 2026-12-20T09:01:56Z in the file; not raised on GitHub): whether span contract v1 may bound how many spans one submission carries, against OBS 7a 5 'any number of them', 9 and 12 'No numeric cap in core' and FR-008's closed refusal list; options (a) a technical bound, items beyond rejected per item, (b) refused whole, (c) not permitted. aidlc-state.md: GAP-SC-001 in the register, counts updated; DO-6 (U4 body cap, proposed) and DO-7 (SamplingThreshold in components, proposed) added; U2 progress updated. Plan Part B: seven items checked; the completion message held. Nothing committed. Stopped at the gap's route and the four open points (RV36 step 6); the FD completion message is held until they are answered."
+**Context**: CONSTRUCTION - U2 span-contract, Functional Design Part 2 written; gate held on GAP-SC-001 and SC-FD-A1 to A4
+
+---
+
+## User Response (RV37)
+**Timestamp**: 2026-12-20T19:36:55Z
+**User Input**: "soorma-core M2, RV37: U2 span-contract, route GAP-SC-001 (raise, work around), answer SC-FD-A1 to A4; commit, push, raise the issue; stop
+
+VERIFIED STATE (review, 2026-12-20)
+- dev = origin/dev = 259593b7a3f9e0808d334cefdf033bac6d1f919a. Nothing is committed. aidlc-state.md and audit.md are modified, and construction/span-contract/ is untracked.
+- audit.md, compared with HEAD: only additions at the end (375 lines added, none removed). Entries at 2026-12-20T08:50:02Z and 09:07:11Z. The one whole-file rewrite (unescaping quotes in the RV36 entry) left everything before that entry unchanged.
+- OBS at prd-observability-v1.0:
+  - §7a §5: one submission carries spans "from one instance in one environment, any number of them".
+  - "No numeric cap in core" in §9 and §12 Enforcement Position (volume quotas, hosted edge).
+  - FR-008 refuses a whole submission "only for its credential, its declared version, its environment, or a delegation credential".
+  The review agrees GAP-SC-001 is a specification gap under prd-gap-classification.md's test.
+- soorma-ai/soorma-prd's open spec-gap issues (#13, #24, #25, #28, #30, #31): none covers span submission.
+- contract/conventions/README.md:59 at 259593b: "Request bodies are closed: a member a request schema does not define is unknown_field." rules.ts has no closed-object check.
+- soorma-sdk dev = origin/dev = 226a037.
+- RV37-Q1 (defined here): include U4's body-size limit (DO-6) in GAP-SC-001's issue. A = yes, B = no, raise it separately at U4.
+
+HUMAN DECISION: GAP-SC-001 A with D; RV37-Q1 A; SC-FD-A1 A; SC-FD-A2 B; SC-FD-A3 A; SC-FD-A4 A
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Use a quoted heredoc (cat >> audit.md <<'EOF'), so no quote needs escaping, and never rewrite or re-save the whole file. Quote the HUMAN DECISION line in your reply. Record each answer at its [Answer]: tag, set each Status to Answered, and log each answer by question ID.
+2. git fetch origin. Confirm dev equals origin/dev at 259593b and git merge-base --is-ancestor origin/main origin/dev succeeds. If origin/dev moved, fast-forward only and report what moved it; if the branches have diverged, stop.
+3. Apply the answers to the Functional Design artifacts:
+   - SC-FD-A2 B: record in business-rules.md that U1's closed-body rule (README.md:59) does not apply to the OTLP body, with OTLP's MUST, cited, as the reason. Unknown members are never recorded.
+   - SC-FD-A4 A: state the departure from OTLP's case-insensitive identifiers, with FR-008 and W3C Trace Context as the reason.
+   - SC-FD-A3 A: mark the eight items confirmed, and DO-7 accepted as proposed.
+   - SC-FD-A1 A: SC-Q5 A stands; keep your correction recorded.
+   - GAP-SC-001 D: in the gap entry, record exactly what is left unbuilt (BR-SC-18, its fixture, and the L1 row 10 and SECURITY-05 clause it holds).
+   - RV37-Q1 A: fold DO-6 into GAP-SC-001's entry, and update the DO-6 row to point at it.
+   Update aidlc-state.md and the plan's checkboxes.
+4. Commit the durable U2 artifacts and the state files on dev: git add the paths, and let .gitignore keep session files out. Put the message in the command (git commit -F - with a quoted heredoc). Write "for #62", never a closing keyword, and end with the Co-Authored-By trailer.
+   - Check the message for closing keywords (content-validation.md, Closing Keywords).
+   - git push origin dev.
+   - Find the CI run for that commit and run gh run watch on it in the foreground, with the Bash timeout 600000. If it times out before the run ends, run the same watch once more and report. A failing run is a stop.
+5. Raise GAP-SC-001 as prd-gap-classification.md Step 2 directs:
+   - Check for an existing issue first: gh issue list --repo soorma-ai/soorma-prd --label spec-gap --state open.
+   - Open it with gh issue create --repo soorma-ai/soorma-prd --label spec-gap, titled in the rule's form.
+   - The body states OBS's key, path and tag (prd-observability-v1.0), contains the gap entry verbatim (with DO-6's question folded in), and links context by permalink pinned to step 4's commit SHA, never by branch.
+   - Refer to soorma-core issues as soorma-ai/soorma-core#62, never a bare #N. Write no closing keyword.
+   - If the label is missing or the create is refused, stop.
+6. Record the issue URL in the gap entry and in the register in aidlc-state.md, and set the status to Open. Commit and push as in step 4, and watch that run the same way.
+7. Do not present the Functional Design completion message: the gap still blocks it (L1 row 10, SECURITY-05; prd-gap-classification.md On D). Stop and report:
+   - step 2's output;
+   - each commit SHA from git rev-parse, and git rev-parse origin/dev after each push;
+   - each CI run ID and its conclusion;
+   - the issue URL as gh printed it, and the issue body as posted (gh issue view --json body);
+   - the audit.md entries added, with their timestamps;
+   - git status --short;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output, and the file is never rewritten whole (spine, Prompts Logging Requirements).
+  - Every answer is logged in audit.md by question ID (question-format-guide.md).
+  - Raising and option D follow prd-gap-classification.md (Step 2; On D): never report a stage complete with an unresolved gap blocking part of it.
+  - The L1 gate blocks Functional Design completion while row 10 is unresolved (spine).
+  - Text posted to GitHub is checked for closing keywords (content-validation.md).
+  - Session artifacts stay git-ignored (artifact-durability.md).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18). Never write a command that reads stdin with nothing piped to it.
+  - Commit messages go in the command, never in a file.
+  - "for #N", never a closing keyword.
+  - The decision line above.
+  - Dependabot PRs and dependency upgrades are the human's separate maintenance work.
+- The review's rules:
+  - Where the design is silent or contradictory on a case, stop and ask, with a recommendation; never pick an answer.
+  - A change to U1's or M1's code or tests is a stop unless a block names it as foreseen (F1 to F3 are foreseen, for Code Generation only).
+  - A fact from an outside source is cited by URL and section, or labelled unverified (hazard 22).
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, run ID, URL and timestamp is copied from the output of the command that produced it (hazard 27).
+  - Report anything decided without asking.
+  - Use your own scratch folder, /tmp/gen-69e9931b/, not /tmp/rv*.
+- Network:
+  - git fetch origin in soorma-core, soorma-prd, soorma-sdk and soorma-aidlc;
+  - git push origin dev in soorma-core;
+  - read-only gh calls (pr view, run list, run view, run watch, issue list, issue view, api GET) against soorma-ai/soorma-core, soorma-ai/soorma-prd and soorma-ai/soorma-sdk;
+  - one gh issue create on soorma-ai/soorma-prd (step 5);
+  - read-only reads of the OpenTelemetry specification, OTLP and semantic conventions (opentelemetry.io; gh api GET against open-telemetry/opentelemetry-specification and open-telemetry/semantic-conventions);
+  - nothing else.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/; your scratch folder.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS:
+- the Functional Design completion message;
+- NFR Requirements and any later stage;
+- any code, test, contract, workflow or dependency change, including F1 to F3;
+- opening, merging or approving any PR;
+- gh writes other than step 5's single issue create (no comments, labels or edits);
+- edits to files in soorma-prd, soorma-sdk, soorma-aidlc or memory;
+- tags;
+- Docker, servers or containers;
+- ending any process;
+- Dependabot PRs #74, #50 and #51;
+- edits under aidlc-docs/tooling/;
+- settings and alerts;
+- rebase, amend and force-push;
+- pushing any branch but dev;
+- reading ~/.claude or any agent transcript."
+**AI Response**: "Block logged. Answers by question ID: GAP-SC-001 A with D (raise against soorma-prd; work around: BR-SC-18 left unbuilt); RV37-Q1 A (DO-6 folded into GAP-SC-001's issue); SC-FD-A1 A (SC-Q5 A stands; the correction kept); SC-FD-A2 B (unknown OTLP members ignored, never recorded); SC-FD-A3 A (eight details confirmed; DO-7 accepted as proposed); SC-FD-A4 A (lowercase identifiers only, a recorded departure from OTLP). Proceeding with steps 2 to 7."
+**Context**: CONSTRUCTION - U2 span-contract, Functional Design: GAP-SC-001 route and SC-FD-A1 to A4 answers
+
+---
+
+## Functional Design (U2 span-contract): RV37 step 3, answers applied
+**Timestamp**: 2026-12-20T19:40:11Z
+**User Input**: (none; RV37 steps 2 and 3)
+**AI Response**: "Step 2: git fetch origin exit 0 (four new dependabot branches seen: eslint-10.17.0, jose-6.3.1, prettier-3.10.2, types/node-26.6.12; not touched). dev = origin/dev = 259593b7a3f9e0808d334cefdf033bac6d1f919a; origin/main 08dba2ea0925d7aceea97ab7d4bc854d82d81ca0; merge-base --is-ancestor origin/main origin/dev exit 0. Step 3 applied: SC-FD-A2 B (business-rules.md BR-SC-19: U1's closed-body rule, conventions/README.md:59, does not apply to the OTLP body, OTLP's MUST cited; unknown members ignored, never judged or recorded); SC-FD-A4 A (BR-SC-03: lowercase only, departure from OTLP's case-insensitive identifiers stated, FR-008 and W3C Trace Context as reason, the W3C section labelled unverified); SC-FD-A3 A (eight items Confirmed; DO-7 accepted as proposed); SC-FD-A1 A (SC-Q5 A stands; correction kept); GAP-SC-001 D (specification-gaps.md: Route section lists what is left unbuilt: BR-SC-18's three maxItems and the rule beyond them, fixtures/invalid/over-bound--submission-count.json, L1 row 10 and the SECURITY-05 array clause for those arrays, and U4's body-size cap); RV37-Q1 A (DO-6 folded into GAP-SC-001 as its own section with readings (d) and (e); DO-6 row points at it). Consistency notes in domain-entities.md, l1-coverage-matrix.md, invariant-coverage-matrix.md; aidlc-state.md and the plan updated. Found while applying SC-FD-A3 A: item 4's non-negative pattern is wrong for AnyValue.intValue (signed int64, unverified this round: opentelemetry-proto is outside the network list). Not changed in confirmed text; held as new question SC-FD-A5 (recommendation A, signed form), awaiting the human."
+**Context**: CONSTRUCTION, U2 span-contract, Functional Design gate (held: GAP-SC-001 under option D; SC-FD-A5)
+
+---
