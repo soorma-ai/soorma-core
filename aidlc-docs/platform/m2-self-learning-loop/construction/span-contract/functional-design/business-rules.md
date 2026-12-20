@@ -11,7 +11,8 @@
 - RV41: SC-FD-A8 A; SC-FD-A9 added (the Profiling-only `int32` members);
 - RV42: SC-FD-A9 A; added: SC-FD-A10 (an empty attribute key), SC-FD-A11 (a repeated attribute key), SC-FD-A12 (`type` in the judging order), SC-FD-A13 (`status.code`'s range), SC-FD-A14 (an event's and a link's required members);
 - RV43: SC-FD-A10 B, SC-FD-A11 B, SC-FD-A12 A, SC-FD-A13 A, SC-FD-A14 A; added: SC-FD-A15 (a required name sent as `""`, or a required time sent as `0`);
-- RV44: SC-FD-A15 B; added, awaiting answer: SC-FD-A16 (whether SC-FD-A15 B reaches `kind` and the identifiers).
+- RV44: SC-FD-A15 B; added: SC-FD-A16 (whether SC-FD-A15 B reaches `kind` and the identifiers);
+- RV45: SC-FD-A16 A.
 
 **Governs**: span contract v1 in `contract/span-contract/v1/`, under the contract tag `contract-v0.2.0`
 (M2-TECH-03; WP-Q1 A). Each rule names its implementation target (a `contract/` file and section) and
@@ -67,11 +68,13 @@ shape (`business-logic-model.md` §1, step 1), before `type`. The `fixed64` enco
 to the limits of BR-SC-19: the only `fixed64` members are these three times (`trace.proto:194`, `202`,
 `226`), so a time's accepted range starts at 1, and a value below 0 is still `type`. The other required
 members keep their rules and reasons: the identifiers (BR-SC-03; `identifier-malformed`,
-`identifier-zero`) and `kind` (1 to 5, BR-SC-19). **Whether SC-FD-A15 B's "every required member"
-reaches `kind` and the identifiers is held on SC-FD-A16** (RV44): a `kind` of `0` and an identifier of
-`""` are each their member's proto3 default. Both are rejected today: an identifier of `""` as
+`identifier-zero`) and `kind` (1 to 5, BR-SC-19). **SC-FD-A15 B covers the five members only**
+(SC-FD-A16 A, RV45). A `kind` of `0` and an identifier of `""` are each their member's proto3 default,
+and each is rejected whether absent or present, so the outcome does not depend on the serializer; only
+the reason differs. Absent, they are `missing-member`. Present, an identifier of `""` is
 `identifier-malformed` (U1's `minLength` 32 and 16, `contract/conventions/components.openapi.yaml:241`,
-`249`), and a `kind` of `0` as outside 1 to 5, a range for which the design names no reason.
+`249`; BR-SC-03), and a `kind` outside 1 to 5, `0` (`SPAN_KIND_UNSPECIFIED`, `trace.proto:158`)
+included, is `type` (BR-SC-19).
 
 Implementation: `span-item.schema.json` `$defs/Span`, `$defs/SpanEvent` and `$defs/SpanLink`
 `required`; on the two names, `minLength` 1; on the three times, `not: { enum: [0, "0"] }` beside the
@@ -127,9 +130,15 @@ not M1. **SC-Q5 A stands** (SC-FD-A1 A, RV37); this correction stays on the reco
   and OTLP JSON forms"; the W3C section was not re-read this round, because w3.org is outside RV37's
   network list: unverified here). One identifier definition stays (SC-Q12 B).
 
+- An identifier sent as `""` is `identifier-malformed`, not `missing-member` (SC-FD-A16 A, RV45): it
+  fails U1's `minLength` (`contract/conventions/components.openapi.yaml:241`, `249`), and U1's definition
+  stays the one judge of an identifier (SC-Q12 B). This does not touch `parentSpanId`, where `""` marks a
+  root (above).
+
 Implementation: `span-item.schema.json` `$defs/Span`, `$defs/SpanLink`; `validator.ts:106` applying
 `toDefsRefs` (foreseen change F3). Verification: invalid fixtures `identifier-zero`,
-`identifier-malformed` (trace, span, parent, link); the F3 red test.
+`identifier-malformed` (trace, span, parent, link), and `identifier-malformed--trace-empty.json` (a
+span's `traceId` sent as `""`, SC-FD-A16 A); the F3 red test.
 
 **BR-SC-04: Platform-call names (Confirmed, SC-FD-A3 A).** v1's list: `subscribe` or `subscribe {destination}`;
 `acquire credential`; `renew credential`; and, for any other platform call, the client contract
@@ -282,7 +291,10 @@ exclude any such count. The gap is raised against OBS (A). Left unbuilt until OB
 they hold. Implementation and verification are written once the gap is resolved.
 
 **BR-SC-19: Encodings** (OTLP 1.12.0 § *JSON Protobuf Encoding*, derived):
-- `kind` and `status.code` are integers; enum name strings are malformed. `kind` is 1 to 5 (BR-SC-01).
+- `kind` and `status.code` are integers; enum name strings are malformed. `kind` is 1 to 5 (BR-SC-01);
+  **a `kind` outside 1 to 5 is malformed (`type`)** (SC-FD-A16 A, RV45), `0` (`SPAN_KIND_UNSPECIFIED`,
+  `opentelemetry/proto/trace/v1/trace.proto:158` @ `0373fe874d44dc914aff4d7e9bc1e064d4a10a50`)
+  included, as for `status.code`; an absent `kind` is `missing-member` (BR-SC-01).
   **`status.code` is 0 to 2, closed** (SC-FD-A13 A, RV43): `STATUS_CODE_UNSET` 0, `STATUS_CODE_OK` 1,
   `STATUS_CODE_ERROR` 2 (opentelemetry-proto @ `0373fe874d44dc914aff4d7e9bc1e064d4a10a50`,
   `opentelemetry/proto/trace/v1/trace.proto:333` to `340`); a value outside is malformed (`type`); an
@@ -441,6 +453,9 @@ plain-digits rule). Verification, under the SC-FD-A3 A naming, the `nn` numbers 
   `type--fractional-string.json` (`"100.0"`), `type--leading-zero-string.json` (`"01"`),
   `type--plus-sign-string.json` (`"+1"`) and `type--negative-zero-string.json` (an `intValue` of `"-0"`);
 - invalid: `type` (a string `kind`).
+
+- `kind` (SC-FD-A16 A): invalid `type--kind-unspecified.json` (`kind` `0`) and
+  `type--kind-out-of-range.json` (`kind` `6`).
 
 - `status.code` (SC-FD-A13 A): valid `{nn}-status-code-error.json` (`code` 2); invalid
   `type--status-code-out-of-range.json` (`code` 3).
@@ -631,7 +646,7 @@ to the units that do (U4). Each rule below was checked clause by clause.
 
 | Rule | Clause | Outcome | Rationale |
 |---|---|---|---|
-| SECURITY-05 | Type checking | Compliant (design) | The schema types every member; OTLP enums as integers in closed ranges (`kind` 1 to 5, `status.code` 0 to 2, SC-FD-A13 A); the required members of a span, an event and a link (BR-SC-01, SC-FD-A14 A); a name sent as `""` or a time sent as `0` counts as absent (SC-FD-A15 B; whether that reaches `kind` and the identifiers held on SC-FD-A16, either way rejected); 64-bit integers by exact range in both forms (BR-SC-19, SC-FD-A6 C); 32-bit integers by exact range in both forms (BR-SC-19, SC-FD-A8 A). The Profiling-only `int32` members are judged by form, then dropped before recording (SC-FD-A9 A) |
+| SECURITY-05 | Type checking | Compliant (design) | The schema types every member; OTLP enums as integers in closed ranges (`kind` 1 to 5, `status.code` 0 to 2, SC-FD-A13 A); the required members of a span, an event and a link (BR-SC-01, SC-FD-A14 A); a name sent as `""` or a time sent as `0` counts as absent (SC-FD-A15 B); a `kind` outside 1 to 5, `0` included, is `type`, and an identifier sent as `""` is `identifier-malformed` (SC-FD-A16 A); 64-bit integers by exact range in both forms (BR-SC-19, SC-FD-A6 C); 32-bit integers by exact range in both forms (BR-SC-19, SC-FD-A8 A). The Profiling-only `int32` members are judged by form, then dropped before recording (SC-FD-A9 A) |
 | SECURITY-05 | Length/size bounds: strings | Compliant (design); values at NFR | Every request-side string carries `maxLength` under `checkBounds` (BR-SC-16, 17); values SC-NFR-Q1 |
 | SECURITY-05 | Length/size bounds: arrays inside an item | Compliant (design); values at NFR | `maxItems` on attributes, events, links, `AnyValue` arrays (BR-SC-17) |
 | SECURITY-05 | Length/size bounds: submission-level arrays | **Unresolved: GAP-SC-001** | BR-SC-18 unbuilt under option D; raised against OBS; blocks the stage until OBS answers |
