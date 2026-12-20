@@ -5,7 +5,8 @@
 - RV35: SC-Q1 A, SC-Q2 A, SC-Q4 A, SC-Q5 A, SC-Q6 A, SC-Q7 A, SC-Q8 A, SC-Q9 A, SC-Q10 A;
 - RV36: SC-Q3 D, SC-Q11 A, SC-Q12 B, SC-Q13 A;
 - RV37: SC-FD-A1 A, SC-FD-A2 B, SC-FD-A3 A, SC-FD-A4 A; GAP-SC-001 A with D; RV37-Q1 A;
-- RV38: SC-FD-A5 A; RV38-Q1 A (U2 waits for soorma-ai/soorma-prd#54). SC-FD-A6 awaiting answer.
+- RV38: SC-FD-A5 A; RV38-Q1 A (U2 waits for soorma-ai/soorma-prd#54);
+- RV39: SC-FD-A6 held, then re-presented after a verified read; SC-FD-A7 added. Both awaiting answer.
 
 **Governs**: span contract v1 in `contract/span-contract/v1/`, under the contract tag `contract-v0.2.0`
 (M2-TECH-03; WP-Q1 A). Each rule names its implementation target (a `contract/` file and section) and
@@ -213,7 +214,11 @@ they hold. Implementation and verification are written once the gap is resolved.
     patterns above bound the digit count, not the value: 20 digits admit values above
     18446744073709551615 (the `fixed64` maximum), and `-?` with 20 digits admits values outside
     -9223372036854775808 to 9223372036854775807 (the `int64` range). An integer in the number form is
-    not bounded at all;
+    not bounded at all. Re-presented in RV39 with ProtoJSON, its conformance suite, opentelemetry-js and
+    opentelemetry-python read at source (sources in SC-FD-A6); under its options A and C the strings'
+    `maxLength` is 20;
+  - **whether the string form is canonical digits only is held on SC-FD-A7** (RV39): ProtoJSON parsers also
+    accept quoted exponent notation and zero fractional portions, which these patterns reject;
 - keys are lowerCamelCase.
 
 **Unknown members are ignored, never judged and never recorded** (SC-FD-A2 B, RV37). The schema allows

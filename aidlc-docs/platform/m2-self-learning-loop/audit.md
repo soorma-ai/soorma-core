@@ -3603,3 +3603,103 @@ OUT OF BOUNDS:
 **Context**: CONSTRUCTION, U2 span-contract, Functional Design gate (held: GAP-SC-001 Open under option D; SC-FD-A6 awaiting answer)
 
 ---
+
+## User Response (RV39)
+**Timestamp**: 2026-12-20T20:13:18Z
+**User Input**: "soorma-core M2, RV39: U2 span-contract, SC-FD-A6 held for a verified read of 64-bit JSON encodings; re-present it; U2 still waits on soorma-prd#54
+
+VERIFIED STATE (review, 2026-12-20)
+- dev = origin/dev = 9113f250ad808d32cb25d60f2d4e9a83008020eb. The working tree is clean. CI run 50673727462 on 9113f25 (push, dev): success. audit.md gained lines only. The RV38 entry (20:05:14Z) records 3731f70 and run 50671379716. 9113f25 and run 50673727462 are not yet in audit.md.
+- soorma-ai/soorma-prd#54 is OPEN. U2's Functional Design gate stays held under RV38-Q1 A.
+- soorma-sdk has only @opentelemetry/api, context-async-hooks and sdk-trace-base installed: no OTLP exporter. How exporters encode 64-bit fields in JSON can't be checked locally.
+- SC-FD-A6 option A rests on an unverified premise: "a standard OTLP/JSON exporter sends 64-bit values as strings anyway". Under A, a timestamp sent as a JSON number is always rejected.
+
+HUMAN DECISION: SC-FD-A6 held for a verified read and a re-presented question
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, using a quoted heredoc and never rewriting the file, with a timestamp from date -u. Quote the HUMAN DECISION line in your reply. In the same entry, record commit 9113f25 and CI run 50673727462 (success). Set SC-FD-A6's Status to "Held (RV39)".
+2. git fetch origin. Confirm dev equals origin/dev at 9113f25 and git merge-base --is-ancestor origin/main origin/dev succeeds. If origin/dev moved, fast-forward only and report what moved it; if the branches have diverged, stop.
+3. Read, and cite by URL, path, commit and line:
+   - protobuf's proto3 JSON mapping, for int64, fixed64 and uint64: what a writer emits, and what a parser must accept;
+   - opentelemetry-js: how its OTLP JSON encoding (the otlp-transformer package, or wherever it now lives) writes a span's timeUnixNano fields and an AnyValue intValue: as a string or a number;
+   - opentelemetry-python: whether it has an OTLP/JSON encoder, and if so, how it writes those fields.
+   Read at main's current commit, and give the SHA.
+4. Read U1's contract/scripts/checks/regex.ts in full at 9113f25. Say whether option A's range patterns pass it. You may test that with a probe in your scratch folder that imports the repository's module, changing no repository file. Report the probe and its output.
+5. Rewrite SC-FD-A6 in the approval-questions file:
+   - keep A and B;
+   - for each option, state whether each exporter you read would have its spans accepted, citing step 3;
+   - add any option the facts suggest, for example strings exact with numbers limited only by what the parser can read exactly;
+   - recommend again, with reasoning.
+   Anything you could not verify at its source stays labelled unverified. Set the Status back to Awaiting Answer.
+6. If anything else in the design rests on the same premise (BR-SC-19 or elsewhere), list it as an open point with your recommendation.
+7. Commit the changed durable files on dev, with the message in the command (git commit -F - with a quoted heredoc), "for #62" and the Co-Authored-By trailer; check the message for closing keywords. git push origin dev. Run gh run watch on that commit's CI run in the foreground, with the Bash timeout 600000. If it times out before the run ends, run the same watch once more and report. A failing run is a stop.
+8. U2 still waits for soorma-prd#54 (RV38-Q1 A). Do not present the Functional Design completion message, and do not start NFR Requirements or another unit. Stop and report:
+   - step 2's output;
+   - the sources read (URLs, commits, lines, and what each says);
+   - step 4's result;
+   - the rewritten SC-FD-A6 with your recommendation;
+   - any open point from step 6;
+   - the commit SHA and origin/dev after the push;
+   - the CI run ID and its conclusion;
+   - #54's state;
+   - the audit.md entries added, with their timestamps;
+   - git status --short;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output, and the file is never rewritten whole (spine, Prompts Logging Requirements).
+  - Every answer is logged by question ID (question-format-guide.md).
+  - Option D keeps the gap Open, and no stage is reported complete with an unresolved gap blocking part of it (prd-gap-classification.md, On D).
+  - Each unit is completed before the next begins (spine, Construction).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18). Never write a command that reads stdin with nothing piped to it.
+  - Commit messages go in the command; "for #N", never a closing keyword.
+  - The decision line above; RV38-Q1 A stands.
+  - Dependabot PRs and dependency upgrades are the human's separate maintenance work.
+- The review's rules:
+  - Where the design is silent or contradictory on a case, stop and ask, with a recommendation; never pick an answer.
+  - A change to U1's or M1's code or tests is a stop unless a block names it as foreseen (F1 to F3 are for Code Generation only).
+  - A fact from an outside source is cited by URL and section, or labelled unverified (hazard 22).
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, run ID and timestamp is copied from the output of the command that produced it (hazard 27).
+  - Report anything decided without asking.
+  - Your scratch folder is /tmp/gen-69e9931b/.
+- Network:
+  - git fetch origin in soorma-core, soorma-prd, soorma-sdk and soorma-aidlc;
+  - git push origin dev in soorma-core;
+  - read-only gh calls (pr view, run list, run view, run watch, issue list, issue view, api GET) against soorma-ai/soorma-core, soorma-ai/soorma-prd and soorma-ai/soorma-sdk;
+  - read-only gh api GET against open-telemetry/opentelemetry-proto, open-telemetry/opentelemetry-specification, open-telemetry/opentelemetry-js, open-telemetry/opentelemetry-python and protocolbuffers/protobuf;
+  - read-only reads of protobuf.dev;
+  - nothing else.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/; your scratch folder.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS:
+- the Functional Design completion message;
+- NFR Requirements and any other unit;
+- any code, test, contract, workflow or dependency change;
+- installing packages;
+- any gh write (no issue comments, edits or labels; no PRs);
+- edits to files in soorma-prd, soorma-sdk, soorma-aidlc or memory;
+- tags;
+- Docker, servers or containers;
+- ending any process;
+- Dependabot PRs and branches;
+- edits under aidlc-docs/tooling/;
+- settings and alerts;
+- rebase, amend and force-push;
+- pushing any branch but dev;
+- reading ~/.claude or any agent transcript."
+**AI Response**: "Decision logged: SC-FD-A6 held for a verified read and a re-presented question; its Status set to Held (RV39). Recorded from the last round, not yet in this log: commit 9113f250ad808d32cb25d60f2d4e9a83008020eb (SC-FD-A5 A applied; SC-FD-A6 added; pushed, origin/dev = 9113f25) and CI run 50673727462 (CI, push, dev): completed, success."
+**Context**: CONSTRUCTION, U2 span-contract, Functional Design gate (held: GAP-SC-001 Open under option D, waiting for soorma-ai/soorma-prd#54 under RV38-Q1 A; SC-FD-A6 held, RV39)
+
+---
+
+## Functional Design (U2 span-contract): RV39 steps 2 to 6, verified read; SC-FD-A6 re-presented; SC-FD-A7 added
+**Timestamp**: 2026-12-20T20:18:14Z
+**User Input**: (none; RV39 steps 2 to 6)
+**AI Response**: "Step 2: git fetch origin exit 0, nothing new printed. dev = origin/dev = 9113f250ad808d32cb25d60f2d4e9a83008020eb; origin/main 08dba2ea0925d7aceea97ab7d4bc854d82d81ca0; merge-base --is-ancestor origin/main origin/dev exit 0. Step 3 sources: (1) https://protobuf.dev/programming-guides/json/ (no date or commit on the page), Representation of each type, row int64/fixed64/uint64: 'JSON value will be a decimal string.' 'Either numbers or strings are accepted.' 'Exponent notation (such as 1e2) is accepted in both quoted and unquoted forms.'; Strings for int64: serializers 'emit int64s as strings'; a bare number 'should coerce that value to double-precision'; Out of range numeric values: 'the parser should fail to parse'; 'Zero fractional portions are accepted.' (2) protocolbuffers/protobuf @ 20dfe2534ce6e21747915d293b49d606d0dac741 conformance/binary_json_conformance_suite.cc:3266-3274 quoted limits valid; 3275-3291 unquoted interoperable limits 9223372036854774784, -9223372036854775808, 18446744073709549568; 3311-3318 quoted one-past-limit fails. (3) opentelemetry-js @ a87d84147cf5f66c6a9155ff73f0aa594f73388f experimental/packages/otlp-transformer/src/common/utils.ts:30-36, 93-99: timestamps BigInt toString when BigInt exists, else hrTimeToNanoseconds (a number); trace/internal.ts:55, 56, 98; common/internal.ts:81-85: intValue is a JSON number, safe integers only (others become doubleValue); trace/json/trace.ts:17-19 JSON.stringify; exporter-trace-otlp-http node OTLPTraceExporter.ts:10, 32 uses JsonTraceSerializer. (4) opentelemetry-python @ 10d88a1ef309ae7abc117b1af4d8e1dd0b6042e9: OTLP/JSON encoder and HTTP exporter exist at main (release unverified); opentelemetry-proto-json/src/opentelemetry/proto_json/_json_codec.py:78-88 encode_int64 = str(value); common/v1/common.py:50-51; trace/v1/trace.py:215-216, 360-363: strings; exporter-otlp-json-common _internal/__init__.py:59-60: any Python int becomes int_value, no range check; exporter-otlp-json-http trace_exporter.py:13-14, 112. Also checked: both encoders write kind as an integer (js trace/internal.ts:54; python trace.py:358-359). Step 4: regex.ts at 9113f25 read in full (254 lines; working copy identical). Probe /tmp/gen-69e9931b/probe/range-probe.ts imports it unchanged: generated exact-range patterns, int64 (856 chars) and fixed64 (442 chars); patternProblems [] for both; 0 mismatches over boundary and 200000 random values against a BigInt range check; no repository file changed. Step 5: SC-FD-A6 rewritten with the sources, a per-exporter table and option C (ProtoJSON's rule in the schema: exact-range strings; numbers read as doubles within the conformance suite's limits); recommendation C; Status Awaiting Answer. Step 6: one more point rests on the same premise (what exporters send): the string form accepts canonical digits only, while ProtoJSON parsers accept quoted exponent and zero fractions; added as SC-FD-A7, recommendation A (canonical only, stated departure). BR-SC-19, aidlc-state.md and the plan updated."
+**Context**: CONSTRUCTION, U2 span-contract, Functional Design gate (held: GAP-SC-001 Open under option D, waiting for soorma-ai/soorma-prd#54, RV38-Q1 A; SC-FD-A6 and SC-FD-A7 awaiting answers)
+
+---
