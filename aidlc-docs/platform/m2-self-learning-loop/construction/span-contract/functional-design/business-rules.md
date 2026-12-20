@@ -10,7 +10,8 @@
 - RV40: SC-FD-A6 C, SC-FD-A7 A; SC-FD-A8 added (32-bit members);
 - RV41: SC-FD-A8 A; SC-FD-A9 added (the Profiling-only `int32` members);
 - RV42: SC-FD-A9 A; added: SC-FD-A10 (an empty attribute key), SC-FD-A11 (a repeated attribute key), SC-FD-A12 (`type` in the judging order), SC-FD-A13 (`status.code`'s range), SC-FD-A14 (an event's and a link's required members);
-- RV43: SC-FD-A10 B, SC-FD-A11 B, SC-FD-A12 A, SC-FD-A13 A, SC-FD-A14 A.
+- RV43: SC-FD-A10 B, SC-FD-A11 B, SC-FD-A12 A, SC-FD-A13 A, SC-FD-A14 A; added: SC-FD-A15 (a required name sent as `""`, or a required time sent as `0`);
+- RV44: SC-FD-A15 B; added, awaiting answer: SC-FD-A16 (whether SC-FD-A15 B reaches `kind` and the identifiers).
 
 **Governs**: span contract v1 in `contract/span-contract/v1/`, under the contract tag `contract-v0.2.0`
 (M2-TECH-03; WP-Q1 A). Each rule names its implementation target (a `contract/` file and section) and
@@ -53,14 +54,35 @@ event's name and time are structure (BR-SC-14) and the `soorma.` events are judg
 a link is only its identifiers (BR-SC-03). ProtoJSON serializers omit a field at its default value
 (<https://protobuf.dev/programming-guides/json/>, § *JSON Options*: "Fields that don't support presence
 and that have their default value are omitted by default in JSON output", read 2026-12-20), so an event
-named `""` or at time 0 arrives without that member and is rejected. **Whether a required name sent as
-`""`, or a required time sent as `0`, is accepted is held on SC-FD-A15** (RV43): a serializer that emits
-default values sends the member, and the outcome then depends on the sender's serializer option.
+named `""` or at time 0 arrives without that member and is rejected.
+
+**A present default counts as absent** (SC-FD-A15 B, RV44) for five members: a span's `name`, an event's
+`name`, a span's `startTimeUnixNano` and `endTimeUnixNano`, and an event's `timeUnixNano`. A name sent as
+`""`, or a time sent as `0` or `"0"`, rejects the item with `missing-member`, exactly as if the member
+were absent, so the outcome no longer depends on whether the sender's serializer emits default values.
+The proto agrees: both names are "semantically required to be set to non-empty string", and a span's
+times "semantically required" (opentelemetry-proto @ `0373fe874d44dc914aff4d7e9bc1e064d4a10a50`,
+`opentelemetry/proto/trace/v1/trace.proto:147`, `229`, `193`, `201`). These five are judged at the base
+shape (`business-logic-model.md` §1, step 1), before `type`. The `fixed64` encoding keeps its range, 0
+to the limits of BR-SC-19: the only `fixed64` members are these three times (`trace.proto:194`, `202`,
+`226`), so a time's accepted range starts at 1, and a value below 0 is still `type`. The other required
+members keep their rules and reasons: the identifiers (BR-SC-03; `identifier-malformed`,
+`identifier-zero`) and `kind` (1 to 5, BR-SC-19). **Whether SC-FD-A15 B's "every required member"
+reaches `kind` and the identifiers is held on SC-FD-A16** (RV44): a `kind` of `0` and an identifier of
+`""` are each their member's proto3 default. Both are rejected today: an identifier of `""` as
+`identifier-malformed` (U1's `minLength` 32 and 16, `contract/conventions/components.openapi.yaml:241`,
+`249`), and a `kind` of `0` as outside 1 to 5, a range for which the design names no reason.
 
 Implementation: `span-item.schema.json` `$defs/Span`, `$defs/SpanEvent` and `$defs/SpanLink`
-`required`. Verification: invalid fixtures, one per missing member, including
+`required`; on the two names, `minLength` 1; on the three times, `not: { enum: [0, "0"] }` beside the
+`fixed64` reference. Verification: invalid fixtures, one per missing member, including
 `missing-member--event-name.json`, `missing-member--event-time.json`,
-`missing-member--link-trace-id.json` and `missing-member--link-span-id.json`; the valid fixtures.
+`missing-member--link-trace-id.json` and `missing-member--link-span-id.json`; one per member present
+at its default (SC-FD-A15 B), each time in both forms: `missing-member--span-name-empty.json`,
+`missing-member--event-name-empty.json`, `missing-member--span-start-time-zero-number.json`,
+`missing-member--span-start-time-zero-string.json`, `missing-member--span-end-time-zero-number.json`,
+`missing-member--span-end-time-zero-string.json`, `missing-member--event-time-zero-number.json` and
+`missing-member--event-time-zero-string.json`; the valid fixtures.
 
 **BR-SC-02: The recognised kinds.** Recognition is by the conventions' operation attribute, by role,
 at the pinned version (SC-Q8 A):
@@ -276,7 +298,9 @@ they hold. Implementation and verification are written once the gap is resolved.
   forms:
   - **the timestamps are unsigned** (`fixed64`: `start_time_unix_nano`, `end_time_unix_nano`, the
     event's `time_unix_nano`; opentelemetry-proto @ `0373fe874d44dc914aff4d7e9bc1e064d4a10a50`, `opentelemetry/proto/trace/v1/trace.proto:194`, `202`, `226`):
-    a decimal string or a non-negative integer (**Confirmed**, SC-FD-A3 A);
+    a decimal string or a non-negative integer (**Confirmed**, SC-FD-A3 A). A time of `0` or `"0"` is
+    the proto3 default and counts as absent (`missing-member`, BR-SC-01, SC-FD-A15 B), so an accepted
+    time is 1 or more;
   - **`intValue` is signed** (`int64 int_value = 3`; opentelemetry-proto @ `0373fe874d44dc914aff4d7e9bc1e064d4a10a50`,
     `opentelemetry/proto/common/v1/common.proto:34`): a decimal string or an integer of either sign
     (**Confirmed**, SC-FD-A5 A, RV38). This corrects SC-FD-A3 item 4, which gave `intValue` the
@@ -306,7 +330,8 @@ they hold. Implementation and verification are written once the gap is resolved.
     parser to for unquoted values (protocolbuffers/protobuf @ `20dfe2534ce6e21747915d293b49d606d0dac741`,
     `conformance/binary_json_conformance_suite.cc:3275` to `3291`):
     - `int64` (`intValue`): -9223372036854775808 to 9223372036854774784;
-    - `fixed64` (the timestamps): 0 to 18446744073709549568.
+    - `fixed64` (the timestamps): 0 to 18446744073709549568; 0 is absent (SC-FD-A15 B), so a
+      timestamp is accepted from 1.
 
     The suite calls 9223372036854774784 "the largest Int64 which can be exactly represented within an
     IEEE-754 64-bit float, which is the expected level of interoperability guarantee. Larger values may
@@ -381,20 +406,22 @@ Implementation: `span-item.schema.json` (`$defs` for the `int64`, `fixed64`, `in
 `fixed32` forms, each a `oneOf` of the exact-range string and the bounded integer); `span-contract.md` §Encodings and §Departures (the
 plain-digits rule). Verification, under the SC-FD-A3 A naming, the `nn` numbers assigned at Code Generation:
 - valid: both timestamp forms, and a negative `intValue` in both forms (SC-FD-A5 A);
-- valid, the string limits: `{nn}-fixed64-string-limits.json` (timestamps `"0"` and
+- valid, the string limits: `{nn}-fixed64-string-limits.json` (timestamps `"1"`, the lowest accepted
+  under SC-FD-A15 B, RV44, and
   `"18446744073709551615"`) and `{nn}-int64-string-limits.json` (`intValue` `"9223372036854775807"`
   and `"-9223372036854775808"`);
-- valid, the number limits: `{nn}-fixed64-number-limits.json` (timestamps `0` and
+- valid, the number limits: `{nn}-fixed64-number-limits.json` (timestamps `1`, as above, and
   `18446744073709549568`) and `{nn}-int64-number-limits.json` (`intValue` `9223372036854774784` and
   `-9223372036854775808`);
 - valid, a number above 2^53: `{nn}-timestamp-number-above-2-53.json`, a `startTimeUnixNano` of
   `1798000000000000001`. A double reader reads it as 1798000000000000000, the known effect;
 - invalid, one past each string limit: `type--fixed64-string-over-max.json` (`"18446744073709551616"`),
-  `type--fixed64-string-under-min.json` (`"-1"`), `type--int64-string-over-max.json`
+  `type--fixed64-string-under-min.json` (`"-1"`, below `fixed64`'s range; `"0"` is
+  `missing-member`, BR-SC-01), `type--int64-string-over-max.json`
   (`"9223372036854775808"`) and `type--int64-string-under-min.json` (`"-9223372036854775809"`);
 - invalid, one past each number limit, as the next value a double can hold, so that the exact and
   double readers agree: `type--fixed64-number-over-max.json` (`18446744073709551616`, 2^64),
-  `type--fixed64-number-under-min.json` (`-1`), `type--int64-number-over-max.json`
+  `type--fixed64-number-under-min.json` (`-1`, as above), `type--int64-number-over-max.json`
   (`9223372036854775808`, 2^63) and `type--int64-number-under-min.json` (`-9223372036854777856`);
 - valid, the 32-bit limits in both forms (SC-FD-A8 A): `{nn}-fixed32-limits.json` (span `flags` `0`,
   `"0"`, `4294967295` and `"4294967295"`, across spans and links), `{nn}-uint32-limits.json`
@@ -604,7 +631,7 @@ to the units that do (U4). Each rule below was checked clause by clause.
 
 | Rule | Clause | Outcome | Rationale |
 |---|---|---|---|
-| SECURITY-05 | Type checking | Compliant (design) | The schema types every member; OTLP enums as integers in closed ranges (`kind` 1 to 5, `status.code` 0 to 2, SC-FD-A13 A); the required members of a span, an event and a link (BR-SC-01, SC-FD-A14 A; a required member sent at its default value held on SC-FD-A15); 64-bit integers by exact range in both forms (BR-SC-19, SC-FD-A6 C); 32-bit integers by exact range in both forms (BR-SC-19, SC-FD-A8 A). The Profiling-only `int32` members are judged by form, then dropped before recording (SC-FD-A9 A) |
+| SECURITY-05 | Type checking | Compliant (design) | The schema types every member; OTLP enums as integers in closed ranges (`kind` 1 to 5, `status.code` 0 to 2, SC-FD-A13 A); the required members of a span, an event and a link (BR-SC-01, SC-FD-A14 A); a name sent as `""` or a time sent as `0` counts as absent (SC-FD-A15 B; whether that reaches `kind` and the identifiers held on SC-FD-A16, either way rejected); 64-bit integers by exact range in both forms (BR-SC-19, SC-FD-A6 C); 32-bit integers by exact range in both forms (BR-SC-19, SC-FD-A8 A). The Profiling-only `int32` members are judged by form, then dropped before recording (SC-FD-A9 A) |
 | SECURITY-05 | Length/size bounds: strings | Compliant (design); values at NFR | Every request-side string carries `maxLength` under `checkBounds` (BR-SC-16, 17); values SC-NFR-Q1 |
 | SECURITY-05 | Length/size bounds: arrays inside an item | Compliant (design); values at NFR | `maxItems` on attributes, events, links, `AnyValue` arrays (BR-SC-17) |
 | SECURITY-05 | Length/size bounds: submission-level arrays | **Unresolved: GAP-SC-001** | BR-SC-18 unbuilt under option D; raised against OBS; blocks the stage until OBS answers |

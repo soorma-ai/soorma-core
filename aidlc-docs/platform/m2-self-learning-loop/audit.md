@@ -4100,3 +4100,108 @@ Step 4: of the points this round's changes touch, only SC-FD-A15 is unsettled, b
 **Context**: CONSTRUCTION, U2 span-contract, Functional Design Part 2, RV43 steps 2 to 4. FD completion message held (GAP-SC-001, soorma-prd#54; SC-FD-A15).
 
 ---
+
+## Construction - U2 span-contract - Functional Design: review block RV44 (human input)
+**Timestamp**: 2026-12-20T21:18:23Z
+**User Input**:
+```text
+soorma-core M2, RV44: U2 span-contract, apply SC-FD-A15; commit, push; U2 still waits on soorma-prd#54
+
+VERIFIED STATE (review, 2026-12-20)
+- dev = origin/dev = 60ee045734aa458283e9f210ab40c1ce60ddfed1; the working tree is clean. Message has "for #62" and the Co-Authored-By trailer. CI run 50680253843 on 60ee045 (push, dev): success. 60ee045 and run 50680253843 are not yet in audit.md.
+- On disk: SC-FD-A10 to A14 answered (RV43); SC-FD-A15 Awaiting Answer, options A, B, C, X, your recommendation A.
+- opentelemetry-proto 0373fe874d44dc914aff4d7e9bc1e064d4a10a50, opentelemetry/proto/trace/v1/trace.proto: lines 147 and 229, both names "semantically required to be set to non-empty string"; lines 193 and 201, a span's start and end times "semantically required"; the file's only fixed64 fields are start_time_unix_nano, end_time_unix_nano and Event.time_unix_nano.
+- The review recommended B over your A: under A a present 0 time is accepted while an omitted one is rejected, so the outcome stays serializer-dependent for times. The decision line below is the human's choice.
+- soorma-ai/soorma-prd#54 is OPEN. U2's Functional Design gate stays held under RV38-Q1 A.
+
+HUMAN DECISION: SC-FD-A15 B
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u, using cat >> audit.md with a quoted heredoc. Never open audit.md in an editor tool, never rewrite it, never change an existing entry. Quote the HUMAN DECISION line at the top of your reply. Record the answer at SC-FD-A15's [Answer]: tag, set its Status to Answered, and log it by question ID. In the same entry, record commit 60ee045 and CI run 50680253843 (success).
+2. git fetch origin. Confirm dev equals origin/dev at 60ee045 and git merge-base --is-ancestor origin/main origin/dev succeeds. If origin/dev moved, fast-forward only and report what moved it; if the branches have diverged, stop.
+3. Apply SC-FD-A15 as answered on the decision line, as its option text in the questions file says, to BR-SC-01, BR-SC-19 and anything that refers to them (held notes, SECURITY-05 rows, the header Answers line, aidlc-state.md, the plan's held note). If the answer is B:
+   - it covers the five members the option names: a span's and an event's name, a span's start and end times, an event's time. A present "" or 0 or "0" counts as absent and the item is rejected with missing-member;
+   - the limits fixtures for those times move their lower limit to 1 in both forms; say what each renamed or changed fixture is;
+   - other required members (identifiers, kind, status.code) keep their current rules and reasons. If B's wording "every required member" conflicts with any of them, raise it as a question rather than choosing.
+   If applying the answer meets any other case the design does not settle, raise it in the questions file, Awaiting Answer, with options and your recommendation, mark it held, and do not decide it.
+4. State whether anything in U2's Functional Design, other than GAP-SC-001 and any question raised in step 3, is still unsettled; check what this round's changes touch.
+5. Commit the changed durable files on dev, even with a question Awaiting Answer (the gate stays held). Put the message in the command (git commit -F - with a quoted heredoc), with "for #62" and the Co-Authored-By trailer, and check the message for closing keywords. git push origin dev. Run gh run watch on that commit's CI run in the foreground, with the Bash timeout 600000. If it times out before the run ends, run the same watch once more and report. Watching again is not a rerun of CI. A failing run is a stop.
+6. U2 still waits for soorma-prd#54 (RV38-Q1 A). Do not present the Functional Design completion message, and do not start NFR Requirements or another unit. Stop and report:
+   - the HUMAN DECISION line, quoted;
+   - step 2's output;
+   - what changed and where;
+   - the fixtures named or changed;
+   - any new question, with options and your recommendation;
+   - step 4's answer;
+   - the commit SHA and origin/dev after the push;
+   - the CI run ID and its conclusion;
+   - #54's state;
+   - the audit.md entries added, with their timestamps, and git diff --numstat for audit.md against 60ee045 before the commit;
+   - git status --short;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output, and the file is never rewritten whole (spine, Prompts Logging Requirements).
+  - Every answer is logged by question ID (question-format-guide.md).
+  - Option D keeps the gap Open, and no stage is reported complete with an unresolved gap blocking part of it (prd-gap-classification.md, On D).
+  - Each unit is completed before the next begins (spine, Construction).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18). Never write a command that reads stdin with nothing piped to it.
+  - Commit messages go in the command; "for #N", never a closing keyword.
+  - The decision line above; RV38-Q1 A stands.
+  - Dependabot PRs and dependency upgrades are the human's separate maintenance work.
+- The review's rules:
+  - audit.md changes only by appending (step 1); an existing entry is never edited.
+  - Where the design is silent or contradictory on a case, raise it as a question with a recommendation; never pick an answer.
+  - A change to U1's or M1's code or tests is a stop unless a block names it as foreseen (F1 to F3 are for Code Generation only).
+  - A fact from an outside source is cited by URL and section, or labelled unverified (hazard 22).
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, run ID and timestamp is copied from the output of the command that produced it (hazard 27).
+  - Report anything decided without asking.
+  - Your scratch folder is /tmp/gen-69e9931b/.
+- Network:
+  - git fetch origin in soorma-core, soorma-prd, soorma-sdk and soorma-aidlc;
+  - git push origin dev in soorma-core;
+  - read-only gh calls (pr view, run list, run view, run watch, issue list, issue view, api GET) against soorma-ai/soorma-core, soorma-ai/soorma-prd and soorma-ai/soorma-sdk;
+  - read-only gh api GET against open-telemetry/opentelemetry-proto, open-telemetry/opentelemetry-specification, open-telemetry/opentelemetry-js, open-telemetry/opentelemetry-python and protocolbuffers/protobuf;
+  - read-only reads of protobuf.dev;
+  - nothing else.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/; your scratch folder.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS:
+- the Functional Design completion message;
+- NFR Requirements and any other unit;
+- any code, test, contract, workflow or dependency change;
+- installing packages;
+- any gh write (no issue comments, edits or labels; no PRs);
+- edits to files in soorma-prd, soorma-sdk, soorma-aidlc or memory;
+- tags;
+- Docker, servers or containers;
+- ending any process;
+- Dependabot PRs and branches;
+- edits under aidlc-docs/tooling/;
+- settings and alerts;
+- rebase, amend and force-push;
+- pushing any branch but dev;
+- reading ~/.claude or any agent transcript.
+```
+**AI Response**: Answer logged by question ID: SC-FD-A15 = B (RV44), recorded at its [Answer]: tag, Status Answered. Recorded: RV43's commit 60ee045734aa458283e9f210ab40c1ce60ddfed1 on dev, pushed; CI run 50680253843 on it, conclusion success.
+**Context**: CONSTRUCTION, U2 span-contract, Functional Design Part 2, review block RV44, step 1.
+
+---
+
+## Construction - U2 span-contract - Functional Design: RV44 answer applied (steps 2 to 4)
+**Timestamp**: 2026-12-20T21:20:08Z
+**User Input**: (none beyond the RV44 block logged above)
+**AI Response**: Step 2: git fetch origin exit 0; dev = origin/dev = 60ee045734aa458283e9f210ab40c1ce60ddfed1; origin/main 08dba2ea0925d7aceea97ab7d4bc854d82d81ca0; merge-base --is-ancestor origin/main origin/dev exit 0. Step 3, SC-FD-A15 B applied:
+- business-rules.md BR-SC-01: a present default counts as absent for five members (a span's and an event's `name`, a span's `startTimeUnixNano` and `endTimeUnixNano`, an event's `timeUnixNano`); `""`, `0` or `"0"` rejects the item with `missing-member`, judged at the base shape; the proto's "semantically required" lines cited (trace.proto:147, 229, 193, 201). Implementation: `minLength` 1 on the names; `not: { enum: [0, "0"] }` on the times beside the `fixed64` reference. Identifiers and `kind` keep their rules and reasons.
+- BR-SC-19: the timestamps' accepted range starts at 1 in both forms; `fixed64` keeps its range, so a value below 0 is still `type`.
+- Fixtures changed: `{nn}-fixed64-string-limits.json` lower limit `"0"` to `"1"`; `{nn}-fixed64-number-limits.json` lower limit `0` to `1` (names unchanged). `type--fixed64-string-under-min.json` (`"-1"`) and `type--fixed64-number-under-min.json` (`-1`) unchanged, noted as below `fixed64`'s range. New invalid fixtures: `missing-member--span-name-empty.json`, `missing-member--event-name-empty.json`, and `missing-member--{span-start-time,span-end-time,event-time}-zero-{number,string}.json` (six).
+- SECURITY-05 Type checking row, header Answers lines (RV43 line completed, RV44 line added), aidlc-state.md lines 7 and 263, and the plan's held note updated.
+New question: SC-FD-A16 (does SC-FD-A15 B's "every required member" reach `kind` and the identifiers; an identifier `""` is `identifier-malformed` today and a `kind` outside 1 to 5 has no named reason), Awaiting Answer; options A, B, X; generator's recommendation A. Marked held at BR-SC-01 and in the SECURITY-05 Type checking row.
+Step 4: of the points this round's changes touch, only SC-FD-A16 is unsettled, besides GAP-SC-001; it includes the reason for a `kind` outside 1 to 5, which the design did not name.
+**Context**: CONSTRUCTION, U2 span-contract, Functional Design Part 2, RV44 steps 2 to 4. FD completion message held (GAP-SC-001, soorma-prd#54; SC-FD-A16).
+
+---
