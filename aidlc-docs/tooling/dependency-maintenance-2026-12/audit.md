@@ -836,3 +836,617 @@ Noted the standing instruction: a stop condition in a block, once met, is a stop
 **Context**: CONSTRUCTION, Code Generation Part 2, group B Steps 9 to 14
 
 ---
+
+## Group B, Step 15: committed, pushed, dev run green
+**Timestamp**: 2026-12-20T04:30:45Z
+**User Input**: "(none)"
+**AI Response**: "Commit message checked both ways for closing keywords (none) and for @-mentions (only the attribution e-mail). Staged by name: package.json, pnpm-lock.yaml, DEPENDENCIES.md, and the initiative's audit.md, aidlc-state.md and code-summary.md (git diff --cached --name-only: those 6; M2's audit.md not staged). git commit -F - (inline heredoc): [dev 5661ee9] 'deps: vitest 5.1.2 (for #55)', 6 files changed, 168 insertions(+), 25 deletions(-); the committed message equals the checked draft. git push origin dev: 4da6636..5661ee9 dev -> dev; HEAD = origin/dev = 5661ee932b5294e6f2889eaac32d1c250ada2357. CI run 50580575701 (push, created 2026-12-20T04:24:27Z, headSha 5661ee932b5294e6f2889eaac32d1c250ada2357): gh run watch --exit-status exit 0; conclusion success: 'Changed files (does the image job run?)' success; 'Build, check, and test' success; 'Images, image secret scans, stack smoke test, and the S1-stopped demonstration' success; 'Dependency review' skipped and 'SBOM for main's commit' skipped (pull request and main push only). Step 15 checked. This entry and the state update are carried in group C's commit. Stopped before group C (DMR1-Q2 A)."
+**Context**: CONSTRUCTION, Code Generation Part 2, group B Step 15: stop
+
+---
+
+## Group C authorized (round 7)
+**Timestamp**: 2026-12-20T04:46:20Z
+**User Input**: "soorma-core dependency maintenance, round 7: group C (base images, for #50 and #53); stop after its green dev run
+
+VERIFIED STATE (review, 2026-12-20)
+- origin/dev = 5661ee932b5294e6f2889eaac32d1c250ada2357 (group B), on 4da6636 (group A). Group B is 6 files, +168/-25 (git show --stat). M2's audit.md is not in it.
+- The commit message has no closing keyword (closing_keywords.py exit 0) and ends with the Co-Authored-By line.
+- CI run 50580575701 (push, head 5661ee9): success. Build, check, and test passed, and so did Images, image secret scans, stack smoke test, and the S1-stopped demonstration. Dependency review and the SBOM job were skipped, as on every dev push.
+- Working tree: M2's audit.md (never staged), plus this initiative's aidlc-state.md and audit.md, for group C's commit.
+- S1's provenance header is services/org-gateway/Dockerfile L9-10 at 5661ee9.
+
+Question ID:
+- DMR7-Q1 (the review's): A = run group C now; B = hold.
+
+HUMAN DECISION: DMR7-Q1 A
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input (Edit or a quoted heredoc delimiter), with a timestamp copied from date -u output. Log the answer by question ID. Quote the decision line in your reply.
+2. Run group C, plan steps 16 to 23, checking each box as its step is done:
+   - Steps 16 to 18 come before any Dockerfile edit. Each of their stop conditions is a stop: gcr.io asking for a token, a missing entry or field, nothing found, or a date inside the cooldown.
+   - Save the gh api and curl responses to scratchpad files, and report the fields you used (the repo-info commit SHA and date; timeUploadedMs and tags), copied from those files.
+   - Step 20: if the new runtime image's Node major is not 26, stop.
+3. Gate C: Gates 1 and 2 in full.
+   - pnpm db:test runs under CGP-Q3 A's conditions: one shell command; the values in environment variables only, never echoed or written to a file; no set -x.
+   - The stack section runs from clean, with a single stack:up per fresh stack, as in round 5c.
+   - Each long command's output goes to its own scratchpad log from its first run, with its exit code echoed.
+   - Tear the stack down per the plan when done.
+4. Commit with explicit paths, including the initiative's records, and push to dev, per plan step 23. The commit message ends with \"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" and uses \"for #N\", never a closing keyword. Watch dev's push run in the foreground.
+5. Stop after the green dev run and report:
+   - the commit SHA and git rev-parse origin/dev;
+   - the run ID, its head SHA and its conclusion per job;
+   - the provenance fields and the cooldown arithmetic;
+   - the runtime Node version;
+   - each gate command's exit code and e2e's pass and skip counts;
+   - git show --stat;
+   - git status;
+   - anything you decided without asking.
+   If a gate command or the run is red, stop and report its cause before any fix. One rerun is allowed only for an established, recorded CI-infrastructure cause (build-and-test.md L24-27).
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules: the AI-DLC spine and its rule details in soorma-aidlc govern the initiative. audit.md entries go at the bottom, verbatim, with timestamps from date -u. Plan checkboxes are updated in the same interaction as the work (spine, Plan-Level Checkbox Enforcement). The commit-group gate is from code-generation.md Steps 2 and 12a. Failed runs are recorded with their cause (build-and-test.md, Recording Runs).
+- The review's rules:
+  - Where the rules or facts are silent or contradictory, stop and ask, with a recommendation; never pick an answer.
+  - A stop condition in a block or the plan, once met, is a stop.
+  - A wrong step in the approved plan is a stop, not an edit.
+  - A change to an earlier unit's code or tests is a stop.
+  - Never shape code or tests to avoid a check.
+  - A failing gate or CI run is a stop; no fix is pushed past it.
+  - Every SHA, digest, run ID, date and timestamp is copied from the output of the command that produced it (hazard 27).
+  - Tool or service behaviour needs a source, or it is labelled inference.
+  - A refused command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every command has a description. No 2>/dev/null. No 2>&1 piped into a filter that drops lines.
+  - No command reads standard input it isn't given: no bare cat, read or tee.
+  - A checkbox edit contains only the edit.
+  - No zsh-only syntax; wrap shell logic in bash -c.
+  - Stage explicit paths only, never M2's files.
+- Foreground only: no background tasks, with a Bash timeout of 600000; on a watch timeout, one more watch (the human's). No build agent (the review's).
+- Security (the review's):
+  - Never read the real ~/.claude, ~/.ccw, ~/.soorma-harness or ~/.gitconfig, your own transcript and session files included, and that includes tool output Claude Code saves there. Read no soorma-dev checkout and no plugin cache. Don't read or touch the human's harness app, its clone /Users/amit/tmp/tmp/soorma-ccw, or its data folder. Never read deploy/local/.secrets/.
+  - Never ask for, accept, read or hold a credential or token-like value, beyond CGP-Q3 A's in-shell capture. Request no registry token, anonymous ones included. If one appears in your input, a response, a log or a file you read, stop and say so without repeating it.
+- Network: the plan's N1, N2, N3, N5, N6, N7, N8 (gh api GET on docker-library/repo-info only) and N9 (one anonymous GET of gcr.io's distroless tags/list) for group C; N11 (git fetch, git push origin dev); and N12 (gh run list, watch and view on soorma-core). docker run of the new runtime image for step 20. Nothing else.
+- Precedence: where this block conflicts with your rules, the rules win. Stop and report the conflict rather than following either silently.
+
+OUT OF BOUNDS:
+- starting or stopping Docker Desktop;
+- the soorma-postgres-data volume and any other project's containers;
+- group D, and any file outside group C's steps;
+- pull requests, PR comments, merges, closes, tags and settings;
+- pushes to any branch but dev;
+- the M2 initiative's folder and tickets;
+- any repository other than soorma-core (soorma-aidlc is read only, for the rules; docker-library/repo-info is read only through gh api);
+- the harness app, its clone and data folder."
+**AI Response**: "**Answer Recorded**:
+- DMR7-Q1 (the review's) — group C: A — run group C now (plan Steps 16 to 23); Steps 16 to 18 before any Dockerfile edit, each stop condition a stop
+Starting Step 16."
+**Context**: CONSTRUCTION, Code Generation Part 2, group C: authorized; answer logged by question ID
+
+---
+
+## Group C, Steps 16 to 18; stopped before Step 19
+**Timestamp**: 2026-12-20T04:49:23Z
+**User Input**: "(none)"
+**AI Response**: "git fetch origin; HEAD = origin/dev = 5661ee932b5294e6f2889eaac32d1c250ada2357. Step 16 (responses saved in the scratchpad): gh api commits?path=repos/node/remote/26.13.1.md: 4 commits: c45273f5a0782f0527dbe0dc3aa292da89dc2ae7 2026-11-11T19:56:41Z; 31bffa4ec2b6eafdde13a806c85484ba6e5fc954 2026-11-24T12:05:05Z; 32f8ee7c7afacc8b35f80884907b1779e58cea4a 2026-11-24T20:56:08Z; 0a06d258d10f102fd9218ed4fcbc55979d59ba78 2026-12-01T02:05:18Z. The file at c45273f lists the current digest e18c3ccd...; at 31bffa4 neither digest; at 32f8ee7 'docker pull node@sha256:f8e5d4bb28fa55c74f1345166a082a10b7c68f22304350c1ce0d18358ae94996' (Manifest MIME application/vnd.oci.image.index.v1+json): the first commit listing the new digest. At 0a06d25 the file is 404: gh api of that commit shows it removed every repos/node/remote/26.13* and 26.13.1* file and added 26.14* and 26.14.0* (73 files): docker-library retired node:26.13.1 for 26.14.0 on 2026-12-01. Step 17: one anonymous GET of https://gcr.io/v2/distroless/nodejs26-debian13/tags/list: HTTP 200, application/json, 1200059 bytes, no token requested or returned; 2460 manifest entries. sha256:a84242e747fbb5aaaa0180c273b6f7130ca34b3300082192ef58eea96089eb3c: timeUploadedMs 1795640064219 (2026-11-25T20:54:24.219Z), timeCreatedMs 0, tags ['nonroot-d80a5ba65a6abbacd7f441962bdba2ab57e81379', 'update-available-a84242e7...']. The current pin sha256:1d736cf8...: timeUploadedMs 1794518241927 (2026-11-12T21:17:21.927Z). The nonroot tag is now on sha256:1999add58ac3e8267655ac284abb7a518edd4bc39c2d41fa77beb50844421661, uploaded 2026-12-17T20:55:48.890Z (inside the cooldown until 2026-12-24T20:55:48Z). Step 18: node 2026-11-24T20:56:08Z + 7 days = 2026-12-01T20:56:08Z; distroless 2026-11-25T20:54:24Z + 7 days = 2026-12-02T20:54:24Z; both before today (2026-12-20): past the cooldown. Steps 16 to 18 checked; none of their stop conditions met. Step 20's check run early (read only, the block's docker run): the new runtime image's node --version is v26.13.1 (major 26, equal to the build stage's 26.13.1); for comparison the current runtime pin also runs v26.13.1 (that pulled the current distroless image, which group A's builds had used; the block named only the new image: reported). Step 20 not checked (it follows Step 19). Stopped before Step 19, as announced: node:26.13.1 is a tag docker-library retired on 2026-12-01 in favour of 26.14.0, which bears on SECURITY-09 (current, supported versions, a blocking rule) and on FR-04's fixed digest. Asked the human (DMR7-Q2), with a recommendation. No Dockerfile edited; nothing committed."
+**Context**: CONSTRUCTION, Code Generation Part 2, group C Steps 16 to 18: stop
+
+---
+
+## Group C re-scoped to Node 26.15.0 (round 7b)
+**Timestamp**: 2026-12-20T05:03:21Z
+**User Input**: "soorma-core dependency maintenance, round 7b: group C on Node 26.15.0 (security release); amend FR-04 and plan steps 16 to 23; build, gate, push; stop after the green dev run
+
+VERIFIED STATE (review, 2026-12-20)
+- origin/dev = 5661ee932b5294e6f2889eaac32d1c250ada2357. Group C has made no Dockerfile edit.
+- Your steps 16 to 18 were checked by the review and hold:
+  - repo-info 32f8ee7c7afa (2026-11-24T20:56:08Z) first lists node f8e5d4bb...;
+  - 0a06d258d10f (2026-12-01) retired 26.13.1;
+  - distroless a84242e7... was uploaded 2026-11-25T20:54:24Z;
+  - nonroot now points to 1999add58ac3... (2026-12-17, inside the cooldown).
+- Node's releases (gh api repos/nodejs/node/releases, read by the review):
+  - v26.15.0 (2026-12-09) \"is a security release\": four High CVEs (tls x2, http2, crypto) and two Medium (http2);
+  - v26.14.0 has no security fixes;
+  - v26.15.1 (2026-12-17) has no security notes and is inside the cooldown.
+- node:26.15.0 is first recorded at repo-info 9beca99a969f (2026-12-09T23:58:08Z). The file changed again at 132b57001de8 (2026-12-17, inside the cooldown).
+- Your saved gcr.io tags list shows two distroless nonroot index digests uploaded on 2026-12-09:
+  - sha256:98f3e558... at 21:24:05Z (tags nonroot-33072e7a..., nonroot-4c2aa745...);
+  - sha256:74cf04c5... at 20:56:53Z (tag nonroot-b9f27fa1...).
+  Which Node each runs is unverified.
+- Files that name node:26.13.1 and change with the images:
+  - the four service Dockerfiles, and S1's header (L9-10);
+  - services/{org-gateway,control-gateway,data-gateway,event-ingest}/README.md, the Dockerfile row of each.
+- Stays as is: .node-version, package.json engines, README.md L82, org-gateway README L25, tools/test/configuration.test.ts L31-32 (the 26.13.0 toolchain), and e2e/event-transport.test.ts L344.
+
+Question ID:
+- DMR7-Q2 (yours, extended by the review):
+  - A = FR-04 as approved (26.13.1);
+  - B = 26.14;
+  - C = hold group C;
+  - D = both stages on Node 26.15.0, from digests past the cooldown.
+
+HUMAN DECISION: DMR7-Q2 D
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input (Edit or a quoted heredoc delimiter), with a timestamp copied from date -u output. Log the answer by question ID. Quote the decision line in your reply.
+2. Amend, and log each amendment:
+   - requirements.md FR-04: Node 26.15.0 for both stages, the reason being the v26.15.0 security release, with #50 and #53 superseded;
+   - the plan's steps 16 to 23, for the new digests and the foreseen files listed in VERIFIED STATE;
+   - a follow-up in requirements.md and aidlc-state.md: the 26.13.0 toolchain (.node-version, engines, README.md L82, org-gateway README L25, configuration.test.ts) moves to a patched Node in its own change.
+3. Provenance, saving every response to the scratchpad and copying each value from it:
+   a. gh api the repo-info file repos/node/remote/26.15.0.md at 9beca99a969f, and take the node:26.15.0 index digest it lists. Confirm that no commit before 9beca99 in that file's history lists a different 26.15.0 digest.
+   b. Pull that node digest and run it with node --version. It must print v26.15.0.
+   c. Pull each 2026-12-09 distroless candidate by digest (98f3e558... and 74cf04c5..., full digests copied from your saved tags list) and run it with --version. Choose the latest-uploaded one that prints v26.15.0.
+   d. Cooldown: both dates at least 7 days before today, with the arithmetic shown.
+   Any failure is a stop before any edit: a digest that won't pull, a version that isn't v26.15.0, no distroless candidate on v26.15.0, or a date inside the cooldown.
+4. Edit:
+   - the four Dockerfiles: node:26.15.0@<digest> for the build stage, distroless nodejs26-debian13:nonroot@<digest> for the runtime;
+   - S1's header L9-10: the new push date, repo-info commit 9beca99, and the upload date;
+   - the four service READMEs' \"built on node:26.13.1\" text, to 26.15.0.
+   Then grep the tree outside aidlc-docs for e18c3ccd, 1d736cf8 and \"node:26.13.1\". Report the hits; there should be none.
+5. Gate C: Gates 1 and 2 in full.
+   - pnpm db:test runs under CGP-Q3 A's conditions: one shell command; the values in environment variables only, never echoed or written to a file; no set -x.
+   - The stack section runs from clean, with a single stack:up per fresh stack.
+   - Each long command's output goes to its own scratchpad log from its first run, with its exit code echoed.
+   - Tear down per the plan.
+6. Commit with explicit paths, including the initiative's records, and push to dev. The commit message names the security release and ends with \"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\". It uses \"for #N\" (#50, #53), never a closing keyword. Watch dev's push run in the foreground.
+7. Stop after the green dev run and report:
+   - the commit SHA and git rev-parse origin/dev;
+   - the run ID, its head SHA and its conclusion per job;
+   - the provenance values, the --version outputs and the cooldown arithmetic;
+   - each gate command's exit code and e2e's pass and skip counts;
+   - git show --stat;
+   - git status;
+   - anything you decided without asking.
+   If a gate command or the run is red, stop and report its cause before any fix. One rerun is allowed only for an established, recorded CI-infrastructure cause (build-and-test.md L24-27).
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules: the AI-DLC spine and its rule details in soorma-aidlc govern the initiative. audit.md entries go at the bottom, verbatim, with timestamps from date -u. Plan checkboxes are updated in the same interaction as the work. The commit-group gate is from code-generation.md Steps 2 and 12a. Failed runs are recorded with their cause (build-and-test.md, Recording Runs). The security baseline (local-only) applies, and SECURITY-09 is the reason for this change.
+- The review's rules:
+  - Where the rules or facts are silent or contradictory, stop and ask, with a recommendation; never pick an answer.
+  - A stop condition in a block or the plan, once met, is a stop.
+  - A change to an earlier unit's code or tests is a stop.
+  - Never shape code or tests to avoid a check.
+  - A failing gate or CI run is a stop; no fix is pushed past it.
+  - Every SHA, digest, run ID, date and timestamp is copied from the output of the command that produced it (hazard 27).
+  - Tool or service behaviour needs a source, or it is labelled inference.
+  - A refused command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every command has a description. No 2>/dev/null. No 2>&1 piped into a filter that drops lines.
+  - No command reads standard input it isn't given: no bare cat, read or tee.
+  - A checkbox edit contains only the edit.
+  - No zsh-only syntax; wrap shell logic in bash -c.
+  - Stage explicit paths only, never M2's files.
+- Foreground only: no background tasks, with a Bash timeout of 600000; on a watch timeout, one more watch (the human's). No build agent (the review's).
+- Security (the review's):
+  - Never read the real ~/.claude, ~/.ccw, ~/.soorma-harness or ~/.gitconfig, your own transcript and session files included, and that includes tool output Claude Code saves there. Read no soorma-dev checkout and no plugin cache. Don't read or touch the human's harness app, its clone /Users/amit/tmp/tmp/soorma-ccw, or its data folder. Never read deploy/local/.secrets/.
+  - Never ask for, accept, read or hold a credential or token-like value, beyond CGP-Q3 A's in-shell capture. Request no registry token, anonymous ones included. If one appears, stop and say so without repeating it.
+- Network:
+  - the plan's N1, N2, N3, N5, N6 (pulls of the new node and distroless digests) and N7;
+  - N8: gh api GET on docker-library/repo-info only;
+  - gh api GET on repos/nodejs/node/releases/tags/v26.15.0, read only, to cite the release;
+  - N11 (git fetch, git push origin dev) and N12 (gh run list, watch and view on soorma-core);
+  - docker run --version of the candidate images;
+  - no new gcr.io request: use the tags list you saved.
+  Nothing else.
+- Precedence: where this block conflicts with your rules, the rules win. Stop and report the conflict rather than following either silently.
+
+OUT OF BOUNDS:
+- the 26.13.0 toolchain files listed in VERIFIED STATE, and e2e/event-transport.test.ts;
+- starting or stopping Docker Desktop;
+- the soorma-postgres-data volume and any other project's containers;
+- group D, and any file outside group C's amended steps;
+- pull requests, PR comments, merges, closes, tags and settings;
+- pushes to any branch but dev;
+- the M2 initiative's folder and tickets;
+- any repository other than soorma-core (soorma-aidlc is read only, for the rules; docker-library/repo-info and nodejs/node are read only through gh api);
+- the harness app, its clone and data folder."
+**AI Response**: "**Answer Recorded**:
+- DMR7-Q2 (mine, extended by the review) — group C's base images: D — both stages on Node 26.15.0 (the v26.15.0 security release), from digests past the cooldown; #50 and #53 superseded
+Amending FR-04, plan Steps 16 to 23 and the follow-ups next; then provenance (3a to 3d) before any edit."
+**Context**: CONSTRUCTION, Code Generation Part 2, group C: re-scoped; answer logged by question ID
+
+---
+
+## Group C: amendments for Node 26.15.0
+**Timestamp**: 2026-12-20T05:04:29Z
+**User Input**: "(none; step 2 of the round-7b block)"
+**AI Response**: "Amended (DMR7-Q2 D): (1) requirements.md FR-04: group C on Node 26.15.0 for both stages, the build stage node:26.15.0 at the index digest repo-info commit 9beca99a969f lists and the runtime at the latest-uploaded 2026-12-09 distroless nonroot candidate that runs v26.15.0, each pulled, run with --version and past the cooldown; S1's header records the node push date, repo-info 9beca99 and the distroless upload date; the four services' READMEs name node:26.15.0; the stop conditions; the reason (Node v26.15.0, 2026-12-09, a security release: four High CVEs, tls twice, http2, crypto; two Medium, http2; 26.13.1 retired by docker-library on 2026-12-01, repo-info 0a06d258d10f; 26.14.0 has no security fixes; 26.15.1 inside the cooldown); #50 and #53 superseded; the values approved at Requirements Analysis kept for the record. (2) The code generation plan's group C: Steps 16 to 18 kept as done and marked superseded; Steps 18a to 18d added (repo-info 26.15.0 at 9beca99 and its earlier history; the node release cited; pull and --version for node and the two distroless candidates; cooldown), before any edit; Step 19 amended (four Dockerfiles, S1's header L9 to L10, the four services' READMEs, then the grep for e18c3ccd, 1d736cf8 and node:26.13.1; the 26.13.0 toolchain and e2e/event-transport.test.ts L344 not changed); Step 20 now recorded by 18b and 18c; commit paths add the four READMEs and requirements.md; proposed message updated. (3) Follow-up 7 in requirements.md and aidlc-state.md: the 26.13.0 toolchain (.node-version, engines, README.md L82, org-gateway README L25, configuration.test.ts L31 to L32) moves to a patched Node in its own change."
+**Context**: CONSTRUCTION, Code Generation Part 2, group C: amendments
+
+---
+
+## Group C, Steps 18a to 21: provenance and edits
+**Timestamp**: 2026-12-20T05:09:16Z
+**User Input**: "(none)"
+**AI Response**: "Every response saved to the scratchpad; values copied from those files. 18a: gh api repos/node/remote/26.15.0.md at 9beca99a969f: heading 'node:26.15.0', 'docker pull node@sha256:dbb2466ce9312874d6fb2e7424c0b85a11ba3da17d1c322d0760c78c47d031ff'. gh api commits?path=repos/node/remote/26.15.0.md: two commits, 132b57001de8f56d28ef3616003e58276a1a9c8e 2026-12-17T20:00:49Z and 9beca99a969fc48464aa75aa5673c42e6585ccd4 2026-12-09T23:58:08Z: none before 9beca99, so no earlier, different 26.15.0 digest. gh api repos/nodejs/node/releases/tags/v26.15.0: tag v26.15.0, published_at 2026-12-09T08:56:45Z, body line 'This is a security release.', 17 distinct CVE IDs in its notes. 18b: docker run --rm node:26.15.0@sha256:dbb2466c... node --version: exit 0, 'v26.15.0' (Digest: sha256:dbb2466c...). 18c: from the round-7 gcr.io tags list (no new request), the 2026-12-09 nonroot index digests: sha256:98f3e55809fbef854a14bbcfc7a83e70906ff818643b60ff1c997a1c9ff49ac9 (timeUploadedMs 1796851445624, 2026-12-09T21:24:05.624Z, tags nonroot-33072e7a2364b72d7f0eca96cc7486876bca1a80, nonroot-4c2aa745f85b8eeaf84effdc34d9d065a3f04fc2) and sha256:74cf04c584a2d4a68f1dfe329f2cde4d98e5bdc37e760b4c7fe5bcb8874c9e67 (1796849813868, 2026-12-09T20:56:53.868Z, tag nonroot-b9f27fa17678f4a4341bad1c69908dd2d75408d5); docker run --rm of each by digest with --version: both exit 0, 'v26.15.0'; chosen the latest-uploaded, 98f3e558.... 18d: node 2026-12-09T23:58:08Z + 7 days = 2026-12-16T23:58:08Z; distroless 2026-12-09T21:24:05Z + 7 days = 2026-12-16T21:24:05Z; both before 2026-12-20. No stop condition met. Step 19: the four Dockerfiles' FROM lines to node:26.15.0@sha256:dbb2466c... AS build and distroless nodejs26-debian13:nonroot@sha256:98f3e558...; S1's header L9 to L10: 'node:26.15.0, pushed 2026-12-09 (docker-library/repo-info 9beca99)' and 'distroless nodejs26-debian13:nonroot, uploaded 2026-12-09 (gcr.io)'; the four services' README Dockerfile rows: built on node:26.15.0. grep outside aidlc-docs, node_modules and .git for e18c3ccd, 1d736cf8 and node:26.13.1: no hits (exit 1). Step 20: build and runtime both v26.15.0. Step 21: code-summary.md: group B's commit and dev run; group C's section. Steps 18a to 21 checked."
+**Context**: CONSTRUCTION, Code Generation Part 2, group C Steps 18a to 21
+
+---
+
+## Group C, Step 22: Gate 1 passed; Gate 2 command refused
+**Timestamp**: 2026-12-20T05:13:57Z
+**User Input**: "(none)"
+**AI Response**: "Gate 1, each command to its own scratchpad log: install --frozen-lockfile 0, check:deps 0, check:workflows 0, build 0, lint 0, format:check 0, check:code 0, check:secrets 0, check:breached 0, check:generated 0, check:contract 0; pnpm test under CGP-Q3 A (one bash command; values in environment variables only; no set -x) exit 0: Test Files 140 passed, 9 skipped (149); Tests 1862 passed, 32 skipped (1894); db:test:stop 0; no postgres:// line in the test log (counted, not printed); pnpm audit --audit-level moderate 0. Gate 2's image section was sent as one bash -c script (the four builds and image checks; the S3 and S4 no-migrations checks as a shell function holding ci.yml's 'docker rm \"$id\" > /dev/null'; S4's rawJSON self-check). Claude Code's built-in safety check refused it, not the human: it flagged the script's rm (docker rm of a variable) as a removal it could not resolve; the permission prompt timed out. The command was not run: no image built. Per the review's rule (a refused command is a stop, never retried in another form, hazard 4), stopped; asked the human (DMR7-Q3) with a recommendation. Working tree: group C's edits (four Dockerfiles, four READMEs) and the initiative's records, uncommitted. Step 22 not checked."
+**Context**: CONSTRUCTION, Code Generation Part 2, group C Step 22: stop (refused command)
+
+---
+
+## Group C: Gate 2 with literally named containers (round 7c)
+**Timestamp**: 2026-12-20T05:19:47Z
+**User Input**: "soorma-core dependency maintenance, round 7c: finish group C's Gate 2 with literally named no-migrations containers; commit, push, watch; stop after the green dev run
+
+VERIFIED STATE (review, 2026-12-20)
+- origin/dev = HEAD = 5661ee932b5294e6f2889eaac32d1c250ada2357. Nothing committed this round.
+- The working tree holds group C's 8 files (the four Dockerfiles and the four service READMEs), the initiative's records, and M2's audit.md (never staged).
+- S1's diff:
+  - FROM node:26.15.0@sha256:dbb2466ce9312874d6fb2e7424c0b85a11ba3da17d1c322d0760c78c47d031ff AS build;
+  - runtime distroless @sha256:98f3e55809fbef854a14bbcfc7a83e70906ff818643b60ff1c997a1c9ff49ac9;
+  - header: repo-info 9beca99, 2026-12-09.
+- The review fetched repo-info repos/node/remote/26.15.0.md at 9beca99a969f and confirmed it lists dbb2466c....
+- git grep for e18c3ccd, 1d736cf8 and node:26.13.1 outside aidlc-docs: no hits.
+- Other projects' containers are on this machine (nwi-neo4j, acl-service). They are out of bounds.
+- The refused command never ran. Your stop was right.
+
+Question ID:
+- DMR7-Q3 (yours): A = rerun the image section with literally named no-migrations containers; B = the identical command with the human approving the prompt; C = skip the no-migrations checks locally.
+
+HUMAN DECISION: DMR7-Q3 A
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input (Edit or a quoted heredoc delimiter), with a timestamp copied from date -u output. Log the answer by question ID. Quote the decision line in your reply.
+2. Gate 2's image section, as separate commands rather than one large script. For each service:
+   - its docker build to its own scratchpad log;
+   - its secrets image-packages check with ci.yml's --expect or --forbid list.
+   For S3 and S4, the no-migrations check as ci.yml writes it, except for the container:
+   - create it with a literal name (docker create --name gatec-nomig-s3 ..., and gatec-nomig-s4);
+   - export and list it by that name;
+   - remove it with docker rm gatec-nomig-s3 (or s4) by that literal name only.
+   Then S4's JSON.rawJSON self-check and its negative, as ci.yml runs them. Echo each exit code.
+   If any command is refused again, stop and report it. Don't rewrite it.
+3. Gate 2's stack section, from clean, with a single stack:up per fresh stack:
+   - stack:init, stack:up, stack:smoke;
+   - down -v, stack:up, stack:outage;
+   - down -v, stack:up, pnpm run build, pnpm test:e2e;
+   - down -v.
+   Each output goes to its own scratchpad log, with its exit code echoed.
+4. If all pass, check the plan's boxes, then commit with explicit paths, including the initiative's records, and push to dev. The commit message:
+   - names the Node v26.15.0 security release;
+   - ends with \"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\";
+   - uses \"for #50, #53\", never a closing keyword.
+   Watch dev's push run in the foreground.
+5. Stop after the green dev run and report:
+   - the commit SHA and git rev-parse origin/dev;
+   - the run ID, its head SHA and its conclusion per job;
+   - each Gate 2 command's exit code and e2e's pass and skip counts;
+   - git show --stat;
+   - git status;
+   - docker ps -a, to show that no gatec-* container is left;
+   - anything you decided without asking.
+   If a gate command or the run is red, stop and report its cause before any fix. One rerun is allowed only for an established, recorded CI-infrastructure cause (build-and-test.md L24-27).
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules: the AI-DLC spine and its rule details in soorma-aidlc govern the initiative. audit.md entries go at the bottom, verbatim, with timestamps from date -u. Plan checkboxes are updated in the same interaction as the work. The commit-group gate is from code-generation.md Steps 2 and 12a. Failed runs are recorded with their cause (build-and-test.md, Recording Runs). The security baseline (local-only) applies.
+- The review's rules:
+  - Where the rules or facts are silent or contradictory, stop and ask, with a recommendation; never pick an answer.
+  - A stop condition in a block or the plan, once met, is a stop.
+  - A change to an earlier unit's code or tests is a stop.
+  - Never shape code or tests to avoid a check.
+  - A failing gate or CI run is a stop; no fix is pushed past it.
+  - Every SHA, digest, run ID, date and timestamp is copied from the output of the command that produced it (hazard 27).
+  - Tool or service behaviour needs a source, or it is labelled inference.
+  - A refused command is a stop, never retried in another form (hazard 4). This block's step 2 is the review's one decided re-form. A network timeout gets one logged retry of the same command, then a stop.
+  - Every command has a description. No 2>/dev/null. No 2>&1 piped into a filter that drops lines.
+  - No command reads standard input it isn't given: no bare cat, read or tee.
+  - A checkbox edit contains only the edit.
+  - No zsh-only syntax; wrap shell logic in bash -c.
+  - Stage explicit paths only, never M2's files.
+- Foreground only: no background tasks, with a Bash timeout of 600000; on a watch timeout, one more watch (the human's). No build agent (the review's).
+- Security (the review's):
+  - Never read the real ~/.claude, ~/.ccw, ~/.soorma-harness or ~/.gitconfig, your own transcript and session files included, and that includes tool output Claude Code saves there. Read no soorma-dev checkout and no plugin cache. Don't read or touch the human's harness app, its clone /Users/amit/tmp/tmp/soorma-ccw, or its data folder. Never read deploy/local/.secrets/.
+  - Never ask for, accept, read or hold a credential or token-like value, beyond CGP-Q3 A's in-shell capture (not needed this round). If one appears, stop and say so without repeating it.
+- Network: the plan's N2, N5, N6 and N7; N11 (git fetch, git push origin dev); N12 (gh run list, watch and view on soorma-core). Nothing else.
+- Precedence: where this block conflicts with your rules, the rules win. Stop and report the conflict rather than following either silently.
+
+OUT OF BOUNDS:
+- any container, image or volume not created by this gate, including nwi-neo4j, acl-service and soorma-postgres-data;
+- starting or stopping Docker Desktop;
+- the 26.13.0 toolchain files and e2e/event-transport.test.ts;
+- group D, and any file outside group C's amended steps;
+- pull requests, PR comments, merges, closes, tags and settings;
+- pushes to any branch but dev;
+- the M2 initiative's folder and tickets;
+- any repository other than soorma-core (soorma-aidlc is read only, for the rules);
+- the harness app, its clone and data folder."
+**AI Response**: "**Answer Recorded**:
+- DMR7-Q3 (mine) — Gate 2's image section: A — separate commands; the S3 and S4 no-migrations checks with literally named containers (gatec-nomig-s3, gatec-nomig-s4), created, exported and removed by those names only; a further refusal is a stop
+Running Gate 2's image section next."
+**Context**: CONSTRUCTION, Code Generation Part 2, group C Step 22: re-form decided by the review; answer logged by question ID
+
+---
+
+## Group C, Step 22: Gate 2 stopped at test:e2e
+**Timestamp**: 2026-12-20T05:32:28Z
+**User Input**: "(none)"
+**AI Response**: "Gate 2, images, as separate commands (DMR7-Q3 A): build S1 0 (log); S1 check (--expect @soorma/org-identity) 0; build S2 0; S2 check 0; build S3 0; S3 check 0; docker create --name gatec-nomig-s3 0; export of gatec-nomig-s3 through tar -t, no env-store/migrations/ 0; docker rm gatec-nomig-s3 0; build S4 0; S4 check 0; docker create --name gatec-nomig-s4 0; its no-migrations check 0; docker rm gatec-nomig-s4 0; S4 JSON.rawJSON self-check passed in the image and its negative refused (ConfigurationError) 0. No command refused. Gate 2, stack, from clean (no soorma-local container or volume before), each command's output to its own scratchpad log: stack:init 0; stack:up 0; stack:smoke 0; down -v 0; stack:up 0; stack:outage 0; down -v 0; stack:up 0; pnpm run build 0; pnpm test:e2e exit 1: Test Files 1 failed, 2 passed, 1 skipped (4); Tests 1 failed, 26 passed, 1 skipped (28). The failure: e2e/agent-registration.test.ts > U5 agent-registration on the local stack > 'TC-AR-059, 056, 060: back up e, empty its store, restore, and the registrations survive', TestTimeoutError: Test timed out in 30000ms (30008ms); the log shows e-backup-run and e-restore-run containers created and the line 'restore: the database is not empty'. Captured before teardown: all 16 stack containers running and healthy or exited 0; the stack logs (382 lines) in the scratchpad. down -v 0; no soorma-local container or volume and no gatec-* container left. Cause not established. The test passed in group A's gate (27 passed); backup and restore run in the pinned postgres image, which group C does not change; the same test's 30000 ms timeout was seen in an earlier M2 gate (the line read out of bounds in round 5b). Whether group C's Node 26.15.0 images cause it is not known (inference either way). Stopped: a failing gate is a stop; not rerun; nothing committed or pushed; Step 22 not checked. code-summary.md and aidlc-state.md record the stop."
+**Context**: CONSTRUCTION, Code Generation Part 2, group C Step 22: stop (e2e)
+
+---
+
+## Group C: TC-AR-059 comparison (round 7d)
+**Timestamp**: 2026-12-20T05:44:57Z
+**User Input**: "soorma-core dependency maintenance, round 7d: TC-AR-059 comparison (group B images vs group C images); commit group C only if both pass; stop after the green dev run
+
+VERIFIED STATE (review, 2026-12-20)
+- origin/dev = 5661ee932b5294e6f2889eaac32d1c250ada2357. Group C's 8 files and the records are uncommitted.
+- Your round-7c gate: every command exit 0 except pnpm test:e2e, which had 26 passed, 1 failed and 1 skipped. The failure was TC-AR-059 (e2e/agent-registration.test.ts L382), a TestTimeoutError at 30008 ms.
+- The test expects restore's second run to refuse with exit 3 (\"the database is not empty\"), so that log line is not the fault. Its path stops e's services, removes e-db-data, restores, runs e-migrate and restarts the services, so group C's images are on it.
+- Earlier evidence the review read (M2's audit.md L2262-2263, out of bounds for you):
+  - in M2's RV25 local gate, TC-AR-059 alone timed out at 30000 ms, with 26 passed and 1 skipped, before group C existed;
+  - CI run 50419012587 passed it in 15406 ms.
+- ci.yml L297-298 runs pnpm test:e2e in the image job, so dev's push run tests TC-AR-059 again.
+- No soorma-local or gatec-* container remains. nwi-neo4j and acl-service belong to other projects.
+
+Question ID:
+- DMR7-Q4 (yours): A = the comparison run; B = one e2e rerun on group C's images; C = hold group C.
+
+HUMAN DECISION: DMR7-Q4 A
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input (Edit or a quoted heredoc delimiter), with a timestamp copied from date -u output. Log the answer by question ID. Quote the decision line in your reply.
+2. Group B's images: add a git worktree at 5661ee9 inside your scratchpad, and build the four images from it under the tags the stack uses. Show each image's ID and its FROM digests (docker image inspect). Run on a fresh stack: down -v, a single stack:up, pnpm test:e2e from the main tree. Use vitest's per-test output so TC-AR-059's duration is recorded. Then down -v.
+3. Group C's images: rebuild the four images from the main working tree under the same tags, and show their IDs and FROM digests. Run the same fresh-stack e2e sequence, with TC-AR-059's duration recorded, then down -v.
+4. Remove the worktree (git worktree remove, then git worktree list to show it is gone).
+5. Decide by the outcome:
+   - both runs pass: the failed run's cause is recorded as the pre-existing local timing of TC-AR-059 (M2 RV25), with no difference between B and C, per build-and-test.md Recording Runs. Then check the plan's boxes, commit group C with explicit paths and the records, and push to dev. The commit message names the Node v26.15.0 security release, ends with \"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\", and uses \"for #50, #53\", never a closing keyword. Watch dev's push run in the foreground.
+   - any other outcome (B passes and C fails, both fail, or B fails): stop and report, committing nothing.
+6. Stop and report:
+   - each run's e2e counts and TC-AR-059's duration;
+   - the image IDs and FROM digests per run;
+   - the outcome;
+   - if committed: the commit SHA, git rev-parse origin/dev, the run ID with its head SHA and conclusion per job, and TC-AR-059's result and duration from the image job's log;
+   - git show --stat;
+   - git status;
+   - git worktree list;
+   - docker ps -a;
+   - anything you decided without asking.
+   If the dev run is red, stop and report its cause before any fix.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules: the AI-DLC spine and its rule details in soorma-aidlc govern the initiative. audit.md entries go at the bottom, verbatim, with timestamps from date -u. Plan checkboxes are updated in the same interaction as the work. Commit only when the gate passes (code-generation.md Step 12a). A rerun is allowed only after the cause is established (build-and-test.md L24-27).
+- The review's rules:
+  - Where the rules or facts are silent or contradictory, stop and ask, with a recommendation; never pick an answer.
+  - A stop condition in a block or the plan, once met, is a stop.
+  - Never shape code or tests to avoid a check: no change to TC-AR-059, its timeout or any test.
+  - A failing gate or CI run is a stop; no fix is pushed past it.
+  - Every SHA, digest, image ID, run ID, duration and timestamp is copied from the output of the command that produced it (hazard 27).
+  - Tool or service behaviour needs a source, or it is labelled inference.
+  - A refused command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every command has a description. No 2>/dev/null. No 2>&1 piped into a filter that drops lines.
+  - No command reads standard input it isn't given: no bare cat, read or tee.
+  - A checkbox edit contains only the edit.
+  - No zsh-only syntax; wrap shell logic in bash -c.
+  - Stage explicit paths only, never M2's files.
+  - Each long command's output goes to its own scratchpad log, with its exit code echoed.
+- Foreground only: no background tasks, with a Bash timeout of 600000; on a watch timeout, one more watch (the human's). No build agent (the review's).
+- Security (the review's):
+  - Never read the real ~/.claude, ~/.ccw, ~/.soorma-harness or ~/.gitconfig, your own transcript and session files included, and that includes tool output Claude Code saves there. Read no soorma-dev checkout and no plugin cache. Don't read or touch the human's harness app, its clone /Users/amit/tmp/tmp/soorma-ccw, or its data folder. Never read deploy/local/.secrets/.
+  - Never ask for, accept, read or hold a credential or token-like value. If one appears, stop and say so without repeating it.
+- Network: the plan's N2, N5, N6 and N7; N11 (git fetch, git push origin dev); N12 (gh run list, watch and view on soorma-core). Nothing else.
+- Precedence: where this block conflicts with your rules, the rules win. Stop and report the conflict rather than following either silently.
+
+OUT OF BOUNDS:
+- any test or timeout change;
+- any container, image or volume not created by this round, including nwi-neo4j, acl-service and soorma-postgres-data;
+- starting or stopping Docker Desktop;
+- group D, and any file outside group C's amended steps;
+- pull requests, PR comments, merges, closes, tags and settings;
+- pushes to any branch but dev;
+- the M2 initiative's folder and tickets;
+- any repository other than soorma-core (soorma-aidlc is read only, for the rules);
+- the harness app, its clone and data folder."
+**AI Response**: "**Answer Recorded**:
+- DMR7-Q4 (mine) — settling the e2e failure: A — the comparison run: group B's images (a worktree at 5661ee9) and group C's images, each on a fresh stack with one stack:up, pnpm test:e2e with TC-AR-059's duration recorded; commit group C only if both pass
+Checking first whether stack:up rebuilds the images from the main tree, which would replace group B's images."
+**Context**: CONSTRUCTION, Code Generation Part 2, group C Step 22: comparison authorized; answer logged by question ID
+
+---
+
+## Group C: comparison stopped before it started (block conflicts with stack:up)
+**Timestamp**: 2026-12-20T05:45:37Z
+**User Input**: "(none)"
+**AI Response**: "Read before acting: deploy/local/scripts/stack-up.ts L69 to L71 runs 'docker compose -f <deploy/local/compose.yaml> up -d --build --wait' (plus any extra arguments), and compose.yaml builds soorma/org-gateway:local (L236 to L239), soorma/control-gateway:local (L363 to L366), data-gateway (L459 to L461) and event-ingest (L487 to L489) from context ../.., the main tree. So the block's step 2 (build group B's images from a worktree, then a single stack:up from the main tree) would rebuild all four images from the main tree's Dockerfiles, group C's, before the e2e run: the comparison would test group C twice. The block conflicts with the tool's behaviour: stopped and asked (DMR7-Q5) with a recommendation, per the review's rule. Nothing run: no worktree added, no image built, no stack started; working tree unchanged."
+**Context**: CONSTRUCTION, Code Generation Part 2, group C Step 22: stop (block vs stack:up)
+
+---
+
+## Group C: TC-AR-059 comparison, group B started without --build (round 7e)
+**Timestamp**: 2026-12-20T05:53:35Z
+**User Input**: "soorma-core dependency maintenance, round 7e: the TC-AR-059 comparison, group B's half started without --build; commit group C only if both pass; stop after the green dev run
+
+VERIFIED STATE (review, 2026-12-20)
+- origin/dev = 5661ee932b5294e6f2889eaac32d1c250ada2357. Group C's 8 files and the records are uncommitted. Nothing ran in round 7d.
+- Your conflict is confirmed and was the review's error:
+  - deploy/local/scripts/stack-up.ts L71 runs docker compose -f compose.yaml up -d --build --wait;
+  - compose.yaml tags the images soorma/<service>:local and builds them from ../.. (the main tree).
+- Only stack-up.ts passes --build. e2e's compose calls (deploy/local/scripts/stack-client.ts L14, COMPOSE) don't, so mid-test up calls reuse the tagged images.
+- Round 7d's other facts stand:
+  - TC-AR-059 timed out at 30008 ms in round 7c;
+  - in M2's RV25 local gate, it alone timed out at 30000 ms, before group C;
+  - CI run 50419012587 passed it in 15406 ms;
+  - ci.yml L297-298 runs pnpm test:e2e in the image job.
+
+Question ID:
+- DMR7-Q5 (yours): A = group B's stack started with the same compose command without --build; B = group B run entirely inside the worktree; C = hold group C.
+
+HUMAN DECISION: DMR7-Q5 A
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input (Edit or a quoted heredoc delimiter), with a timestamp copied from date -u output. Log the answer by question ID. Quote the decision line in your reply.
+2. Group B's half:
+   a. Add a git worktree at 5661ee9 inside your scratchpad. Build the four images from it, tagged soorma/<service>:local exactly as compose.yaml names them. Show each image ID and its FROM digests.
+   b. From the main tree, on a fresh stack: down -v, then docker compose -f deploy/local/compose.yaml up -d --wait (no --build).
+   c. Show each running service container's image ID (docker compose ps -q, then docker inspect --format '{{.Image}}'). If any differs from 2a's, stop.
+   d. Run pnpm test:e2e --reporter=verbose from the main tree, so TC-AR-059's duration is recorded.
+   e. Show the containers' image IDs again (they must still be 2a's), then down -v.
+3. Group C's half: on a fresh stack, plain pnpm stack:up, which rebuilds from the main tree. Show the running image IDs and their FROM digests. Run pnpm test:e2e --reporter=verbose, then down -v.
+4. Remove the worktree (git worktree remove, then git worktree list to show it is gone).
+5. Decide by the outcome:
+   - both pass: the round-7c failure's cause is recorded as the pre-existing local timing of TC-AR-059 (M2 RV25), with no difference between B and C, per build-and-test.md Recording Runs. Then check the plan's boxes, commit group C with explicit paths and the records, and push to dev. The commit message names the Node v26.15.0 security release, ends with \"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\", and uses \"for #50, #53\", never a closing keyword. Watch dev's push run in the foreground.
+   - any other outcome: stop and report, committing nothing.
+6. Stop and report:
+   - per half: the image IDs before and after e2e, the e2e counts, and TC-AR-059's duration;
+   - the outcome;
+   - if committed: the commit SHA, git rev-parse origin/dev, the run ID with its head SHA and conclusion per job, and TC-AR-059's result and duration from the image job's log;
+   - git show --stat;
+   - git status;
+   - git worktree list;
+   - docker ps -a;
+   - anything you decided without asking.
+   If the dev run is red, stop and report its cause before any fix.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules: the AI-DLC spine and its rule details in soorma-aidlc govern the initiative. audit.md entries go at the bottom, verbatim, with timestamps from date -u. Plan checkboxes are updated in the same interaction as the work. Commit only when the gate passes (code-generation.md Step 12a). A rerun is allowed only after the cause is established (build-and-test.md L24-27).
+- The review's rules:
+  - Where the rules or facts are silent or contradictory, stop and ask, with a recommendation; never pick an answer.
+  - A stop condition in a block or the plan, once met, is a stop.
+  - Never shape code or tests to avoid a check: no change to TC-AR-059, its timeout or any test.
+  - A failing gate or CI run is a stop; no fix is pushed past it.
+  - Every SHA, digest, image ID, run ID, duration and timestamp is copied from the output of the command that produced it (hazard 27).
+  - Tool or service behaviour needs a source, or it is labelled inference.
+  - A refused command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every command has a description. No 2>/dev/null. No 2>&1 piped into a filter that drops lines.
+  - No command reads standard input it isn't given: no bare cat, read or tee.
+  - A checkbox edit contains only the edit.
+  - No zsh-only syntax; wrap shell logic in bash -c.
+  - Stage explicit paths only, never M2's files.
+  - Each long command's output goes to its own scratchpad log, with its exit code echoed.
+- Foreground only: no background tasks, with a Bash timeout of 600000; on a watch timeout, one more watch (the human's). No build agent (the review's).
+- Security (the review's):
+  - Never read the real ~/.claude, ~/.ccw, ~/.soorma-harness or ~/.gitconfig, your own transcript and session files included, and that includes tool output Claude Code saves there. Read no soorma-dev checkout and no plugin cache. Don't read or touch the human's harness app, its clone /Users/amit/tmp/tmp/soorma-ccw, or its data folder. Never read deploy/local/.secrets/.
+  - Never ask for, accept, read or hold a credential or token-like value. If one appears, stop and say so without repeating it.
+- Network: the plan's N2, N5, N6 and N7; N11 (git fetch, git push origin dev); N12 (gh run list, watch and view on soorma-core). Nothing else.
+- Precedence: where this block conflicts with your rules, the rules win. Stop and report the conflict rather than following either silently.
+
+OUT OF BOUNDS:
+- any test or timeout change;
+- any container, image or volume not created by this round, including nwi-neo4j, acl-service and soorma-postgres-data;
+- starting or stopping Docker Desktop;
+- group D, and any file outside group C's amended steps;
+- pull requests, PR comments, merges, closes, tags and settings;
+- pushes to any branch but dev;
+- the M2 initiative's folder and tickets;
+- any repository other than soorma-core (soorma-aidlc is read only, for the rules);
+- the harness app, its clone and data folder."
+**AI Response**: "**Answer Recorded**:
+- DMR7-Q5 (mine) — the group B half: A — build group B's images from a scratchpad worktree at 5661ee9 under compose.yaml's tags; start the fresh stack from the main tree with docker compose -f deploy/local/compose.yaml up -d --wait (no --build); show the running image IDs before and after e2e (any difference from the built IDs is a stop); pnpm test:e2e --reporter=verbose. Then group C's half with plain stack:up. Commit group C only if both pass
+Starting group B's half."
+**Context**: CONSTRUCTION, Code Generation Part 2, group C Step 22: comparison; answer logged by question ID
+
+---
+
+## Group C: TC-AR-059 comparison result: B passes, C fails; stopped
+**Timestamp**: 2026-12-20T06:02:15Z
+**User Input**: "(none)"
+**AI Response**: "Group B's half: git worktree add --detach <scratchpad>/wt-groupB 5661ee932b5294e6f2889eaac32d1c250ada2357 (exit 0); its Dockerfiles FROM node:26.13.1@sha256:e18c3ccd... and distroless @sha256:1d736cf8...; the four images built from it, each to its own log, exit 0, tagged soorma/<service>:local; build logs resolved FROM docker.io/library/node:26.13.1@sha256:e18c3ccdf7d71619990b0e85639f506e2028a95410999cab24cc373cbd10e0ac and gcr.io/distroless/nodejs26-debian13:nonroot@sha256:1d736cf8b5716c07a245301f92717143215d248fd55771ee1936ef4b3302e531. Image IDs (docker image inspect, under bash; each equal to its build's exported manifest list): org-gateway sha256:1ce5df9bbdfe34edbe8f36d9ca152f4ce27af29f24a6c185aad6bf0e6f86f9db, control-gateway sha256:4dfc8c482dde45d542655d8f29238e920a156b50ce676481fb8221a64781364b, data-gateway sha256:6fd155eadaf6bf7065a47c7530a0e0d61855eace9f571cdfa96da4ef8b18c360, event-ingest sha256:78cf50be87816b1f0fc419351200cb19faa09ef5640748bbe7495b1e5b3d94ef. Rule slip: a first inspect ran in zsh with soorma/$s:local, which zsh read as the :l modifier; its output (other IDs, names ending 'ocal') was discarded and re-read under bash -c with literal tags. From the main tree: down -v 0; docker compose -f deploy/local/compose.yaml up -d --wait 0 (no build lines in its log); all 7 running soorma containers on the built IDs before e2e; pnpm test:e2e --reporter=verbose exit 0: Test Files 3 passed, 1 skipped (4); Tests 27 passed, 1 skipped (28); TC-AR-059 passed in 28332ms; all 7 still on the built IDs after; down -v 0. Group C's half: no stack before; pnpm stack:up exit 0 (rebuilt from the main tree, FROM node:26.15.0@sha256:dbb2466c... and distroless @sha256:98f3e558...); image IDs org-gateway sha256:718c6264cfedb8798673343c33d4e823a4969cd88733d0eae9a8ed5ad8d092c6, control-gateway sha256:c9ac4e6f594e4635181f6168174df506c285fc52401b86c090f442105d027fb2, data-gateway sha256:6e090fdb148286e8de947527267c52e063fccd9ad7b08e04e308c1a117ca50e8, event-ingest sha256:ca0d1bf275d004dd29d37818b8c5686f4771e000f2398647e131e9a85feaf834; all 7 running containers on them before and after e2e; pnpm test:e2e --reporter=verbose exit 1: Test Files 1 failed, 2 passed, 1 skipped (4); Tests 1 failed, 26 passed, 1 skipped (28); TC-AR-059 TestTimeoutError at 30006ms; every stack container healthy or exited 0; stack logs (334 lines) saved; down -v 0. Per-test durations: sum B 126901 ms, sum C 131192 ms (27 tests each); TC-AR-059 +1674 ms at least (C cut off by the timeout); C slower in 23 of 27. git worktree remove 0; git worktree list shows the main tree only. Outcome: B passes and C fails: per round 7e step 5, a stop; nothing committed. One run each: not established whether a timing margin or a regression. code-summary.md and aidlc-state.md record it."
+**Context**: CONSTRUCTION, Code Generation Part 2, group C Step 22: stop (comparison)
+
+---
+
+## Group C: six alternating e2e rounds (round 7f)
+**Timestamp**: 2026-12-20T06:07:01Z
+**User Input**: "soorma-core dependency maintenance, round 7f: six alternating full e2e runs (B C B C B C); commit group C only by the pre-set rule; stop after the green dev run
+
+VERIFIED STATE (review, 2026-12-20)
+- origin/dev = HEAD = 5661ee932b5294e6f2889eaac32d1c250ada2357. Group C's 8 files and the records are uncommitted.
+- git worktree list shows the main tree only. No soorma-local container or volume. nwi-neo4j and acl-service belong to other projects.
+- Your comparison logs, read by the review:
+  - cmpB-e2e.log: 27 passed, 1 skipped, TC-AR-059 passed;
+  - cmpC-e2e.log: 26 passed, 1 failed, 1 skipped, TC-AR-059 failed.
+  Your image-ID proof for both halves holds.
+- TC-AR-059's earlier local timeout on the old images is M2's RV25 gate. CI passed the test in 15406 ms (run 50419012587).
+
+Question ID:
+- DMR7-Q6 (yours, amended by the review):
+  - A = six alternating full-suite e2e runs on fresh stacks, with the decision rule below;
+  - B = a separate change to TC-AR-059's timeout;
+  - C = hold group C and do group D first.
+
+HUMAN DECISION: DMR7-Q6 A
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input (Edit or a quoted heredoc delimiter), with a timestamp copied from date -u output. Log the answer by question ID. Quote the decision line in your reply.
+2. Re-add the scratchpad worktree at 5661ee9 for group B's builds. Run six rounds in the order B, C, B, C, B, C. Each round:
+   - builds or tags that group's four images, B from the worktree and C from the main tree;
+   - shows their image IDs;
+   - starts a fresh stack: down -v, then for B docker compose -f deploy/local/compose.yaml up -d --wait (no --build), and for C pnpm stack:up;
+   - checks that the running containers are on that group's image IDs;
+   - runs the full pnpm test:e2e --reporter=verbose from the main tree (not -t; the test may depend on earlier tests' state), its output to its own log;
+   - records the exit code, the e2e counts and TC-AR-059's duration or timeout;
+   - ends with down -v.
+3. Remove the worktree and show git worktree list.
+4. Apply the rule set before the runs:
+   - commit group C only if all three C rounds pass (exit 0) and C's median TC-AR-059 duration is at most B's slowest TC-AR-059 duration plus 2000 ms;
+   - otherwise stop and report, committing nothing.
+   If committing:
+   - record the round-7c and round-7e failures' cause in the code summary per build-and-test.md Recording Runs: TC-AR-059's local timing margin, pre-existing (M2 RV25) and within B's spread;
+   - add a follow-up to requirements.md and aidlc-state.md: TC-AR-059 runs at about 94% of its 30 s budget locally (28332 ms on group B's images; CI 15406 ms), for its owning unit (U5 agent-registration);
+   - check the plan's boxes, then commit group C with explicit paths and the records, and push to dev. The commit message names the Node v26.15.0 security release, ends with \"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\", and uses \"for #50, #53\", never a closing keyword;
+   - watch dev's push run in the foreground.
+5. Stop and report:
+   - a table of the six rounds (group, image IDs checked, exit code, counts, TC-AR-059 duration);
+   - the medians and B's slowest;
+   - the rule's outcome;
+   - if committed: the commit SHA, git rev-parse origin/dev, the run ID with its head SHA and conclusion per job, and TC-AR-059's result and duration from the image job's log;
+   - git show --stat;
+   - git status;
+   - git worktree list;
+   - docker ps -a;
+   - anything you decided without asking.
+   If the dev run is red, stop and report its cause before any fix.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules: the AI-DLC spine and its rule details in soorma-aidlc govern the initiative. audit.md entries go at the bottom, verbatim, with timestamps from date -u. Plan checkboxes are updated in the same interaction as the work. Commit only when the gate passes (code-generation.md Step 12a). A rerun is allowed only after the cause is established (build-and-test.md L24-27).
+- The review's rules:
+  - Where the rules or facts are silent or contradictory, stop and ask, with a recommendation; never pick an answer.
+  - A stop condition in a block or the plan, once met, is a stop.
+  - Never shape code or tests to avoid a check: no change to TC-AR-059, its timeout or any test.
+  - A failing gate or CI run is a stop; no fix is pushed past it.
+  - Every SHA, digest, image ID, run ID, duration and timestamp is copied from the output of the command that produced it (hazard 27).
+  - Tool or service behaviour needs a source, or it is labelled inference.
+  - A refused command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every command has a description. No 2>/dev/null. No 2>&1 piped into a filter that drops lines.
+  - No command reads standard input it isn't given: no bare cat, read or tee.
+  - A checkbox edit contains only the edit.
+  - No zsh-only syntax, and no $var followed by a colon outside bash -c: wrap shell logic in bash -c.
+  - Stage explicit paths only, never M2's files.
+  - Each long command's output goes to its own scratchpad log, with its exit code echoed.
+- Foreground only: no background tasks, with a Bash timeout of 600000; on a watch timeout, one more watch (the human's). No build agent (the review's).
+- Security (the review's):
+  - Never read the real ~/.claude, ~/.ccw, ~/.soorma-harness or ~/.gitconfig, your own transcript and session files included, and that includes tool output Claude Code saves there. Read no soorma-dev checkout and no plugin cache. Don't read or touch the human's harness app, its clone /Users/amit/tmp/tmp/soorma-ccw, or its data folder. Never read deploy/local/.secrets/.
+  - Never ask for, accept, read or hold a credential or token-like value. If one appears, stop and say so without repeating it.
+- Network: the plan's N2, N5, N6 and N7; N11 (git fetch, git push origin dev); N12 (gh run list, watch and view on soorma-core). Nothing else.
+- Precedence: where this block conflicts with your rules, the rules win. Stop and report the conflict rather than following either silently.
+
+OUT OF BOUNDS:
+- any test or timeout change;
+- any container, image or volume not created by this round, including nwi-neo4j, acl-service and soorma-postgres-data;
+- starting or stopping Docker Desktop;
+- group D, and any file outside group C's amended steps;
+- pull requests, PR comments, merges, closes, tags and settings;
+- pushes to any branch but dev;
+- the M2 initiative's folder and tickets;
+- any repository other than soorma-core (soorma-aidlc is read only, for the rules);
+- the harness app, its clone and data folder."
+**AI Response**: "**Answer Recorded**:
+- DMR7-Q6 (mine, amended by the review) — settling TC-AR-059: A — six alternating full-suite e2e rounds (B, C, B, C, B, C) on fresh stacks, each with its image IDs checked on the running containers; the rule set before the runs: commit group C only if all three C rounds exit 0 and C's median TC-AR-059 duration is at most B's slowest plus 2000 ms; otherwise stop, committing nothing
+Starting the rounds."
+**Context**: CONSTRUCTION, Code Generation Part 2, group C Step 22: six rounds authorized; answer logged by question ID
+
+---
+
+## Group C: six alternating rounds; the rule met
+**Timestamp**: 2026-12-20T06:28:53Z
+**User Input**: "(none)"
+**AI Response**: "git worktree add --detach <scratchpad>/wt-groupB 5661ee932b5294e6f2889eaac32d1c250ada2357 (exit 0). One round per call, through a bash script in the scratchpad (<scratchpad>/e2e-round.sh: builds the group's four images, shows their IDs, down -v, then for B 'docker compose -f deploy/local/compose.yaml up -d --wait' and for C 'pnpm stack:up', checks the running containers' image IDs, runs 'pnpm test:e2e --reporter=verbose' from the main tree, checks the IDs again, down -v; every output to its own log under <scratchpad>/r7f/). Round 1 B: images org-gateway sha256:2b1295bb..., control-gateway sha256:5fc847d6..., data-gateway sha256:c16e3c77..., event-ingest sha256:e123112f...; up -d --wait 0; 7 of 7 containers on them before and after; e2e exit 0, 27 passed, 1 skipped; TC-AR-059 29380ms. Round 2 C, first attempt: the script read C's IDs (sha256:13a38c36..., aca95984..., 67995a6a..., 83b6111c...) after its own docker build and before stack:up; stack:up's --build rebuilt them with new IDs, so the check found 0 of 7 containers on the recorded IDs and the script tore down and exited 2 before e2e. My script's ordering, not the images. Decided without asking: fixed the script to read C's IDs after stack:up and to show the FROM digests stack:up's build used, and ran round 2 again; the re-run reused the round's log names, so the first attempt's logs were overwritten (its IDs and failed check survive in this entry). Round 2 C: stack:up 0; IDs after it sha256:6feb5fdc..., eec72f2e..., 8ae4af9b..., 8fc382c7...; FROM node:26.15.0@sha256:dbb2466c... and distroless @sha256:98f3e558...; 7 of 7 before and after; e2e exit 0, 27 passed, 1 skipped; TC-AR-059 28592ms. Round 3 B: sha256:10fbf973..., 727b0a68..., deb8f815..., 102ca563...; 7 of 7; exit 0, 27 passed, 1 skipped; 29549ms. Round 4 C: sha256:64291318..., 16fc1717..., 70a2762f..., efa6074b...; FROM the 26.15.0 digests; 7 of 7; exit 0, 27 passed, 1 skipped; 29591ms. Round 5 B: sha256:ca87a2fa..., f37b8590..., 0fccd6bd..., 21dc58f1...; 7 of 7; exit 0, 27 passed, 1 skipped; 29508ms. Round 6 C: sha256:5f3b1ce0..., 41e2d77a..., a2d594ab..., 8388e29e...; FROM the 26.15.0 digests; 7 of 7; exit 0, 27 passed, 1 skipped; 28706ms. Every B round's builds FROM node:26.13.1@sha256:e18c3ccd... and distroless @sha256:1d736cf8... (4 of each). git worktree remove 0; git worktree list: the main tree only; no soorma-local container or volume; docker ps -a: nwi-neo4j, acl-service. The rule (set before the runs): all three C rounds exit 0; C's median TC-AR-059 28706 ms <= B's slowest 29549 ms + 2000 ms = 31549 ms: met (B's median 29508 ms). Recorded: code-summary.md, the six rounds and the cause of the round-7c and round-7e failures (TC-AR-059's local timing margin, pre-existing, M2 RV25, within B's spread); requirements.md Follow-ups 8 and aidlc-state.md (TC-AR-059 at about 94% of its 30 s budget locally; CI 15406 ms; for U5 agent-registration). Step 22 checked. Committing group C next."
+**Context**: CONSTRUCTION, Code Generation Part 2, group C Step 22: gate settled
+
+---

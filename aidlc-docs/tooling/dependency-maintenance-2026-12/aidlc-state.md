@@ -4,7 +4,7 @@
 - **Project**: soorma-core: dependency maintenance, 2026-12 (the open Dependabot pull requests, #49 to #59)
 - **Project Type**: Brownfield
 - **Start Date**: 2026-12-19T22:26:34Z
-- **Current Stage**: CONSTRUCTION - Code Generation Part 2 (dependency-bumps): group A done (4da6636, dev run 50578570413 success); group B gated, committed and pushed to dev, its run watched
+- **Current Stage**: CONSTRUCTION - Code Generation Part 2 (dependency-bumps): group A done (4da6636, dev run 50578570413 success); group B done (5661ee9, dev run 50580575701 success); group C (Node 26.15.0, DMR7-Q2 D) gated (six alternating e2e rounds, the rule met); committed and pushed to dev, its run watched
 - **Milestone**: none (no slice brief). Maintenance between M2 stages; M2 (platform/m2-self-learning-loop) is paused mid-Construction and is not touched
 - **Specification**: the human's request (audit.md, first entry) and the open Dependabot pull requests
 - **Requirements depth**: Minimal
@@ -69,6 +69,8 @@ None.
 - The leftover branch `dependabot/docker/services/org-gateway/distroless/nodejs26-debian13-33c86a6`: the human's call
 - RA-Q6 A permits a read-only lookup on docker-library/repo-info in group C (FR-04)
 - Inference, outside this initiative: running `pnpm stack:up` again on a live stack appears to empty org-db's secrets (org.sh L27 and subpath mounts): requirements.md, *Follow-ups* 6
+- The 26.13.0 toolchain (.node-version, engines, README.md L82, org-gateway README L25, configuration.test.ts) moves to a patched Node in its own change (DMR7-Q2 D): requirements.md, *Follow-ups* 7
+- TC-AR-059 runs at about 94% of its 30 s budget locally (28332 ms on group B's images; CI 15406 ms), for its owning unit, U5 agent-registration: requirements.md, *Follow-ups* 8
 
 ## Execution Plan Summary
 - **Plan**: inception/working/execution-plan.md (session artifact, git-ignored; its decisions are recorded here and in audit.md)

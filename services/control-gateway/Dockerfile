@@ -12,7 +12,7 @@
 #   organization level's code
 # - env-store's migrations ship in the image, for {env}-migrate
 
-FROM node:26.13.1@sha256:e18c3ccdf7d71619990b0e85639f506e2028a95410999cab24cc373cbd10e0ac AS build
+FROM node:26.15.0@sha256:dbb2466ce9312874d6fb2e7424c0b85a11ba3da17d1c322d0760c78c47d031ff AS build
 WORKDIR /src
 RUN npm install --global --ignore-scripts pnpm@12.18.0
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json tsconfig.build.json ./
@@ -55,7 +55,7 @@ COPY services/control-gateway/src/ services/control-gateway/src/
 RUN pnpm exec tsc -b services/control-gateway/tsconfig.build.json \
  && pnpm --filter @soorma/control-gateway deploy --prod --legacy /out
 
-FROM gcr.io/distroless/nodejs26-debian13:nonroot@sha256:1d736cf8b5716c07a245301f92717143215d248fd55771ee1936ef4b3302e531
+FROM gcr.io/distroless/nodejs26-debian13:nonroot@sha256:98f3e55809fbef854a14bbcfc7a83e70906ff818643b60ff1c997a1c9ff49ac9
 WORKDIR /app
 COPY --from=build /out/ /app/
 ENV NODE_ENV=production \

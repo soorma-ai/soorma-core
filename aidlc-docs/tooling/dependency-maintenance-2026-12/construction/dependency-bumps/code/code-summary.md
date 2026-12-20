@@ -151,6 +151,120 @@ Each command's output to its own log from its first run:
   install added `vitest 5.1.2`, as WP-Q2 inferred: a root devDependency reaches all four builds.
   No stack run
 
+### Commit and dev run
+
+- Commit `5661ee932b5294e6f2889eaac32d1c250ada2357`: 6 files changed, 168 insertions(+),
+  25 deletions(-)
+- CI run 50580575701 (push to dev): success. Changed files: success; Build, check, and test:
+  success; Images, image secret scans, stack smoke test, and the S1-stopped demonstration:
+  success; Dependency review and SBOM for main's commit: skipped
+
+### Changes to earlier units' tests
+
+None.
+
+## Group C: the service base images on Node 26.15.0 (FR-04 as amended, DMR7-Q2 D; for #50, #53)
+
+### Why 26.15.0
+
+#53 proposed `node:26.13.1@sha256:f8e5d4bb…` and #50 distroless `@sha256:a84242e7…`; both run
+Node v26.13.1 and are past the cooldown (repo-info `32f8ee7`, 2026-11-24T20:56:08Z; gcr.io upload
+2026-11-25T20:54:24.219Z). But docker-library retired `node:26.13.1` on 2026-12-01 (repo-info
+`0a06d258d10f` removed every 26.13 file and added 26.14), and Node v26.15.0 is a security release
+(`gh api repos/nodejs/node/releases/tags/v26.15.0`: published 2026-12-09T08:56:45Z, "This is a
+security release.", 17 distinct CVE IDs in its notes). SECURITY-09 (current, supported versions)
+moved both stages to 26.15.0; #50 and #53 are superseded.
+
+### Changes
+
+- **Modified**, the four service Dockerfiles: the build stage
+  `node:26.15.0@sha256:dbb2466ce9312874d6fb2e7424c0b85a11ba3da17d1c322d0760c78c47d031ff`; the
+  runtime stage
+  `gcr.io/distroless/nodejs26-debian13:nonroot@sha256:98f3e55809fbef854a14bbcfc7a83e70906ff818643b60ff1c997a1c9ff49ac9`
+- **Modified**, S1's header (`services/org-gateway/Dockerfile` L9 to L10): "node:26.15.0, pushed
+  2026-12-09 (docker-library/repo-info 9beca99)" and "distroless nodejs26-debian13:nonroot,
+  uploaded 2026-12-09 (gcr.io)"
+- **Modified**, the four services' `README.md`, the Dockerfile row: built on `node:26.15.0`
+- No file outside `aidlc-docs/` names `e18c3ccd`, `1d736cf8` or `node:26.13.1` (grep)
+- **Not changed** (requirements.md *Follow-ups* 7): the 26.13.0 toolchain and
+  `e2e/event-transport.test.ts` L344
+
+### Provenance
+
+- **node**: `repos/node/remote/26.15.0.md` at repo-info `9beca99a969fc48464aa75aa5673c42e6585ccd4`
+  (2026-12-09T23:58:08Z), heading `node:26.15.0`, lists
+  `docker pull node@sha256:dbb2466ce9312874d6fb2e7424c0b85a11ba3da17d1c322d0760c78c47d031ff`. The
+  file's history has two commits, `9beca99` and `132b57001de8` (2026-12-17); none before 9beca99
+  lists a different digest. `docker run … node --version`: `v26.15.0`
+- **distroless**: from the gcr.io tags list saved in round 7, the two 2026-12-09 `nonroot` index
+  digests: `sha256:98f3e558…` (`timeUploadedMs` 1796851445624, 2026-12-09T21:24:05.624Z; tags
+  `nonroot-33072e7a…`, `nonroot-4c2aa745…`) and `sha256:74cf04c5…` (1796849813868,
+  2026-12-09T20:56:53.868Z; tag `nonroot-b9f27fa1…`). Each pulled and run with `--version`: both
+  `v26.15.0`. The latest-uploaded, `98f3e558…`, is pinned
+- **Cooldown**: node 2026-12-09T23:58:08Z + 7 days = 2026-12-16T23:58:08Z; distroless
+  2026-12-09T21:24:05Z + 7 days = 2026-12-16T21:24:05Z; both before 2026-12-20
+- **Runtime and build Node**: both `v26.15.0`
+
+### Gate (Gates 1 and 2)
+
+First run, 2026-12-20, stopped at `pnpm test:e2e`:
+
+- **Gate 1**: every item exit 0. `pnpm test`: 140 files passed, 9 skipped; 1862 tests passed,
+  32 skipped; no database URL in its log. `pnpm audit`: exit 0
+- **Gate 2, images** (round 7c, separate commands; the no-migrations containers named
+  `gatec-nomig-s3` and `gatec-nomig-s4`): the four builds, their image checks, S3's and S4's
+  no-migrations checks, and S4's `JSON.rawJSON` self-check and its negative: each exit 0
+- **Gate 2, stack** (from clean, one `stack:up` per fresh stack): `stack:init` 0, `stack:up` 0,
+  `stack:smoke` 0; `down -v` 0, `stack:up` 0, `stack:outage` 0; `down -v` 0, `stack:up` 0,
+  `pnpm run build` 0, `pnpm test:e2e` **1**: 2 files passed, 1 failed, 1 skipped; 26 tests
+  passed, 1 failed, 1 skipped. The failure: `e2e/agent-registration.test.ts` "TC-AR-059, 056,
+  060: back up e, empty its store, restore, and the registrations survive", `TestTimeoutError`
+  at 30000 ms (30008 ms); the log also shows "restore: the database is not empty". Every stack
+  container was healthy or exited 0 at the time. Then `down -v` 0. Cause not established
+
+Comparison, 2026-12-20 (DMR7-Q4 A, DMR7-Q5 A), each half on a fresh stack, `pnpm test:e2e
+--reporter=verbose` from the main tree:
+
+| | Group B images (worktree at `5661ee9`, `up -d --wait` without `--build`) | Group C images (main tree, `stack:up`) |
+|---|---|---|
+| Bases | `node:26.13.1@sha256:e18c3ccd…`, distroless `@sha256:1d736cf8…` | `node:26.15.0@sha256:dbb2466c…`, distroless `@sha256:98f3e558…` |
+| Image IDs (S1, S2, S3, S4) | `1ce5df9b…`, `4dfc8c48…`, `6fd155ea…`, `78cf50be…` | `718c6264…`, `c9ac4e6f…`, `6e090fdb…`, `ca0d1bf2…` |
+| Running containers on those IDs, before and after e2e | all 7 | all 7 |
+| e2e | exit 0: 3 files passed, 1 skipped; 27 tests passed, 1 skipped | exit 1: 1 file failed, 2 passed, 1 skipped; 1 test failed, 26 passed, 1 skipped |
+| TC-AR-059 | passed, 28332 ms | `TestTimeoutError`, 30006 ms |
+| Sum of the 27 per-test durations | 126901 ms | 131192 ms (TC-AR-059 counted at its timeout) |
+
+Outcome: B passes and C fails, a stop (round 7e step 5). Group C's images ran the suite about 3%
+slower; TC-AR-059 already used 28332 of its 30000 ms on group B's images. One run each: not
+established whether this is a timing margin or a regression
+
+Six alternating rounds, 2026-12-20 (DMR7-Q6 A), each on a fresh stack: B from a worktree at
+`5661ee9` with `up -d --wait` (no `--build`), C from the main tree with `stack:up`; every round's
+running containers checked on that round's image IDs before and after e2e (7 of 7 each time);
+B's builds FROM `node:26.13.1@sha256:e18c3ccd…` and distroless `@sha256:1d736cf8…`, C's FROM
+`node:26.15.0@sha256:dbb2466c…` and `@sha256:98f3e558…`; full `pnpm test:e2e --reporter=verbose`:
+
+| Round | Group | e2e exit | Counts | TC-AR-059 |
+|---|---|---|---|---|
+| 1 | B | 0 | 27 passed, 1 skipped | 29380 ms |
+| 2 | C | 0 | 27 passed, 1 skipped | 28592 ms |
+| 3 | B | 0 | 27 passed, 1 skipped | 29549 ms |
+| 4 | C | 0 | 27 passed, 1 skipped | 29591 ms |
+| 5 | B | 0 | 27 passed, 1 skipped | 29508 ms |
+| 6 | C | 0 | 27 passed, 1 skipped | 28706 ms |
+
+The rule set before the runs (commit only if all three C rounds exit 0 and C's median TC-AR-059
+is at most B's slowest plus 2000 ms): C's median 28706 ms; B's slowest 29549 ms, plus 2000 ms =
+31549 ms; all three C rounds exit 0. Met. Round 2's first attempt stopped before e2e: the round
+script read C's image IDs before `stack:up`, whose `--build` gave new IDs, so its check failed
+on the order of the reads, not the images; the script was fixed to read them after `stack:up`
+and the round ran again.
+
+**Cause of the round-7c and round-7e failures** (build-and-test.md, *Recording Runs*):
+TC-AR-059's local timing margin. Locally it takes about 28.3 s to 29.6 s on either image set,
+against a 30 s budget, and it timed out on the old images before group C (M2's RV25 gate); the
+group C durations sit within group B's spread. Not a change in behaviour
+
 ### Changes to earlier units' tests
 
 None.
