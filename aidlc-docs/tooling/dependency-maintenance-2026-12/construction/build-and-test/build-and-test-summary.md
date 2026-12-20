@@ -131,6 +131,25 @@ That Dependabot closes a pull request once its target branch holds the version i
 GitHub's documentation was not read for it. Once `target-branch: dev` is on main, new Dependabot
 pull requests open against dev.
 
+**After the merge** (read with `gh pr list` and `gh pr view` at 2026-12-20T07:51:51Z; each closing
+comment is Dependabot's own, so these outcomes are sourced, not inferred):
+
+| Pull request | State | Dependabot's comment |
+|---|---|---|
+| #49 | Closed 07:51:04Z | "Looks like actions/dependency-review-action is up-to-date now, so this is no longer needed." |
+| #52 | Closed 07:51:10Z | "Looks like anchore/sbom-action is up-to-date now, …" |
+| #59 | Closed 07:51:13Z | "Looks like actions/setup-node is up-to-date now, …" |
+| #54, #57, #58 | Closed 07:51:27Z, 07:51:27Z, 07:51:20Z | "Looks like [the NestJS package] is up-to-date now, …" |
+| #55 | Closed 07:51:30Z | "Looks like vitest is up-to-date now, …" |
+| #53 | Closed 07:51:13Z | "Looks like these dependencies are no longer updatable, so this is no longer needed." |
+| #56 | Closed 07:50:41Z | "Superseded by #74." |
+| #50 | Open, base now dev | None. Now proposes distroless `98f3e55` to `1999add` (uploaded 2026-12-17, inside the 7-day cooldown until 2026-12-24T20:55:48Z); its body: "Cooldown could not be applied because no publication date was available from the registry." Not to be merged before then: the human's decision |
+| #51 | Open, base main | Deferred (DU-1), untouched |
+| #74 (new) | Open, base dev, opened 07:50:36Z | fastify 5.12.8 to 5.12.9; its release notes list a fixed denial-of-service vulnerability ("memory amplification from tiny request body chunks"). On its own it splits the tree (platform-fastify 12.6.3 pins 5.12.8; *Follow-ups* 1), so it is expected to fail CI. Resolving it needs a platform-fastify release that pins 5.12.9, or a recorded override: the human's decision |
+
+FR-08 expected the human to end #56, #50 and #53. None needed it: Dependabot ended the pull
+requests for #56 and #53 itself (see the table), and retargeted the one for #50 instead.
+
 ## Follow-ups (requirements.md, *Follow-ups*)
 
 1. The fastify-pin coupling: Dependabot will keep proposing fastify and the `@nestjs/*` group apart
@@ -142,11 +161,24 @@ pull requests open against dev.
 6. Running `pnpm stack:up` again on a live stack appears to empty org-db's secrets (inference)
 7. The 26.13.0 toolchain moves to a patched Node in its own change
 8. TC-AR-059 runs at about 94% of its 30 s budget locally, for U5 agent-registration
+9. #74: fastify 5.12.9's security fix is blocked by the fastify-pin coupling (above)
+10. Dependabot cannot apply the cooldown to the gcr.io distroless image (no publication date), so
+    its distroless pull requests can propose a digest inside the cooldown, as #50 now does
+
+## The merge
+
+- **Pull request #73** (dev into main, head `55771b4a79d7535dd19de1defb5d107c7fba016a`): every
+  check green on PR run 50597297960 (Build, check, and test; Changed files; Dependency review;
+  Images, image secret scans, stack smoke test, and the S1-stopped demonstration; cla-assistant),
+  `closingIssuesReferences` empty, `mergeStateStatus` CLEAN. Merged by the review on the human's
+  confirmation at 2026-12-20T07:49:06Z, as `08dba2ea0925d7aceea97ab7d4bc854d82d81ca0`
+- **main's push run 50598359187** (head `08dba2e`): success. SBOM for main's commit: success (the
+  new sbom-action and setup-node on main); the other jobs skipped on a push to main, by design
+- **dev** fast-forwarded to `08dba2e` and pushed
 
 ## Overall Status
 
 - **Build**: Success
-- **All tests**: Pass (every failed run has a recorded cause)
-- **Pending at this summary's commit**: the dev to main pull request's checks, Dependency review
-  among them; and main's push run (`sbom-main`) after the merge
-- **Ready for Operations**: N/A (local-only; nothing deployed)
+- **All tests**: Pass (every failed run has a recorded cause), on dev, on #73 and on main
+- **Build and Test**: approved (RV10-Q1 A, 2026-12-20)
+- **Initiative**: complete. Operations: placeholder, not applicable (local-only; nothing deployed)
