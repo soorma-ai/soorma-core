@@ -6,7 +6,8 @@
 - RV36: SC-Q3 D, SC-Q11 A, SC-Q12 B, SC-Q13 A;
 - RV37: SC-FD-A1 A, SC-FD-A2 B, SC-FD-A3 A, SC-FD-A4 A; GAP-SC-001 A with D; RV37-Q1 A;
 - RV38: SC-FD-A5 A; RV38-Q1 A (U2 waits for soorma-ai/soorma-prd#54);
-- RV39: SC-FD-A6 held, then re-presented after a verified read; SC-FD-A7 added. Both awaiting answer.
+- RV39: SC-FD-A6 held, then re-presented after a verified read; SC-FD-A7 added;
+- RV40: SC-FD-A6 C, SC-FD-A7 A; SC-FD-A8 added (32-bit members), awaiting answer.
 
 **Governs**: span contract v1 in `contract/span-contract/v1/`, under the contract tag `contract-v0.2.0`
 (M2-TECH-03; WP-Q1 A). Each rule names its implementation target (a `contract/` file and section) and
@@ -204,21 +205,64 @@ they hold. Implementation and verification are written once the gap is resolved.
   forms:
   - **the timestamps are unsigned** (`fixed64`: `start_time_unix_nano`, `end_time_unix_nano`, the
     event's `time_unix_nano`; opentelemetry-proto @ `0373fe874d44dc914aff4d7e9bc1e064d4a10a50`, `opentelemetry/proto/trace/v1/trace.proto:194`, `202`, `226`):
-    a decimal string (pattern `^[0-9]{1,20}$`, `maxLength` 20) or a non-negative integer (**Confirmed**,
-    SC-FD-A3 A);
+    a decimal string or a non-negative integer (**Confirmed**, SC-FD-A3 A);
   - **`intValue` is signed** (`int64 int_value = 3`; opentelemetry-proto @ `0373fe874d44dc914aff4d7e9bc1e064d4a10a50`,
-    `opentelemetry/proto/common/v1/common.proto:34`): a decimal string (pattern `^-?[0-9]{1,20}$`,
-    `maxLength` 21) or an integer of either sign (**Confirmed**, SC-FD-A5 A, RV38). This corrects
-    SC-FD-A3 item 4, which gave `intValue` the timestamps' non-negative form;
-  - **where a value outside the 64-bit range is rejected is not settled: held on SC-FD-A6.** The
-    patterns above bound the digit count, not the value: 20 digits admit values above
-    18446744073709551615 (the `fixed64` maximum), and `-?` with 20 digits admits values outside
-    -9223372036854775808 to 9223372036854775807 (the `int64` range). An integer in the number form is
-    not bounded at all. Re-presented in RV39 with ProtoJSON, its conformance suite, opentelemetry-js and
-    opentelemetry-python read at source (sources in SC-FD-A6); under its options A and C the strings'
-    `maxLength` is 20;
-  - **whether the string form is canonical digits only is held on SC-FD-A7** (RV39): ProtoJSON parsers also
-    accept quoted exponent notation and zero fractional portions, which these patterns reject;
+    `opentelemetry/proto/common/v1/common.proto:34`): a decimal string or an integer of either sign
+    (**Confirmed**, SC-FD-A5 A, RV38). This corrects SC-FD-A3 item 4, which gave `intValue` the
+    timestamps' non-negative form;
+  - **the string form is the exact range, in the schema** (SC-FD-A6 C, RV40): an exact-range pattern
+    that matches the canonical decimal digits of every value in the type's range and nothing else, with
+    `maxLength` 20 for both (`-9223372036854775808` and `18446744073709551615` are 20 characters; this
+    replaces SC-FD-A5's `maxLength` 21 and the digit-count patterns `^[0-9]{1,20}$` and
+    `^-?[0-9]{1,20}$`):
+    - `fixed64`: 0 to 18446744073709551615;
+    - `int64`: -9223372036854775808 to 9223372036854775807.
+
+    Each pattern is a union of digit-range alternatives generated from the range, and must pass U1's
+    pattern checker as written (`contract/scripts/checks/regex.ts`, `patternProblems`). The RV39 probe
+    did both: `patternProblems` returned `[]` for each pattern, and each matched exactly its range over
+    the boundary values and 200000 random values. The probe is scratch, not a contract file; Code
+    Generation builds the patterns test-first.
+
+    ProtoJSON's quoted limits are these ranges: protocolbuffers/protobuf @ `20dfe2534ce6e21747915d293b49d606d0dac741`,
+    `conformance/binary_json_conformance_suite.cc:3266` to `3274` (quoted `int64` maximum and minimum,
+    quoted `uint64` maximum: valid) and `3311` to `3318` (a quoted value one past each limit: a parse
+    failure);
+  - **the number form is read as ProtoJSON reads it, up to the conformance suite's limits** (SC-FD-A6 C,
+    RV40). ProtoJSON: "When parsing a bare number when expecting an int64, the implementation should
+    coerce that value to double-precision" (<https://protobuf.dev/programming-guides/json/>, § *Strings
+    for int64*). The schema's `minimum` and `maximum` are the limits the conformance suite holds every
+    parser to for unquoted values (protocolbuffers/protobuf @ `20dfe2534ce6e21747915d293b49d606d0dac741`,
+    `conformance/binary_json_conformance_suite.cc:3275` to `3291`):
+    - `int64` (`intValue`): -9223372036854775808 to 9223372036854774784;
+    - `fixed64` (the timestamps): 0 to 18446744073709549568.
+
+    The suite calls 9223372036854774784 "the largest Int64 which can be exactly represented within an
+    IEEE-754 64-bit float, which is the expected level of interoperability guarantee. Larger values may
+    work in some implementations, but should not be relied upon". No departure from ProtoJSON;
+  - **known effect: a number above 2^53 is recorded at double precision** (SC-FD-A6 C). U4 records the
+    value as read, so a current timestamp sent as a number is kept to the nearest 256 ns. The string
+    form is exact, which is why OTLP sends strings. The one exporter read that sends timestamps as
+    numbers, opentelemetry-js on a runtime without `BigInt`, has already rounded them to a double
+    (opentelemetry-js @ `a87d84147cf5f66c6a9155ff73f0aa594f73388f`,
+    `experimental/packages/otlp-transformer/src/common/utils.ts:30` to `36`). A second known effect: a
+    validator that reads numbers exactly (Python's `json`) and one that reads doubles (JavaScript)
+    disagree on numbers up to 1,024 beyond each limit. Only a timestamp after the year 2554 or an
+    integer attribute near ±9.2 × 10^18 reaches that band. Ingest's validator is the judge (SC-FD-A6);
+  - **the string form is plain canonical digits only** (SC-FD-A7 A, RV40). The patterns reject `1e2`,
+    `100.0`, `01`, `+1`, `-0` and the empty string. **This departs from ProtoJSON's parser rule**, which
+    accepts "Exponent notation (such as `1e2`) ... in both quoted and unquoted forms"
+    (§ *Representation of each type*) and "Zero fractional portions" (§ *Out of range numeric values*),
+    <https://protobuf.dev/programming-guides/json/>. Stated in `span-contract.md` §Departures with its
+    reason: ProtoJSON serializers emit plain decimal strings (§ *Strings for int64*), as both exporters
+    read do (opentelemetry-js `BigInt.toString()`, `utils.ts:32`; opentelemetry-python `str(value)`,
+    opentelemetry-python @ `10d88a1ef309ae7abc117b1af4d8e1dd0b6042e9`,
+    `opentelemetry-proto-json/src/opentelemetry/proto_json/_json_codec.py:88`). The judgement stays in
+    the schema. The number form is not narrowed: an unquoted `1e2` or `100.0` is a JSON number with a
+    zero fractional part, an `integer` under JSON Schema 2020-12, judged by `minimum` and `maximum`;
+  - **the 32-bit members are held on SC-FD-A8** (RV40): `flags` (`fixed32`) and
+    `droppedAttributesCount`, `droppedEventsCount` and `droppedLinksCount` (`uint32`) are known OTLP
+    members the schema types (SECURITY-05). This rule does not settle their form or range; see SC-FD-A8;
 - keys are lowerCamelCase.
 
 **Unknown members are ignored, never judged and never recorded** (SC-FD-A2 B, RV37). The schema allows
@@ -232,9 +276,32 @@ break existing receivers". U1 chose OTLP as the body (BR-WC2-24), so its receive
 stamped name smuggled in still fails, because stamped names are attribute keys (BR-SC-10). U4 drops
 unknown members before recording. Stated in `span-contract.md` §Departures.
 
-Implementation: `span-item.schema.json`. Verification: invalid fixture `type` (a string `kind`); valid
-fixtures with both timestamp forms, and with a negative `intValue` in both forms (SC-FD-A5 A); the
-range fixtures follow SC-FD-A6's answer.
+Implementation: `span-item.schema.json` (`$defs` for the `int64` and `fixed64` forms, each a `oneOf` of
+the exact-range string and the bounded integer); `span-contract.md` §Encodings and §Departures (the
+plain-digits rule). Verification, under the SC-FD-A3 A naming, the `nn` numbers assigned at Code Generation:
+- valid: both timestamp forms, and a negative `intValue` in both forms (SC-FD-A5 A);
+- valid, the string limits: `{nn}-fixed64-string-limits.json` (timestamps `"0"` and
+  `"18446744073709551615"`) and `{nn}-int64-string-limits.json` (`intValue` `"9223372036854775807"`
+  and `"-9223372036854775808"`);
+- valid, the number limits: `{nn}-fixed64-number-limits.json` (timestamps `0` and
+  `18446744073709549568`) and `{nn}-int64-number-limits.json` (`intValue` `9223372036854774784` and
+  `-9223372036854775808`);
+- valid, a number above 2^53: `{nn}-timestamp-number-above-2-53.json`, a `startTimeUnixNano` of
+  `1798000000000000001`. A double reader reads it as 1798000000000000000, the known effect;
+- invalid, one past each string limit: `type--fixed64-string-over-max.json` (`"18446744073709551616"`),
+  `type--int64-string-over-max.json` (`"9223372036854775808"`) and
+  `type--int64-string-under-min.json` (`"-9223372036854775809"`);
+- invalid, one past each number limit, as the next value a double can hold, so that the exact and
+  double readers agree: `type--fixed64-number-over-max.json` (`18446744073709551616`, 2^64),
+  `type--int64-number-over-max.json` (`9223372036854775808`, 2^63) and
+  `type--int64-number-under-min.json` (`-9223372036854777856`);
+- invalid, the plain-digits departure: `type--exponent-string.json` (a timestamp `"1e2"`), with
+  `type--fractional-string.json` (`"100.0"`), `type--leading-zero-string.json` (`"01"`),
+  `type--plus-sign-string.json` (`"+1"`) and `type--negative-zero-string.json` (an `intValue` of `"-0"`);
+- invalid: `type` (a string `kind`).
+
+A value out of its range or not in plain digits is not of its declared type (`int64` or `fixed64`),
+so these fixtures carry the confirmed reason `type`; `over-bound` is BR-SC-17's length and count bounds.
 
 ---
 
@@ -419,12 +486,12 @@ to the units that do (U4). Each rule below was checked clause by clause.
 
 | Rule | Clause | Outcome | Rationale |
 |---|---|---|---|
-| SECURITY-05 | Type checking | Compliant | The schema types every member; OTLP enums as integers (BR-SC-19) |
+| SECURITY-05 | Type checking | Compliant (design); 32-bit forms held on SC-FD-A8 | The schema types every member; OTLP enums as integers; 64-bit integers by exact range in both forms (BR-SC-19, SC-FD-A6 C); the form of the 32-bit members is held on SC-FD-A8 |
 | SECURITY-05 | Length/size bounds: strings | Compliant (design); values at NFR | Every request-side string carries `maxLength` under `checkBounds` (BR-SC-16, 17); values SC-NFR-Q1 |
 | SECURITY-05 | Length/size bounds: arrays inside an item | Compliant (design); values at NFR | `maxItems` on attributes, events, links, `AnyValue` arrays (BR-SC-17) |
 | SECURITY-05 | Length/size bounds: submission-level arrays | **Unresolved: GAP-SC-001** | BR-SC-18 unbuilt under option D; raised against OBS; blocks the stage until OBS answers |
 | SECURITY-05 | Length/size bounds: payloads; "Request body size limits are configured" | N/A at U2 | The operation and its body cap are U4's (DO-6) |
-| SECURITY-05 | Format validation | Compliant | Identifier patterns by reference (BR-SC-03); `th` syntax (BR-SC-20); decimal strings (BR-SC-19) |
+| SECURITY-05 | Format validation | Compliant | Identifier patterns by reference (BR-SC-03); `th` syntax (BR-SC-20); 64-bit strings in plain digits by exact-range pattern (BR-SC-19, SC-FD-A6 C, SC-FD-A7 A) |
 | SECURITY-05 | Sanitization; injection prevention | N/A at U2 | No rendering and no query in U2; content is recorded as given by U4, read by U4's readers |
 | SECURITY-08 | Every clause | N/A at U2 | No endpoint. Platform-only stamping is enforced by rejecting reserved keys (BR-SC-10, 11), applied by U4 |
 | SECURITY-11 | Separation of concerns; defense in depth | Compliant | The contract states the rules once; U4 enforces them at ingest, beside U1's perimeter checks |

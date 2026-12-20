@@ -3703,3 +3703,93 @@ OUT OF BOUNDS:
 **Context**: CONSTRUCTION, U2 span-contract, Functional Design gate (held: GAP-SC-001 Open under option D, waiting for soorma-ai/soorma-prd#54, RV38-Q1 A; SC-FD-A6 and SC-FD-A7 awaiting answers)
 
 ---
+
+## User Response (RV40)
+**Timestamp**: 2026-12-20T20:25:46Z
+**User Input**: "soorma-core M2, RV40: U2 span-contract, apply SC-FD-A6 C and SC-FD-A7 A; commit, push; U2 still waits on soorma-prd#54
+
+VERIFIED STATE (review, 2026-12-20)
+- dev = origin/dev = ddf7156226542075a9a72ffd401a0594e50c50b2. The working tree is clean. CI run 50674949040 on ddf7156 (push, dev): success. audit.md gained lines only; ddf7156 and run 50674949040 are not yet in it.
+- opentelemetry-js a87d84147cf5f66c6a9155ff73f0aa594f73388f, experimental/packages/otlp-transformer/src/common/internal.ts: a safe integer is written as { intValue: <number> }; any other number as doubleValue.
+- opentelemetry-python 10d88a1ef309ae7abc117b1af4d8e1dd0b6042e9, opentelemetry-proto-json/src/opentelemetry/proto_json/_json_codec.py lines 78 to 88: encode_int64 returns str(value).
+- soorma-ai/soorma-prd#54 is OPEN. U2's Functional Design gate stays held under RV38-Q1 A.
+
+HUMAN DECISION: SC-FD-A6 C; SC-FD-A7 A
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, using a quoted heredoc and never rewriting the file, with a timestamp from date -u. Quote the HUMAN DECISION line in your reply. Record each answer at its [Answer]: tag, set each Status to Answered, and log each by question ID. In the same entry, record commit ddf7156 and CI run 50674949040 (success).
+2. git fetch origin. Confirm dev equals origin/dev at ddf7156 and git merge-base --is-ancestor origin/main origin/dev succeeds. If origin/dev moved, fast-forward only and report what moved it; if the branches have diverged, stop.
+3. Apply the answers to BR-SC-19 and anything that refers to it:
+   - SC-FD-A6 C: string forms use the exact-range patterns (int64 signed, fixed64 unsigned), with maxLength 20. Number forms are accepted as ProtoJSON reads them, up to the conformance suite's limits, which you cite. State the double-precision recording as a known effect.
+   - SC-FD-A7 A: plain digits only, with the departure from ProtoJSON's parser rule stated in the span contract.
+   Name the fixtures that prove both: the boundary values, one past each limit, a number above 2^53, and an exponent string rejected. If applying either answer meets a case the design does not settle, stop and ask, with your recommendation.
+4. Commit the changed durable files on dev, with the message in the command (git commit -F - with a quoted heredoc), "for #62" and the Co-Authored-By trailer; check the message for closing keywords. git push origin dev. Run gh run watch on that commit's CI run in the foreground, with the Bash timeout 600000. If it times out before the run ends, run the same watch once more and report. A failing run is a stop.
+5. U2 still waits for soorma-prd#54 (RV38-Q1 A). Do not present the Functional Design completion message, and do not start NFR Requirements or another unit. Stop and report:
+   - step 2's output;
+   - what changed in BR-SC-19 and where;
+   - the fixtures named;
+   - any open point;
+   - the commit SHA and origin/dev after the push;
+   - the CI run ID and its conclusion;
+   - #54's state;
+   - the audit.md entries added, with their timestamps;
+   - git status --short;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output, and the file is never rewritten whole (spine, Prompts Logging Requirements).
+  - Every answer is logged by question ID (question-format-guide.md).
+  - Option D keeps the gap Open, and no stage is reported complete with an unresolved gap blocking part of it (prd-gap-classification.md, On D).
+  - Each unit is completed before the next begins (spine, Construction).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18). Never write a command that reads stdin with nothing piped to it.
+  - Commit messages go in the command; "for #N", never a closing keyword.
+  - The decision line above; RV38-Q1 A stands.
+  - Dependabot PRs and dependency upgrades are the human's separate maintenance work.
+- The review's rules:
+  - Where the design is silent or contradictory on a case, stop and ask, with a recommendation; never pick an answer.
+  - A change to U1's or M1's code or tests is a stop unless a block names it as foreseen (F1 to F3 are for Code Generation only).
+  - A fact from an outside source is cited by URL and section, or labelled unverified (hazard 22).
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, run ID and timestamp is copied from the output of the command that produced it (hazard 27).
+  - Report anything decided without asking.
+  - Your scratch folder is /tmp/gen-69e9931b/.
+- Network:
+  - git fetch origin in soorma-core, soorma-prd, soorma-sdk and soorma-aidlc;
+  - git push origin dev in soorma-core;
+  - read-only gh calls (pr view, run list, run view, run watch, issue list, issue view, api GET) against soorma-ai/soorma-core, soorma-ai/soorma-prd and soorma-ai/soorma-sdk;
+  - read-only gh api GET against open-telemetry/opentelemetry-proto, open-telemetry/opentelemetry-specification, open-telemetry/opentelemetry-js, open-telemetry/opentelemetry-python and protocolbuffers/protobuf;
+  - read-only reads of protobuf.dev;
+  - nothing else.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/; your scratch folder.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS:
+- the Functional Design completion message;
+- NFR Requirements and any other unit;
+- any code, test, contract, workflow or dependency change;
+- installing packages;
+- any gh write (no issue comments, edits or labels; no PRs);
+- edits to files in soorma-prd, soorma-sdk, soorma-aidlc or memory;
+- tags;
+- Docker, servers or containers;
+- ending any process;
+- Dependabot PRs and branches;
+- edits under aidlc-docs/tooling/;
+- settings and alerts;
+- rebase, amend and force-push;
+- pushing any branch but dev;
+- reading ~/.claude or any agent transcript."
+**AI Response**: "Answers logged by question ID: SC-FD-A6 C (string forms by exact-range patterns, maxLength 20; number forms read as ProtoJSON reads them, as doubles, up to the conformance suite's interoperable limits; double-precision recording a known effect); SC-FD-A7 A (64-bit string forms are plain digits only; the departure from ProtoJSON's parser rule stated in span-contract.md). Recorded from the last round, not yet in this log: commit ddf7156226542075a9a72ffd401a0594e50c50b2 (SC-FD-A6 re-presented, SC-FD-A7 added; pushed, origin/dev = ddf7156) and CI run 50674949040 (CI, push, dev): completed, success."
+**Context**: CONSTRUCTION, U2 span-contract, Functional Design gate (held: GAP-SC-001 Open under option D, waiting for soorma-ai/soorma-prd#54, RV38-Q1 A)
+
+---
+
+## Construction - U2 span-contract Functional Design: RV40 step 3 (SC-FD-A6 C and SC-FD-A7 A applied; SC-FD-A8 added)
+**Timestamp**: 2026-12-20T20:31:10Z
+**User Input**: "(none; RV40 step 3, block logged above)"
+**AI Response**: "Applied SC-FD-A6 C and SC-FD-A7 A to BR-SC-19 in construction/span-contract/functional-design/business-rules.md. The string form is the exact range, in the schema: fixed64 0 to 18446744073709551615 and int64 -9223372036854775808 to 9223372036854775807, by exact-range patterns that pass U1's patternProblems (RV39 probe), maxLength 20 for both. This replaces SC-FD-A5's maxLength 21 and the digit-count patterns. Quoted limits cited at protocolbuffers/protobuf @ 20dfe2534ce6e21747915d293b49d606d0dac741, conformance/binary_json_conformance_suite.cc:3266-3274 and 3311-3318. The number form is read as ProtoJSON reads it (§ Strings for int64, double-precision coercion), with minimum and maximum at the suite's unquoted limits (cc:3275-3291): int64 -9223372036854775808 to 9223372036854774784; fixed64 0 to 18446744073709549568. No departure. Known effects stated: a number above 2^53 is recorded at double precision (current timestamps to the nearest 256 ns); exact and double readers disagree within 1,024 beyond each limit, and ingest's validator judges. SC-FD-A7 A: plain canonical digits only (1e2, 100.0, 01, +1, -0 and the empty string rejected), stated as a departure from ProtoJSON's parser rule (§ Representation of each type; § Out of range numeric values) in span-contract.md §Departures, with its reason. The number form is not narrowed. Fixtures named in BR-SC-19's verification line. Valid: {nn}-fixed64-string-limits, {nn}-int64-string-limits, {nn}-fixed64-number-limits, {nn}-int64-number-limits, {nn}-timestamp-number-above-2-53 (1798000000000000001). Invalid, reason type: fixed64-string-over-max, int64-string-over-max, int64-string-under-min, fixed64-number-over-max (2^64), int64-number-over-max (2^63), int64-number-under-min (-9223372036854777856, the next double), exponent-string ('1e2'), fractional-string, leading-zero-string, plus-sign-string, negative-zero-string. Values checked with python3 float() and node JSON.parse. Updated the header Answers (RV39, RV40 lines) and SECURITY-05 Type checking (now Compliant (design); 32-bit forms held on SC-FD-A8) and Format validation. Updated aidlc-state.md (Current Stage; U2 FD line) and the plan's held note. A case the design does not settle, found while applying: the 32-bit members (fixed32 flags; uint32 dropped*Count; int32 *_strindex at the pinned proto). Added SC-FD-A8 (Awaiting Answer) with options A (ProtoJSON numbers or strings, exact range, plain digits), B (numbers only, a departure) and C (not judged). Recommendation A. Sources: ProtoJSON row int32, fixed32, uint32 (protobuf.dev read 2026-12-20); opentelemetry-proto @ 0373fe87 trace.proto:138, 220, 240, 248, 273, 294, 303, common.proto:51, 100, 123, resource.proto:37; opentelemetry-js @ a87d8414 trace/internal.ts:58, 63, 73, 74, 84, 85 (numbers); opentelemetry-python @ 10d88a1e proto_json trace.py:222, 283, 285, 355, 367, 371, 375 and common.py:257 (numbers). Unverified: whether OTLP 1.12.0 § JSON Protobuf Encoding names a 32-bit form (opentelemetry.io is outside this round's network list), and whether the strindex members belong to OTLP 1.12.0. BR-SC-19 holds the 32-bit members on SC-FD-A8. Decided without asking: these fixtures carry the confirmed reason type, since out of range or not plain digits means not of the declared int64 or fixed64 type."
+**Context**: CONSTRUCTION, U2 span-contract, Functional Design, RV40 step 3. FD completion message not presented: U2 waits for soorma-ai/soorma-prd#54 (RV38-Q1 A); SC-FD-A8 awaiting answer.
+
+---
