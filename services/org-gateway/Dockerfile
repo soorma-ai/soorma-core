@@ -6,8 +6,8 @@
 #
 # - Both images pinned by digest, each past the 7-day cooldown, and the same
 #   in all four service images (deploy/test/base-image-pin.test.ts):
-#     node:26.13.1, pushed 2026-11-11 (docker-library/repo-info c45273f)
-#     distroless nodejs26-debian13:nonroot, uploaded 2026-11-12 (gcr.io)
+#     node:26.15.0, pushed 2026-12-09 (docker-library/repo-info 9beca99)
+#     distroless nodejs26-debian13:nonroot, uploaded 2026-12-09 (gcr.io)
 # - Explicit COPY paths only; .dockerignore keeps out everything else,
 #   deploy/local/.secrets/ above all
 # - pnpm deploy --prod: the service and its production dependencies only
@@ -15,7 +15,7 @@
 # - Three entry points: dist/main.js (S1), dist/migrate.js (org-migrate),
 #   dist/healthcheck.js (the Compose healthcheck)
 
-FROM node:26.13.1@sha256:e18c3ccdf7d71619990b0e85639f506e2028a95410999cab24cc373cbd10e0ac AS build
+FROM node:26.15.0@sha256:dbb2466ce9312874d6fb2e7424c0b85a11ba3da17d1c322d0760c78c47d031ff AS build
 WORKDIR /src
 RUN npm install --global --ignore-scripts pnpm@12.18.0
 
@@ -54,7 +54,7 @@ COPY services/org-gateway/src/ services/org-gateway/src/
 RUN pnpm exec tsc -b services/org-gateway/tsconfig.build.json \
  && pnpm --filter @soorma/org-gateway deploy --prod --legacy /out
 
-FROM gcr.io/distroless/nodejs26-debian13:nonroot@sha256:1d736cf8b5716c07a245301f92717143215d248fd55771ee1936ef4b3302e531
+FROM gcr.io/distroless/nodejs26-debian13:nonroot@sha256:98f3e55809fbef854a14bbcfc7a83e70906ff818643b60ff1c997a1c9ff49ac9
 WORKDIR /app
 COPY --from=build /out/ /app/
 COPY data/breached/top-1m.sha256-64.bin data/breached/MANIFEST.md /app/data/breached/

@@ -243,6 +243,7 @@ M1 was built with the AI-DLC workflow, and its records are in
 - [`CONTRIBUTING.md`](CONTRIBUTING.md): the open-core line, and how changes are made
 - [Adding an operation to the contract](contract/conventions/adding-an-operation.md)
 - [`DEPENDENCIES.md`](DEPENDENCIES.md): the dependency policy
+- [Dependency maintenance, 2026-12: Build and Test](aidlc-docs/tooling/dependency-maintenance-2026-12/construction/build-and-test/): how the Dependabot updates were gated, landed and proved
 
 ## What is not built yet
 

@@ -3,19 +3,31 @@
 # Dependabot version updates, held to the workspace's 7-day release cooldown
 # (NFR-WC-15; D-CG-12; Q-CG-1 A). Each update PR still has to pass CI: the
 # register, licence, and configuration checks, and the frozen-lockfile install.
+# Every update targets dev, so it reaches main through the dev to main pull
+# request like any other change (CONTRIBUTING.md).
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
+    target-branch: dev
     schedule:
       interval: weekly
     cooldown:
       default-days: 7
     versioning-strategy: increase
     open-pull-requests-limit: 5
+    # fastify is not in the group: @nestjs/platform-fastify pins fastify
+    # exactly, and the services' own fastify must equal that pin, so a fastify
+    # or NestJS update needs the other moved by hand to match (the
+    # dependency-maintenance-2026-12 follow-up).
+    groups:
+      nestjs:
+        patterns:
+          - '@nestjs/*'
 
   - package-ecosystem: github-actions
     directory: /
+    target-branch: dev
     schedule:
       interval: weekly
     cooldown:
@@ -34,6 +46,7 @@ updates:
       - /services/control-gateway
       - /services/data-gateway
       - /services/event-ingest
+    target-branch: dev
     schedule:
       interval: weekly
     cooldown:
@@ -50,6 +63,7 @@ updates:
   # Dependabot cannot update. deploy/test/postgres-pin.test.ts enforces it.
   - package-ecosystem: docker-compose
     directory: /deploy/local
+    target-branch: dev
     schedule:
       interval: weekly
     cooldown:
