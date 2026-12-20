@@ -3515,3 +3515,91 @@ OUT OF BOUNDS:
 **Context**: CONSTRUCTION, U2 span-contract, Functional Design gate (held: GAP-SC-001 Open under option D; SC-FD-A5 awaiting answer). FD completion message not presented (RV37).
 
 ---
+
+## User Response (RV38)
+**Timestamp**: 2026-12-20T20:05:14Z
+**User Input**: "soorma-core M2, RV38: U2 span-contract, apply SC-FD-A5, log 3731f70 in the audit; commit, push; stop while soorma-prd#54 is open
+
+VERIFIED STATE (review, 2026-12-20)
+- dev = origin/dev = 3731f7047d9bbd355adf0f613310ad689c120079 (fb6e114 then 3731f70 on 259593b). The working tree is clean. Both commit messages carry "for #62" and the trailer, and closing_keywords.py finds nothing.
+- CI run 50670995936 (fb6e114) and run 50671379716 (3731f70): push, dev, completed success.
+- soorma-ai/soorma-prd#54 is OPEN with the label spec-gap. Its soorma-core permalinks are pinned to fb6e114, and its PRD link to 3bba87f (prd-observability-v1.0). The two heading anchors exist at fb6e114.
+- opentelemetry-proto main (0373fe874d44dc914aff4d7e9bc1e064d4a10a50), opentelemetry/proto/common/v1/common.proto line 34: "int64 int_value = 3;". AnyValue's integer is signed.
+- audit.md does not yet record commit 3731f70 or run 50671379716.
+- RV38-Q1 (defined here): what U2 does while #54 is open.
+  - A: wait for its answer as a new OBS tag; then re-run PRD intake at that tag and finish GAP-SC-001.
+  - B: re-route GAP-SC-001 to option B now (the human decides it; the build diverges from the PRD of record).
+
+HUMAN DECISION: SC-FD-A5 A; RV38-Q1 A
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, using a quoted heredoc and never rewriting the file, with a timestamp from date -u. Quote the HUMAN DECISION line in your reply. Record SC-FD-A5's answer at its [Answer]: tag and log it by question ID. In the same entry, or the next, record commit 3731f70 and CI run 50671379716 (success), the gap from the last round.
+2. git fetch origin. Confirm dev equals origin/dev at 3731f70 and git merge-base --is-ancestor origin/main origin/dev succeeds. If origin/dev moved, fast-forward only and report what moved it; if the branches have diverged, stop.
+3. Apply SC-FD-A5 A to the artifacts: intValue accepts a decimal string or an integer, of either sign. State where values outside the 64-bit range are rejected, for the signed intValue and for the unsigned timestamps alike: in the schema or in ingest's code. If the design does not settle that, add it as an open point with your recommendation rather than deciding it.
+4. Commit the changed durable files on dev, with the message in the command (git commit -F - with a quoted heredoc), "for #62" and the Co-Authored-By trailer; check the message for closing keywords. git push origin dev. Run gh run watch on that commit's CI run in the foreground, with the Bash timeout 600000. If it times out before the run ends, run the same watch once more and report. A failing run is a stop.
+5. Under RV38-Q1 A, U2 waits for soorma-prd#54. Do not present the Functional Design completion message, and do not start NFR Requirements or another unit. Stop and report:
+   - step 2's output;
+   - the commit SHA and origin/dev after the push;
+   - the CI run ID and its conclusion;
+   - #54's state (gh issue view 54 --repo soorma-ai/soorma-prd --json state);
+   - the audit.md entries added, with their timestamps;
+   - git status --short;
+   - any open point from step 3;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output, and the file is never rewritten whole (spine, Prompts Logging Requirements).
+  - Every answer is logged by question ID (question-format-guide.md).
+  - Option D keeps the gap Open, and no stage is reported complete with an unresolved gap blocking part of it (prd-gap-classification.md, On D).
+  - Each unit is completed before the next begins (spine, Construction).
+  - Text posted to GitHub is checked for closing keywords (content-validation.md).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18). Never write a command that reads stdin with nothing piped to it.
+  - Commit messages go in the command; "for #N", never a closing keyword.
+  - The decision line above.
+  - Dependabot PRs and dependency upgrades are the human's separate maintenance work.
+- The review's rules:
+  - Where the design is silent or contradictory on a case, stop and ask, with a recommendation; never pick an answer.
+  - A change to U1's or M1's code or tests is a stop unless a block names it as foreseen (F1 to F3 are for Code Generation only).
+  - A fact from an outside source is cited by URL and section, or labelled unverified (hazard 22).
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, run ID and timestamp is copied from the output of the command that produced it (hazard 27).
+  - Report anything decided without asking.
+  - Your scratch folder is /tmp/gen-69e9931b/.
+- Network:
+  - git fetch origin in soorma-core, soorma-prd, soorma-sdk and soorma-aidlc;
+  - git push origin dev in soorma-core;
+  - read-only gh calls (pr view, run list, run view, run watch, issue list, issue view, api GET) against soorma-ai/soorma-core, soorma-ai/soorma-prd and soorma-ai/soorma-sdk;
+  - read-only gh api GET against open-telemetry/opentelemetry-proto and open-telemetry/opentelemetry-specification;
+  - nothing else.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/; your scratch folder.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS:
+- the Functional Design completion message;
+- NFR Requirements and any other unit;
+- any code, test, contract, workflow or dependency change;
+- any gh write (no issue comments, edits or labels; no PRs);
+- edits to files in soorma-prd, soorma-sdk, soorma-aidlc or memory;
+- tags;
+- Docker, servers or containers;
+- ending any process;
+- Dependabot PRs and branches;
+- edits under aidlc-docs/tooling/;
+- settings and alerts;
+- rebase, amend and force-push;
+- pushing any branch but dev;
+- reading ~/.claude or any agent transcript."
+**AI Response**: "Answers logged by question ID: SC-FD-A5 A (intValue takes a signed form: a decimal string or an integer of either sign; timestamps keep the non-negative form); RV38-Q1 A (U2 waits for soorma-ai/soorma-prd#54's answer as a new OBS tag, then re-runs PRD intake at that tag and finishes GAP-SC-001). Recorded from the last round, not yet in this log: commit 3731f7047d9bbd355adf0f613310ad689c120079 (GAP-SC-001 raised as soorma-ai/soorma-prd#54; pushed, origin/dev = 3731f70) and CI run 50671379716 (CI, push, dev): completed, success."
+**Context**: CONSTRUCTION, U2 span-contract, Functional Design gate (held: GAP-SC-001 Open under option D, waiting for #54 under RV38-Q1 A)
+
+---
+
+## Functional Design (U2 span-contract): RV38 steps 2 and 3, SC-FD-A5 applied, SC-FD-A6 raised
+**Timestamp**: 2026-12-20T20:06:55Z
+**User Input**: (none; RV38 steps 2 and 3)
+**AI Response**: "Step 2: git fetch origin exit 0, nothing new printed. dev = origin/dev = 3731f7047d9bbd355adf0f613310ad689c120079; origin/main 08dba2ea0925d7aceea97ab7d4bc854d82d81ca0; merge-base --is-ancestor origin/main origin/dev exit 0. Step 3: read opentelemetry-proto @ 0373fe874d44dc914aff4d7e9bc1e064d4a10a50 by gh api GET: common.proto:34 'int64 int_value = 3;'; trace.proto:194, 202, 226 'fixed64' start_time_unix_nano, end_time_unix_nano, time_unix_nano. Applied SC-FD-A5 A in business-rules.md BR-SC-19: intValue is a decimal string ^-?[0-9]{1,20}$ (maxLength 21) or an integer of either sign; timestamps keep the confirmed non-negative form; verification adds negative intValue fixtures in both forms. SC-FD-A5 recorded Answered at its [Answer]: tag. The design does not settle where a value outside the 64-bit range is rejected (the patterns bound digit count, not value; the number form is unbounded; a number-form current timestamp exceeds 2^53 - 1), so it is added as open point SC-FD-A6 (A: in the schema exactly, number form limited to the exactly readable range, a stated departure; B: schema checks form, U4's code checks range with a big-integer reader). Recommendation A. Not decided. aidlc-state.md and the plan updated (U2 waits for soorma-ai/soorma-prd#54 under RV38-Q1 A)."
+**Context**: CONSTRUCTION, U2 span-contract, Functional Design gate (held: GAP-SC-001 Open under option D; SC-FD-A6 awaiting answer)
+
+---

@@ -4,7 +4,8 @@
 **Answers**:
 - RV35: SC-Q1 A, SC-Q2 A, SC-Q4 A, SC-Q5 A, SC-Q6 A, SC-Q7 A, SC-Q8 A, SC-Q9 A, SC-Q10 A;
 - RV36: SC-Q3 D, SC-Q11 A, SC-Q12 B, SC-Q13 A;
-- RV37: SC-FD-A1 A, SC-FD-A2 B, SC-FD-A3 A, SC-FD-A4 A; GAP-SC-001 A with D; RV37-Q1 A.
+- RV37: SC-FD-A1 A, SC-FD-A2 B, SC-FD-A3 A, SC-FD-A4 A; GAP-SC-001 A with D; RV37-Q1 A;
+- RV38: SC-FD-A5 A; RV38-Q1 A (U2 waits for soorma-ai/soorma-prd#54). SC-FD-A6 awaiting answer.
 
 **Governs**: span contract v1 in `contract/span-contract/v1/`, under the contract tag `contract-v0.2.0`
 (M2-TECH-03; WP-Q1 A). Each rule names its implementation target (a `contract/` file and section) and
@@ -198,11 +199,21 @@ they hold. Implementation and verification are written once the gap is resolved.
 **BR-SC-19: Encodings** (OTLP 1.12.0 § *JSON Protobuf Encoding*, derived):
 - `kind` and `status.code` are integers; enum name strings are malformed;
 - `startTimeUnixNano`, `endTimeUnixNano`, an event's `timeUnixNano` and `intValue` are 64-bit
-  integers, sent as decimal strings; OTLP also accepts numbers on decoding, so the schema accepts a
-  decimal string (pattern `^[0-9]{1,20}$`, `maxLength` 20) or a non-negative integer (**Confirmed**,
-  SC-FD-A3 A) for the timestamps. **`intValue` is held on SC-FD-A5**: it is a signed 64-bit integer in
-  OTLP (`AnyValue.int_value`, `int64`; unverified here, because the proto repository is outside RV37's
-  network list), so the confirmed non-negative pattern would reject a negative attribute value;
+  integers, sent as decimal strings; OTLP also accepts numbers on decoding, so the schema accepts both
+  forms:
+  - **the timestamps are unsigned** (`fixed64`: `start_time_unix_nano`, `end_time_unix_nano`, the
+    event's `time_unix_nano`; opentelemetry-proto @ `0373fe874d44dc914aff4d7e9bc1e064d4a10a50`, `opentelemetry/proto/trace/v1/trace.proto:194`, `202`, `226`):
+    a decimal string (pattern `^[0-9]{1,20}$`, `maxLength` 20) or a non-negative integer (**Confirmed**,
+    SC-FD-A3 A);
+  - **`intValue` is signed** (`int64 int_value = 3`; opentelemetry-proto @ `0373fe874d44dc914aff4d7e9bc1e064d4a10a50`,
+    `opentelemetry/proto/common/v1/common.proto:34`): a decimal string (pattern `^-?[0-9]{1,20}$`,
+    `maxLength` 21) or an integer of either sign (**Confirmed**, SC-FD-A5 A, RV38). This corrects
+    SC-FD-A3 item 4, which gave `intValue` the timestamps' non-negative form;
+  - **where a value outside the 64-bit range is rejected is not settled: held on SC-FD-A6.** The
+    patterns above bound the digit count, not the value: 20 digits admit values above
+    18446744073709551615 (the `fixed64` maximum), and `-?` with 20 digits admits values outside
+    -9223372036854775808 to 9223372036854775807 (the `int64` range). An integer in the number form is
+    not bounded at all;
 - keys are lowerCamelCase.
 
 **Unknown members are ignored, never judged and never recorded** (SC-FD-A2 B, RV37). The schema allows
@@ -217,7 +228,8 @@ stamped name smuggled in still fails, because stamped names are attribute keys (
 unknown members before recording. Stated in `span-contract.md` §Departures.
 
 Implementation: `span-item.schema.json`. Verification: invalid fixture `type` (a string `kind`); valid
-fixtures with both timestamp forms.
+fixtures with both timestamp forms, and with a negative `intValue` in both forms (SC-FD-A5 A); the
+range fixtures follow SC-FD-A6's answer.
 
 ---
 
