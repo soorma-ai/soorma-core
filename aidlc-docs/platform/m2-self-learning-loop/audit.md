@@ -3793,3 +3793,201 @@ OUT OF BOUNDS:
 **Context**: CONSTRUCTION, U2 span-contract, Functional Design, RV40 step 3. FD completion message not presented: U2 waits for soorma-ai/soorma-prd#54 (RV38-Q1 A); SC-FD-A8 awaiting answer.
 
 ---
+
+## Construction - U2 span-contract Functional Design: RV41 block (human input)
+**Timestamp**: 2026-12-20T20:47:39Z
+**User Input**: "
+soorma-core M2, RV41: U2 span-contract, apply SC-FD-A8 A; log 86c8f86; commit, push; U2 still waits on soorma-prd#54
+
+VERIFIED STATE (review, 2026-12-20)
+- dev = origin/dev = 86c8f86bd69a2032b8bb7ab12f7a549e4b024496. The working tree is clean. CI run 50676309048 on 86c8f86 (push, dev): success. 86c8f86 and run 50676309048 are not yet in audit.md.
+- audit.md vs ddf7156: lines added only, none removed. Your turn rewrote the file whole a second time, against the RV40 rule; no damage. The rule is restated in step 1.
+- soorma-ai/soorma-prd#54 is OPEN. U2's Functional Design gate stays held under RV38-Q1 A.
+- BR-SC-19 holds the 32-bit members (flags fixed32; dropped*Count uint32; *_strindex int32) on SC-FD-A8. SECURITY-05 Type checking reads "Compliant (design); 32-bit forms held on SC-FD-A8".
+
+HUMAN DECISION: SC-FD-A8 A
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Append only: use cat >> audit.md with a quoted heredoc. Never open audit.md in an editor tool, never rewrite it, and never change an existing entry. If an earlier entry needs correcting, append a new entry that names the earlier one and states the correction. Quote the HUMAN DECISION line at the top of your reply. Record the answer at SC-FD-A8's [Answer]: tag, set its Status to Answered, and log it by question ID. In the same entry, record commit 86c8f86 and CI run 50676309048 (success).
+2. git fetch origin. Confirm dev equals origin/dev at 86c8f86 and git merge-base --is-ancestor origin/main origin/dev succeeds. If origin/dev moved, fast-forward only and report what moved it; if the branches have diverged, stop.
+3. Apply SC-FD-A8 A to BR-SC-19 and anything that refers to it:
+   - each 32-bit member accepts a JSON number or a plain-digit string, within its type's exact range: fixed32 and uint32 0 to 4294967295; int32 -2147483648 to 2147483647;
+   - strings follow SC-FD-A7's plain-digit rule, with the same stated departure;
+   - cite the ProtoJSON source for the 32-bit forms;
+   - update the SECURITY-05 rows and the header Answers line;
+   - name the fixtures that prove it: each limit in both forms, one past each limit in both forms, and a non-plain-digit string rejected.
+   If applying the answer meets a case the design does not settle, do not commit. Stop and ask, with your recommendation.
+4. Commit the changed durable files on dev, with the message in the command (git commit -F - with a quoted heredoc), "for #62" and the Co-Authored-By trailer; check the message for closing keywords. git push origin dev. Run gh run watch on that commit's CI run in the foreground, with the Bash timeout 600000. If it times out before the run ends, run the same watch once more and report. Watching again is not a rerun of CI. A failing run is a stop.
+5. U2 still waits for soorma-prd#54 (RV38-Q1 A). Do not present the Functional Design completion message, and do not start NFR Requirements or another unit. Stop and report:
+   - the HUMAN DECISION line, quoted;
+   - step 2's output;
+   - what changed in BR-SC-19 and where;
+   - the fixtures named;
+   - any open point;
+   - the commit SHA and origin/dev after the push;
+   - the CI run ID and its conclusion;
+   - #54's state;
+   - the audit.md entries added, with their timestamps, and git diff --numstat for audit.md against 86c8f86;
+   - git status --short;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output, and the file is never rewritten whole (spine, Prompts Logging Requirements).
+  - Every answer is logged by question ID (question-format-guide.md).
+  - Option D keeps the gap Open, and no stage is reported complete with an unresolved gap blocking part of it (prd-gap-classification.md, On D).
+  - Each unit is completed before the next begins (spine, Construction).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18). Never write a command that reads stdin with nothing piped to it.
+  - Commit messages go in the command; "for #N", never a closing keyword.
+  - The decision line above; RV38-Q1 A stands.
+  - Dependabot PRs and dependency upgrades are the human's separate maintenance work.
+- The review's rules:
+  - audit.md changes only by appending (step 1); an existing entry is never edited.
+  - Where the design is silent or contradictory on a case, stop and ask, with a recommendation; never pick an answer.
+  - A change to U1's or M1's code or tests is a stop unless a block names it as foreseen (F1 to F3 are for Code Generation only).
+  - A fact from an outside source is cited by URL and section, or labelled unverified (hazard 22).
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, run ID and timestamp is copied from the output of the command that produced it (hazard 27).
+  - Report anything decided without asking.
+  - Your scratch folder is /tmp/gen-69e9931b/.
+- Network:
+  - git fetch origin in soorma-core, soorma-prd, soorma-sdk and soorma-aidlc;
+  - git push origin dev in soorma-core;
+  - read-only gh calls (pr view, run list, run view, run watch, issue list, issue view, api GET) against soorma-ai/soorma-core, soorma-ai/soorma-prd and soorma-ai/soorma-sdk;
+  - read-only gh api GET against open-telemetry/opentelemetry-proto, open-telemetry/opentelemetry-specification, open-telemetry/opentelemetry-js, open-telemetry/opentelemetry-python and protocolbuffers/protobuf;
+  - read-only reads of protobuf.dev;
+  - nothing else.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/; your scratch folder.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS:
+- the Functional Design completion message;
+- NFR Requirements and any other unit;
+- any code, test, contract, workflow or dependency change;
+- installing packages;
+- any gh write (no issue comments, edits or labels; no PRs);
+- edits to files in soorma-prd, soorma-sdk, soorma-aidlc or memory;
+- tags;
+- Docker, servers or containers;
+- ending any process;
+- Dependabot PRs and branches;
+- edits under aidlc-docs/tooling/;
+- settings and alerts;
+- rebase, amend and force-push;
+- pushing any branch but dev;
+- reading ~/.claude or any agent transcript.
+"
+**AI Response**: "Answer logged by question ID: SC-FD-A8 = A (RV41), recorded at its [Answer]: tag in construction/span-contract/functional-design/span-contract-functional-design-approval-questions.md, Status set to Answered. Previous round recorded: commit 86c8f86bd69a2032b8bb7ab12f7a549e4b024496 (RV40, SC-FD-A6 C and SC-FD-A7 A applied; SC-FD-A8 added), pushed to origin/dev; CI run 50676309048 (CI, push, dev): success. Correction note on the RV40 step 3 entry (2026-12-20T20:31:10Z): after appending it, I rewrote audit.md whole with a Python script to change one string in that entry (exponent-string (\"1e2\") became exponent-string ('1e2')); against the append-only rule; the review found lines added only, none removed. From RV41, audit.md changes only by cat >> with a quoted heredoc."
+**Context**: CONSTRUCTION, U2 span-contract, Functional Design, RV41 step 1. U2 waits for soorma-ai/soorma-prd#54 (RV38-Q1 A).
+
+---
+
+## Construction - U2 span-contract Functional Design: RV41 steps 2-3 (SC-FD-A8 A applied; SC-FD-A9 added; not committed)
+**Timestamp**: 2026-12-20T20:49:35Z
+**User Input**: "(none; RV41 steps 2-3, block logged above)"
+**AI Response**: "Step 2: git fetch origin exit 0; dev = origin/dev = 86c8f86bd69a2032b8bb7ab12f7a549e4b024496; origin/main 08dba2ea0925d7aceea97ab7d4bc854d82d81ca0; git merge-base --is-ancestor origin/main origin/dev exit 0. Step 3: applied SC-FD-A8 A to BR-SC-19 in construction/span-contract/functional-design/business-rules.md. Each 32-bit member takes a JSON number (minimum and maximum) or a plain-digit string by exact-range pattern: fixed32 flags and uint32 droppedAttributesCount, droppedEventsCount, droppedLinksCount 0 to 4294967295 (maxLength 10); int32 stringValueStrindex and keyStrindex -2147483648 to 2147483647 (maxLength 11). Members cited at opentelemetry-proto @ 0373fe874d44dc914aff4d7e9bc1e064d4a10a50 (trace.proto:138, 220, 240, 248, 273, 294, 303; common.proto:51, 100, 123; resource.proto:37). ProtoJSON cited: https://protobuf.dev/programming-guides/json/ § Format Description › Representation of each type, row int32, fixed32, uint32. The SC-FD-A7 A plain-digits departure covers these strings, stated once in span-contract.md §Departures. Updated the header Answers (RV40, RV41 lines), the Implementation line, SECURITY-05 Type checking (now Compliant; the Profiling-only int32 handling beyond form held on SC-FD-A9) and Format validation, aidlc-state.md (Current Stage; U2 FD line), the plan's held note, and the questions file (SC-FD-A8 Answered, [Answer]: A (RV41)). Fixtures named: valid {nn}-fixed32-limits, {nn}-uint32-limits, {nn}-int32-limits (each limit in both forms); invalid type--{fixed32,uint32,int32}-{number,string}-{over-max,under-min} (4294967296 and -1; 2147483648 and -2147483649), type--uint32-exponent-string ('1e2'), type--fixed32-leading-zero-string ('01'). Correction to my RV40 step 3 work (entry 2026-12-20T20:31:10Z): RV40 asked for one past each limit, and I had named none below fixed64's 0; added type--fixed64-string-under-min ('-1') and type--fixed64-number-under-min (-1). Case the design does not settle, found while applying: what the contract does with the Profiling-only int32 members beyond their form. The proto marks them Profiling-only, Alpha, since v1.10.0, and asks a non-Profiling receiver to treat their presence as non-fatal and process the data as if they were absent (common.proto:39-51, 88-100). Added SC-FD-A9 (Awaiting Answer) with options A (accepted, then treated as absent: dropped before recording, presence logged as a warning; no departure), B (rejected, a departure) and C (not typed, reversing SC-FD-A8 A for them). Recommendation A. The int32 fixtures are marked held on SC-FD-A9. Per RV41 step 3, not committed: the changes stay in the working tree. Decided without asking: the fixture members (flags for fixed32, droppedAttributesCount for uint32, keyStrindex for int32) and the JSON names stringValueStrindex and keyStrindex (ProtoJSON lowerCamelCase of the proto names)."
+**Context**: CONSTRUCTION, U2 span-contract, Functional Design, RV41 steps 2-3. Stopped before step 4 (commit) on SC-FD-A9. U2 waits for soorma-ai/soorma-prd#54 (RV38-Q1 A).
+
+---
+
+## Construction - U2 span-contract Functional Design: RV42 block (human input)
+**Timestamp**: 2026-12-20T20:53:42Z
+**User Input**: "
+soorma-core M2, RV42: U2 span-contract, apply SC-FD-A9 A; raise the empty-key question; commit RV41 and RV42 work, push; U2 still waits on soorma-prd#54
+
+VERIFIED STATE (review, 2026-12-20)
+- dev = origin/dev = 86c8f86bd69a2032b8bb7ab12f7a549e4b024496; origin/main = 08dba2ea0925d7aceea97ab7d4bc854d82d81ca0. Uncommitted in the working tree: aidlc-state.md, audit.md, construction/span-contract/functional-design/business-rules.md (RV41's work, kept for this round's commit).
+- audit.md vs 86c8f86: 97 lines added, 0 removed; both RV41 entries were appended with cat >>. The RV41 entry records 86c8f86 and CI run 50676309048 (success).
+- On disk: SC-FD-A8 [Answer]: A (RV41), Answered; SC-FD-A9 Awaiting Answer, options A, B, C, X, your recommendation A.
+- opentelemetry-proto 0373fe874d44dc914aff4d7e9bc1e064d4a10a50, opentelemetry/proto/common/v1/common.proto:41-51 and 88-100: string_value_strindex and key_strindex are Profiling-only; a non-Profiling receiver "should treat the presence of this value as a non-fatal issue" and process the data "as if this value were absent or empty"; line 88: "key MUST be empty if key_strindex is non-zero".
+- The proto repository's README.md:17 names docs/specification.md, in the same repository, as the OTLP specification, so the proto's release versions are OTLP's versions. This settles the point you marked unverified.
+- business-rules.md has no rule on an empty attribute key (review grep for empty key, non-empty, minLength on key).
+- soorma-ai/soorma-prd#54 is OPEN. U2's Functional Design gate stays held under RV38-Q1 A.
+
+HUMAN DECISION: SC-FD-A9 A
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u, using cat >> audit.md with a quoted heredoc. Never open audit.md in an editor tool, never rewrite it, and never change an existing entry; a correction is a new appended entry. Quote the HUMAN DECISION line at the top of your reply. Record the answer at SC-FD-A9's [Answer]: tag, set its Status to Answered, and log it by question ID.
+2. git fetch origin. Confirm dev equals origin/dev at 86c8f86 and git merge-base --is-ancestor origin/main origin/dev succeeds. If origin/dev moved, stop and report what moved it (your working tree holds uncommitted work).
+3. Apply SC-FD-A9 A to BR-SC-19 and anything that refers to it (the U4 drop-before-recording rule, the warning log, SECURITY-05 rows, the header Answers line, aidlc-state.md, the plan's held note). Replace SC-FD-A9's "unverified" note on proto and OTLP versions with the README.md:17 citation above.
+4. The design is silent on an empty attribute key (an attribute sent with keyStrindex has key ""; and any exporter may send one). Do not decide it. Add SC-FD-A10 to the questions file, Awaiting Answer:
+   - state what determines the answer, with sources cited by URL and section, or labelled unverified: what the OpenTelemetry specification says about attribute keys, and what OTLP says a receiver does with them;
+   - give options, including what each does to a span carrying keyStrindex under SC-FD-A9 A;
+   - give your recommendation, with its reasoning.
+   In business-rules.md, mark the attribute-key rule as held on SC-FD-A10.
+   If step 3 or 4 meets any other case the design does not settle, raise it the same way, as a further question, Awaiting Answer, and do not decide it.
+5. Read U2's Functional Design artifacts and the questions file as a whole. List every point still unsettled that GAP-SC-001 does not block (each question Awaiting Answer, and any silence you find), or state that there are none beyond the questions you raised in step 4.
+6. Commit the changed durable files on dev (RV41's and this round's), even with questions Awaiting Answer: this round the block allows it, because the gate stays held. Put the message in the command (git commit -F - with a quoted heredoc), with "for #62" and the Co-Authored-By trailer, and check the message for closing keywords. git push origin dev. Run gh run watch on that commit's CI run in the foreground, with the Bash timeout 600000. If it times out before the run ends, run the same watch once more and report. Watching again is not a rerun of CI. A failing run is a stop.
+7. U2 still waits for soorma-prd#54 (RV38-Q1 A). Do not present the Functional Design completion message, and do not start NFR Requirements or another unit. Stop and report:
+   - the HUMAN DECISION line, quoted;
+   - step 2's output;
+   - what changed for SC-FD-A9 and where;
+   - SC-FD-A10 (and any further question) with options and your recommendation;
+   - step 5's list;
+   - the commit SHA and origin/dev after the push;
+   - the CI run ID and its conclusion;
+   - #54's state;
+   - the audit.md entries added, with their timestamps, and git diff --numstat for audit.md against 86c8f86 before the commit;
+   - git status --short;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output, and the file is never rewritten whole (spine, Prompts Logging Requirements).
+  - Every answer is logged by question ID (question-format-guide.md).
+  - Option D keeps the gap Open, and no stage is reported complete with an unresolved gap blocking part of it (prd-gap-classification.md, On D).
+  - Each unit is completed before the next begins (spine, Construction).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18). Never write a command that reads stdin with nothing piped to it.
+  - Commit messages go in the command; "for #N", never a closing keyword.
+  - The decision line above; RV38-Q1 A stands.
+  - Dependabot PRs and dependency upgrades are the human's separate maintenance work.
+- The review's rules:
+  - audit.md changes only by appending (step 1); an existing entry is never edited.
+  - Where the design is silent or contradictory on a case, raise it as a question with a recommendation; never pick an answer.
+  - A change to U1's or M1's code or tests is a stop unless a block names it as foreseen (F1 to F3 are for Code Generation only).
+  - A fact from an outside source is cited by URL and section, or labelled unverified (hazard 22).
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, run ID and timestamp is copied from the output of the command that produced it (hazard 27).
+  - Report anything decided without asking.
+  - Your scratch folder is /tmp/gen-69e9931b/.
+- Network:
+  - git fetch origin in soorma-core, soorma-prd, soorma-sdk and soorma-aidlc;
+  - git push origin dev in soorma-core;
+  - read-only gh calls (pr view, run list, run view, run watch, issue list, issue view, api GET) against soorma-ai/soorma-core, soorma-ai/soorma-prd and soorma-ai/soorma-sdk;
+  - read-only gh api GET against open-telemetry/opentelemetry-proto, open-telemetry/opentelemetry-specification, open-telemetry/opentelemetry-js, open-telemetry/opentelemetry-python and protocolbuffers/protobuf;
+  - read-only reads of protobuf.dev;
+  - nothing else.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/; your scratch folder.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS:
+- the Functional Design completion message;
+- NFR Requirements and any other unit;
+- any code, test, contract, workflow or dependency change;
+- installing packages;
+- any gh write (no issue comments, edits or labels; no PRs);
+- edits to files in soorma-prd, soorma-sdk, soorma-aidlc or memory;
+- tags;
+- Docker, servers or containers;
+- ending any process;
+- Dependabot PRs and branches;
+- edits under aidlc-docs/tooling/;
+- settings and alerts;
+- rebase, amend and force-push;
+- pushing any branch but dev;
+- reading ~/.claude or any agent transcript.
+"
+**AI Response**: "Answer logged by question ID: SC-FD-A9 = A (RV42), recorded at its [Answer]: tag in construction/span-contract/functional-design/span-contract-functional-design-approval-questions.md, Status set to Answered."
+**Context**: CONSTRUCTION, U2 span-contract, Functional Design, RV42 step 1. U2 waits for soorma-ai/soorma-prd#54 (RV38-Q1 A).
+
+---
+
+## Construction - U2 span-contract Functional Design: RV42 steps 2-5 (SC-FD-A9 A applied; SC-FD-A10 to SC-FD-A14 added)
+**Timestamp**: 2026-12-20T20:57:28Z
+**User Input**: "(none; RV42 steps 2-5, block logged above)"
+**AI Response**: "Step 2: git fetch origin exit 0; dev = origin/dev = 86c8f86bd69a2032b8bb7ab12f7a549e4b024496; origin/main 08dba2ea0925d7aceea97ab7d4bc854d82d81ca0; ancestor check exit 0. Step 3: SC-FD-A9 A applied. BR-SC-19 int32 bullet: stringValueStrindex and keyStrindex accepted, then treated as absent; the schema judges their form; U4 drops them before recording and logs their presence as a warning; no departure (opentelemetry-proto @ 0373fe874d44dc914aff4d7e9bc1e064d4a10a50, common.proto:39-51, 88-100). The unknown-members paragraph now adds the drop and warning. The int32 fixtures are no longer held. SECURITY-05 Type checking updated. Header Answers (RV41, RV42 lines), aidlc-state.md and the plan's held note updated. The proto-and-OTLP versions point in SC-FD-A9 is now cited to README.md:17 at the same commit (re-read: 'Specification: [docs/specification.md](docs/specification.md)'). Step 4: SC-FD-A10 (an empty attribute key) added, Awaiting Answer. Sources: OpenTelemetry Specification @ 0600e6cfbf0b01174c853d478395bc1a099547fa, specification/common/README.md § Attribute (lines 190-197: 'The attribute key MUST be a non-null and non-empty string'); OTLP docs/specification.md @ 0373fe87 (no rule on attribute keys; § Partial Success lines 588-612); proto common.proto:88; exporters' empty-key handling unverified. Options A (reject; keyStrindex spans then rejected, a departure), B (drop the attribute, accept the item, warn; no departure), C (record as sent; a departure from the specification). Recommendation B. Further case found in step 4: SC-FD-A11 (a repeated attribute key), Awaiting Answer. Source: the specification § Attribute Collections (lines 235-262, exporters MUST enforce unique keys by default). Options A (any repeat rejects the item, outside the schema), B (a repeat of a key the contract names rejects the item, via maxContains 1; other repeats recorded as sent), C (last one wins in U4). Recommendation B, resting on two unverified points: the maxContains keyword, and U1's checks accepting it. business-rules.md now has a held paragraph after BR-SC-11: attribute keys beyond BR-SC-10 are held on SC-FD-A10 and SC-FD-A11. Step 5, reading U2's Functional Design artifacts and the questions file as a whole, found three more silences, raised as questions, Awaiting Answer. SC-FD-A12: where the reason type sits in business-logic-model.md §1's judging order (recommendation: right after the base shape). SC-FD-A13: status.code's range (trace.proto:333-340; recommendation: 0 to 2, closed, as kind is). SC-FD-A14: an event's and a link's required members (recommendation: name and timeUnixNano; traceId and spanId). Each is marked held where it applies: BR-SC-19 for status.code, BR-SC-01 for events and links, business-logic-model §1 for the order. The SECURITY-05 Type checking row now notes status.code's range as held. Decided without asking: the int32 fixtures now use stringValueStrindex, not keyStrindex, so they do not depend on SC-FD-A10; and SC-FD-A12 to A14 were added to the questions file as questions rather than only listed."
+**Context**: CONSTRUCTION, U2 span-contract, Functional Design, RV42 steps 2-5. U2 waits for soorma-ai/soorma-prd#54 (RV38-Q1 A); SC-FD-A10 to A14 awaiting answers.
+
+---

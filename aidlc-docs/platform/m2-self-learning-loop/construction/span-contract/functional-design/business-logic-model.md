@@ -27,7 +27,8 @@ for each resourceSpans[r]
       7. otherwise well-formed                     -> accepted (U4 stamps, samples, records)
 ```
 
-The order above is the order the fixtures name reasons in. Each invalid fixture carries exactly one
+**Where `type` (BR-SC-19) and any reason SC-FD-A10 or SC-FD-A11 adds sit in this order is held on
+SC-FD-A12** (RV42). The order above is the order the fixtures name reasons in. Each invalid fixture carries exactly one
 reason (SC-Q6 A), so the order decides nothing in v1's fixtures. If U4 reports one reason per rejected
 item, it uses this order; that is U4's to confirm.
 

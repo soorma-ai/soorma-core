@@ -7,7 +7,9 @@
 - RV37: SC-FD-A1 A, SC-FD-A2 B, SC-FD-A3 A, SC-FD-A4 A; GAP-SC-001 A with D; RV37-Q1 A;
 - RV38: SC-FD-A5 A; RV38-Q1 A (U2 waits for soorma-ai/soorma-prd#54);
 - RV39: SC-FD-A6 held, then re-presented after a verified read; SC-FD-A7 added;
-- RV40: SC-FD-A6 C, SC-FD-A7 A; SC-FD-A8 added (32-bit members), awaiting answer.
+- RV40: SC-FD-A6 C, SC-FD-A7 A; SC-FD-A8 added (32-bit members);
+- RV41: SC-FD-A8 A; SC-FD-A9 added (the Profiling-only `int32` members);
+- RV42: SC-FD-A9 A; added, awaiting answer: SC-FD-A10 (an empty attribute key), SC-FD-A11 (a repeated attribute key), SC-FD-A12 (`type` in the judging order), SC-FD-A13 (`status.code`'s range), SC-FD-A14 (an event's and a link's required members).
 
 **Governs**: span contract v1 in `contract/span-contract/v1/`, under the contract tag `contract-v0.2.0`
 (M2-TECH-03; WP-Q1 A). Each rule names its implementation target (a `contract/` file and section) and
@@ -45,7 +47,8 @@ Specification @ `0600e6cfbf0b01174c853d478395bc1a099547fa` (S1 to S4 of SC-Q3).
 - a `name`, a `kind` (an OTLP integer enum, 1 to 5), a `startTimeUnixNano` and an `endTimeUnixNano`.
 
 Implementation: `span-item.schema.json` `$defs/Span` `required`. Verification: invalid fixtures, one
-per missing member; the valid fixtures.
+per missing member; the valid fixtures. **An event's and a link's required members are held on
+SC-FD-A14** (RV42).
 
 **BR-SC-02: The recognised kinds.** Recognition is by the conventions' operation attribute, by role,
 at the pinned version (SC-Q8 A):
@@ -148,6 +151,15 @@ Implementation: `span-contract.md` §Item judgement; `$defs/Resource` and `$defs
 apply BR-SC-10. Verification: invalid fixtures `reserved-attribute--resource` and `--scope`, each with
 two spans under it, both listed as rejected.
 
+**Attribute keys beyond BR-SC-10: held on SC-FD-A10 and SC-FD-A11** (RV42). The design does not yet say
+what happens to an attribute whose `key` is empty (SC-FD-A10; every attribute sent with `keyStrindex`
+has one, `common.proto:88`), or to an attribute collection that repeats a key (SC-FD-A11). The
+OpenTelemetry Specification @ `0600e6cfbf0b01174c853d478395bc1a099547fa`,
+`specification/common/README.md` § *Attribute*: "The attribute key MUST be a non-`null` and non-empty
+string"; § *Attribute Collections*: "Implementation MUST by default enforce that the exported attribute
+collections contain only unique keys". Implementation and verification are written once both are
+answered.
+
 **BR-SC-12: The class.** `soorma.class`, platform-set, values `asserted` and `observed`, open: readers
 tolerate unknown values (OBS §7b; I7). Implementation: `span-contract.md` §Class. Verification: review.
 
@@ -199,7 +211,8 @@ exclude any such count. The gap is raised against OBS (A). Left unbuilt until OB
 they hold. Implementation and verification are written once the gap is resolved.
 
 **BR-SC-19: Encodings** (OTLP 1.12.0 § *JSON Protobuf Encoding*, derived):
-- `kind` and `status.code` are integers; enum name strings are malformed;
+- `kind` and `status.code` are integers; enum name strings are malformed. **`status.code`'s range is held
+  on SC-FD-A13** (RV42); `kind`'s is 1 to 5 (BR-SC-01);
 - `startTimeUnixNano`, `endTimeUnixNano`, an event's `timeUnixNano` and `intValue` are 64-bit
   integers, sent as decimal strings; OTLP also accepts numbers on decoding, so the schema accepts both
   forms:
@@ -260,9 +273,36 @@ they hold. Implementation and verification are written once the gap is resolved.
     `opentelemetry-proto-json/src/opentelemetry/proto_json/_json_codec.py:88`). The judgement stays in
     the schema. The number form is not narrowed: an unquoted `1e2` or `100.0` is a JSON number with a
     zero fractional part, an `integer` under JSON Schema 2020-12, judged by `minimum` and `maximum`;
-  - **the 32-bit members are held on SC-FD-A8** (RV40): `flags` (`fixed32`) and
-    `droppedAttributesCount`, `droppedEventsCount` and `droppedLinksCount` (`uint32`) are known OTLP
-    members the schema types (SECURITY-05). This rule does not settle their form or range; see SC-FD-A8;
+  - **the 32-bit members take a number or a plain-digit string, within the exact range** (SC-FD-A8 A,
+    RV41). The members, at opentelemetry-proto @ `0373fe874d44dc914aff4d7e9bc1e064d4a10a50`:
+    - `fixed32` `flags`: a span's and a link's (`opentelemetry/proto/trace/v1/trace.proto:138`, `294`),
+      0 to 4294967295;
+    - `uint32` `droppedAttributesCount` (a span's, an event's, a link's, the scope's and the resource's:
+      `trace.proto:220`, `240`, `273`; `opentelemetry/proto/common/v1/common.proto:123`;
+      `opentelemetry/proto/resource/v1/resource.proto:37`), `droppedEventsCount` (`trace.proto:248`) and
+      `droppedLinksCount` (`trace.proto:303`), 0 to 4294967295;
+    - `int32` `stringValueStrindex` and `keyStrindex` (`common.proto:51`, `100`), -2147483648 to
+      2147483647. **Accepted, then treated as absent** (SC-FD-A9 A, RV42): the schema judges their form
+      (this rule) and nothing else; U4 drops them before recording, as for unknown members, and logs
+      their presence as a warning. No departure: the proto marks them Profiling-only, Status Alpha,
+      "[Since v1.10.0]", and says "Implementers of OTLP receivers for signals other than Profiling
+      should treat the presence of this value as a non-fatal issue. Log an error or warning ... and
+      process the data as if this value were absent or empty" (`common.proto:39` to `51`, `88` to
+      `100`). The proto's versions are OTLP's: the repository's `README.md:17` (same commit) names
+      `docs/specification.md`, in that repository, as the OTLP specification, so v1.10.0 precedes the
+      OTLP 1.12.0 this contract names. An attribute sent with `keyStrindex` has an empty `key` ("key
+      MUST be empty if key_strindex is non-zero", `common.proto:88`): **what happens to an attribute
+      with an empty key is held on SC-FD-A10** (RV42).
+
+    ProtoJSON, <https://protobuf.dev/programming-guides/json/>, § *Format Description* ›
+    *Representation of each type*, row `int32, fixed32, uint32`: "JSON value will be a number. Either
+    numbers or strings are accepted. Empty strings are invalid. Exponent notation (such as `1e2`) is
+    accepted in both quoted and unquoted forms" (read 2026-12-20). The number form is judged by
+    `minimum` and `maximum`; every 32-bit value is exact in a double, so neither of SC-FD-A6 C's known
+    effects applies. The string form is an exact-range pattern in plain canonical digits, `maxLength` 10
+    (`fixed32`, `uint32`: `4294967295`) and 11 (`int32`: `-2147483648`), built and checked as the
+    64-bit patterns are (U1's `patternProblems`). The plain-digits departure from ProtoJSON's parser
+    rule (SC-FD-A7 A) covers these strings too, stated once in `span-contract.md` §Departures;
 - keys are lowerCamelCase.
 
 **Unknown members are ignored, never judged and never recorded** (SC-FD-A2 B, RV37). The schema allows
@@ -274,10 +314,12 @@ receivers MUST ignore message fields with unknown names and MUST unmarshal the m
 field was not present in the payload", which "ensures that adding new fields to OTLP messages does not
 break existing receivers". U1 chose OTLP as the body (BR-WC2-24), so its receiver rule governs. A
 stamped name smuggled in still fails, because stamped names are attribute keys (BR-SC-10). U4 drops
-unknown members before recording. Stated in `span-contract.md` §Departures.
+unknown members before recording. Stated in `span-contract.md` §Departures. U4 also drops the
+Profiling-only members `stringValueStrindex` and `keyStrindex` before recording, and logs their presence
+as a warning (SC-FD-A9 A; their form is judged, BR-SC-19).
 
-Implementation: `span-item.schema.json` (`$defs` for the `int64` and `fixed64` forms, each a `oneOf` of
-the exact-range string and the bounded integer); `span-contract.md` §Encodings and §Departures (the
+Implementation: `span-item.schema.json` (`$defs` for the `int64`, `fixed64`, `int32`, `uint32` and
+`fixed32` forms, each a `oneOf` of the exact-range string and the bounded integer); `span-contract.md` §Encodings and §Departures (the
 plain-digits rule). Verification, under the SC-FD-A3 A naming, the `nn` numbers assigned at Code Generation:
 - valid: both timestamp forms, and a negative `intValue` in both forms (SC-FD-A5 A);
 - valid, the string limits: `{nn}-fixed64-string-limits.json` (timestamps `"0"` and
@@ -289,12 +331,26 @@ plain-digits rule). Verification, under the SC-FD-A3 A naming, the `nn` numbers 
 - valid, a number above 2^53: `{nn}-timestamp-number-above-2-53.json`, a `startTimeUnixNano` of
   `1798000000000000001`. A double reader reads it as 1798000000000000000, the known effect;
 - invalid, one past each string limit: `type--fixed64-string-over-max.json` (`"18446744073709551616"`),
-  `type--int64-string-over-max.json` (`"9223372036854775808"`) and
-  `type--int64-string-under-min.json` (`"-9223372036854775809"`);
+  `type--fixed64-string-under-min.json` (`"-1"`), `type--int64-string-over-max.json`
+  (`"9223372036854775808"`) and `type--int64-string-under-min.json` (`"-9223372036854775809"`);
 - invalid, one past each number limit, as the next value a double can hold, so that the exact and
   double readers agree: `type--fixed64-number-over-max.json` (`18446744073709551616`, 2^64),
-  `type--int64-number-over-max.json` (`9223372036854775808`, 2^63) and
-  `type--int64-number-under-min.json` (`-9223372036854777856`);
+  `type--fixed64-number-under-min.json` (`-1`), `type--int64-number-over-max.json`
+  (`9223372036854775808`, 2^63) and `type--int64-number-under-min.json` (`-9223372036854777856`);
+- valid, the 32-bit limits in both forms (SC-FD-A8 A): `{nn}-fixed32-limits.json` (span `flags` `0`,
+  `"0"`, `4294967295` and `"4294967295"`, across spans and links), `{nn}-uint32-limits.json`
+  (`droppedAttributesCount` the same four values, across a span, an event, a link, the scope and the
+  resource) and `{nn}-int32-limits.json` (`stringValueStrindex` `-2147483648`, `"-2147483648"`, `2147483647`
+  and `"2147483647"`, SC-FD-A9 A);
+- invalid, one past each 32-bit limit in both forms: `type--fixed32-number-over-max.json`
+  (`4294967296`), `type--fixed32-string-over-max.json` (`"4294967296"`),
+  `type--fixed32-number-under-min.json` (`-1`), `type--fixed32-string-under-min.json` (`"-1"`); the
+  same four for `uint32` on `droppedAttributesCount` (`type--uint32-...`); and for `int32` on
+  `stringValueStrindex`, `type--int32-number-over-max.json` (`2147483648`), `type--int32-string-over-max.json`
+  (`"2147483648"`), `type--int32-number-under-min.json` (`-2147483649`) and
+  `type--int32-string-under-min.json` (`"-2147483649"`) (SC-FD-A9 A);
+- invalid, a non-plain-digit 32-bit string: `type--uint32-exponent-string.json`
+  (`droppedAttributesCount` `"1e2"`) and `type--fixed32-leading-zero-string.json` (`flags` `"01"`);
 - invalid, the plain-digits departure: `type--exponent-string.json` (a timestamp `"1e2"`), with
   `type--fractional-string.json` (`"100.0"`), `type--leading-zero-string.json` (`"01"`),
   `type--plus-sign-string.json` (`"+1"`) and `type--negative-zero-string.json` (an `intValue` of `"-0"`);
@@ -486,12 +542,12 @@ to the units that do (U4). Each rule below was checked clause by clause.
 
 | Rule | Clause | Outcome | Rationale |
 |---|---|---|---|
-| SECURITY-05 | Type checking | Compliant (design); 32-bit forms held on SC-FD-A8 | The schema types every member; OTLP enums as integers; 64-bit integers by exact range in both forms (BR-SC-19, SC-FD-A6 C); the form of the 32-bit members is held on SC-FD-A8 |
+| SECURITY-05 | Type checking | Compliant (design); `status.code`'s range held on SC-FD-A13 | The schema types every member; OTLP enums as integers (`status.code`'s range: SC-FD-A13); 64-bit integers by exact range in both forms (BR-SC-19, SC-FD-A6 C); 32-bit integers by exact range in both forms (BR-SC-19, SC-FD-A8 A). The Profiling-only `int32` members are judged by form, then dropped before recording (SC-FD-A9 A) |
 | SECURITY-05 | Length/size bounds: strings | Compliant (design); values at NFR | Every request-side string carries `maxLength` under `checkBounds` (BR-SC-16, 17); values SC-NFR-Q1 |
 | SECURITY-05 | Length/size bounds: arrays inside an item | Compliant (design); values at NFR | `maxItems` on attributes, events, links, `AnyValue` arrays (BR-SC-17) |
 | SECURITY-05 | Length/size bounds: submission-level arrays | **Unresolved: GAP-SC-001** | BR-SC-18 unbuilt under option D; raised against OBS; blocks the stage until OBS answers |
 | SECURITY-05 | Length/size bounds: payloads; "Request body size limits are configured" | N/A at U2 | The operation and its body cap are U4's (DO-6) |
-| SECURITY-05 | Format validation | Compliant | Identifier patterns by reference (BR-SC-03); `th` syntax (BR-SC-20); 64-bit strings in plain digits by exact-range pattern (BR-SC-19, SC-FD-A6 C, SC-FD-A7 A) |
+| SECURITY-05 | Format validation | Compliant | Identifier patterns by reference (BR-SC-03); `th` syntax (BR-SC-20); 64-bit and 32-bit integer strings in plain digits by exact-range pattern (BR-SC-19, SC-FD-A6 C, SC-FD-A7 A, SC-FD-A8 A) |
 | SECURITY-05 | Sanitization; injection prevention | N/A at U2 | No rendering and no query in U2; content is recorded as given by U4, read by U4's readers |
 | SECURITY-08 | Every clause | N/A at U2 | No endpoint. Platform-only stamping is enforced by rejecting reserved keys (BR-SC-10, 11), applied by U4 |
 | SECURITY-11 | Separation of concerns; defense in depth | Compliant | The contract states the rules once; U4 enforces them at ingest, beside U1's perimeter checks |
