@@ -147,8 +147,8 @@ importers:
         specifier: workspace:*
         version: link:../service-kit
       jose:
-        specifier: 6.2.14
-        version: 6.2.14
+        specifier: 6.3.1
+        version: 6.3.1
 
   packages/env-store:
     dependencies:
@@ -211,8 +211,8 @@ importers:
         specifier: workspace:*
         version: link:../service-kit
       jose:
-        specifier: 6.2.14
-        version: 6.2.14
+        specifier: 6.3.1
+        version: 6.3.1
       pg:
         specifier: 8.23.1
         version: 8.23.1
@@ -295,8 +295,8 @@ importers:
         specifier: 5.12.8
         version: 5.12.8
       jose:
-        specifier: 6.2.14
-        version: 6.2.14
+        specifier: 6.3.1
+        version: 6.3.1
       pg:
         specifier: 8.23.1
         version: 8.23.1
@@ -1244,8 +1244,8 @@ packages:
     resolution: {integrity: sha512-RKYVTCjAnRthyJes037NX/IiqeidgN1xc3j1RjFfECFp28A1GVwK9nA+i0rJPaHqSZwygLzRnFlzUuHFoWWy+Q==}
     engines: {node: '>=6'}
 
-  jose@6.2.14:
-    resolution: {integrity: sha512-3JasLuki1NRLQvY4wCoC37KZk4qxoBx2k2aFqLxT84IezqW0bkJKnNtxnZj/Fu1xsQivoc/lytxaRHJoGLjJ1A==}
+  jose@6.3.1:
+    resolution: {integrity: sha512-mk93iX+xGxYGLrE4ClUZQ7ejfBIr6BO8ZZJ0/sFHlMAA1lJJRkVTN1eOOf+OWHvX6d0yEAixxyPOE7P6oZhOEg==}
 
   js-levenshtein@1.1.6:
     resolution: {integrity: sha512-X2BB11YZtrRqY4EnQcLX5Rh373zbK4alC1FW7D7MBhL2gtcC17cTnr6DmfHZeS0s2rTHjUTMMHfG7gO8SSdw+g==}
@@ -2500,7 +2500,7 @@ snapshots:
 
   iterare@1.2.1: {}
 
-  jose@6.2.14: {}
+  jose@6.3.1: {}
 
   js-levenshtein@1.1.6: {}
 
