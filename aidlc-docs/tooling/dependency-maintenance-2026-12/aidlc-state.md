@@ -4,7 +4,7 @@
 - **Project**: soorma-core: dependency maintenance, 2026-12 (the open Dependabot pull requests, #49 to #59)
 - **Project Type**: Brownfield
 - **Start Date**: 2026-12-19T22:26:34Z
-- **Current Stage**: CONSTRUCTION - Code Generation Part 2 (dependency-bumps): group A done (4da6636, dev run 50578570413 success); group B done (5661ee9, dev run 50580575701 success); group C (Node 26.15.0, DMR7-Q2 D) gated (six alternating e2e rounds, the rule met); committed and pushed to dev, its run watched
+- **Current Stage**: CONSTRUCTION - Code Generation Part 2 (dependency-bumps): group A done (4da6636, dev run 50578570413 success); group B done (5661ee9, dev run 50580575701 success); group C done (818f10d, Node 26.15.0, DMR7-Q2 D; dev run 50591351987 success); group D gated, committed and pushed to dev, its run watched
 - **Milestone**: none (no slice brief). Maintenance between M2 stages; M2 (platform/m2-self-learning-loop) is paused mid-Construction and is not touched
 - **Specification**: the human's request (audit.md, first entry) and the open Dependabot pull requests
 - **Requirements depth**: Minimal

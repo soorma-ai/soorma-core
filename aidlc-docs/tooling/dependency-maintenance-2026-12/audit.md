@@ -1450,3 +1450,92 @@ Starting the rounds."
 **Context**: CONSTRUCTION, Code Generation Part 2, group C Step 22: gate settled
 
 ---
+
+## Group C, Step 23: committed, pushed, dev run green
+**Timestamp**: 2026-12-20T06:36:07Z
+**User Input**: "(none)"
+**AI Response**: "Commit message checked both ways for closing keywords (none) and for @-mentions (only the attribution e-mail; the rest are @sha256 digests). Staged by name: the four service Dockerfiles, the four services' README.md, and the initiative's audit.md, aidlc-state.md, requirements.md and code-summary.md (git diff --cached --name-only: those 12; M2's audit.md not staged). git commit -F - (inline heredoc): [dev 818f10d] 'build(images): Node 26.15.0, the Node v26.15.0 security release, for build and runtime (for #50, #53)', 12 files changed, 757 insertions(+), 16 deletions(-); the committed message equals the checked draft. git push origin dev: 5661ee9..818f10d dev -> dev; HEAD = origin/dev = 818f10d4ec59972ed0f836b23b8d13ef0762cf6c. CI run 50591351987 (push, created 2026-12-20T06:29:33Z, headSha 818f10d4ec59972ed0f836b23b8d13ef0762cf6c): gh run watch --exit-status exit 0; conclusion success: 'Changed files (does the image job run?)' success; 'Build, check, and test' success; 'Images, image secret scans, stack smoke test, and the S1-stopped demonstration' (job 156105855354) success; 'Dependency review' and 'SBOM for main's commit' skipped. From the image job's log (saved to the scratchpad): TC-AR-059 passed in 14751ms (2026-12-20T06:33:57.8763663Z); e2e Test Files 3 passed, 1 skipped (4); Tests 27 passed, 1 skipped (28). Step 23 checked. This entry and the state update are carried in group D's commit. Stopped before group D (DMR1-Q2 A)."
+**Context**: CONSTRUCTION, Code Generation Part 2, group C Step 23: stop
+
+---
+
+## Group D authorized (round 8)
+**Timestamp**: 2026-12-20T06:42:19Z
+**User Input**: "soorma-core dependency maintenance, round 8: group D (Actions pins and dependabot.yml, for #49, #52, #59); stop at Code Generation's completion after the green dev run
+
+VERIFIED STATE (review, 2026-12-20)
+- origin/dev = 818f10d4ec59972ed0f836b23b8d13ef0762cf6c (group C), on 5661ee9 (B) and 4da6636 (A). Group C is 12 files, +757/-16 (git show --stat). M2's audit.md is not in it.
+- The commit message has no closing keyword (closing_keywords.py exit 0), ends with the Co-Authored-By line, and says \"for #50, #53\".
+- CI run 50591351987 (push, head 818f10d): success. Build, check, and test passed, and so did Images, image secret scans, stack smoke test, and the S1-stopped demonstration. The image job's e2e log shows TC-AR-059 passing.
+- Your six-round rule outcome is accepted: C passed 3 of 3, with a median of 28706 ms against B's slowest of 29549 ms plus 2000 ms. Rerunning round 2 after your own script's ordering bug is accepted. Next time, keep a failed attempt's logs under their own names rather than overwriting them.
+- Working tree: M2's audit.md (never staged), plus this initiative's aidlc-state.md and audit.md, for group D's commit. No worktree; only nwi-neo4j and acl-service containers.
+
+Question ID:
+- DMR8-Q1 (the review's): A = run group D now; B = hold.
+
+HUMAN DECISION: DMR8-Q1 A
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input (Edit or a quoted heredoc delimiter), with a timestamp copied from date -u output. Log the answer by question ID. Quote the decision line in your reply.
+2. Run group D, plan steps 24 to 29, checking each box as its step is done:
+   - Step 24 comes before any edit. Save each gh api response to the scratchpad, and copy the values from those files. A SHA mismatch, or a release date inside the cooldown, is a stop.
+   - Steps 25 and 26 edit by exact match, asserting each match is unique. Show git diff for ci.yml and dependabot.yml.
+   - Afterwards, grep the tree outside aidlc-docs for the three old action SHAs (949feb24, 66cbf4bc, a1d282b3) and report the hits; there should be none.
+3. Gate D: Gate 1 in full, with pnpm db:test under CGP-Q3 A's conditions: one shell command; the values in environment variables only, never echoed or written to a file; no set -x. Each long command's output goes to its own scratchpad log, with its exit code echoed.
+4. Commit with explicit paths, including the initiative's records, and push to dev. The commit message ends with \"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" and uses \"for #49, #52, #59\", never a closing keyword. Watch dev's push run in the foreground.
+5. After the green dev run, present Code Generation's completion message as your rules define it, and stop. Report:
+   - the commit SHA and git rev-parse origin/dev;
+   - the run ID, its head SHA and its conclusion per job;
+   - Step 24's values (each tag's commit SHA and release date, and the cooldown arithmetic);
+   - each gate command's exit code;
+   - git show --stat;
+   - git status;
+   - anything you decided without asking.
+   If a gate command or the run is red, stop and report its cause before any fix. One rerun is allowed only for an established, recorded CI-infrastructure cause (build-and-test.md L24-27).
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules: the AI-DLC spine and its rule details in soorma-aidlc govern the initiative. audit.md entries go at the bottom, verbatim, with timestamps from date -u. Plan checkboxes are updated in the same interaction as the work. The commit-group gate is from code-generation.md Steps 2 and 12a. The completion message is the standardized one in code-generation.md. Failed runs are recorded with their cause (build-and-test.md, Recording Runs).
+- The review's rules:
+  - Where the rules or facts are silent or contradictory, stop and ask, with a recommendation; never pick an answer.
+  - A stop condition in a block or the plan, once met, is a stop.
+  - A change to an earlier unit's code or tests is a stop.
+  - Never shape code or tests to avoid a check.
+  - A failing gate or CI run is a stop; no fix is pushed past it.
+  - Every SHA, run ID, date and timestamp is copied from the output of the command that produced it (hazard 27).
+  - Tool or service behaviour needs a source, or it is labelled inference.
+  - A refused command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every command has a description. No 2>/dev/null. No 2>&1 piped into a filter that drops lines.
+  - No command reads standard input it isn't given: no bare cat, read or tee.
+  - A checkbox edit contains only the edit.
+  - No zsh-only syntax, and no $var followed by a colon outside bash -c.
+  - Stage explicit paths only, never M2's files.
+- Foreground only: no background tasks, with a Bash timeout of 600000; on a watch timeout, one more watch (the human's). No build agent (the review's).
+- Security (the review's):
+  - Never read the real ~/.claude, ~/.ccw, ~/.soorma-harness or ~/.gitconfig, your own transcript and session files included, and that includes tool output Claude Code saves there. Read no soorma-dev checkout and no plugin cache. Don't read or touch the human's harness app, its clone /Users/amit/tmp/tmp/soorma-ccw, or its data folder. Never read deploy/local/.secrets/.
+  - Never ask for, accept, read or hold a credential or token-like value, beyond CGP-Q3 A's in-shell capture. If one appears, stop and say so without repeating it.
+- Network: the plan's N2, N3, N5 and N10 (gh api GET on actions/dependency-review-action, anchore/sbom-action and actions/setup-node only); N11 (git fetch, git push origin dev); N12 (gh run list, watch and view on soorma-core). Nothing else.
+- Precedence: where this block conflicts with your rules, the rules win. Stop and report the conflict rather than following either silently.
+
+OUT OF BOUNDS:
+- Build and Test, the dev to main pull request, PR comments, merges, closes, tags and settings;
+- any file outside group D's steps;
+- any container, image or volume not created by this round, including nwi-neo4j, acl-service and soorma-postgres-data;
+- starting or stopping Docker Desktop;
+- pushes to any branch but dev;
+- the M2 initiative's folder and tickets;
+- any repository other than soorma-core (soorma-aidlc is read only, for the rules; the three action repositories are read only through gh api);
+- the harness app, its clone and data folder."
+**AI Response**: "**Answer Recorded**:
+- DMR8-Q1 (the review's) — group D: A — run group D now (plan Steps 24 to 29); Step 24 before any edit, a SHA mismatch or a release inside the cooldown a stop
+Noted: a failed attempt's logs are kept under their own names from now on."
+**Context**: CONSTRUCTION, Code Generation Part 2, group D: authorized; answer logged by question ID
+
+---
+
+## Group D, Steps 24 to 28
+**Timestamp**: 2026-12-20T06:48:44Z
+**User Input**: "(none)"
+**AI Response**: "git fetch origin; HEAD = origin/dev = 818f10d4ec59972ed0f836b23b8d13ef0762cf6c. Step 24 (each gh api response saved to the scratchpad; values copied from the files): actions/dependency-review-action refs/tags/v5.0.1: object commit bbc44d14a204704ccc493733616cd1e93a0321ec; release v5.0.1 published_at 2026-11-17T22:04:02Z (not draft, not prerelease). anchore/sbom-action refs/tags/v0.24.4: object tag cbc38865ddc58538a945a03d89c790e960422bf2, which gh api git/tags dereferences to commit dfcb83b97731532d72be422cbc51ee64adb6fd56 (tagger date 2026-11-23T22:34:05Z); release v0.24.4 published_at 2026-11-23T22:34:31Z. actions/setup-node refs/tags/v7.2.0: object commit 8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce; release v7.2.0 published_at 2026-12-02T02:48:31Z. Each commit equals FR-05's SHA. Cooldown: 2026-11-17T22:04:02Z + 7 days = 2026-11-24T22:04:02Z; 2026-11-23T22:34:31Z + 7 days = 2026-11-30T22:34:31Z; 2026-12-02T02:48:31Z + 7 days = 2026-12-09T02:48:31Z; all before 2026-12-20. No stop. Step 25 (exact match, counts asserted: setup-node 3, sbom-action 2, dependency-review-action 1, the header line 1): ci.yml's six pins and L11 '(another pull request merges first)'. Step 26 (exact match, each unique): dependabot.yml target-branch: dev on all four entries (parsed: npm, github-actions, docker, docker-compose all 'dev'); the npm entry's nestjs group ('@nestjs/*') with the fastify-coupling comment (CGP-Q2 A); the header sentence on dev; no ignore for fastify. grep outside aidlc-docs, node_modules and .git for 949feb24, 66cbf4bc and a1d282b3: no hits (exit 1). Step 27: code-summary.md: group C's commit and dev run; group D's section. Step 28, Gate 1, each command to its own scratchpad log: install --frozen-lockfile 0, check:deps 0, check:workflows 0, build 0, lint 0, format:check 0, check:code 0, check:secrets 0, check:breached 0, check:generated 0, check:contract 0; pnpm test under CGP-Q3 A exit 0 (Test Files 140 passed, 9 skipped (149); Tests 1862 passed, 32 skipped (1894)); db:test:stop 0; no postgres:// line in the test log (counted, not printed); pnpm audit --audit-level moderate 0. Steps 24 to 28 checked."
+**Context**: CONSTRUCTION, Code Generation Part 2, group D Steps 24 to 28
+
+---

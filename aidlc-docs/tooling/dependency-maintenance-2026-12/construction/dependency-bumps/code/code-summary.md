@@ -265,6 +265,54 @@ TC-AR-059's local timing margin. Locally it takes about 28.3 s to 29.6 s on eith
 against a 30 s budget, and it timed out on the old images before group C (M2's RV25 gate); the
 group C durations sit within group B's spread. Not a change in behaviour
 
+### Commit and dev run
+
+- Commit `818f10d4ec59972ed0f836b23b8d13ef0762cf6c`: 12 files changed, 757 insertions(+),
+  16 deletions(-)
+- CI run 50591351987 (push to dev): success. Changed files: success; Build, check, and test:
+  success; Images, image secret scans, stack smoke test, and the S1-stopped demonstration:
+  success (TC-AR-059 passed in 14751 ms; e2e 27 passed, 1 skipped); Dependency review and SBOM
+  for main's commit: skipped
+
+### Changes to earlier units' tests
+
+None.
+
+## Group D: GitHub Actions and Dependabot (FR-05, FR-06; for #49, #52, #59)
+
+### The action pins, confirmed (WP-Q3 A)
+
+From `gh api` (responses saved to the scratchpad):
+
+| Action | Tag | Tag object | Commit | Released | + 7 days |
+|---|---|---|---|---|---|
+| `actions/dependency-review-action` | v5.0.1 | commit | `bbc44d14a204704ccc493733616cd1e93a0321ec` | 2026-11-17T22:04:02Z | 2026-11-24T22:04:02Z |
+| `anchore/sbom-action` | v0.24.4 | annotated tag `cbc38865ddc58538a945a03d89c790e960422bf2` | `dfcb83b97731532d72be422cbc51ee64adb6fd56` | 2026-11-23T22:34:31Z | 2026-11-30T22:34:31Z |
+| `actions/setup-node` | v7.2.0 | commit | `8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce` | 2026-12-02T02:48:31Z | 2026-12-09T02:48:31Z |
+
+Each commit equals FR-05's SHA (Dependabot's); each release is past the cooldown on 2026-12-20.
+
+### Changes
+
+- **Modified**, `.github/workflows/ci.yml`: `actions/setup-node` v7.1.0 to v7.2.0 (three places),
+  `anchore/sbom-action` v0.24.3 to v0.24.4 (two), `actions/dependency-review-action` v5.0.0 to
+  v5.0.1 (one), each by commit SHA with its tag in a comment; the header's "(a Dependabot PR
+  targets main)" now reads "(another pull request merges first)"
+- **Modified**, `.github/dependabot.yml`: `target-branch: dev` on all four entries; the npm entry's
+  `nestjs` group (`@nestjs/*`), with a comment on why fastify is not in it (CGP-Q2 A); the header
+  says every update targets dev. No `ignore` for fastify (RA-Q5 X)
+- No file outside `aidlc-docs/` holds the old SHAs (`949feb24`, `66cbf4bc`, `a1d282b3`; grep)
+
+### Gate (Gate 1)
+
+Each command's output to its own log: `pnpm install --frozen-lockfile`, `check:deps`,
+`check:workflows` (every action pinned by a full SHA), `build`, `lint`, `format:check`,
+`check:code`, `check:secrets`, `check:breached`, `check:generated`, `check:contract`: each exit 0.
+`pnpm test` under CGP-Q3 A: exit 0, 140 files passed, 9 skipped; 1862 tests passed, 32 skipped; no
+database URL in its log. `pnpm audit --audit-level moderate`: exit 0. The new actions themselves
+run in the dev push run; `sbom-main` and Dependency review run only on a push to main and on a
+pull request, so they are proved at Build and Test
+
 ### Changes to earlier units' tests
 
 None.
