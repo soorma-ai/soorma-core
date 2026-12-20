@@ -313,6 +313,14 @@ database URL in its log. `pnpm audit --audit-level moderate`: exit 0. The new ac
 run in the dev push run; `sbom-main` and Dependency review run only on a push to main and on a
 pull request, so they are proved at Build and Test
 
+### Commit and dev run
+
+- Commit `27a766e62330c1436503bf5d0f716ad743e3fd5f`: 5 files changed, 159 insertions(+),
+  8 deletions(-)
+- CI run 50593108751 (push to dev): success. Build, check, and test: success; Changed files:
+  success; Images, image secret scans, stack smoke test, and the S1-stopped demonstration:
+  success; Dependency review and SBOM for main's commit: skipped
+
 ### Changes to earlier units' tests
 
 None.

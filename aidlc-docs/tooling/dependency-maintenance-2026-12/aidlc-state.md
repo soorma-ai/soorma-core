@@ -4,7 +4,7 @@
 - **Project**: soorma-core: dependency maintenance, 2026-12 (the open Dependabot pull requests, #49 to #59)
 - **Project Type**: Brownfield
 - **Start Date**: 2026-12-19T22:26:34Z
-- **Current Stage**: CONSTRUCTION - Code Generation Part 2 (dependency-bumps): group A done (4da6636, dev run 50578570413 success); group B done (5661ee9, dev run 50580575701 success); group C done (818f10d, Node 26.15.0, DMR7-Q2 D; dev run 50591351987 success); group D gated, committed and pushed to dev, its run watched
+- **Current Stage**: CONSTRUCTION - Build and Test (minimal): instruction files and summary written; Step 1a (README from a fresh clone at 27a766e) passed; the records commit, the dev to main pull request and its checks next
 - **Milestone**: none (no slice brief). Maintenance between M2 stages; M2 (platform/m2-self-learning-loop) is paused mid-Construction and is not touched
 - **Specification**: the human's request (audit.md, first entry) and the open Dependabot pull requests
 - **Requirements depth**: Minimal
@@ -101,8 +101,8 @@ None.
 - [ ] NFR Design: SKIP
 - [ ] Infrastructure Design: SKIP
 - [x] Code Generation Part 1 (plan): construction/working/dependency-bumps-code-generation-plan.md (29 steps, groups A to D); approved 2026-12-20T03:07:40Z (DMR5-Q1 A; CGP-Q1 A, CGP-Q2 A, CGP-Q3 A)
-- [ ] Code Generation Part 2 (groups A, B, C, D): group A in progress
-- [ ] Build and Test (minimal): EXECUTE
+- [x] Code Generation Part 2 (groups A, B, C, D): all four groups on dev: A 4da6636 (run 50578570413), B 5661ee9 (run 50580575701), C 818f10d (Node 26.15.0, run 50591351987), D 27a766e (run 50593108751), each green; approved 2026-12-20T07:00:07Z (DMR9-Q1 A)
+- [ ] Build and Test (minimal): construction/build-and-test/ (build, unit, integration and e2e instructions; summary: 17 runs, every failure with its cause; open obligations: 0 deferred questions, DU-1, 6 carried security rules); Step 1a passed; README links it; the dev to main pull request pending
 
 ### 🟡 OPERATIONS PHASE
 - [ ] Operations: placeholder, not applicable

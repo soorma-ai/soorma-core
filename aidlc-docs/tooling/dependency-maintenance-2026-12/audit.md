@@ -1539,3 +1539,209 @@ Noted: a failed attempt's logs are kept under their own names from now on."
 **Context**: CONSTRUCTION, Code Generation Part 2, group D Steps 24 to 28
 
 ---
+
+## Group D, Step 29; Code Generation complete
+**Timestamp**: 2026-12-20T06:56:43Z
+**User Input**: "(none)"
+**AI Response**: "Commit message checked both ways for closing keywords (none) and for @-mentions (only the attribution e-mail). Staged by name: .github/workflows/ci.yml, .github/dependabot.yml, and the initiative's audit.md, aidlc-state.md and code-summary.md (git diff --cached --name-only: those 5; M2's audit.md not staged). git commit -F - (inline heredoc): [dev 27a766e] 'ci: setup-node 7.2.0, sbom-action 0.24.4, dependency-review-action 5.0.1; Dependabot targets dev (for #49, #52, #59)', 5 files changed, 159 insertions(+), 8 deletions(-); the committed message equals the checked draft. git push origin dev: 818f10d..27a766e dev -> dev; HEAD = origin/dev = 27a766e62330c1436503bf5d0f716ad743e3fd5f. CI run 50593108751 (push, created 2026-12-20T06:49:17Z, headSha 27a766e62330c1436503bf5d0f716ad743e3fd5f): gh run watch --exit-status exit 0; conclusion success: 'Build, check, and test' success; 'Changed files (does the image job run?)' success; 'Images, image secret scans, stack smoke test, and the S1-stopped demonstration' success; 'Dependency review' and 'SBOM for main's commit' skipped (pull request and main push only). Step 29 checked; every step of the plan checked. pr-checkpoint is disabled, so no code PR (code-generation.md Step 13). Presented Code Generation's completion message (Step 14): the four groups and their runs, no change to an earlier unit's test; options Request Changes or Continue to Build and Test. This entry and the state update are uncommitted, for the Build and Test round."
+**Context**: CONSTRUCTION, Code Generation Part 2, group D Step 29; Code Generation Steps 13 and 14: awaiting approval
+
+---
+
+## Code Generation approved; Build and Test (round 9)
+**Timestamp**: 2026-12-20T07:00:07Z
+**User Input**: "soorma-core dependency maintenance, round 9: Code Generation approved; Build and Test; open the dev to main pull request; stop at its green checks
+
+VERIFIED STATE (review, 2026-12-20)
+- origin/dev = 27a766e62330c1436503bf5d0f716ad743e3fd5f (group D), on 818f10d (C), 5661ee9 (B), 4da6636 (A) and 6f591cc (= origin/main).
+- Group D is 5 files, +159/-8 (git show --stat):
+  - ci.yml: the six pin swaps and the L11 header line;
+  - dependabot.yml: target-branch dev on all four entries, the nestjs group with the fastify comment, no ignore. Parsed as YAML by the review.
+- The commit message has no closing keyword (closing_keywords.py exit 0) and ends with the Co-Authored-By line.
+- CI run 50593108751 (push, head 27a766e): success. Build, check, and test passed, and so did Images, image secret scans, stack smoke test, and the S1-stopped demonstration. Dependency review and the SBOM job were skipped.
+- Working tree: M2's audit.md (never staged), plus this initiative's aidlc-state.md and audit.md.
+- main's required checks: cla-assistant; Build, check, and test; Images, image secret scans, stack smoke test, and the S1-stopped demonstration; Dependency review.
+
+Question ID:
+- DMR9-Q1 (the review's): A = approve Code Generation and run Build and Test, opening the dev to main pull request; B = request changes.
+
+HUMAN DECISION: DMR9-Q1 A
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input (Edit or a quoted heredoc delimiter), with a timestamp copied from date -u output. Log the answer by question ID. Quote the decision line in your reply. Record Code Generation's approval in aidlc-state.md.
+2. Run Build and Test per build-and-test.md, at minimal depth:
+   - write its instruction files;
+   - write the build-and-test summary, with the open obligations, every failed run with its cause, and the follow-ups;
+   - list the Dependabot pull requests and what is expected of each after the merge (FR-08): which Dependabot should end by itself (inference unless sourced), #56 and the superseded #50 and #53 for the human to close, and #51 deferred.
+   Don't re-run the gates: no code changed since group D's green gate and run. If your rules require a re-run, stop and say which rule.
+3. Commit the records with explicit paths and push to dev. The commit message ends with \"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" and uses \"for #N\", never a closing keyword. Watch dev's push run in the foreground.
+4. Open the pull request: gh pr create --repo soorma-ai/soorma-core --base main --head dev, with a title and body describing all four groups and the records.
+   - Refer to every issue and pull request as \"for #N\"; no closing keyword anywhere, and no @-mention.
+   - Write the body to a scratchpad file, run the closing-keyword check on it both ways, then pass it with --body-file.
+5. Watch the pull request's checks in the foreground (gh pr checks <n> --watch). Then show gh pr view <n> --json state,headRefOid,baseRefOid,mergeStateStatus,statusCheckRollup,closingIssuesReferences.
+6. Stop at Build and Test's approval and report:
+   - the records commit SHA and its dev run;
+   - the pull request number, as the command returned it;
+   - its head SHA and every check by exact name with its conclusion;
+   - closingIssuesReferences, which must be empty;
+   - mergeStateStatus;
+   - the Build and Test summary's open-obligation counts;
+   - anything you decided without asking.
+   If any check fails, stop and report its cause before any fix. Never rerun it.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules: the AI-DLC spine and its rule details in soorma-aidlc govern the initiative. audit.md entries go at the bottom, verbatim, with timestamps from date -u. Build and Test is per construction/build-and-test.md, including its open-obligations report and its approval stop. Closing keywords are governed by common/content-validation.md.
+- The review's rules:
+  - Where the rules or facts are silent or contradictory, stop and ask, with a recommendation; never pick an answer.
+  - A stop condition in a block or the plan, once met, is a stop.
+  - A failing check is a stop; no fix is pushed past it.
+  - Every SHA, PR number, run ID and timestamp is copied from the output of the command that produced it (hazard 27).
+  - Tool or service behaviour needs a source, or it is labelled inference.
+  - A refused command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every command has a description. No 2>/dev/null. No 2>&1 piped into a filter that drops lines.
+  - No command reads standard input it isn't given: no bare cat, read or tee.
+  - No zsh-only syntax, and no $var followed by a colon outside bash -c.
+  - Stage explicit paths only, never M2's files.
+  - The generator never merges, approves or comments on the pull request; the merge is the human's (hazard 9).
+- Foreground only: no background tasks, with a Bash timeout of 600000; on a watch timeout, one more watch (the human's). No build agent (the review's).
+- Security (the review's):
+  - Never read the real ~/.claude, ~/.ccw, ~/.soorma-harness or ~/.gitconfig, your own transcript and session files included, and that includes tool output Claude Code saves there. Read no soorma-dev checkout and no plugin cache. Don't read or touch the human's harness app, its clone /Users/amit/tmp/tmp/soorma-ccw, or its data folder. Never read deploy/local/.secrets/.
+  - Never ask for, accept, read or hold a credential or token-like value. If one appears, stop and say so without repeating it.
+- Network: N11 (git fetch, git push origin dev); N12 (gh run list, watch and view on soorma-core); N13 (gh pr create with the base and head above, gh pr checks --watch, gh pr view on soorma-core). Nothing else.
+- Precedence: where this block conflicts with your rules, the rules win. Stop and report the conflict rather than following either silently.
+
+OUT OF BOUNDS:
+- merging, approving, commenting on or editing the pull request after creating it;
+- closing any Dependabot pull request, tags and settings;
+- any code, manifest, lockfile, Dockerfile, CI or config change;
+- installs, builds and docker commands;
+- pushes to any branch but dev;
+- the M2 initiative's folder and tickets;
+- any repository other than soorma-core (soorma-aidlc is read only, for the rules);
+- the harness app, its clone and data folder."
+**AI Response**: "**Answer Recorded**:
+- DMR9-Q1 (the review's) — Code Generation: A — approved; run Build and Test (minimal) and open the dev to main pull request
+Code Generation (dependency-bumps) approved. Reading construction/build-and-test.md next."
+**Context**: CONSTRUCTION, Code Generation Step 15 and 16: approval recorded; answer logged by question ID
+
+---
+
+## Build and Test: stopped on a rule conflict (Step 1a)
+**Timestamp**: 2026-12-20T07:00:55Z
+**User Input**: "(none)"
+**AI Response**: "construction/build-and-test.md read in full. Its Step 1a, 'Follow the README From a Fresh Clone (MANDATORY)', requires: (1) a fresh clone of the branch under test, following the README's getting-started steps exactly as written, recorded as a run; (2) updating the README where its steps fall short; (3) the README linking this stage's instructions ({INITIATIVE_ROOT}/construction/build-and-test/). The README's Getting started (L78 to L172: Prerequisites, Build, Run the tests, Run the local stack, Run the end-to-end proofs, Checks and measurements) means installs, a build, db:test, the stack and e2e. The round-9 block puts installs, builds and docker commands out of bounds and says not to re-run the gates, and its records commit does not include README.md (today the README links only M1's Build and Test files, L170, L216, L237, L267). The precedent tooling/ci-image-job's summary records no fresh-clone run (inference: Step 1a is later than that initiative). Per the block ('If your rules require a re-run, stop and say which rule') and the precedence rule: stopped before writing any Build and Test file, committing or opening the pull request; asked the human (DMR9-Q2) with a recommendation. Code Generation's approval is recorded (above)."
+**Context**: CONSTRUCTION, Build and Test: stop (build-and-test.md Step 1a)
+
+---
+
+## Build and Test with Step 1a (round 9b)
+**Timestamp**: 2026-12-20T07:16:31Z
+**User Input**: "soorma-core dependency maintenance, round 9b: Build and Test with Step 1a's fresh-clone walk; open the dev to main pull request; stop at its green checks
+
+VERIFIED STATE (review, 2026-12-20)
+- origin/dev = 27a766e62330c1436503bf5d0f716ad743e3fd5f = HEAD. Nothing committed and no pull request open since round 9's block. Code Generation's approval is recorded.
+- Your rule conflict is confirmed. construction/build-and-test.md L51, \"Step 1a: Follow the README From a Fresh Clone (MANDATORY)\":
+  - clone the branch fresh and follow the README's getting-started steps exactly as written, recorded as a run;
+  - fix the README where its steps fall short;
+  - link {INITIATIVE_ROOT}/construction/build-and-test/ from the README.
+  Step 1a was added in soorma-aidlc 90bdf99 (2026-11-16), after ci-image-job. The round-9 block's limits were the review's error.
+- README.md L101-103 says to copy TEST_DATABASE_URL from pnpm db:test's output. In the walk, capture it into environment variables instead, under CGP-Q3 A's conditions, and record that as the one deliberate deviation from \"exactly as written\".
+- main's required checks: cla-assistant; Build, check, and test; Images, image secret scans, stack smoke test, and the S1-stopped demonstration; Dependency review.
+
+Question ID:
+- DMR9-Q2 (yours): A = run Step 1a's walk and add the README link; B = record Step 1a as not run; C = run the walk without the link.
+
+HUMAN DECISION: DMR9-Q2 A
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input (Edit or a quoted heredoc delimiter), with a timestamp copied from date -u output. Log the answer by question ID. Quote the decision line in your reply.
+2. Step 1a, the walk:
+   - git clone the soorma-core dev branch fresh into your scratchpad, and check out 27a766e;
+   - follow the README's getting-started steps in order, as written, apart from the database-URL capture above;
+   - give each command its own scratchpad log, with its exit code echoed;
+   - never read the clone's deploy/local/.secrets/;
+   - tear down the clone's stack with down -v at the end, and remove the clone afterwards.
+   If a step fails as written, stop and report it. Don't fix the README in this round.
+3. Add one line to the README's documentation map, linking aidlc-docs/tooling/dependency-maintenance-2026-12/construction/build-and-test/. That is the only README change. Show the diff.
+4. Write Build and Test's instruction files and summary per build-and-test.md, at minimal depth:
+   - the Step 1a run, and every failed run with its cause;
+   - the open obligations and the follow-ups;
+   - the Dependabot pull requests, and what is expected of each after the merge (FR-08): which Dependabot should end by itself (inference unless sourced), #56 and the superseded #50 and #53 for the human to close, and #51 deferred.
+   Don't re-run the gates in the working tree: no code changed since group D's green gate and run.
+5. Commit the records and README.md with explicit paths, and push to dev. The commit message ends with \"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" and uses \"for #N\", never a closing keyword. Watch dev's push run in the foreground.
+6. Open the pull request: gh pr create --repo soorma-ai/soorma-core --base main --head dev, with a title and body describing all four groups, the README link and the records.
+   - Refer to every issue and pull request as \"for #N\"; no closing keyword anywhere, and no @-mention.
+   - Write the body to a scratchpad file, run the closing-keyword check on it both ways, then pass it with --body-file.
+7. Watch the pull request's checks in the foreground (gh pr checks <n> --watch). Then show gh pr view <n> --json state,headRefOid,baseRefOid,mergeStateStatus,statusCheckRollup,closingIssuesReferences.
+8. Stop at Build and Test's approval and report:
+   - the walk's commands and exit codes;
+   - the README diff;
+   - the records commit SHA and its dev run;
+   - the pull request number, as the command returned it;
+   - its head SHA and every check by exact name with its conclusion;
+   - closingIssuesReferences, which must be empty;
+   - mergeStateStatus;
+   - the open-obligation counts;
+   - anything you decided without asking.
+   If any check fails, stop and report its cause before any fix. Never rerun it.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules: the AI-DLC spine and its rule details in soorma-aidlc govern the initiative. audit.md entries go at the bottom, verbatim, with timestamps from date -u. Build and Test is per construction/build-and-test.md, Step 1a included, with its Recording Runs, its open-obligations report and its approval stop. Closing keywords are governed by common/content-validation.md.
+- The review's rules:
+  - Where the rules or facts are silent or contradictory, stop and ask, with a recommendation; never pick an answer.
+  - A stop condition in a block or the rules, once met, is a stop.
+  - A failing check is a stop; no fix is pushed past it.
+  - Every SHA, PR number, run ID and timestamp is copied from the output of the command that produced it (hazard 27).
+  - Tool or service behaviour needs a source, or it is labelled inference.
+  - A refused command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every command has a description. No 2>/dev/null. No 2>&1 piped into a filter that drops lines.
+  - No command reads standard input it isn't given: no bare cat, read or tee.
+  - No zsh-only syntax, and no $var followed by a colon outside bash -c.
+  - Stage explicit paths only, never M2's files.
+  - The generator never merges, approves or comments on the pull request; the merge is the human's (hazard 9).
+- Foreground only: no background tasks, with a Bash timeout of 600000; on a watch timeout, one more watch (the human's). No build agent (the review's).
+- Security (the review's):
+  - Never read the real ~/.claude, ~/.ccw, ~/.soorma-harness or ~/.gitconfig, your own transcript and session files included, and that includes tool output Claude Code saves there. Read no soorma-dev checkout and no plugin cache. Don't read or touch the human's harness app, its clone /Users/amit/tmp/tmp/soorma-ccw, or its data folder. Never read any deploy/local/.secrets/.
+  - Never ask for, accept, read or hold a credential or token-like value, beyond the database-URL capture in variables. If one appears, stop and say so without repeating it.
+- Network:
+  - git clone and git fetch of soorma-core, and git push origin dev;
+  - the npm registry for the clone's installs and pnpm audit;
+  - Docker pulls of the pinned images for the clone's builds and stack;
+  - N12 (gh run list, watch and view on soorma-core);
+  - N13 (gh pr create with the base and head above, gh pr checks --watch, gh pr view on soorma-core).
+  Nothing else.
+- Precedence: where this block conflicts with your rules, the rules win. Stop and report the conflict rather than following either silently.
+
+OUT OF BOUNDS:
+- merging, approving, commenting on or editing the pull request after creating it;
+- closing any Dependabot pull request, tags and settings;
+- any code, manifest, lockfile, Dockerfile, CI or config change, and any README change beyond step 3's link;
+- installs, builds and docker commands outside the scratchpad clone;
+- any container, image or volume not created by this round, including nwi-neo4j, acl-service and soorma-postgres-data;
+- starting or stopping Docker Desktop;
+- pushes to any branch but dev;
+- the M2 initiative's folder and tickets;
+- any repository other than soorma-core (soorma-aidlc is read only, for the rules);
+- the harness app, its clone and data folder."
+**AI Response**: "**Answer Recorded**:
+- DMR9-Q2 (mine) — Step 1a: A — the fresh-clone walk of the README's Getting started (the database-URL capture into variables the one deliberate deviation), each command to its own log; the clone's stack torn down and the clone removed; one README line linking this initiative's build-and-test folder
+Reading the README's Getting started next."
+**Context**: CONSTRUCTION, Build and Test, Step 1a: authorized; answer logged by question ID
+
+---
+
+## Build and Test Stage
+**Timestamp**: 2026-12-20T07:29:05Z
+**Build Status**: Success
+**Test Status**: Pass (every failed run with its recorded cause)
+**Files Generated**:
+- construction/build-and-test/build-instructions.md
+- construction/build-and-test/unit-test-instructions.md
+- construction/build-and-test/integration-test-instructions.md
+- construction/build-and-test/e2e-test-instructions.md
+- construction/build-and-test/build-and-test-summary.md
+(no performance-test-instructions.md: latency is measured, never gated, and no performance requirement is in this initiative)
+**AI Response**: "Step 1a (build-and-test.md, MANDATORY): prerequisites node v26.13.0, pnpm 12.18.0, OpenSSL 4.1.0, Docker Engine 29.5.3, Compose 5.1.4. git clone --branch dev git@github.com:soorma-ai/soorma-core.git into <scratchpad>/fresh-clone (exit 0); git checkout --detach 27a766e62330c1436503bf5d0f716ad743e3fd5f (exit 0); HEAD 27a766e..., clean tree, no .secrets, no node_modules. The README's Getting started (L78 to L172), in order, each command to its own log under <scratchpad>/walk/: pnpm install --frozen-lockfile 0; pnpm run build 0; pnpm db:test 0 (both values captured into environment variables in one bash command and never printed, the one deliberate deviation from README L101 to L103; TEST_DATABASE_CONTAINER equals soorma-db-test as L103 writes); pnpm test 0 (Test Files 140 passed, 9 skipped (149); Tests 1862 passed, 32 skipped (1894); no postgres:// line in its log); pnpm db:test:stop 0; pnpm stack:init 0; pnpm stack:up 0; pnpm stack:smoke 0; pnpm stack:down -v 0; pnpm stack:init 0; pnpm run build 0; pnpm stack:down -v && pnpm stack:up 0; pnpm test:e2e 0 (Test Files 3 passed, 1 skipped (4); Tests 27 passed, 1 skipped (28)); pnpm stack:down -v 0; pnpm run lint 0; format:check 0; check:generated 0; check:contract 0; check:deps 0; check:workflows 0; check:code 0; check:secrets 0; check:breached 0; pnpm audit --audit-level moderate 0. Not walked (prose, not steps): stack:outage, the latency benches. The clone's .secrets never read. Afterwards no soorma-local container or volume; docker ps -a: nwi-neo4j, acl-service; rm -rf of the clone's literal path exit 0, clone removed. README: one line added under Documentation map, Contributing: '- [Dependency maintenance, 2026-12: Build and Test](aidlc-docs/tooling/dependency-maintenance-2026-12/construction/build-and-test/): how the Dependabot updates were gated, landed and proved'; prettier --check README.md exit 0. Instruction files and the summary written (17 runs, failed ones included: run 1 the discarded loop slip, run 4 the double stack:up smoke failure (cause inferred, supported by run 5), run 10 the refused command, runs 11 and 12 TC-AR-059 timeouts (cause established by run 13), run 13's round-2 first attempt; open obligations: Deferred Questions 0 and 0, contract-backed 0, Deferred Updates 1 (DU-1, #51), carried security obligations 6 rules; the Dependabot pull requests' expected states after the merge; follow-ups 1 to 8). The gates were not re-run in the working tree (no code change after group D). code-summary.md: group D's commit and dev run. Closing-keyword check on the new files and README.md, both ways: clean."
+**Context**: CONSTRUCTION, Build and Test, Steps 1a to 8
+
+---
