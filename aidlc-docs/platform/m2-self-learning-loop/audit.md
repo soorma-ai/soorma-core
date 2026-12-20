@@ -3507,3 +3507,11 @@ OUT OF BOUNDS:
 **Context**: CONSTRUCTION, U2 span-contract, Functional Design gate (held: GAP-SC-001 under option D; SC-FD-A5)
 
 ---
+
+## Functional Design (U2 span-contract): RV37 steps 4 to 6, committed, GAP-SC-001 raised
+**Timestamp**: 2026-12-20T19:44:32Z
+**User Input**: (none; RV37 steps 4 to 6)
+**AI Response**: "Step 4: commit fb6e114403ad25dbdf567ecfe6c8ce12432d8f44 on dev ('for #62', no closing keyword; 8 files: aidlc-state.md, audit.md, construction/span-contract/ functional-design five files and prd-gaps/specification-gaps.md; the approval questions file stays git-ignored by aidlc-docs/.gitignore:10). Pushed 259593b..fb6e114; origin/dev = fb6e114403ad25dbdf567ecfe6c8ce12432d8f44. CI run 50670995936 (CI, push) watched in the foreground: success. Step 5: gh issue list --label spec-gap --state open on soorma-prd showed 31, 30, 28, 25, 24, 13, none covering span submission. Issue body built from the gap entry verbatim at fb6e114, with permalinks pinned to fb6e114; checked for closing keywords before a reference (none) and bare issue numbers (none; soorma-ai/soorma-core#62 written in full). gh issue create --label spec-gap printed https://github.com/soorma-ai/soorma-prd/issues/54. Step 6: issue URL recorded in GAP-SC-001's entry and in the aidlc-state.md register (and the DO-6 row); status Open, worked around under option D."
+**Context**: CONSTRUCTION, U2 span-contract, Functional Design gate (held: GAP-SC-001 Open under option D; SC-FD-A5 awaiting answer). FD completion message not presented (RV37).
+
+---

@@ -12,7 +12,7 @@ Gaps found while building U2, classified under `prd-gap-classification.md`. A Te
 **PRD section**: OBS §7a *Span Semantics* §5; OBS FR-008; OBS §9 *Volume (CF-23)*; OBS §12 *Enforcement Position*; OBS §15 I8
 **Owner**: Observability (OBS)
 **Unit**: U2 `span-contract` (the count); U4 `trace-data` (ingest applies the count, and the body-size cap, DO-6, folded in by RV37-Q1 A)
-**Issue**: — (not raised; the route is the human's)
+**Issue**: https://github.com/soorma-ai/soorma-prd/issues/54 (raised 2026-12-20, RV37, linking this entry at `fb6e114`)
 **Resolved by**: —
 
 ### What the build needs
@@ -115,4 +115,4 @@ The human chose **A with D**:
 
   U2's Functional Design is not reported complete while this gap blocks part of it.
 
-**Status**: Open (route A with D, RV37; being raised)
+**Status**: Open. Worked around under option D (RV37): see *Route*
