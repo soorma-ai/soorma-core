@@ -2,9 +2,9 @@
 
 **Initiative**: `aidlc-docs/platform/m2-self-learning-loop/`
 **Depth**: Comprehensive
-**Written**: 2026-12-18T07:55:56Z (Requirements Analysis, run 1)
-**Entry point**: slice brief `soorma-prd/backlog/m2-self-learning-loop.md` @ `57b1cf6`, `soorma-core`'s column
-**Built against**: PF @ `prd-platform-foundations-v1.4`, ID @ `prd-identity-v1.1`, OBS @ `prd-observability-v1.0`, MEM @ `prd-memory-v1.1`, EVAL @ `prd-eval-v1.0`
+**Written**: 2026-12-18T07:55:56Z (Requirements Analysis, run 1). **Revised**: 2026-12-21 (run 2, re-opened by PRD re-intake run 2, RV49): scoped to what OBS @ `prd-observability-v1.1` changes (prd-intake.md Step 9.6); every revised line is marked *(run 2)*
+**Entry point**: slice brief `soorma-prd/backlog/m2-self-learning-loop.md` @ `64b1065` (run 2; run 1 @ `57b1cf6`), `soorma-core`'s column
+**Built against**: PF @ `prd-platform-foundations-v1.4`, ID @ `prd-identity-v1.1`, OBS @ `prd-observability-v1.1` (run 2; run 1 @ `prd-observability-v1.0`), MEM @ `prd-memory-v1.1`, EVAL @ `prd-eval-v1.0`
 **As-built context**: `inception/reverse-engineering/baseline.md` @ `f6a433d` (Baseline and delta, RE-Q1 A); `inception/prd-intake/divergence-assessment.md`
 
 > These requirements state **delivery**: what this repository builds of the PRDs, and how. The
@@ -29,6 +29,7 @@
 - PRD Intake: PI-Q1 B (MEM FR-030, the seam), PI-Q2 A (classifications), PI-Q3 B (unit shapes), PI-Q4 A and PI-Q5 A (upstream tags)
 - Reverse Engineering: RE-Q1 A (Baseline and delta), RE-Q2 A (two planned replacements), RE-Q3 A (placement deferred)
 - Requirements Analysis: RA-Q1 to RA-Q13 (Sections 3 to 5, 9); RV8-Q1 A (who opens the gate PRs)
+- PRD re-intake run 2 *(run 2)*: GAP-SC-001 (raised at U2's Functional Design; routed RV37-Q1 A, RV38-Q1 A; soorma-prd #54) answered by OBS @ `prd-observability-v1.1` §22; RV49-Q1 B (the re-intake approval), RI2-Q1 A (MEM and EVAL declaring OBS v1.0 accepted)
 
 ---
 
@@ -72,25 +73,50 @@ maps each to the requirements below.
 - A `soorma-sdk` finding that a contract is insufficient is raised against this initiative, never
   adapted locally (brief; precedent soorma-core #34)
 
-**M2-FR-02: Span contract v1** (OBS FR-004, FR-005, FR-006, FR-026, §7a *Span Semantics*, §7b, §14; brief, *Owns*; RA-Q2 A)
+**M2-FR-02: Span contract v1** (OBS FR-004, FR-005, FR-006, FR-026, §7a *Span Semantics*, §7b with *Submission Bounds*, §14; brief, *Owns*; RA-Q2 A)
 - Defined by this repository in `contract/`, beside the wire contract, with its **own version**
   (`spanContractVersion: 1`), declared on every submission, and published under the same
   `contract-v{version}` tag
 - It carries what OBS §7a *Span Semantics* §1 to §5 settle: which operations produce a span (OBS
   FR-004), parenting on the received context (OBS FR-005), the decision, human override and human
   feedback span events (OBS FR-006), and the sampled flag's rule (OBS FR-009)
+- **Its bounds** *(run 2; OBS @ v1.1 §7b *Submission Bounds*, *Versioning*; FR-004, FR-007)*: it
+  states and publishes, with each span contract version, an **item bound** (items per
+  submission, counted in submission order), a **member bound** on every member it defines
+  (each value on its own, and each repeated member's count: every attribute collection, the
+  item's events and links) and a **body bound** (one submission's body size). Their **values**
+  are set at the span contract's unit, NFR Requirements (coverage map, *Handed to AI-DLC*),
+  under OBS's constraints: **the floor** (the body bound admits any single maximum-size
+  well-formed item), each bound admits one of each member a kind requires or names (OBS §7b,
+  Q13 A), and group bounds admit any submission within the item bound. A submission is judged
+  under the bounds of the version it declares
+- **Continuation spans** *(run 2; OBS @ v1.1 §7a §1, FR-004 to FR-006)*: a recognised kind,
+  *continuation*: an Internal child of the span it continues, named *continue* then the
+  continued span's name, carrying in order the contract-named events or links beyond that
+  span's bound, with the continued span's start, end and status and no member the contract
+  does not require of it; otherwise an ordinary item. Part of v1; changing what it carries is
+  breaking (OBS §7b *Compatibility Policy*)
+- **What the SDK owes the bounds** is stated in the contract for `soorma-sdk` (OBS FR-004,
+  FR-024): it brings a content value within its bound, leaves out tenant attributes and
+  unnamed events beyond a count (never a structure member or a contract-named event), puts
+  contract-named events and links beyond a bound on continuation spans, and splits each
+  export under the item and body bounds *(run 2)*
 - It **pins a version** of the OpenTelemetry GenAI and messaging conventions, chosen at the span
   contract's unit (intake N-2, RA-Q8 A), under OBS FR-026 (M1's names kept unless the pinned
   conventions rename them; each rename listed as breaking) and OBS §7b's compatibility policy
 - Ingest accepts the current and the previous span contract version through a **published
   transition window** (OBS §14), its length set at NFR Requirements
+- Raising a published bound's value is compatible while the floor holds; lowering one is
+  breaking, a new span contract version (OBS @ v1.1 §7b *Compatibility Policy*) *(run 2)*
 
 ### Platform Foundations at every new operation
 
 **M2-FR-03: The credential-only class, with span submission in it** (PF FR-001, §7b, §8b O9 and O12, as amended at v1.4, PF §25; OBS FR-007)
 - Span submission carries no envelope, is authorized by a valid, unrevoked credential alone
-  (O1 to O4), is evaluated under no origin, and is attributed with the instance as actor and no
-  origin (PF §25). A submission presenting a delegation credential is refused (OBS FR-007)
+  (O1 to O4), is evaluated under no origin, and, **when accepted**, is attributed with the
+  instance as actor and no origin (PF §25; OBS @ v1.1 FR-008: a refused submission produces no
+  attribution record) *(run 2)*. A submission presenting a delegation credential is refused
+  (OBS FR-007)
 - O12 does not apply to the credential-only class (PF §25)
 - **Planned replacement (RE-Q2 A)**: migration `0005`'s CHECK
   (`attribution_envelope_bearing_operations`) admits a chain-less agent record only for
@@ -102,10 +128,15 @@ maps each to the requirements below.
   as M1's operations do (M1-FR-09), with no entry point treating another's traffic as
   pre-validated (O10)
 - Every new operation is attributed (PF FR-025), with the actor shapes M2 adds (the human; the
-  agent with chain and origin; the instance alone for span submission)
+  agent with chain and origin; the instance alone for span submission). A refused operation
+  writes no record, as M1 built it (`packages/attribution`, BR-AT-09); for span submission OBS
+  @ v1.1 FR-008 states it ("a refused submission produces none, on any ground and in any order
+  of the checks"; OBS R-10, owed by PF) *(run 2)*
 - **#31's work-around extends (C-1)**: attribution is recorded synchronously in E's store and
   the operation fails closed when it cannot be recorded (M1 D-ET-09). Under this reading, an
-  attribution-store outage refuses span ingest (the agent is unaffected, OBS FR-024), recall and
+  attribution-store outage fails span ingest as an **availability failure**, not a refusal
+  ground: nothing recorded, no settings returned (OBS @ v1.1 FR-008, §9 *#31, as it reaches
+  ingest*) *(run 2)* (the agent is unaffected, OBS FR-024); it refuses recall and
   writes in the agent's request path (MEM §9), and Eval's scoring and binding (EVAL §9). The
   residual is carried to Build and Test
 - **#28's work-around extends (C-2)**: no internal path writes an attribution record: pins (OBS
@@ -182,12 +213,24 @@ maps each to the requirements below.
   contract version stamped at ingest in a reserved namespace; an item setting a reserved
   attribute is rejected
 
-**M2-FR-12: Span submission and validation at ingest** (OBS FR-007, FR-008)
-- As stated: one submission carries one instance's items in one environment and declares the
-  span contract version; validated **per item**; a malformed item or one setting a reserved
-  attribute is rejected and listed with its reason while the rest are recorded; a submission is
-  refused only for its credential, declared version, environment or a delegation credential;
-  each submission produces one attribution record
+**M2-FR-12: Span submission and validation at ingest** (OBS FR-007, FR-008; OBS @ v1.1 §7b *Submission Bounds*, §9 *Failure Modes*)
+- As stated: one submission carries one instance's items in one environment, within the span
+  contract's item and body bounds, and declares the span contract version; validated **per
+  item**; a **malformed** item (a required attribute of its kind missing, an identifier not
+  well-formed, or a member beyond its bound) or one setting a reserved attribute is rejected and
+  listed with its reason; **items beyond the item bound**, in submission order, are rejected and
+  listed with the reason ***beyond bound***, whatever their form; the rest are recorded
+  *(run 2)*
+- A submission is refused only for its credential, declared version, environment, a delegation
+  credential, **a body over the body bound, or a body that cannot be parsed**; a refused
+  submission records nothing, the attribution record included *(run 2)*
+- An unavailable ingest, or the attribution store under PF's reading 1 of #31 (M2-FR-04, C-1),
+  is an **availability failure**, not a refusal ground: nothing recorded, no settings returned
+  *(run 2)*
+- Each **accepted** submission produces one attribution record (PF FR-025); a refused or failed
+  one produces none (OBS @ v1.1 FR-008) *(run 2)*
+- Whether the body is checked before or after the credential is technical design (OBS @ v1.1
+  §9: either order records nothing): M2-TECH-10 *(run 2)*
 - **Wire format** (RA-Q6 A): decided in the wire contract's unit, at Functional Design, under
   these constraints. The generator's lean, recorded for `soorma-sdk`'s Inception: an OTLP/HTTP
   JSON body, with soorma's per-item results and settings in a soorma-defined response
@@ -198,7 +241,8 @@ maps each to the requirements below.
   submitted` (default) or `drop content`, enforced at ingest along the structure/content line by
   namespace and role, never by inspecting a value; content state `captured` or `not captured`
   (`removed` is FR-015's, *Out*). Every **accepted** submission's response carries the current
-  settings, the rejected items and the count dropped; a refused one carries none
+  settings, the rejected items and the count dropped; a refused one, on any ground M2-FR-12
+  lists, carries none, and neither does an availability failure (OBS @ v1.1 FR-011) *(run 2)*
 
 **M2-FR-14: Configuring sampling and capture, human-only** (OBS FR-018, for capture and sampling)
 - Only a human holding `trace:configure` sets them, per environment, effective from a stated time,
@@ -223,7 +267,9 @@ maps each to the requirements below.
   citation crosses an environment; another environment's credential is refused (OBS FR-023)
 - Eval reads the trace record internally, with no principal, per environment (OBS FR-025)
 - The server never puts ingest in an agent's request path: acknowledgement within the SDK's export
-  cycle (OBS §9; OBS FR-024 is the SDK's)
+  cycle (OBS §9; OBS FR-024 is the SDK's). OBS @ v1.1 FR-024 adds that the SDK splits each
+  export under the item and body bounds and never retries an over-size body as it was; the
+  server's part is publishing the bounds (M2-FR-02) and enforcing them (M2-FR-12) *(run 2)*
 
 ### Memory
 
@@ -450,10 +496,10 @@ set are "Compatible"), and the design keeps it open.
 | M2-NFR-06 | **Eval control face** (domain records, datasets, items, evaluations): read-your-writes for the acting human; human reads interactive; a dataset may stay open indefinitely | EVAL §10 *NFR Profile* |
 | M2-NFR-07 | **Identity control face** (registering a human): as M1's organization-level profile: highest durability for the principal record; interactive; read-your-writes for the actor | ID §10; M1-NFR-08 |
 | M2-NFR-08 | Data-face and control-face operations are reachable through **separate surfaces**, each with its own NFR configuration | I6; PI-Q3 B |
-| M2-NFR-09 | Every published contract versioned, with compatibility tested: the wire contract `0.2.0` against `0.1.0` clients, and span contract v1 with its transition window | I7; M2-FR-01, 02 |
+| M2-NFR-09 | Every published contract versioned, with compatibility tested: the wire contract `0.2.0` against `0.1.0` clients, and span contract v1 with its transition window, its published bounds and the floor *(run 2)* | I7; M2-FR-01, 02; OBS @ v1.1 §7b |
 | M2-NFR-10 | Every budget and interval above is a number set at the owning unit's NFR Requirements, **measured and reported on the local stack, not a CI gate** | RA-Q7 A; coverage map, *Handed to AI-DLC* |
 | M2-NFR-11 | **The whole stack runs locally**, as M1's: no hosted deployment in M2 | Brief, *Scope*; RA-Q9 A2 |
-| M2-NFR-12 | Every M2 operation fails closed: an unanswered internal query refuses (MEM FR-026, EVAL FR-019), no seam answer is *not settled* (MEM FR-030), a failed pin refuses the citing act (MEM FR-014, EVAL FR-021), an attribution-store outage refuses the operation (M2-FR-04) | SECURITY-15; I2 |
+| M2-NFR-12 | Every M2 operation fails closed: an unanswered internal query refuses (MEM FR-026, EVAL FR-019), no seam answer is *not settled* (MEM FR-030), a failed pin refuses the citing act (MEM FR-014, EVAL FR-021), an attribution-store outage refuses the operation, or at span ingest fails it as an availability failure (M2-FR-04, 12) *(run 2)* | SECURITY-15; I2 |
 | M2-NFR-13 | Security baseline SECURITY-01 to 15 are blocking, deployment context local-only: *(hosted)* clauses N/A for the milestone, carried (`aidlc-state.md`, *Carried Security Obligations*) | RA-Q9 A, A2 |
 | M2-NFR-14 | Platform invariants I1 to I10 are blocking in Construction; I11 is N/A in Construction by design | RA-Q10 A; PF, ID, OBS, MEM, EVAL §15 |
 
@@ -472,10 +518,11 @@ set are "Compatible"), and the design keeps it open.
 | M2-TECH-07 | The OpenTelemetry conventions version span contract v1 pins: chosen at the span contract's unit | Intake N-2; RA-Q8 A |
 | M2-TECH-08 | A memory write naming a session while sessions are *Out*: the contract's conventions decide its treatment | Intake N-7; RA-Q8 A |
 | M2-TECH-09 | The promotion-approval seam: a type-only, unpublished package under `seams/`, single-actor default only | PI-Q1 B |
+| M2-TECH-10 *(run 2)* | Span submission checks the body's size **first**, before the credential, as the wire contract's check order already states for every operation (`contract/conventions/errors.md`, *Check order*, step 1, built by U1); built at U4 | OBS @ v1.1 §9 *Failure Modes* and FR-008 leave the order to technical design (either order records nothing). Classified technology (prd-gap-classification.md); following U1's contract changes nothing U1 built |
 
 Every other item the PRDs hand to technical design stays with the stage the coverage map's
 *Handed to AI-DLC* names (budgets, intervals, paging, the transition window's length, the sampling
-rule's mapping).
+rule's mapping, and span contract v1's bound values *(run 2)*).
 
 ---
 
@@ -496,7 +543,11 @@ Placement*:
 
 ## 7. Specification Gaps
 
-**Raised by this initiative**: none (intake: 0; Reverse Engineering: 0; this stage: 0).
+**Raised by this initiative**: none at intake, Reverse Engineering or this stage's run 1. One in
+Construction: **GAP-SC-001** (U2's Functional Design; soorma-prd #54), may span contract v1 bound
+a submission. **Resolved — PRD amended** by OBS @ `prd-observability-v1.1` (re-intake run 2);
+its work-around came out and M2-FR-02, 03, 04, 12, 13 and 17 now state v1.1 *(run 2)*.
+Run 2 of this stage raised none.
 
 **Carried from M1** (`aidlc-state.md`, *PRD Specification Gaps*), each worked around as M2-FR-04
 and M2-FR-05 state: GAP-INT-003 (#13, Awaiting PRD: Event), GAP-INT-006 (#24), GAP-INT-007 (#25),
@@ -515,8 +566,8 @@ GAP-INT-009 (#28), GAP-AE-001 (#30), GAP-ET-001 (#31): all soorma-prd issues, op
 | ID FR-002; FR-007; FR-014, FR-018 as they reach registration | M2-FR-06 to 09 |
 | ID FR-015 as amended | M2-FR-05, 10 |
 | OBS FR-001 to FR-003 | M2-FR-11 |
-| OBS FR-004 to FR-006, FR-026 | M2-FR-02 |
-| OBS FR-007, FR-008 | M2-FR-03, 12 |
+| OBS FR-004 to FR-006, FR-026 (with the bounds and continuation spans, v1.1) | M2-FR-02 |
+| OBS FR-007, FR-008 (under the item, member and body bounds, v1.1) | M2-FR-03, 04, 12 |
 | OBS FR-009 to FR-011; FR-018 for capture and sampling | M2-FR-13, 14 |
 | OBS FR-013 | M2-FR-16 |
 | OBS FR-016, FR-017 under `trace:read` | M2-FR-15 |
@@ -564,7 +615,7 @@ Inception (tickets, then QA's inception specs, then the Inception PR gate) and i
 | SECURITY-02 | Untagged clauses N/A at this stage: no load balancer, API gateway product or CDN is defined; Infrastructure Design. Persistent store and centralized log service: N/A for the milestone, carried | — |
 | SECURITY-03 | Logging framework, required fields, no secrets or PII: Compliant as a requirement of every new component (M1's structured logging carries over, M2-TECH-01); designed at NFR Design. Centralized log service: N/A for the milestone, carried | — |
 | SECURITY-04 | N/A | M2 serves no HTML; the Portal is *Out* |
-| SECURITY-05 | Compliant | Every new operation validated by the contract's schema and in code: per-item span validation (M2-FR-12), the family match (M2-FR-05), platform-set attributes refused (M2-FR-18), well-formed domain names (M2-FR-21) |
+| SECURITY-05 | Compliant | Every new operation validated by the contract's schema and in code: per-item span validation (M2-FR-12), with every member, the items per submission and the body bounded and an over-size or unparseable body refused (M2-FR-02, 12; OBS @ v1.1 §7b *Submission Bounds*) *(run 2)*, the family match (M2-FR-05), platform-set attributes refused (M2-FR-18), well-formed domain names (M2-FR-21) |
 | SECURITY-06 | N/A at this stage | No IAM policy is defined yet; per-plane database roles are least-privilege by M2-TECH-05, designed at Infrastructure Design |
 | SECURITY-07 | Untagged clauses N/A at this stage (Infrastructure Design; the local stack publishes only the gateways). Private subnets, private endpoints: N/A for the milestone, carried | — |
 | SECURITY-08 | Compliant | Deny by default at every new operation (M2-FR-04); object-level checks by reach (M2-FR-15, 20, 24, 36); human-only and per-domain permissions server-side (M2-FR-05, 26) |
@@ -581,19 +632,20 @@ Inception (tickets, then QA's inception specs, then the Inception PR gate) and i
 ### Platform invariants at this stage
 
 Scope is inherited from PF, ID, OBS, MEM and EVAL §15 at their tags: I1 to I11 Addressed in
-each, none N/A. The invariant text is identical at all five tags. At Requirements Analysis the
-obligation is to record scope, which is done.
+each, none N/A. The invariant text is identical at all five tags, and at `prd-observability-v1.0`
+(run 2 read six). OBS @ v1.1 §15 amends I4, I7, I8 and I11's evidence; all stay Addressed *(run 2)*.
+At Requirements Analysis the obligation is to record scope, which is done.
 
 | Code | Where it lands in these requirements |
 |---|---|
 | I1 Isolation | M2-FR-04, 17, 29, 38; M2-TECH-05 (environment-keyed tables in each environment's store) |
-| I2 Perimeter enforcement | M2-FR-04, 12 (per-item validation at ingest), 39 (raw calls, no SDK) |
+| I2 Perimeter enforcement | M2-FR-04, 12 (per-item validation at ingest; the bounds enforced at the Gateway, OBS @ v1.1 §13, OB-22 *(run 2)*), 39 (raw calls, no SDK) |
 | I3 Portable credential | M2-FR-03 (span submission on the credential alone), 06, 07 |
-| I4 Attribution recoverable | M2-FR-04, 09, 27 |
+| I4 Attribution recoverable | M2-FR-04, 09, 12 (one record per accepted submission, none for a refusal *(run 2)*), 27 |
 | I5 Monotonic authority | M2-FR-04, 05 (human-only class, families asked of the declaring plane), 26 |
 | I6 Two faces | M2-NFR-08; PI-Q3 B |
-| I7 Contract compatibility | M2-FR-01, 02; M2-NFR-09 |
-| I8 Packaging rule | Section 3, *Absent from M2*; M2-FR-25 (the seam's default only; MEM §12's containment in core); no commercial capability built |
+| I7 Contract compatibility | M2-FR-01, 02 (bounds: raising compatible while the floor holds, lowering breaking *(run 2)*); M2-NFR-09 |
+| I8 Packaging rule | Section 3, *Absent from M2*; the bounds are not caps (OBS @ v1.1 §12 *Enforcement Position*) *(run 2)*; M2-FR-25 (the seam's default only; MEM §12's containment in core); no commercial capability built |
 | I9 Mechanism, not instance | M2-FR-18 (content opaque; processed only to rank, MEM FR-032), 38 (the platform judges nothing) |
 | I10 Runtime-later | M2-FR-33 (trial binding by platform-stamped identifiers, never the binder's claim); nothing depends on a managed runtime |
 | I11 No technology selection | N/A in Construction by design. Section 5 is where technology is selected |

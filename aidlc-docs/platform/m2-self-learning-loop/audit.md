@@ -4583,3 +4583,165 @@ RI2-Q1 (prd-intake-run-2-questions.md): MEM v1.1 and EVAL v1.0 declare OBS v1.0 
 **Context**: INCEPTION - PRD Intake, re-intake run 2, Step 9.7. Awaiting the user's approval; no re-opened stage re-runs until it is given.
 
 ---
+
+## PRD Intake: re-intake run 2 approval; review block RV49 (human input)
+**Timestamp**: 2026-12-21T05:18:37Z
+**User Input**: "soorma-core M2, RV49: re-intake run 2 approval and RI2-Q1; re-run Requirements Analysis as re-opened, stop at its approval
+
+VERIFIED STATE (review, 2026-12-21)
+- dev = origin/dev = cca154ecb01884e5356bf473f2fc8686432324de; working tree clean; origin/main is an ancestor of dev. Message has "for #62" and the Co-Authored-By trailer; closing_keywords.py exit 0. CI run 50732144820 on cca154e (push, dev): success.
+- audit.md grew 278 0 from 3c1e463 (append-only). aidlc-state.md: Intake History run 2 (brief 64b1065; OBS @ prd-observability-v1.1); GAP-SC-001 Resolved — PRD amended; stages marked "Re-opened by re-intake (run 2)".
+- On disk: inception/prd-intake/prd-intake-run-2-questions.md, RI2-Q1 Awaiting Answer, your recommendation A.
+- OBS @ prd-observability-v1.1 §22 states MEM v1.1 and EVAL v1.0 rely on nothing the amendment changes. prd.md:1893's "pending" packaging line is a stale line in soorma-prd, not this build's to fix.
+- RV49-Q1 is the re-intake run 2 approval (prd-intake.md Step 9.7): A) Request Changes; B) Continue. Continuing confirms the re-open scope you reported: Requirements Analysis (M2-FR-02, M2-FR-12, M2-FR-13); User Stories (US-06 only); Application Design (contract-design.md §6, component-methods.md ingest row); QA inception specs (TC-SC-001 to 007; TC-TD-005 to 008, 012); U2's L1 gate; then U2 Functional Design resumes. Workflow Planning and Units Generation stay closed.
+
+HUMAN DECISION: RV49-Q1 B; RI2-Q1 A
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u, using cat >> audit.md with a quoted heredoc. Never open audit.md in an editor tool, never rewrite it, never change an existing entry. Quote the HUMAN DECISION line at the top of your reply. Log each answer by question ID; record RI2-Q1's at its [Answer]: tag and set its Status to Answered. Record commit cca154e and CI run 50732144820 (success).
+2. git fetch origin. Confirm dev equals origin/dev at cca154e and git merge-base --is-ancestor origin/main origin/dev succeeds; if origin/dev moved, stop and report what moved it.
+3. Record the re-intake approval as the rules say (Step 9.7) and the RI2-Q1 answer in the coverage map's cross-PRD rows.
+4. Re-run Requirements Analysis, scoped per prd-intake.md Step 9.6 to what the change reaches (M2-FR-02, M2-FR-12, M2-FR-13, and anything else in requirements citing an OBS section v1.1 changed or the GAP-SC-001 work-around), following inception/requirements-analysis.md for that scope. If common/workflow-changes.md §4's archive and reset steps conflict with 9.6's scoped re-open, don't archive or reset anything: stop and report the conflict. Where v1.1 leaves a requirement silent or contradictory, raise a question with options and your recommendation (with sources); never pick an answer.
+5. Commit the changed durable files on dev. Put the message in the command (git commit -F - with a quoted heredoc), with "for #62" and the Co-Authored-By trailer (Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>), and check the message for closing keywords. git push origin dev. Run gh run watch on that commit's CI run in the foreground, with the Bash timeout 600000. If it times out before the run ends, run the same watch once more and report. Watching again is not a rerun of CI. A failing run is a stop.
+6. Present Requirements Analysis's approval message for the re-run, and stop at it. Do not start User Stories or any later re-opened stage. Report:
+   - the HUMAN DECISION line, quoted;
+   - step 2's output;
+   - each requirement changed, with old and new text in brief and the OBS v1.1 section it follows;
+   - any question raised, with options and your recommendation;
+   - what the re-run hands to User Stories, Application Design and the QA specs;
+   - the commit SHA and origin/dev after the push; the CI run ID and its conclusion;
+   - the audit.md entries added, with their timestamps, and git diff --numstat for audit.md against cca154e before the commit;
+   - git status --short;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - Re-opened stages re-run only as far as the change reaches; each later approved stage re-checks only what the re-opened stage changed (prd-intake.md Step 9.6).
+  - Requirements Analysis waits for explicit approval (spine, Requirements Analysis, step 5).
+  - Every answer is logged in audit.md by question ID (question-format-guide.md).
+  - PRD-scoped IDs are qualified by the PRD's key (OBS FR-008).
+  - A question the PRDs underdetermine is classified via prd-gap-classification.md before it is resolved.
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output; the file is never rewritten whole (spine, Prompts Logging Requirements).
+- The human's decisions and preferences:
+  - The decision line above.
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18). Never write a command that reads stdin with nothing piped to it.
+  - Commit messages go in the command; "for #N", never a closing keyword.
+  - Dependabot PRs and dependency upgrades are the human's separate maintenance work.
+- The review's rules:
+  - Pacing: this round ends at Requirements Analysis's approval.
+  - Where the PRD or design is silent or contradictory on a case, raise it as a question with options and your recommendation; never pick an answer.
+  - A change to U1's or M1's code, tests or contract is a stop.
+  - Seams for deferred scope: anything left to a later stage keeps a named seam now.
+  - A fact from an outside source is cited by tag or commit, file and section, or labelled unverified (hazard 22).
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, run ID and timestamp is copied from the output of the command that produced it (hazard 27).
+  - Report anything decided without asking.
+  - Your scratch folder is /tmp/gen-69e9931b/.
+- Network:
+  - git fetch origin in soorma-core, soorma-prd, soorma-sdk and soorma-aidlc;
+  - git push origin dev in soorma-core;
+  - read-only gh calls (pr view, run list, run view, run watch, issue list, issue view, api GET) against soorma-ai/soorma-core, soorma-ai/soorma-prd and soorma-ai/soorma-sdk;
+  - nothing else.
+- Reads: soorma-prd files at tags and commits through git show or git diff (read-only).
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/ in soorma-core; your scratch folder.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS:
+- User Stories, Application Design, the QA specs, the L1 gate and U2 Functional Design this round;
+- NFR Requirements and any other unit;
+- archiving or resetting artifacts;
+- any code, test, contract, workflow or dependency change;
+- installing packages;
+- any gh write (no issue comments, edits or labels; no PRs);
+- edits to files in soorma-prd, soorma-sdk, soorma-aidlc or memory;
+- tags;
+- Docker, servers or containers;
+- ending any process;
+- Dependabot PRs and branches;
+- edits under aidlc-docs/tooling/;
+- settings and alerts;
+- rebase, amend and force-push;
+- pushing any branch but dev;
+- reading ~/.claude or any agent transcript.
+"
+**AI Response**: "Received. Answers logged by question ID below; re-intake run 2 approval recorded; Requirements Analysis re-run as re-opened."
+**Context**: INCEPTION - PRD Intake, re-intake run 2, Step 9.7: the user's approval (RV49-Q1 B) and RI2-Q1 A.
+
+---
+
+## PRD Intake: Re-Intake Run 2, Answers Recorded
+**Timestamp**: 2026-12-21T05:18:48Z
+**User Input**: "(the RV49 block, logged above: HUMAN DECISION: RV49-Q1 B; RI2-Q1 A)"
+**AI Response**: "**Answers Recorded**:
+- RV49-Q1 — the re-intake run 2 approval (prd-intake.md Step 9.7): **B, Continue**. This confirms the re-open scope: Requirements Analysis (M2-FR-02, M2-FR-12, M2-FR-13); User Stories (US-06 only); Application Design (contract-design.md §6, the component-methods.md ingest row); the QA inception specs (TC-SC-001 to 007; TC-TD-005 to 008, 012); U2's L1 gate; then U2 Functional Design. Workflow Planning and Units Generation stay closed. It also gives workflow-changes.md *Restarting Previous Stage*'s confirmation for the re-opened stages.
+- RI2-Q1 — MEM v1.1 and EVAL v1.0 declare OBS @ prd-observability-v1.0 while the brief draws on prd-observability-v1.1: **A**. Proceed against the brief's tags; the difference is accepted as answered (OBS @ prd-observability-v1.1 §22). Recorded at its [Answer]: tag in inception/prd-intake/prd-intake-run-2-questions.md (git-ignored), Status Answered.
+- Recorded: commit cca154ecb01884e5356bf473f2fc8686432324de on dev (re-intake run 2), and CI run 50732144820 on it: success."
+**Context**: INCEPTION - PRD Intake, re-intake run 2: approved (Step 9.7). Next: the re-opened Requirements Analysis.
+
+---
+
+## Requirements Analysis: Run 2 (re-opened by PRD re-intake run 2)
+**Timestamp**: 2026-12-21T05:22:51Z
+**User Input**: "(the RV49 block, logged above, step 4: re-run Requirements Analysis, scoped per prd-intake.md Step 9.6)"
+**AI Response**: "Re-ran Requirements Analysis, scoped per prd-intake.md Step 9.6, following inception/requirements-analysis.md for that scope.
+- Step 0: the coverage map and OBS were loaded at prd-observability-v1.1; the other four PRDs' tags are unchanged.
+- Scope: requirements citing an OBS section v1.1 changed (OBS FR-004 to FR-008, FR-011, FR-024; §7a §1, §3, §5; §7b; §9; §12; §13; §15), plus those carrying the GAP-SC-001 work-around. Found by grep over requirements.md:
+  - M2-FR-02, 03, 04, 12, 13 and 17;
+  - M2-NFR-09 and 12;
+  - Sections 1, 5, 7, 8 and 9.
+  M2-FR-11 (§7a Trace Item), M2-FR-16 (§7a Citation Pin) and M2-NFR-01 (§9 NFR Profile) cite sections v1.1 left unchanged; each was re-checked against the diff.
+- workflow-changes.md §4 against 9.6: no conflict found, nothing archived or reset.
+  - 9.6 scopes the re-run, and each later stage re-checks only what changed.
+  - The stage was reset by marking it Re-opened at 9.6, which the user approved (RV49-Q1 B).
+  - requirements.md is revised in place, every revised line marked (run 2); the prior version is committed at cca154e.
+  - M1's re-intake run 2 did the same (m1-walking-skeleton audit, 'Revised inception/requirements/requirements.md for run 2, scoped').
+- Revisions:
+  - Header: brief @ 64b1065; OBS @ prd-observability-v1.1.
+  - Section 1: run 2's decisions (GAP-SC-001 via RV37-Q1 A and RV38-Q1 A; RV49-Q1 B; RI2-Q1 A).
+  - M2-FR-02 (OBS v1.1 FR-004 to FR-006, §7a §1, §7b Submission Bounds and Compatibility Policy):
+    - the item, member and body bounds, published with each version, their values set at the span contract's NFR Requirements under the floor, Q13 and the grouping clause;
+    - continuation spans as a recognised kind, part of v1;
+    - what the SDK owes the bounds;
+    - raising a bound is compatible while the floor holds, lowering one is breaking.
+  - M2-FR-03 (FR-008, §7a §1): attributed when accepted; a refusal is not.
+  - M2-FR-04:
+    - a refused operation writes no record, as M1 built it (packages/attribution BR-AT-09) and as OBS v1.1 FR-008 states (R-10);
+    - C-1 at span ingest is an availability failure (FR-008, §9).
+  - M2-FR-12 (FR-007, FR-008, §7b, §9):
+    - members beyond their bound are malformed; items beyond the item bound are rejected as beyond bound;
+    - refusal adds an over-size or unparseable body, recording nothing;
+    - the availability failure; one attribution record per accepted submission only;
+    - the check order goes to M2-TECH-10.
+  - M2-FR-13 (FR-011): no settings on any refusal or on an availability failure.
+  - M2-FR-17 (FR-024): the SDK splits; the server publishes and enforces the bounds.
+  - M2-NFR-09: the bounds and the floor are under compatibility.
+  - M2-NFR-12: the availability failure at span ingest.
+  - M2-TECH-10 (new): body size checked first, as contract/conventions/errors.md Check order step 1 (U1) states. OBS v1.1 §9 leaves the order to technical design. Classified technology (prd-gap-classification.md); nothing U1 built changes.
+  - Section 5's handed-over list adds the bound values.
+  - Section 7: GAP-SC-001 raised in Construction, Resolved — PRD amended.
+  - Section 8: the OBS rows are re-cited.
+  - Section 9:
+    - SECURITY-05 gains the bounds;
+    - invariants read at six tags, OBS §15 evidence amended;
+    - I2, I4, I7 and I8 placements extended.
+- Step 6: no clarifying question. Every point v1.1 leaves open is assigned by OBS to technical design (bound values, check order). The SC-FD-A17 to A20 and TD-FD-R1 drafts (RV48 audit entry) are design questions for U2 and U4, raised when those stages resume. They are not requirements questions.
+- Coverage map:
+  - Re-Intake Run 2 is approved;
+  - the MEM and EVAL rows record RI2-Q1 A;
+  - the body check order row now points to M2-TECH-10.
+- aidlc-state.md:
+  - PRD Intake run 2 is [x] APPROVED;
+  - the upstream checks are accepted;
+  - Requirements Analysis is run 2, awaiting approval.
+- RA-A3 is added to inception/requirements/requirements-approval-questions.md (git-ignored)."
+**Context**: INCEPTION - Requirements Analysis, run 2 (re-opened by PRD re-intake run 2).
+
+---
+
+## Requirements Analysis: Run 2, Approval Prompt
+**Timestamp**: 2026-12-21T05:22:51Z
+**User Input**: "(none; approval prompt logged before asking)"
+**AI Response**: "Presented the Requirements Analysis completion message for run 2 (requirements-analysis.md Step 9) with RA-A3: A) Request Changes; B) Approve and continue to User Stories (re-opened, US-06 re-check only); X) Other. Generator's recommendation: B."
+**Context**: INCEPTION - Requirements Analysis, run 2. Awaiting the user's approval; User Stories not started.
+
+---
