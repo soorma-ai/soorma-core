@@ -5132,3 +5132,104 @@ Questions in inception/working/qa-specs-run-2-questions.md (git-ignored): QA-Q1 
 **Context**: End of Inception, QA inception specs run 2 approval gate (RV52 step 7)
 
 ---
+## QA Inception Specs: run 2 answers; review block RV53 (human input)
+**Timestamp**: 2026-12-21T06:19:03Z
+**User Input**: "soorma-core M2, RV53: QA inception specs run 2 answers; act on QA-Q2, stop at the run-2 Inception PR gate or, under B, after recording
+
+VERIFIED STATE (review, 2026-12-21)
+- dev = origin/dev = 5573518a3052297a5bfdc368650a4c6325fcec57; f2316fe is its ancestor; origin/main (08dba2ea0925d7aceea97ab7d4bc854d82d81ca0) is in origin/dev; tree clean. Message has "For #62" and the Co-Authored-By trailer; closing_keywords.py exit 0. CI run 50739934930 on 5573518 (push, dev): success.
+- audit.md grew 149 0 from f2316fe (append-only); 06:03:29Z twice is two real date -u outputs.
+- On disk: inception/working/qa-specs-run-2-questions.md (git-ignored), QA-Q1, QA-Q2 and QA-A1 Awaiting Answer.
+- qa-test-cases.md 1.4 (lines 58-69) allows only unit-of-work.md and requirements.md as inputs; RV52 step 4 contradicted it and your QA-Q1 handling under the precedence line was right.
+- pr-checkpoint.md §1 (line 29) does not re-fire an approved Inception gate (PR 70, merge 5437660); §5.4 carries updated inception artifacts in a unit's design PR; requirements.md:69-72 (M2-FR-01) ties the contracts' design reaching main to soorma-sdk's Inception.
+- origin/main..origin/dev is 15 commits, every changed file under aidlc-docs/; among them U2 span-contract's Functional Design draft (fb6e114 to 3c1e463, construction/span-contract/), unapproved and parked at its gate since RV37/RV45.
+- Open PRs into main: only Dependabot's #51 (the human's maintenance work); none from dev.
+
+HUMAN DECISION: QA-Q1 A; QA-Q2 A; QA-A1 B
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u, using cat >> audit.md with a quoted heredoc (put the timestamp in with printf, as you did for RV52). Never open audit.md in an editor tool, never rewrite it, never change an existing entry. Quote the HUMAN DECISION line at the top of your reply. Log each answer by question ID; record each at its [Answer]: tag and set its Status to Answered. Record commit 5573518 and CI run 50739934930 (success).
+2. git fetch origin. Confirm dev equals origin/dev at 5573518 and git merge-base --is-ancestor origin/main origin/dev succeeds; if origin/dev or origin/main moved, stop and report what moved it.
+3. Apply QA-Q1 as answered on the decision line (under A, no spec change). Record the QA inception specs re-check (run 2) as approved in aidlc-state.md, as the rules say.
+4. Act on QA-Q2 as answered on the decision line.
+   Under A:
+   a. In aidlc-state.md's PR Checkpoint State, add "### Inception PR Gate — run 2", recording it as a departure from pr-checkpoint §1 decided by the human (QA-Q2 A, with its audit timestamp), beside RV8-Q1's.
+   b. Commit the changed durable files on dev (message rules below), git push origin dev, and run gh run watch on that commit's CI run in the foreground, with the Bash timeout 600000. A failing run is a stop.
+   c. Write the PR description to a file in your scratch folder, built as pr-checkpoint §4.2 builds the Inception PR's, scoped to run 2: the re-intake at prd-observability-v1.1 (soorma-prd#54, PR #55), each re-run stage and what changed, why this PR exists (M2-FR-01; QA-Q2 A), and a plain statement that construction/span-contract/ holds U2's Functional Design draft, unapproved and parked at its gate, not for review in this PR. Use "for #N", never a closing keyword. Run closing_keywords-style checks: grep the file for close/fix/resolve and their forms before any "#"; show the result.
+   d. gh pr create --repo soorma-ai/soorma-core --base main --head dev --title "<your title>" --body-file <that file>. Then gh pr view <n> --repo soorma-ai/soorma-core --json number,state,headRefOid,baseRefName,mergeStateStatus,closingIssuesReferences,statusCheckRollup; closingIssuesReferences must be []; if not, stop.
+   e. Wait for the PR's checks in the foreground, with the Bash timeout 600000 (gh pr checks <n> --repo soorma-ai/soorma-core --watch). If it times out before they end, run the same watch once more and report. Watching again is not a rerun of CI. A failing check is a stop.
+   f. Stop at the PR gate. Do not merge; the human merges. Do not start U2's L1 gate.
+   Under B: record QA-Q2 B in aidlc-state.md (the run-2 Inception artifacts ride with U2's Construction Design PR, pr-checkpoint §5.4); commit, push and watch CI as in 4b; stop. Do not start U2's L1 gate this round.
+5. Report:
+   - the HUMAN DECISION line, quoted;
+   - step 2's output;
+   - what you recorded for each answer, and where;
+   - the commit SHA(s) and origin/dev after each push; each CI run ID and its conclusion;
+   - under A: the PR number and URL, its head SHA, base, mergeStateStatus, closingIssuesReferences, each check's name and conclusion, the description file's closing-keyword check, and git diff --stat origin/main..origin/dev;
+   - the audit.md entries added, with their timestamps, and git diff --numstat for audit.md against 5573518 before the first commit;
+   - git status --short;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - qa-test-cases.md 1.4: inception cases derive only from unit-of-work.md and requirements.md.
+  - pr-checkpoint.md §1, §4.2, §5.4; the run-2 Inception PR, if A, departs from §1 by the human's decision QA-Q2 A, recorded like RV8-Q1.
+  - Closing keywords: every PR description and commit message is checked, "for #N" is written, and closingIssuesReferences is shown empty before the gate (content-validation.md, Closing Keywords in Text Posted to GitHub).
+  - Every answer is logged in audit.md by question ID (question-format-guide.md).
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output; the file is never rewritten whole (spine, Prompts Logging Requirements).
+- The human's decisions and preferences:
+  - The decision line above; RV8-Q1 A (the generator opens PRs with gh pr create), RV49-Q1 B, RI2-Q1 A, RA-A3 B, RV50-Q1 A, US-A2 B and AD-A6 B stand.
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18). Never write a command that reads stdin with nothing piped to it.
+  - Commit messages go in the command (git commit -F - with a quoted heredoc), with "for #62" and the trailer Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>; check each for closing keywords.
+  - The human merges; the generator never merges.
+  - Dependabot PRs and dependency upgrades are the human's separate maintenance work.
+- The review's rules:
+  - Pacing: this round ends at the PR gate (A) or after recording (B).
+  - A change to any spec, design, code, test or contract this round is a stop.
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, run ID, PR number and timestamp is copied from the output of the command that produced it (hazard 27).
+  - Report anything decided without asking.
+  - Your scratch folder is /tmp/gen-69e9931b/.
+- Network:
+  - git fetch origin in soorma-core, soorma-prd, soorma-sdk and soorma-aidlc;
+  - git push origin dev in soorma-core;
+  - under QA-Q2 A only: one gh pr create in soorma-ai/soorma-core, base main, head dev;
+  - read-only gh calls (pr view, pr checks, run list, run view, run watch, issue list, issue view, api GET) against soorma-ai/soorma-core, soorma-ai/soorma-prd and soorma-ai/soorma-sdk;
+  - nothing else.
+- Reads: soorma-prd files at tags and commits through git show or git diff (read-only).
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/ in soorma-core; your scratch folder.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1 and QA-Q2 A, the human's recorded departures. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS:
+- U2's L1 gate, U2 Functional Design and any later stage this round;
+- merging, editing, closing or commenting on any PR; any gh write other than the one gh pr create under A;
+- Tickets changes;
+- spec, design, code, test, contract, workflow or dependency changes;
+- archiving or resetting artifacts;
+- installing packages;
+- edits to files in soorma-prd, soorma-sdk, soorma-aidlc or memory;
+- tags;
+- Docker, servers or containers;
+- ending any process;
+- Dependabot PRs and branches;
+- edits under aidlc-docs/tooling/;
+- settings and alerts;
+- rebase, amend and force-push;
+- pushing any branch but dev;
+- reading ~/.claude or any agent transcript.
+"
+**AI Response**: "Received RV53; steps follow."
+**Context**: End of Inception, QA inception specs run 2 approval (RV53)
+
+---
+## QA Inception Specs: Run 2, Answers Recorded
+**Timestamp**: 2026-12-21T06:19:15Z
+**User Input**: "(RV53's decision line, logged in the entry above: QA-Q1 A; QA-Q2 A; QA-A1 B)"
+**AI Response**: "Recorded by question ID, each at its [Answer]: tag in inception/working/qa-specs-run-2-questions.md, Status Answered:
+- QA-Q1: A. The specs stay as written: derived from requirements.md and unit-of-work.md only (qa-test-cases 1.4); OBS v1.1 lines and stories as pointers only; the error codes left to U4's construction enrichment. No spec change.
+- QA-Q2: A. A run-2 Inception PR, dev to main, opened by the generator now, before U2's L1 gate. Recorded in aidlc-state.md's PR Checkpoint State as '### Inception PR Gate — run 2': a departure from pr-checkpoint §1 (line 29), decided by the human, beside RV8-Q1 A's.
+- QA-A1: B. The QA inception specs re-check (run 2) is approved.
+RV52's commit 5573518a3052297a5bfdc368650a4c6325fcec57, CI run 50739934930: success. Step 2: git fetch origin; dev = origin/dev = 5573518a3052297a5bfdc368650a4c6325fcec57; origin/main 08dba2ea0925d7aceea97ab7d4bc854d82d81ca0; merge-base --is-ancestor origin/main origin/dev exit 0."
+**Context**: End of Inception, QA inception specs run 2 approval; QA-Q2 A, the run-2 Inception PR (RV53)
+
+---
