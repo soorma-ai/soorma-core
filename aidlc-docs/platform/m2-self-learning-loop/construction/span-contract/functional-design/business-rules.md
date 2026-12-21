@@ -13,7 +13,8 @@
 - RV43: SC-FD-A10 B, SC-FD-A11 B, SC-FD-A12 A, SC-FD-A13 A, SC-FD-A14 A; added: SC-FD-A15 (a required name sent as `""`, or a required time sent as `0`);
 - RV44: SC-FD-A15 B; added: SC-FD-A16 (whether SC-FD-A15 B reaches `kind` and the identifiers);
 - RV45: SC-FD-A16 A;
-- RV54 *(run 2)*: revised for OBS `prd-observability-v1.1` (GAP-SC-001 answered by the PRD amendment); added, Awaiting Answer: SC-FD-A17 (where the item count is made), SC-FD-A18 (group bounds), SC-FD-A19 (recognising a continuation), SC-FD-A20 (the reasons' fixture names), SC-FD-A21 (a continuation's name against the name bound).
+- RV54 *(run 2)*: revised for OBS `prd-observability-v1.1` (GAP-SC-001 answered by the PRD amendment); added, Awaiting Answer: SC-FD-A17 (where the item count is made), SC-FD-A18 (group bounds), SC-FD-A19 (recognising a continuation), SC-FD-A20 (the reasons' fixture names), SC-FD-A21 (a continuation's name against the name bound);
+- RV55 *(run 2)*: SC-FD-A17 A, SC-FD-A18 A, SC-FD-A19 A, SC-FD-A20 A, SC-FD-A21 A (audit 2026-12-21T07:21:41Z). **SC-FD-A20 A makes SC-FD-A3 A item 6 yield for one reason only**, by the human's decision: "U4 names its wire reasons" stands for every reason except *beyond bound*, whose wire value U2 names (BR-SC-18).
 
 **Governs**: span contract v1 in `contract/span-contract/v1/`, under the contract tag `contract-v0.2.0`
 (M2-TECH-03; WP-Q1 A). Each rule names its implementation target (a `contract/` file and section) and
@@ -45,6 +46,7 @@ passage is a line of `aiprd-docs/observability/requirements/prd.md` at that tag.
 | `contract/span-contract/v1/structure.json` | The structure list (SC-Q7 A) | U2's protection check (BR-SC-29) |
 | `contract/span-contract/v1/fixtures/valid/`, `fixtures/invalid/` | Whole OTLP JSON requests, one reason per invalid fixture, named in the file name (SC-Q6 A) | The fixture test; the protection check |
 | `contract/span-contract/v1/fixtures/sampling/vectors.json` (**Confirmed**, SC-FD-A3 A) | The sampling rule's test vectors (BR-SC-21) | The vectors test; the protection check |
+| `contract/span-contract/v1/fixtures/submission-order/` *(run 2; SC-FD-A17 A)* | Whole OTLP JSON requests of awkward shapes, each with the list of its item pointers in submission order; no bound value, no expected outcome | U2's check, by a depth-first walk (BR-SC-29); outside the per-item fixture test |
 
 ---
 
@@ -104,7 +106,7 @@ at the pinned version (SC-Q8 A):
 | Publish | PRODUCER | the messaging *send* operation, then the destination name | messaging operation type = *send* | the destination name |
 | Delivery processing | CONSUMER | the messaging *receive* operation, then the destination name | messaging operation type = *receive* | the destination name |
 | Platform call | CLIENT | *subscribe* then the destination name; *acquire credential*; *renew credential*; the operation | kind CLIENT and a name from v1's list (BR-SC-04) | none |
-| Continuation *(run 2)* | INTERNAL | *continue*, then the continued span's name (803) | **SC-FD-A19** (Awaiting Answer) | a parent: it is a child of the span it continues (803); the rest is BR-SC-33 |
+| Continuation *(run 2)* | INTERNAL | `continue {name}`: the word, one space, the continued span's name (803; SC-FD-A19 A) | kind INTERNAL and a name beginning `continue ` followed by at least one character (SC-FD-A19 A) | a parent, `parentSpanId` non-empty (803); no attributes; events only the three contract-named ones (BR-SC-33, SC-FD-A19 A) |
 
 The attribute keys and enumerated values are written by role here, and as keys at the pin. Any other
 well-formed item is unrecognised and recorded as asserted (OBS §7b *Recognised Kinds*). *(run 2)* OBS
@@ -194,8 +196,10 @@ span's contract-named events (the agent-invocation span's decision, override and
 links (on any span; a batch's link per received context, 845) are more than its count bound allows,
 those beyond are carried, in order, on continuation spans, as many as needed (803; 991-1000). A
 continuation:
-- is kind INTERNAL, named *continue*, then the continued span's name (803). The exact string is
-  SC-FD-A19; its length against the name bound is SC-FD-A21;
+- is kind INTERNAL, named `continue {name}`: the word, one space, then the continued span's name (803;
+  SC-FD-A19 A, BR-SC-04's form). Its name bound is the span name bound plus the length of `continue `
+  (9 code points), so every continuation is well-formed whatever the name it continues (SC-FD-A21 A;
+  991-1000);
 - is a child of the span it continues: its `parentSpanId` is that span's identifier, in the same trace
   (803);
 - is within its own bounds; its start, end and status are the continued span's (803);
@@ -203,11 +207,36 @@ continuation:
 - is otherwise an ordinary item: sampled, retained, removed, pinned and read as any child is. A v1
   reader reads a span's events and links across its continuations (803, 957-958).
 
-Changing which members a continuation carries is breaking (959; BR-SC-28). How ingest recognises a
-continuation, and which of these points it judges (start, end, status and order need the continued
-span, which may be in another submission), is SC-FD-A19. Implementation: `span-contract.md` §Kinds and
-§Continuation; `span-item.schema.json` `$defs/Span`, a continuation `if`/`then` per SC-FD-A19.
-Verification: TC-SC-011 (a valid pair for events and one for links); U4's TC-TD-016.
+Changing which members a continuation carries is breaking (959; BR-SC-28).
+
+**Recognised and judged (SC-FD-A19 A, RV55)** *(run 2)*. An item is a continuation when its kind is
+INTERNAL and its name begins `continue ` followed by at least one character. The prefix `continue ` on
+an INTERNAL span is **reserved to continuations**, stated in `span-contract.md` §Reserved names beside
+the `soorma.` prefix. Judged per item, on what one item shows:
+- a parent: `parentSpanId` present and non-empty, else `missing-member`;
+- no attributes, and events only the three contract-named ones (BR-SC-07), else malformed with the
+  fixture reason `continuation-member` (803: no member the contract does not require of it).
+
+Every continuation's parent is the continued span itself, never another continuation (803), so names
+never grow. The cross-item points (the parent exists and bears the continued name; the same start, end
+and status; the order of what it carries) need the continued span, which may sit in another
+submission. They are **advisory** emitter obligations, stated as parenting is (BR-SC-15). The cost,
+recorded: a tenant's own INTERNAL span named `continue …` that has a parent and attributes is rejected
+with its reason.
+
+**Its name bound (SC-FD-A21 A, RV55)** *(run 2)*. In `$defs/Span`, `name` carries `maxLength` at the
+span name bound plus 9, so U1's `checkBounds` sees a bound on the string (it requires a `maxLength` on
+every request-side `type: string` node, `contract/scripts/checks/rules.ts:127`). The continuation
+`if`/`then` keeps that bound for continuations, and its `else` tightens every other span's `name` to the
+span name bound. A JSON Schema `then` can only add constraints, so the larger bound sits on the base. The
+floor is computed with the continuation's bound (BR-SC-35). Values: U2's NFR Requirements.
+
+Implementation: `span-contract.md` §Kinds, §Continuation and §Reserved names; `span-item.schema.json`
+`$defs/Span`, the continuation `if`/`then`/`else`. Verification: TC-SC-011 (a valid pair for events and
+one for links, the continued name at the span name bound); invalid `missing-member--continuation-parent.json`
+and `continuation-member--attribute.json`, `continuation-member--unnamed-event.json`; a valid
+continuation whose name is at its own bound; an invalid non-continuation span whose name is one past the
+span name bound (`member-over-bound`); U4's TC-TD-016.
 
 ---
 
@@ -322,8 +351,9 @@ already requires. The group arrays are BR-SC-18 and SC-FD-A18. Verification adds
 inside it is rejected per item with its reason. Implementation: the schema's `maxLength` and `maxItems`
 inside `Span`, `SpanEvent`, `SpanLink`, `Resource`, `InstrumentationScope`. Verification: invalid
 fixtures `over-bound` (name, attribute count, string value). *(run 2)* OBS v1.1 confirms it: an item with
-a member beyond its bound is **malformed**, rejected per item with its reason (972; FR-008 354). The
-fixture reason's name is SC-FD-A20. **`AnyValue` nesting depth is now bounded in v1**, no longer a choice:
+a member beyond its bound is **malformed**, rejected per item with its reason (972; FR-008 354). **The
+fixture reason is renamed `member-over-bound`** (SC-FD-A20 A, RV55; no fixture is released yet), so it is
+not misread as *beyond bound*. U4 names its wire value (SC-FD-A3 A item 6 stands for it). **`AnyValue` nesting depth is now bounded in v1**, no longer a choice:
 the floor rests on every defined member being bounded, in size and, for a repeated member, in how many it
 holds, and an unbounded depth leaves no maximum-size well-formed item (984-990). How the depth is
 expressed and its value stay at NFR Requirements (SC-NFR-Q3). Verification adds TC-SC-012.
@@ -342,13 +372,34 @@ submission is judged as before (971).
 
 **Group bounds** (981-983): `resourceSpans`, `scopeSpans` and `spans` are request-side arrays, so U1's
 `checkBounds` requires each to carry a bound (BR-SC-16). Each must admit any submission within the item
-bound, so that no group bound rejects an item the item bound admits. How: **SC-FD-A18**.
+bound, so that no group bound rejects an item the item bound admits. **How (SC-FD-A18 A, RV55)** *(run 2)*:
+each group array's `maxItems` is **at least the body bound divided by 2**, because every array entry takes
+at least two bytes with its separator. No body within the body bound can reach a group bound, and the
+body bound, checked first (M2-TECH-10), always binds before one does. `span-contract.md` §Bounds states
+it as a relation; the values are set at NFR with the body bound, and the relation is kept on every
+change (BR-SC-28, 35).
 
-**Open**: where the count is made, and what U2 ships to test it (**SC-FD-A17**); the reason's fixture
-name (**SC-FD-A20**); the value (U2's NFR Requirements, SC-NFR-Q1). Option D's
-`over-bound--submission-count` fixture is not carried forward as written, because a per-item schema
-fixture cannot express "whatever their form" (971); what replaces it is SC-FD-A17's answer.
-Implementation: `span-contract.md` §Bounds. Verification: TC-SC-008; U4's TC-TD-013.
+**Where the count is made (SC-FD-A17 A, RV55)** *(run 2)*. `span-contract.md` §Bounds states the count
+and submission order as a walk over JSON pointers: the entries of each `spans` array, in document order,
+depth first through `resourceSpans` and `scopeSpans`. **U4 counts at ingest, before items are judged**
+(its order among the whole-submission checks is U4's). U2 ships `fixtures/submission-order/`: whole
+requests of awkward shapes (several resource groups, an empty scope group, malformed and non-object
+entries among the spans), each with the list of its item pointers in submission order. U2's check
+verifies each list by a depth-first walk (BR-SC-29). The fixtures state no bound value and no expected
+outcome, so raising the value (compatible, 954) changes none. Consumers (U4's TC-TD-013, soorma-sdk's
+splitter) apply the published value to the list. These fixtures sit outside the per-item valid/invalid
+fixture test. Option D's `over-bound--submission-count` fixture is not built.
+
+**The reason (SC-FD-A20 A, RV55)** *(run 2)*. `span-contract.md` §Bounds states the **wire value
+`beyond_bound`** (snake case, as U1's codes are in `contract/conventions/errors.md`), which U4's response
+schema must carry for an item beyond the item bound, distinct from every malformed reason (971). The
+fixture reason name is `beyond-bound`; no v1 fixture carries it, since the order fixtures state no
+outcome (SC-FD-A17 A). **SC-FD-A3 A item 6 yields for this one reason**, by the human's decision (RV55,
+audit 2026-12-21T07:21:41Z): U4 still names every other wire reason. The value of the item bound is U2's
+NFR Requirements (SC-NFR-Q1).
+
+Implementation: `span-contract.md` §Bounds; `fixtures/submission-order/`. Verification: TC-SC-008; U2's
+check over the order fixtures (BR-SC-29); U4's TC-TD-013.
 
 **BR-SC-32: The body bound** *(run 2)*. Span contract v1 states a **body bound**: the size of one
 submission's body (973; glossary 2083). Beyond it the submission is refused whole, and nothing is
@@ -383,8 +434,9 @@ Requirements (SC-NFR-Q1), and must keep:
   members the contract defines, submitted alone with its groups (984-990);
 - **one of each** (Q13 A): each value's bound admits its well-formed size, and each repeated member's
   bound admits one of each member the contract requires or names there (991-1000), a continuation's name
-  included (SC-FD-A21);
-- **grouping**: group bounds admit any submission within the item bound (981-983; BR-SC-18).
+  included: its bound is the span name bound plus 9 (SC-FD-A21 A; BR-SC-33);
+- **grouping**: group bounds admit any submission within the item bound (981-983), held by each group
+  array's `maxItems` being at least the body bound divided by 2 (SC-FD-A18 A; BR-SC-18).
 
 A member a later version defines carries a bound from that version on (1010). Implementation:
 `span-contract.md` §Bounds, the values in a table per version (its form at NFR). Verification: TC-SC-008,
@@ -563,7 +615,8 @@ plain-digits rule). Verification, under the SC-FD-A3 A naming, the `nn` numbers 
   `type--status-code-out-of-range.json` (`code` 3).
 
 A value out of its range or not in plain digits is not of its declared type (`int64` or `fixed64`),
-so these fixtures carry the confirmed reason `type`; `over-bound` is BR-SC-17's length and count bounds.
+so these fixtures carry the confirmed reason `type`; `over-bound` is BR-SC-17's length and count bounds
+(*(run 2)* renamed `member-over-bound`, SC-FD-A20 A).
 
 ---
 
@@ -651,7 +704,8 @@ pin's renames are checked at NFR Requirements (SC-NFR-Q4).
 the body bound), compatible provided the floor still holds, and lowering one, breaking (954-955). With
 them, the statement that the continuation span is part of v1, and that changing which members a
 continuation carries is breaking (957-959). Raising a member bound therefore comes with a body bound
-that still admits the maximum-size well-formed item (1006-1010; BR-SC-35). Verification adds TC-SC-013.
+that still admits the maximum-size well-formed item (1006-1010; BR-SC-35), and raising the body bound
+comes with group bounds still at least half of it (SC-FD-A18 A). Verification adds TC-SC-013.
 
 **BR-SC-29: The protection check.** A new check, `contract/scripts/checks/span-contract.ts`, run by
 `check:contract`, reusing U1's exported `resolveBaseline`, `fixtureFindings` and
@@ -659,6 +713,8 @@ that still admits the maximum-size well-formed item (1006-1010; BR-SC-35). Verif
 - span fixtures and `structure.json` released at a baseline tag are frozen: an edit, addition or
   removal fails;
 - every valid fixture validates and every invalid fixture fails, for the reason its file name states;
+- *(run 2; SC-FD-A17 A)* each `fixtures/submission-order/` list equals the depth-first walk of its
+  request's `spans` entries, and the order fixtures are frozen once released, as the others are;
 - no baseline found fails closed (SECURITY-15).
 
 At `contract-v0.2.0` there is no released span baseline, so v1's files are new. Verification: the
@@ -717,7 +773,9 @@ Each becomes a question at U2's NFR Requirements, with these as the generator's 
   stand as written: "no string bound below U4's body cap" conflicts with the floor, under which the
   body bound admits a whole maximum-size well-formed item, so each member bound sits well below the body
   bound (984-990); and the 512 for submission-level counts becomes a candidate for the item bound,
-  re-checked against the body bound. Both are re-proposed at NFR, with their sources.
+  re-checked against the body bound. Both are re-proposed at NFR, with their sources. *(RV55)* The
+  NFR stage also sets the span name bound knowing a continuation's is 9 more (SC-FD-A21 A), and the group
+  bounds at least half the body bound (SC-FD-A18 A).
 
 **SC-NFR-Q2: OpenTelemetry's SDK defaults, and soorma-sdk's span limits.** A bound below a default
 rejects spans a default SDK emits, per item (SC-Q13 A). Recommendation (mine): match the finite
@@ -766,23 +824,23 @@ to the units that do (U4). Each rule below was checked clause by clause.
 | Rule | Clause | Outcome | Rationale |
 |---|---|---|---|
 | SECURITY-05 | Type checking | Compliant (design) | The schema types every member; OTLP enums as integers in closed ranges (`kind` 1 to 5, `status.code` 0 to 2, SC-FD-A13 A); the required members of a span, an event and a link (BR-SC-01, SC-FD-A14 A); a name sent as `""` or a time sent as `0` counts as absent (SC-FD-A15 B); a `kind` outside 1 to 5, `0` included, is `type`, and an identifier sent as `""` is `identifier-malformed` (SC-FD-A16 A); 64-bit integers by exact range in both forms (BR-SC-19, SC-FD-A6 C); 32-bit integers by exact range in both forms (BR-SC-19, SC-FD-A8 A). The Profiling-only `int32` members are judged by form, then dropped before recording (SC-FD-A9 A) |
-| SECURITY-05 | Length/size bounds: strings | Compliant (design); values at NFR | Every request-side string carries `maxLength` under `checkBounds` (BR-SC-16, 17); values SC-NFR-Q1 |
+| SECURITY-05 | Length/size bounds: strings | Compliant (design); values at NFR; *(run 2)* re-confirmed RV55: a continuation's `name` bounded at the span name bound plus 9 on the base schema, other spans tightened (SC-FD-A21 A) | Every request-side string carries `maxLength` under `checkBounds` (BR-SC-16, 17); values SC-NFR-Q1 |
 | SECURITY-05 | Length/size bounds: arrays inside an item | Compliant (design); values at NFR | `maxItems` on attributes, events, links, `AnyValue` arrays (BR-SC-17) |
-| SECURITY-05 | Length/size bounds: submission-level arrays | *(run 2)* Compliant (design); values at NFR; the expression of the group bounds Awaiting Answer (SC-FD-A18) | *(run 2)* GAP-SC-001 answered by OBS v1.1: the item bound counts every item in submission order (BR-SC-18; 971, 975-980); the group arrays carry bounds that admit any submission within it (981-983). Run 1: "Unresolved: GAP-SC-001" |
+| SECURITY-05 | Length/size bounds: submission-level arrays | *(run 2)* Compliant (design); values at NFR; re-confirmed RV55: group arrays carry `maxItems` at least half the body bound (SC-FD-A18 A), and U4 counts the item bound (SC-FD-A17 A) | *(run 2)* GAP-SC-001 answered by OBS v1.1: the item bound counts every item in submission order (BR-SC-18; 971, 975-980); the group arrays carry bounds that admit any submission within it (981-983). Run 1: "Unresolved: GAP-SC-001" |
 | SECURITY-05 | Length/size bounds: payloads; "Request body size limits are configured" | *(run 2)* Compliant (design); value at NFR; U4 enforces | *(run 2)* The contract states and publishes the body bound (BR-SC-32; 973), under the floor (BR-SC-35; 984-990); U4 checks it first (M2-TECH-10; `errors.md` *Check order* step 1). Run 1: "N/A at U2: the operation and its body cap are U4's (DO-6)" |
 | SECURITY-05 | Format validation | Compliant | Identifier patterns by reference (BR-SC-03); `th` syntax (BR-SC-20); 64-bit and 32-bit integer strings in plain digits by exact-range pattern (BR-SC-19, SC-FD-A6 C, SC-FD-A7 A, SC-FD-A8 A) |
 | SECURITY-05 | Sanitization; injection prevention | N/A at U2 | No rendering and no query in U2; content is recorded as given by U4, read by U4's readers |
 | SECURITY-08 | Every clause | N/A at U2 | No endpoint. Platform-only stamping is enforced by rejecting reserved keys (BR-SC-10, 11), applied by U4 |
 | SECURITY-11 | Separation of concerns; defense in depth | Compliant | The contract states the rules once; U4 enforces them at ingest, beside U1's perimeter checks |
 | SECURITY-11 | Rate limiting | N/A at U2 | U4's operation; OBS places quotas at the hosted edge (CF-23) |
-| SECURITY-11 | Misuse cases | Compliant | Addressed: an agent choosing trace identifiers the rule keeps (costs only volume, BR-SC-20); an agent setting a stamped name (BR-SC-10, 11); oversized items (BR-SC-17); *(run 2)* an oversized submission, by item count or by body size (BR-SC-18, 32); a deeply nested value (BR-SC-17, the depth bound); a span posing as a continuation (SC-FD-A19); a span spoofing a reserved event (BR-SC-08); unknown members (SC-FD-A2); a span repeating a recognising or required key to be judged as two kinds (BR-SC-11b, SC-FD-A11 B); an empty attribute key, never recorded (BR-SC-11a, SC-FD-A10 B) |
+| SECURITY-11 | Misuse cases | Compliant | Addressed: an agent choosing trace identifiers the rule keeps (costs only volume, BR-SC-20); an agent setting a stamped name (BR-SC-10, 11); oversized items (BR-SC-17); *(run 2)* an oversized submission, by item count or by body size (BR-SC-18, 32); a deeply nested value (BR-SC-17, the depth bound); a span posing as a continuation to carry attributes or unnamed events (rejected `continuation-member`, SC-FD-A19 A); a span spoofing a reserved event (BR-SC-08); unknown members (SC-FD-A2); a span repeating a recognising or required key to be judged as two kinds (BR-SC-11b, SC-FD-A11 B); an empty attribute key, never recorded (BR-SC-11a, SC-FD-A10 B) |
 | SECURITY-13 | Deserialization safety | Compliant (design) | Untrusted OTLP JSON is validated against an allowlist schema before use (U4 applies it) |
 | SECURITY-13 | Artifact integrity; CI/CD; CDN; data integrity | N/A at U2 | No dependency, pipeline, CDN or data change in U2's design |
 | SECURITY-15 | Fail closed | Compliant | The protection check fails closed without a baseline (BR-SC-29); a missing or unaccepted version refuses the submission (BR-SC-24) |
 | SECURITY-15 | Catch and handle; cleanup; generic errors; global handler | N/A at U2 | No runtime code; the check's error handling is verified at Code Generation |
 | SECURITY-01 to 04, 06, 07, 09, 10, 12, 14 | Every clause | N/A at U2 | No store, log, header, IAM policy, network, deployment, dependency, credential or alerting in U2. Their *(hosted)* clauses are N/A for the milestone, carried (`aidlc-state.md`, *Carried Security Obligations*) |
 
-**Result** *(run 2)*: every SECURITY-05 clause is Compliant (design) or N/A as above; the group bounds'
-expression waits on SC-FD-A18, a Functional Design question, not a specification gap. Run 1's result,
+**Result** *(run 2)*: every SECURITY-05 clause is Compliant (design) or N/A as above; re-confirmed RV55
+with SC-FD-A17 to A21 answered, none open. Run 1's result,
 "SECURITY-05 is **not Compliant** while GAP-SC-001 is unresolved (one clause)", no longer holds:
 GAP-SC-001 is answered by OBS v1.1. The rest are Compliant or N/A as above.

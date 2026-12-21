@@ -5356,3 +5356,109 @@ OUT OF BOUNDS:
 **Context**: CONSTRUCTION, U2 span-contract, Functional Design Part 2 revision (run 2); SC-FD-A17 to A21 Awaiting Answer.
 
 ---
+
+## U2 span-contract Functional Design: answers SC-FD-A17 to A21; review block RV55 (human input)
+**Timestamp**: 2026-12-21T07:21:41Z
+**User Input**: "soorma-core M2, RV55: U2 span-contract Functional Design answers SC-FD-A17 to A21; apply them, stop at the Functional Design gate
+
+VERIFIED STATE (review, 2026-12-21)
+- dev = origin/dev = aeb6c9a68c6ef043175799c2a11fac4ae167cecd, parent 75cf1c887b9cce40045d991ed5720c0c04d0069a = origin/main (the fast-forward held); tree clean. Message has "for #62" and the Co-Authored-By trailer; closing_keywords.py exit 0. CI run 50745702831 on aeb6c9a (push, dev): success.
+- audit.md grew 123 0 from 75cf1c8 (append-only); only aidlc-docs/ files changed; U1's contract untouched.
+- On disk: span-contract-functional-design-approval-questions.md, SC-FD-A17 to A21 Awaiting Answer, your recommendation A on each.
+- U2's L1 gate at prd-observability-v1.1: covered 24, N/A 4, missing 0 (your aidlc-state.md and l1-coverage-matrix.md records).
+- SC-FD-A20's conflict is real: SC-FD-A3 A item 6 (RV37) has U4 name the wire reasons; contract-design.md §6 run 2 (AD-A6 B) gives the beyond-bound wire name to U2. Under A20 A, SC-FD-A3 A yields for this one reason only, by the human's decision.
+- SECURITY-05's bound clauses are marked Compliant (design) while SC-FD-A18 was open.
+
+HUMAN DECISION: SC-FD-A17 A; SC-FD-A18 A; SC-FD-A19 A; SC-FD-A20 A; SC-FD-A21 A
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u, using cat >> audit.md with a quoted heredoc (the timestamp put in with printf). Never open audit.md in an editor tool, never rewrite it, never change an existing entry. Quote the HUMAN DECISION line at the top of your reply. Log each answer by question ID; record each at its [Answer]: tag and set its Status to Answered. Record commit aeb6c9a and CI run 50745702831 (success).
+2. git fetch origin. Confirm dev equals origin/dev at aeb6c9a and git merge-base --is-ancestor origin/main origin/dev succeeds; if a ref moved, stop and report what moved it.
+3. Apply each answer as written on the decision line to U2's Functional Design artifacts, marking each change (run 2) and citing the answer's ID. Where SC-FD-A20's answer makes an earlier answer yield (SC-FD-A3 A item 6), record that in the artifacts and in aidlc-state.md as the human's decision, with its audit timestamp. Where an answer reaches the application design (contract-design.md §6), record the inception edit to ride U2's Construction Design PR (pr-checkpoint §5.4); do not change contract-design.md this round unless the answer leaves it wrong, and if so, change only that line and mark it. Re-confirm SECURITY-05's bound clauses and the L1 rows SC-FD-A17 to A21 reach, now that their answers are in. Keep every bound value out (U2's NFR Requirements). Where applying an answer finds a new silent or contradictory point, raise a question with options and your recommendation (with sources); never pick an answer.
+4. Commit the changed durable files on dev. Put the message in the command (git commit -F - with a quoted heredoc), with "for #62" and the trailer Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>, and check it for closing keywords. git push origin dev. Run gh run watch on that commit's CI run in the foreground, with the Bash timeout 600000. If it times out before the run ends, run the same watch once more and report. Watching again is not a rerun of CI. A failing run is a stop.
+5. Present U2's Functional Design completion message, the standardized 2-option message from functional-design.md, naming the stage that actually runs next, and stop at it. If a new question is raised in step 3, stop at that question instead and do not present the gate. Do not start NFR Requirements. Report:
+   - the HUMAN DECISION line, quoted;
+   - step 2's output;
+   - each answer as applied: the artifact, the rule or section, old and new in brief;
+   - SECURITY-05 and the reached L1 rows, re-confirmed;
+   - any question raised, with options and your recommendation;
+   - the commit SHA and origin/dev after the push; the CI run ID and its conclusion;
+   - the audit.md entries added, with their timestamps, and git diff --numstat for audit.md against aeb6c9a before the commit;
+   - git status --short;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - Functional Design presents its standardized 2-option completion message and waits for explicit approval (spine, Functional Design; functional-design.md); the message names the stage that actually runs next (spine, Resolving [next-stage-name]).
+  - The L1 gate blocks Functional Design completion while any applicable L1 requirement lacks coverage (spine, L1 gate step 4).
+  - A question the PRDs underdetermine is classified via prd-gap-classification.md before it is resolved.
+  - Every answer is logged in audit.md by question ID (question-format-guide.md); PRD-scoped IDs are qualified by the PRD's key.
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output; the file is never rewritten whole (spine, Prompts Logging Requirements).
+- The human's decisions and preferences:
+  - The decision line above; SC-FD-A20 A is a departure from SC-FD-A3 A item 6 for the beyond-bound reason only. RV8-Q1 A, QA-Q2 A and every earlier answer stand.
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18). Never write a command that reads stdin with nothing piped to it.
+  - Commit messages go in the command; "for #N", never a closing keyword.
+  - Test-first, red then green, for every code change (later, at Code Generation).
+  - Dependabot PRs and dependency upgrades are the human's separate maintenance work.
+- The review's rules:
+  - Pacing: this round ends at the Functional Design gate, or at a new question.
+  - Seams for deferred scope: the bound values (U2's NFR Requirements), U4's count and ingest order, TD-FD-R1 keep named seams.
+  - A change to U1's or M1's code, tests or contract is a stop.
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, run ID and timestamp is copied from the output of the command that produced it (hazard 27).
+  - Report anything decided without asking.
+  - Your scratch folder is /tmp/gen-69e9931b/.
+- Network:
+  - git fetch origin in soorma-core, soorma-prd, soorma-sdk and soorma-aidlc;
+  - git push origin dev in soorma-core;
+  - read-only gh calls (pr view, pr checks, run list, run view, run watch, issue list, issue view, api GET) against soorma-ai/soorma-core, soorma-ai/soorma-prd and soorma-ai/soorma-sdk;
+  - nothing else.
+- Reads: soorma-prd files at tags and commits through git show or git diff (read-only).
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/ in soorma-core; your scratch folder.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1 and QA-Q2 A, the human's recorded departures. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS:
+- NFR Requirements, QA enrichment, the design PR, Code Generation and any other unit;
+- any gh write (no PRs, issue comments, edits or labels);
+- code, test, contract, workflow or dependency changes; any application-design change beyond the one line step 3 allows;
+- archiving or resetting artifacts;
+- installing packages;
+- edits to files in soorma-prd, soorma-sdk, soorma-aidlc or memory;
+- tags;
+- Docker, servers or containers;
+- ending any process;
+- Dependabot PRs and branches;
+- edits under aidlc-docs/tooling/;
+- settings and alerts;
+- rebase, amend and force-push;
+- pushing any branch but dev;
+- reading ~/.claude or any agent transcript.
+"
+**AI Response**: "Block received. Answers logged by question ID: SC-FD-A17 A; SC-FD-A18 A; SC-FD-A19 A; SC-FD-A20 A (SC-FD-A3 A item 6 yields for the beyond-bound wire reason only, the human's decision); SC-FD-A21 A. Recorded: commit aeb6c9a (RV54) and its CI run 50745702831, success. Applying the answers to U2's Functional Design artifacts next."
+**Context**: CONSTRUCTION, U2 span-contract, Functional Design: SC-FD-A17 to A21 answered (RV55).
+
+---
+
+## Functional Design: span-contract, SC-FD-A17 to A21 applied (RV55)
+**Timestamp**: 2026-12-21T07:25:24Z
+**User Input**: "(none; RV55 steps 1 to 3, block logged at 2026-12-21T07:21:41Z)"
+**AI Response**: "Answers by question ID: SC-FD-A17 A; SC-FD-A18 A; SC-FD-A19 A; SC-FD-A20 A; SC-FD-A21 A. Each recorded at its [Answer]: tag (A (RV55)) with Status Answered in span-contract-functional-design-approval-questions.md (git-ignored). Step 2: git fetch origin printed nothing; dev = origin/dev = aeb6c9a68c6ef043175799c2a11fac4ae167cecd; origin/main = 75cf1c887b9cce40045d991ed5720c0c04d0069a; merge-base --is-ancestor origin/main origin/dev exit 0. Recorded: RV54 commit aeb6c9a, CI run 50745702831, success.
+Applied, each marked (run 2) and citing its answer:
+- SC-FD-A17 A: business-rules.md BR-SC-18 (U4 counts at ingest before items are judged; U2 ships `fixtures/submission-order/`, value-free pointer lists; option D's fixture not built), BR-SC-29 (order lists checked by a depth-first walk, frozen once released), files table row; business-logic-model.md §1; domain-entities.md Conformance fixture; L1 rows 10, 17.
+- SC-FD-A18 A: BR-SC-18 group clause (each group array's maxItems at least the body bound divided by 2; relation kept on every change), BR-SC-35, BR-SC-28, SC-NFR-Q1 note; L1 row 20; SECURITY-05 submission-level arrays re-confirmed.
+- SC-FD-A19 A: BR-SC-02 continuation row; BR-SC-33 (recognised by kind INTERNAL and name prefix `continue `, reserved; parent required, else missing-member; no attributes and only the three named events, else `continuation-member`; cross-item points advisory); logic model step 8; domain entities (Recognised kind, Reserved name, Continuation span); invariant matrix I2; L1 rows 13, 16; SECURITY-11 misuse case.
+- SC-FD-A20 A: BR-SC-18 (wire value `beyond_bound` named by U2 in span-contract.md, U4's response schema carries it; fixture reason `beyond-bound`), BR-SC-17 and the encodings note (`over-bound` renamed `member-over-bound`); logic model step 4; domain entities *Beyond bound*; L1 row 17. Human's decision recorded in business-rules.md Answers and aidlc-state.md: SC-FD-A3 A item 6 yields for the beyond-bound reason only (RV55, audit 2026-12-21T07:21:41Z).
+- SC-FD-A21 A: BR-SC-33 (a continuation's name bound is the span name bound plus 9; base `name` maxLength at the larger bound so U1's checkBounds sees it, the continuation if/then/else tightening other spans), BR-SC-35, SC-NFR-Q1 note; L1 rows 16, 21, 22; SECURITY-05 strings re-confirmed.
+- contract-design.md §6 unchanged (not wrong: it assigns these points to U2's Functional Design); a pointer edit to the answers recorded in aidlc-state.md to ride U2's Construction Design PR (pr-checkpoint §5.4).
+- L1 re-confirmed: covered 24, N/A 4, missing 0. SECURITY-05 every clause Compliant (design) or N/A. No bound value stated. No new question raised."
+**Context**: CONSTRUCTION, U2 span-contract, Functional Design: answers applied (RV55).
+
+---
+
+## Functional Design: span-contract, approval prompt (RV55)
+**Timestamp**: 2026-12-21T07:25:24Z
+**User Input**: "(none)"
+**AI Response**: "Presenting U2 span-contract's Functional Design completion message (functional-design.md Step 7), two options: Request Changes, or Continue to Next Stage, approving Functional Design and proceeding to NFR Requirements (U2 `span-contract`). Waiting for explicit approval."
+**Context**: CONSTRUCTION, U2 span-contract, Functional Design gate presented (RV55).
+
+---
