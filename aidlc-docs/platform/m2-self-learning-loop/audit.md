@@ -4983,3 +4983,152 @@ OUT OF BOUNDS:
 **Context**: INCEPTION - Application Design run 2, awaiting approval (AD-A6)
 
 ---
+
+## Application Design: run 2 approval; review block RV52 (human input)
+**Timestamp**: 2026-12-21T05:54:35Z
+**User Input**: "soorma-core M2, RV52: approve Application Design run 2; re-check the QA inception specs as re-opened, stop at their approval
+
+VERIFIED STATE (review, 2026-12-21)
+- dev = origin/dev = f2316fe7916ac42b68f6707737baa5a2a03463b1; 9f85ef0 is its ancestor; origin/main is in origin/dev; tree clean. Message has "for #62" and the Co-Authored-By trailer; closing_keywords.py exit 0. CI run 50737852485 on f2316fe (push, dev): success.
+- audit.md grew 118 0 from 9f85ef0 (append-only); the shared 05:46:49Z is two real date -u outputs.
+- On disk: US-A2 Answered B; AD-A6 Awaiting Answer, your recommendation B.
+- The design's citations hold: packages/attribution/src/record.ts:3-4 ("written in the same transaction as its write"); routeBodyLimits in packages/service-kit/src/http/http.ts:38, used by services/event-ingest; errors.md Check order step 1 payload_too_large, malformed_request for a body that is not JSON. contract-design.md §6 states a submission is judged under the bounds of the version it declares, so your decision 4 is already in the design.
+- aidlc-state.md:249 re-opens the QA inception specs for span-contract (TC-SC-001 to 007: no bound case yet) and trace-data (TC-TD-005 to 008, 012: the refusal list, beyond bound, the body and parse refusals, the availability failure); Tickets unchanged; how the re-run Inception artifacts reach main is pr-checkpoint's, settled when the stages re-run.
+- For this re-check, from RV50's review: the floor counts only the members the contract defines (OBS v1.1 glossary, prd.md:2083), so a floor case builds its maximum item from defined members only.
+
+HUMAN DECISION: AD-A6 B
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u, using cat >> audit.md with a quoted heredoc. Never open audit.md in an editor tool, never rewrite it, never change an existing entry. Quote the HUMAN DECISION line at the top of your reply. Log each answer by question ID; record AD-A6's at its [Answer]: tag and set its Status to Answered. Record commit f2316fe and CI run 50737852485 (success).
+2. git fetch origin. Confirm dev equals origin/dev at f2316fe and git merge-base --is-ancestor origin/main origin/dev succeeds; if origin/dev moved, stop and report what moved it.
+3. Record Application Design run 2 as approved in aidlc-state.md, as the rules say.
+4. Re-check the QA inception specs as the re-open note at aidlc-state.md:249 scopes them, both span-contract and trace-data, following the qa-test-cases extension's rules for inception specs and prd-intake.md Step 9.6: change or add cases only where requirements.md, stories.md or the application design run 2 reaches them, mark each (run 2), and trace each to its requirement, story and OBS v1.1 line. Cover at least: the item bound (beyond bound, in submission order, whatever the item's form), a member beyond its bound (malformed), the body bound (refused whole, payload_too_large, nothing recorded), an unparseable body (malformed_request), continuation spans, the floor (defined members only), the availability failure (nothing recorded, the attribution record included, no settings), no attribution record on any refusal, and US-28's raw-client cases. State no bound value; cases read them from what the span contract publishes. Where a source leaves a case silent or contradictory, raise a question with options and your recommendation (with sources); never pick an answer.
+5. Read pr-checkpoint's rules for how re-run Inception artifacts reach main, and put the answer to the human as a question with options and your recommendation (with sources). Do not open a PR.
+6. Commit the changed durable files on dev. Put the message in the command (git commit -F - with a quoted heredoc), with "for #62" and the Co-Authored-By trailer (Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>), and check the message for closing keywords. git push origin dev. Run gh run watch on that commit's CI run in the foreground, with the Bash timeout 600000. If it times out before the run ends, run the same watch once more and report. Watching again is not a rerun of CI. A failing run is a stop.
+7. Present the QA inception specs re-check's approval message and stop at it. Do not start U2's L1 gate, U2 Functional Design or any later stage. Report:
+   - the HUMAN DECISION line, quoted;
+   - step 2's output;
+   - each case checked, changed, added or unchanged, per unit, and for each change the old and new case in brief and the requirement, story or OBS v1.1 line it follows;
+   - step 5's question, with options and your recommendation;
+   - any other question raised, with options and your recommendation;
+   - what the re-check hands to U2's L1 gate and Functional Design and to U4;
+   - the commit SHA and origin/dev after the push; the CI run ID and its conclusion;
+   - the audit.md entries added, with their timestamps, and git diff --numstat for audit.md against f2316fe before the commit;
+   - git status --short;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - Re-opened stages re-run only as far as the change reaches; each later approved stage re-checks only what the re-opened stage changed (prd-intake.md Step 9.6).
+  - The QA inception specs and the PR gates follow the enabled qa-test-cases and pr-checkpoint extensions.
+  - Every answer is logged in audit.md by question ID (question-format-guide.md).
+  - PRD-scoped IDs are qualified by the PRD's key.
+  - A question the PRDs underdetermine is classified via prd-gap-classification.md before it is resolved.
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output; the file is never rewritten whole (spine, Prompts Logging Requirements).
+- The human's decisions and preferences:
+  - The decision line above; RV49-Q1 B, RI2-Q1 A, RA-A3 B, RV50-Q1 A and US-A2 B stand.
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18). Never write a command that reads stdin with nothing piped to it.
+  - Commit messages go in the command; "for #N", never a closing keyword.
+  - Test-first, red then green, for every code change (later units).
+  - Dependabot PRs and dependency upgrades are the human's separate maintenance work.
+- The review's rules:
+  - Pacing: this round ends at the QA inception specs re-check's approval.
+  - Where a source is silent or contradictory on a case, raise it as a question with options and your recommendation; never pick an answer.
+  - A change to U1's or M1's code, tests or contract is a stop.
+  - Seams for deferred scope: anything left to a later stage keeps a named seam now.
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, run ID and timestamp is copied from the output of the command that produced it (hazard 27).
+  - Report anything decided without asking.
+  - Your scratch folder is /tmp/gen-69e9931b/.
+- Network:
+  - git fetch origin in soorma-core, soorma-prd, soorma-sdk and soorma-aidlc;
+  - git push origin dev in soorma-core;
+  - read-only gh calls (pr view, run list, run view, run watch, issue list, issue view, api GET) against soorma-ai/soorma-core, soorma-ai/soorma-prd and soorma-ai/soorma-sdk;
+  - nothing else.
+- Reads: soorma-prd files at tags and commits through git show or git diff (read-only).
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/ in soorma-core; your scratch folder.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS:
+- U2's L1 gate and U2 Functional Design this round;
+- NFR Requirements and any other unit;
+- opening, editing or merging any PR;
+- Tickets changes;
+- archiving or resetting artifacts;
+- any code, test, contract, workflow or dependency change;
+- installing packages;
+- any gh write (no issue comments, edits or labels; no PRs);
+- edits to files in soorma-prd, soorma-sdk, soorma-aidlc or memory;
+- tags;
+- Docker, servers or containers;
+- ending any process;
+- Dependabot PRs and branches;
+- edits under aidlc-docs/tooling/;
+- settings and alerts;
+- rebase, amend and force-push;
+- pushing any branch but dev;
+- reading ~/.claude or any agent transcript.
+"
+**AI Response**: "Block logged verbatim; proceeding with RV52 steps 1 to 7."
+**Context**: INCEPTION - Application Design run 2 approval (AD-A6 B); QA inception specs re-check (run 2) to follow
+
+---
+
+## Application Design: Run 2, Answers Recorded
+**Timestamp**: 2026-12-21T05:54:43Z
+**User Input**: "HUMAN DECISION: AD-A6 B (from review block RV52, logged above)"
+**AI Response**: "Answers logged by question ID: AD-A6 = B (approve Application Design run 2 and continue to the next re-opened stage, the QA inception specs re-check). Recorded at AD-A6's [Answer]: tag in inception/application-design/application-design-approval-questions.md, Status Answered; file All Answered. The run-2 commit is f2316fe7916ac42b68f6707737baa5a2a03463b1; its CI run 50737852485 concluded success (verified by the review, RV52)."
+**Context**: INCEPTION - Application Design run 2 APPROVED (AD-A6 B)
+
+---
+## QA Inception Specs: Run 2 Re-check
+**Timestamp**: 2026-12-21T06:03:29Z
+**User Input**: "(none; RV52 step 4 and step 5, logged at 2026-12-21T05:54:35Z)"
+**AI Response**: "Loaded qa-test-cases.md (Section 1) and pr-checkpoint.md. Re-checked the QA inception specs as aidlc-state.md's re-open note scopes them, per prd-intake.md Step 9.6. Every change is derived from requirements.md run 2 and unit-of-work.md only (qa-test-cases 1.4, lines 58-69) and marked *(run 2)*. No bound value is stated; each case reads the values span contract v1 publishes. No ID changed, and no other unit's specs were touched. Each run-2 case's Technical references point at the OBS @ prd-observability-v1.1 prd.md lines that requirements.md cites, and name the story stating the same behaviour as a cross-reference, not a source.
+
+span-contract: TC-SC-001 to 007 re-checked, unchanged; requirements.md run 2 changes nothing they test. Added (M2-FR-02):
+- TC-SC-008, the bounds stated and published with v1, every defined member bounded, and group bounds admitting any submission within the item bound (prd.md:961-973, 981; US-28);
+- TC-SC-009, the floor: a maximum-size item of each kind, defined members only, within the body bound (prd.md:984-990, 2083; US-28);
+- TC-SC-010, one of each required or named member admitted (prd.md:991-1000);
+- TC-SC-011, a continuation span is a well-formed v1 item, for events and for links (prd.md:803, 957-959; US-06);
+- TC-SC-012, a member beyond its bound is malformed (prd.md:972; US-06);
+- TC-SC-013, raising a bound compatible while the floor holds, lowering breaking, changing what a continuation carries breaking (prd.md:954-955, 957-959);
+- TC-SC-014, what the SDK owes the bounds (prd.md:972, 498).
+14 cases: 10 happy path, 4 negative.
+
+trace-data, revised:
+- TC-TD-005: a member beyond its bound is added to the batch, listed as malformed (prd.md:354, 972, 1338; US-06);
+- TC-TD-006: the refusal list gains the body and parse grounds, and no attribution record is written (prd.md:354, 1332; US-06);
+- TC-TD-007 and 008: no attribution record and no settings (prd.md:354, 381, 1339 and 1333; US-06);
+- TC-TD-012: an availability failure, not a refusal: nothing recorded, the attribution record included, no settings (prd.md:354, 381, 1340; US-06).
+trace-data, added:
+- TC-TD-013: beyond bound, in submission order, whatever the form; a raw client that does not split; zero dropped; the item resubmitted alone is recorded (prd.md:971, 975-980, 1336; US-06, US-07, US-28);
+- TC-TD-014: an over-size body refused whole, nothing recorded, no settings, its size judged before the credential under M2-TECH-10 (prd.md:973, 1334; US-06, US-28);
+- TC-TD-015: an unparseable body refused whole (prd.md:1004-1005, 1335; US-06);
+- TC-TD-016: continuation spans recorded as ordinary children, nothing lost (prd.md:803; US-06);
+- TC-TD-017: the floor at ingest, a raw client's maximum-size item alone (prd.md:984-990; US-28);
+- TC-TD-018: another environment's credential refused, nothing recorded in E, the attribution record included (prd.md:354, 1332; US-25).
+TC-TD-001 to 004 and 009 to 011 re-checked, unchanged. 18 cases: 6 happy path, 12 negative.
+
+Seams kept:
+- the bound values: U2's NFR Requirements;
+- how a continuation is recognised: SC-FD-A19;
+- where an unparseable body ends: TD-FD-R1;
+- the error codes: U4's construction enrichment, as the files' fixture note leaves them.
+US-07's non-default sampling within the bound stays U5's.
+
+Conflict reported as QA-Q1: RV52 asks for cases from stories and the design, and for U1's codes, but qa-test-cases 1.4 allows only requirements.md and unit-of-work.md as input. Under RV52's precedence the rules win; the human decides how far the pointers go.
+
+Step 5, QA-Q2: pr-checkpoint is silent on re-run Inception artifacts after an approved Inception PR gate. §1 (line 29) does not re-fire an approved gate; §5.4 (lines 258, 276) stages updated inception artifacts with a unit's design PR. M2-FR-01 (requirements.md:69-72) has the contracts' design reach main so soorma-sdk's Inception can run. soorma-sdk's origin/main 3f09adf and origin/dev 226a037 hold no M2 initiative. Options A (a run-2 Inception PR now, recommended) and B (ride with U2's design PR). No PR opened.
+
+Questions in inception/working/qa-specs-run-2-questions.md (git-ignored): QA-Q1 (recommended A), QA-Q2 (recommended A), QA-A1 (recommended B)."
+**Context**: End of Inception, QA inception specs re-check (run 2), RV52 steps 4 and 5
+
+---
+## QA Inception Specs: Run 2 Approval Prompt
+**Timestamp**: 2026-12-21T06:03:29Z
+**User Input**: "(none)"
+**AI Response**: "Approval prompt: QA inception specs re-check (run 2) complete for span-contract and trace-data. The human may Request Changes (QA-A1 A) or Approve (QA-A1 B), then continue by QA-Q2's answer: a run-2 Inception PR first (A), or straight to U2's L1 Domain Coverage Gate (re-opened) and U2 Functional Design (resumed) (B). QA-Q1 and QA-Q2 are open beside it. Stopped at this approval, as RV52 directs; U2's L1 gate and Functional Design not started."
+**Context**: End of Inception, QA inception specs run 2 approval gate (RV52 step 7)
+
+---
