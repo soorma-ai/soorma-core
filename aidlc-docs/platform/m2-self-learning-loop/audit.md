@@ -4865,3 +4865,121 @@ OUT OF BOUNDS:
 **Context**: INCEPTION - User Stories run 2, awaiting approval (US-A2)
 
 ---
+
+## User Stories: run 2 approval; review block RV51 (human input)
+**Timestamp**: 2026-12-21T05:42:47Z
+**User Input**: "soorma-core M2, RV51: approve User Stories run 2; re-run Application Design as re-opened, stop at its approval
+
+VERIFIED STATE (review, 2026-12-21)
+- dev = origin/dev = 9f85ef0c86911f8a7e785042dc51e1784ae4cac3; c75be3d is its ancestor; origin/main is in origin/dev. Message has "for #62" and the Co-Authored-By trailer; closing_keywords.py exit 0. CI run 50736377421 on 9f85ef0 (push, dev): success.
+- audit.md grew 120 0 from c75be3d (append-only); its four new timestamps match the date -u output.
+- On disk: user-stories-approval-questions.md, US-A2 Awaiting Answer, your recommendation B.
+- stories.md run 2 changes (US-06, 07, 25, 28 and both trace tables) match OBS at prd-observability-v1.1: §7a §1 continuation spans (prd.md:803), §7b Submission Bounds (prd.md:971, 979-984), FR-008 and R-10 (no attribution record for a refused submission), §9 (availability failure, prd.md:1331, 1340).
+- aidlc-state.md's Application Design re-open note (RV48) names contract-design.md §6 (span contract v1's parts: the bounds and their publication, continuation spans) and component-methods.md's ingest row (beyond bound among the reasons; the body and parse refusals; no attribution record on a refusal); no component, service or dependency added.
+- For the QA re-check later, not this round: the floor counts defined members only (OBS v1.1 glossary, prd.md:2083).
+
+HUMAN DECISION: US-A2 B
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u, using cat >> audit.md with a quoted heredoc. Never open audit.md in an editor tool, never rewrite it, never change an existing entry. Quote the HUMAN DECISION line at the top of your reply. Log each answer by question ID; record US-A2's at its [Answer]: tag and set its Status to Answered. Record commit 9f85ef0 and CI run 50736377421 (success).
+2. git fetch origin. Confirm dev equals origin/dev at 9f85ef0 and git merge-base --is-ancestor origin/main origin/dev succeeds; if origin/dev moved, stop and report what moved it.
+3. Record User Stories run 2 as approved in aidlc-state.md, as the rules say.
+4. Re-run Application Design scoped per prd-intake.md Step 9.6, following inception/application-design.md for that scope: the re-open note's contract-design.md §6 and component-methods.md ingest row, and any other part of the application-design artifacts that a run-2 change to requirements.md or stories.md reaches (check components.md, services.md, component-dependency.md and application-design.md against those changes, and say for each whether it changes). Change each only where a revision reaches it, and mark each change (run 2). Keep the values of the bounds out of it: OBS v1.1 leaves them to technical design. Where a source leaves a design point silent or contradictory, raise a question with options and your recommendation (with sources); a question the PRDs underdetermine is classified via prd-gap-classification.md first; never pick an answer. Units Generation stays as recorded unless the re-run reaches a unit's boundary; if it does, stop and report rather than change it.
+5. Commit the changed durable files on dev. Put the message in the command (git commit -F - with a quoted heredoc), with "for #62" and the Co-Authored-By trailer (Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>), and check the message for closing keywords. git push origin dev. Run gh run watch on that commit's CI run in the foreground, with the Bash timeout 600000. If it times out before the run ends, run the same watch once more and report. Watching again is not a rerun of CI. A failing run is a stop.
+6. Present Application Design's approval message for the re-run and stop at it. Do not start the QA specs re-check, the U2 L1 gate or any later stage. Report:
+   - the HUMAN DECISION line, quoted;
+   - step 2's output;
+   - each application-design artifact checked, changed or unchanged, and for each change the old and new text in brief and the requirement, story or OBS v1.1 line it follows;
+   - any question raised, with options and your recommendation;
+   - what the re-run hands to the QA specs, the U2 L1 gate and U2 Functional Design (SC-FD-A17 to A20, TD-FD-R1);
+   - the commit SHA and origin/dev after the push; the CI run ID and its conclusion;
+   - the audit.md entries added, with their timestamps, and git diff --numstat for audit.md against 9f85ef0 before the commit;
+   - git status --short;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - Re-opened stages re-run only as far as the change reaches; each later approved stage re-checks only what the re-opened stage changed (prd-intake.md Step 9.6).
+  - Application Design waits for explicit approval (application-design.md, step 13).
+  - Every answer is logged in audit.md by question ID (question-format-guide.md).
+  - PRD-scoped IDs are qualified by the PRD's key.
+  - A question the PRDs underdetermine is classified via prd-gap-classification.md before it is resolved.
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output; the file is never rewritten whole (spine, Prompts Logging Requirements).
+- The human's decisions and preferences:
+  - The decision line above; RV49-Q1 B, RI2-Q1 A, RA-A3 B and RV50-Q1 A stand.
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18). Never write a command that reads stdin with nothing piped to it.
+  - Commit messages go in the command; "for #N", never a closing keyword.
+  - Dependabot PRs and dependency upgrades are the human's separate maintenance work.
+- The review's rules:
+  - Pacing: this round ends at Application Design's approval.
+  - Where a source is silent or contradictory on a design point, raise it as a question with options and your recommendation; never pick an answer.
+  - A change to U1's or M1's code, tests or contract is a stop.
+  - Seams for deferred scope: anything left to a later stage (the bound values, the availability-failure marking on the wire) keeps a named seam now.
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, run ID and timestamp is copied from the output of the command that produced it (hazard 27).
+  - Report anything decided without asking.
+  - Your scratch folder is /tmp/gen-69e9931b/.
+- Network:
+  - git fetch origin in soorma-core, soorma-prd, soorma-sdk and soorma-aidlc;
+  - git push origin dev in soorma-core;
+  - read-only gh calls (pr view, run list, run view, run watch, issue list, issue view, api GET) against soorma-ai/soorma-core, soorma-ai/soorma-prd and soorma-ai/soorma-sdk;
+  - nothing else.
+- Reads: soorma-prd files at tags and commits through git show or git diff (read-only).
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/ in soorma-core; your scratch folder.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS:
+- the QA specs re-check, the U2 L1 gate and U2 Functional Design this round;
+- Units Generation changes, NFR Requirements and any other unit;
+- archiving or resetting artifacts;
+- any code, test, contract, workflow or dependency change;
+- installing packages;
+- any gh write (no issue comments, edits or labels; no PRs);
+- edits to files in soorma-prd, soorma-sdk, soorma-aidlc or memory;
+- tags;
+- Docker, servers or containers;
+- ending any process;
+- Dependabot PRs and branches;
+- edits under aidlc-docs/tooling/;
+- settings and alerts;
+- rebase, amend and force-push;
+- pushing any branch but dev;
+- reading ~/.claude or any agent transcript.
+"
+**AI Response**: "Block logged verbatim; proceeding with RV51 steps 1 to 6."
+**Context**: INCEPTION - User Stories run 2 approval (US-A2 B); Application Design re-run (run 2) to follow
+
+---
+
+## User Stories: Run 2, Answers Recorded
+**Timestamp**: 2026-12-21T05:42:55Z
+**User Input**: "HUMAN DECISION: US-A2 B (from review block RV51, logged above)"
+**AI Response**: "Answers logged by question ID: US-A2 = B (approve User Stories run 2 and continue to the next re-opened stage, Application Design). Recorded at US-A2's [Answer]: tag in inception/user-stories/user-stories-approval-questions.md, Status Answered; file All Answered. The run-2 commit is 9f85ef0c86911f8a7e785042dc51e1784ae4cac3; its CI run 50736377421 concluded success (verified by the review, RV51)."
+**Context**: INCEPTION - User Stories run 2 APPROVED (US-A2 B)
+
+---
+
+## Application Design: Run 2 Re-run (re-opened by PRD re-intake run 2; RV51)
+**Timestamp**: 2026-12-21T05:46:49Z
+**User Input**: "(none; RV51 steps 3 and 4, logged above)"
+**AI Response**: "Step 3: recorded User Stories run 2 APPROVED 2026-12-21T05:42:55Z (US-A2 B) in aidlc-state.md (checkbox [x]; commit 9f85ef0, CI run 50736377421 success). Step 4: re-ran Application Design scoped per prd-intake.md Step 9.6, against requirements.md run 2, stories.md run 2 and OBS @ prd-observability-v1.1 (git show). Revised in place, each line marked (run 2):
+- contract-design.md: Revised header line; §3 submitSpans (request within the item and body bounds; beyond bound among the reasons; no settings on a refusal or an availability failure); §5 Errors (at span submission, unavailable is the availability failure, not a refusal, nothing recorded, no settings; a body over the body bound is payload_too_large, checked first per M2-TECH-10; a non-JSON body is malformed_request; every code U1's, unchanged; the unparseable/malformed line is U4's, TD-FD-R1); §6 rows Spans (continuation), Parenting (a batch's links beyond the bound on continuations, OBS v1.1 §7a §3), Span events (beyond the events bound on continuations), and new rows Bounds (item, member, body; values not stated, set at U2's NFR Requirements and published with the version as the seam; the floor, OBS GAP-SC-001-Q13 A, group bounds; judged under the declared version's bounds via Soorma-Span-Contract-Version, U1 BR-WC2-25), Beyond a bound (reason name SC-FD-A20 and count placement SC-FD-A17 left to U2; ingest order U4's), Continuation spans (recognised kind, ordinary item; recognition SC-FD-A19 left to U2), What the SDK owes the bounds; §7 the bounds' compatibility and the floor (M2-NFR-09).
+- component-methods.md: Revised header line; trace.ingest (refused or unavailable outcomes with no settings; called after S5's checks in errors.md's Check order, body bound first; beyond bound; continuation spans as ordinary items; items and P7's record in one transaction in E's store, M1's pattern in packages/attribution/src/record.ts, so a refusal or availability failure records nothing; requirements add M2-FR-02, 04, M2-TECH-10, OBS v1.1 FR-008, §7b, §9).
+- components.md: P7 (instance record only when accepted, none for a refused or failed submission); packages/trace (validation under the item and member bounds, beyond bound); S5 (refuses a body over the body bound first, payload_too_large, M2-TECH-10, through M1's per-route body limit in service-kit routeBodyLimits, M1's U7 NP-ET-04, the value from what the span contract publishes).
+- services.md: CO path (P7 records the instance when accepted, in ingest's transaction; a refusal on any of the six grounds or an availability failure records nothing); operation 1 adds M2-FR-02.
+- application-design.md: Revised header line; §6 homes for M2-FR-02, 03, 12 and US-28; SECURITY-05, I2, I4, I7.
+- Unchanged: component-dependency.md (no package, service or dependency added; S5 already links contract, where the bounds are published); unit-of-work*.md (no unit boundary reached: the bounds stay with U2 and U4, as Units Generation's run-2 check recorded).
+- U1's contract checked, not changed: contract/conventions/spans.md and errors.md say nothing OBS v1.1 contradicts; plane-gateway.openapi.yaml holds no operation yet (BR-WC2-10).
+- No question raised: each point either follows a source or is a named seam for a unit (bound values; SC-FD-A17, A19, A20; TD-FD-R1). No bound value stated.
+- Approval question AD-A6 added to application-design-approval-questions.md (git-ignored), recommendation B."
+**Context**: INCEPTION - Application Design run 2 (re-opened, scoped per prd-intake.md Step 9.6)
+
+---
+
+## Application Design: Run 2 Approval Prompt
+**Timestamp**: 2026-12-21T05:46:49Z
+**User Input**: "(none)"
+**AI Response**: "Approval prompt (application-design.md Steps 11 to 13): '# 🏗️ Application Design Complete' (run 2, scoped re-check). Review the artifacts at inception/application-design/. You may: Request Changes - ask for modifications to the application design; Approve & Continue - approve Application Design run 2 and proceed to the next re-opened stage, the QA inception specs re-check for span-contract (then U2's L1 gate and Functional Design). Question AD-A6 in inception/application-design/application-design-approval-questions.md, Awaiting Answer; generator's recommendation B."
+**Context**: INCEPTION - Application Design run 2, awaiting approval (AD-A6)
+
+---

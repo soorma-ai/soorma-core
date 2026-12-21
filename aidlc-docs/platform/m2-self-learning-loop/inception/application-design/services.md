@@ -27,7 +27,10 @@ request path), *per run, trial, score, comparison* (Eval, never in a request pat
 
 **Authority paths**:
 - **CO** (credential-only, PF §25): P1's presenter checks O1 to O4, with O3 through P5's
-  revocation read; no envelope; no origin; P7 records the instance as actor
+  revocation read; no envelope; no origin; P7 records the instance as actor, **when accepted**,
+  in ingest's transaction: a refusal (the body bound, an unparseable body, the credential, the
+  version, the environment, a delegation credential) or an availability failure records nothing
+  (OBS @ v1.1 FR-008) *(run 2)*
 - **AE** (agent, envelope): P1's presenter checks; P2's draft validation; P3's admission (O5 to
   O12, origin stamped, chain appended) and `evaluate` (`isHumanOnly` first, then containment
   through P11); the package's record rules; P7 records the agent with chain and origin
@@ -38,7 +41,7 @@ request path), *per run, trial, score, comparison* (Eval, never in a request pat
 
 | # | Operation | Surface | Face | Authority path | Requires | Package | Requirements | Stories |
 |---|---|---|---|---|---|---|---|---|
-| 1 | `submitSpans` | S5 | data | **CO** | a valid agent credential | `trace` | M2-FR-03, 11 to 13 | US-06, 07 |
+| 1 | `submitSpans` | S5 | data | **CO** | a valid agent credential | `trace` | M2-FR-02 *(run 2)*, 03, 11 to 13 | US-06, 07 |
 | 2 | `readTraces` (agent) | S5 | data | AE | `trace:read` | `trace` | M2-FR-15 | US-09, 17 |
 | 3 | `writeMemoryRecord` | S5 | data | AE | `memory:write` | `memory` | M2-FR-18, 19 | US-10 |
 | 4 | `recall` | S5 | data | AE | `memory:read` | `memory` | M2-FR-20 | US-16 |
