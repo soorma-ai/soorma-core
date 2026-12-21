@@ -5969,3 +5969,107 @@ OUT OF BOUNDS:
 **Context**: CONSTRUCTION - U2 span-contract, NFR Requirements Steps 5 to 7; approval prompt logged before asking
 
 ---
+
+## U2 span-contract NFR Requirements: RV61-Q1 A (Request Changes); review block RV61 (human input)
+**Timestamp**: 2026-12-21T22:52:25Z
+**User Input**: "soorma-core M2, RV61: Request Changes at U2 NFR Requirements; raise SC-NFR-Q13 on top-level string content; add FD pointer notes; stop at Q13
+
+VERIFIED STATE (review, 2026-12-21)
+- dev = origin/dev = 9ef88ea672dde8f813361ea943498b2257fef620; origin/main 75cf1c887b9cce40045d991ed5720c0c04d0069a is in origin/dev. Message has "for #62" and the Co-Authored-By trailer; closing_keywords.py exit 0. CI run 50906740258 on 9ef88ea: success.
+- Diff from ea4da44: nfr-requirements.md 211 0 (new), tech-stack-decisions.md 25 0 (new), business-rules.md 65 0, audit.md 116 0 (append-only; entries 21:36:43Z, 21:45:56Z), aidlc-state.md 5 2.
+- NFR Design and Infrastructure Design SKIP lines match SC-Q10 A.
+- Departure found by the review: SC-NFR-Q3 G, as answered, reads "Under Q12 B or C, a JSON string within the same budget is admitted as well" (NFR plan, option G). SC-NFR-Q12 A was answered. Your turn-60 report says "Top-level string content is still accepted" (the I9 and BR-SC-13 reading). The human did not decide that; admitting it now and rejecting it later is the breaking direction.
+- Stale pointers in the approved Functional Design: business-rules.md:819 "Carried to U2's NFR Requirements (questions, not decided here)"; business-rules.md SECURITY-05 rows 892-895 "values at NFR"; domain-entities.md:8 and business-logic-model.md:77 (window length "at NFR"); l1-coverage-matrix.md rows 4, 7, 19, 21 and 22 ("at NFR").
+
+RV61-Q1 (the NFR Requirements gate): A) Request Changes: raise SC-NFR-Q13 and add the pointer notes, as in STEPS; B) Continue to Next Stage (QA enrichment for U2), accepting top-level string content as 9ef88ea implements it.
+
+HUMAN DECISION: RV61-Q1 A
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u, using cat >> audit.md with a quoted heredoc (the timestamp put in with printf). Never open audit.md in an editor tool, never rewrite it, never change an existing entry. Quote the HUMAN DECISION line at the top of your reply. Log the answer by question ID. Record commit 9ef88ea and CI run 50906740258 (success).
+2. git fetch origin. Confirm dev equals origin/dev at 9ef88ea and git merge-base --is-ancestor origin/main origin/dev succeeds; if a ref moved, stop and report what moved it.
+3. Add SC-NFR-Q13 to the NFR plan (construction/working/span-contract-nfr-requirements-plan.md) in the question format, Status Awaiting Answer: "Under SC-NFR-Q12 A, does a content key's value admit a top-level primitive (a string in particular), within Bc?" At least these options:
+   A) admit a top-level primitive within Bc on every content key (as 9ef88ea is written);
+   B) admit it only on the keys whose JSON schema at the GenAI pin (semantic-conventions-genai v0.1.0, d0e74ba6c48bcc4ded473b1828a8212f06b23753) allows one, and refuse it on the rest;
+   C) refuse a top-level primitive on all nine keys, as SC-NFR-Q3 G's text read under Q12 A.
+   For each option state, citing file and line at the pin: conformance to gen-ai-spans.md 516-518 and to each key's JSON schema, read key by key; the OBS v1.1 (f3bc2db) §7b Evolution direction (which change later is compatible and which is breaking) and I9; BR-SC-13; the unreleased change to gen_ai.tool.call.result (changelog.d/676.breaking.md) at the pin seam; what the schema, bounds.json, the fixtures and U4 (DO-9) need; what soorma-sdk owes; the refusal reason. Classify it via prd-gap-classification.md. Give your recommendation, with reasoning, marked as yours.
+4. In nfr-requirements.md, add one note to NFR-SC-08 that top-level primitive admission is open under SC-NFR-Q13. Change nothing else in the NFR artifacts.
+5. Add (run 2) pointer notes, citing RV61-Q1 A, to the stale places named in the verified state: each says the value or question was settled at U2 NFR Requirements and names the NFR-SC row (or SC-NFR answer) that holds it. Change no rule, row result or wording beyond the added note.
+6. Update aidlc-state.md for the stage as the rules say (NFR Requirements in progress, awaiting SC-NFR-Q13). Append an audit.md entry, the same way as step 1, recording Q13 as raised, the notes added, and the question presented (logged before asking).
+7. Commit the changed durable files on dev. Put the message in the command (git commit -F - with a quoted heredoc), with "for #62" and the trailer Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>, and check it for closing keywords. git push origin dev. Run gh run watch on that commit's CI run in the foreground, with the Bash timeout 600000. If it times out before the run ends, run the same watch once more and report. Watching again is not a rerun of CI. A failing run is a stop.
+8. Stop at SC-NFR-Q13. Report:
+   - the HUMAN DECISION line, quoted;
+   - step 2's output;
+   - SC-NFR-Q13 as written in the plan, with each option's citations and your recommendation;
+   - the NFR-SC-08 note and each pointer note, with its diff;
+   - the commit SHA and origin/dev after the push; the CI run ID and its conclusion;
+   - the audit.md entries added, with their timestamps, and git diff --numstat against 9ef88ea before the commit;
+   - git status --short;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - NFR Requirements follows nfr-requirements.md and waits for explicit approval with its standardized 2-option completion message (spine, NFR Requirements; NO EMERGENT BEHAVIOR). The completion message names the stage that actually runs next (spine, Resolving [next-stage-name]).
+  - Questions follow question-format-guide.md; every answer is logged in audit.md by question ID; every approval prompt is logged before asking (spine, Prompts Logging Requirements).
+  - A question the PRDs underdetermine is classified via prd-gap-classification.md before it is resolved.
+  - The L1 Domain Coverage Gate applies per unit; enabled extensions' applicable rules are blocking (spine, L1 gate; Extensions).
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output; the file is never rewritten whole (spine, Prompts Logging Requirements).
+  - Plan checkboxes are marked in the same interaction as the work (spine, Plan-Level Checkbox Enforcement).
+- The human's decisions and preferences:
+  - The decision line above; SC-NFR-Q12 A, Q3 G, Q1 G, SC-NFR-Q2 and Q4 to Q11 A, RV59-Q1 A, RV58-Q1 A, RV56-Q1 A, SC-FD-A17 to A21 A, SC-FD-A20 A's departure from SC-FD-A3 A item 6, RV8-Q1 A, QA-Q2 A and every earlier answer stand.
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18). Never write a command that reads stdin with nothing piped to it.
+  - Commit messages go in the command; "for #N", never a closing keyword.
+  - Test-first, red then green, for every code change (later, at Code Generation).
+  - Dependabot PRs and dependency upgrades are the human's separate maintenance work.
+- The review's rules:
+  - Pacing: this round ends at SC-NFR-Q13.
+  - Where a source is silent or contradictory, raise a question with options and your recommendation, marked as yours; never pick an answer.
+  - An answered option's conditional clauses ("Under Q12 B or C") bind the artifacts; a reading that departs from them is a question, not a choice.
+  - Seams for deferred scope: U4's count, ingest order, permits, memory and content-budget check (DO-9), TD-FD-R1 (DO-8), soorma-sdk's splitter and truncation, and the GenAI pin's later move keep named seams.
+  - A figure from a scratch script is labelled as yours, not a source.
+  - A change to U1's or M1's code, tests or contract is a stop.
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, run ID and timestamp is copied from the output of the command that produced it (hazard 27).
+  - Report anything decided without asking.
+  - Your scratch folder is /tmp/gen-69e9931b/.
+- Network:
+  - git fetch origin in soorma-core, soorma-prd, soorma-sdk and soorma-aidlc;
+  - git push origin dev in soorma-core;
+  - read-only gh calls (pr view, pr checks, run list, run view, run watch, issue list, issue view, api GET) against soorma-ai/soorma-core, soorma-ai/soorma-prd and soorma-ai/soorma-sdk;
+  - read-only gh api GET against open-telemetry/semantic-conventions, open-telemetry/semantic-conventions-genai, open-telemetry/opentelemetry-specification and open-telemetry/opentelemetry-proto, at a tag or commit;
+  - nothing else.
+- Reads: soorma-prd files at tags and commits through git show or git diff (read-only); soorma-core files; the OpenTelemetry files above, saved under your scratch folder.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/ in soorma-core; your scratch folder.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1 and QA-Q2 A, the human's recorded departures. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS:
+- answering SC-NFR-Q13 or the NFR Requirements gate; NFR Design, QA enrichment, the design PR, Code Generation and any other unit;
+- changing the NFR artifacts beyond step 4's note, or the Functional Design beyond step 5's pointer notes;
+- changing an answered question (a needed change is a question);
+- any gh write (no PRs, issue comments, edits or labels);
+- code, test, contract, workflow or dependency changes;
+- archiving or resetting artifacts;
+- installing packages;
+- edits to files in soorma-prd, soorma-sdk, soorma-aidlc or memory;
+- tags;
+- Docker, servers or containers;
+- ending any process;
+- Dependabot PRs and branches;
+- edits under aidlc-docs/tooling/;
+- settings and alerts;
+- rebase, amend and force-push;
+- pushing any branch but dev;
+- reading ~/.claude or any agent transcript.
+"
+**AI Response**: "Answer logged by question ID: RV61-Q1 A (Request Changes at U2 NFR Requirements: raise SC-NFR-Q13 on top-level primitive content under SC-NFR-Q12 A, and add run-2 pointer notes to the stale places in the approved Functional Design). Recorded: commit 9ef88ea672dde8f813361ea943498b2257fef620, CI run 50906740258 (success). Proceeding with RV61 steps 2 to 8."
+**Context**: CONSTRUCTION - U2 span-contract, NFR Requirements; gate answered Request Changes (RV61-Q1 A)
+
+---
+
+## U2 span-contract NFR Requirements: SC-NFR-Q13 raised; FD pointer notes (RV61-Q1 A)
+**Timestamp**: 2026-12-21T22:59:08Z
+**User Input**: "(none new; carries out review block RV61, logged at 2026-12-21T22:52:25Z)"
+**AI Response**: "Under RV61-Q1 A (Request Changes): SC-NFR-Q13 added to construction/working/span-contract-nfr-requirements-plan.md (git-ignored), Status Awaiting Answer: 'Under SC-NFR-Q12 A, does a content key's value admit a top-level primitive (a string in particular), within Bc?' Options: A) admit on every content key (as 9ef88ea is written); B) admit only on keys whose JSON schema at semantic-conventions-genai v0.1.0 (d0e74ba6c48bcc4ded473b1828a8212f06b23753) allows one, refuse on the rest (at v0.1.0: refused on all nine; every schema's top-level type is array or object); C) refuse on all nine; D) as B, and the top-level container must be the one the key's schema names (arrayValue for six keys, kvlistValue for three); X) Other. Classified technology (OBS v1.1 FR-004 318, 965-967, FR-008 354; reason `type` per BR-SC-19), with the 'closed list' reading of FR-008 flagged. Generator's recommendation (mine): D; B over C if only the primitive question is settled. Empty AnyValue stays accepted under every option (SC-NFR-Q8 A, not reopened). nfr-requirements.md NFR-SC-08: one note added, the question open under SC-NFR-Q13; nothing else in the NFR artifacts changed. (run 2) pointer notes citing RV61-Q1 A added to the approved Functional Design: business-rules.md 'Carried to U2's NFR Requirements' section (answers and NFR-SC rows) and the four SECURITY-05 length/size rows (NFR-SC-02 to 08 and §6); domain-entities.md:8 and business-logic-model.md:77 (NFR-SC-17, SC-NFR-Q5 A); l1-coverage-matrix.md rows 4 (NFR-SC-15, 16), 7 (NFR-SC-17, 11), 19 (NFR-SC-03), 21 (NFR-SC-09, 12), 22 (NFR-SC-06, 12). No rule, row result or wording changed beyond the added notes. aidlc-state.md: NFR Requirements in progress, awaiting SC-NFR-Q13. Question SC-NFR-Q13 presented to the human (logged before asking); the round stops here."
+**Context**: CONSTRUCTION - U2 span-contract, NFR Requirements (RV61, Request Changes); question SC-NFR-Q13 Awaiting Answer
+
+---

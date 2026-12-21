@@ -74,7 +74,7 @@ header Soorma-Span-Contract-Version
   in the set                               -> judge each item under that version (section 1)
 ```
 
-When v2 ships, the set becomes `{1, 2}` for the window's length (set at NFR Requirements), then `{2}`.
+When v2 ships, the set becomes `{1, 2}` for the window's length (set at NFR Requirements; *(run 2; RV61-Q1 A)* settled there: NFR-SC-17, SC-NFR-Q5 A, the length published with v2), then `{2}`.
 Each item is judged under the version its submission declares.
 
 ## 3. The sampling rule (OBS FR-009, §7a §4; SC-Q3 D)

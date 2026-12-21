@@ -820,6 +820,12 @@ are text edits U1's `0.2.0` text and SC-Q9 A provide for (BR-SC-26).
 
 Each becomes a question at U2's NFR Requirements, with these as the generator's recommendations.
 
+*(run 2; RV61-Q1 A)* **Settled at U2's NFR Requirements.** Each question below was answered there, and the row named
+holds its value (`../nfr-requirements/nfr-requirements.md`): SC-NFR-Q1 G (NFR-SC-03 to 06 and 09; §3 Values
+Table), Q2 A (NFR-SC-10), Q3 G (NFR-SC-07, 08; §4), Q4 A with SC-NFR-Q12 A (NFR-SC-15, 16), Q5 A (NFR-SC-17),
+Q6 A (NFR-SC-18); audit 2026-12-21T15:05:06Z and 2026-12-21T21:36:43Z. The recommendations below are kept as
+carried.
+
 **SC-NFR-Q1: The bound values (SC-Q11 A).** Recommendation (mine):
 - No bound below an OpenTelemetry SDK default where the default is finite: span attributes 128,
   events 128, links 128, attributes per event 128, attributes per link 128 (S1 *Span Limits*;
@@ -889,10 +895,10 @@ to the units that do (U4). Each rule below was checked clause by clause.
 | Rule | Clause | Outcome | Rationale |
 |---|---|---|---|
 | SECURITY-05 | Type checking | Compliant (design) | The schema types every member; OTLP enums as integers in closed ranges (`kind` 1 to 5, `status.code` 0 to 2, SC-FD-A13 A); the required members of a span, an event and a link (BR-SC-01, SC-FD-A14 A); a name sent as `""` or a time sent as `0` counts as absent (SC-FD-A15 B); a `kind` outside 1 to 5, `0` included, is `type`, and an identifier sent as `""` is `identifier-malformed` (SC-FD-A16 A); 64-bit integers by exact range in both forms (BR-SC-19, SC-FD-A6 C); 32-bit integers by exact range in both forms (BR-SC-19, SC-FD-A8 A). The Profiling-only `int32` members are judged by form, then dropped before recording (SC-FD-A9 A) |
-| SECURITY-05 | Length/size bounds: strings | Compliant (design); values at NFR; *(run 2)* re-confirmed RV55: a continuation's `name` bounded at the span name bound plus 9 on the base schema, other spans tightened (SC-FD-A21 A) | Every request-side string carries `maxLength` under `checkBounds` (BR-SC-16, 17); values SC-NFR-Q1 |
-| SECURITY-05 | Length/size bounds: arrays inside an item | Compliant (design); values at NFR | `maxItems` on attributes, events, links, `AnyValue` arrays (BR-SC-17) |
-| SECURITY-05 | Length/size bounds: submission-level arrays | *(run 2)* Compliant (design); values at NFR; re-confirmed RV55: group arrays carry `maxItems` at least half the body bound (SC-FD-A18 A), and U4 counts the item bound (SC-FD-A17 A) | *(run 2)* GAP-SC-001 answered by OBS v1.1: the item bound counts every item in submission order (BR-SC-18; 971, 975-980); the group arrays carry bounds that admit any submission within it (981-983). Run 1: "Unresolved: GAP-SC-001" |
-| SECURITY-05 | Length/size bounds: payloads; "Request body size limits are configured" | *(run 2)* Compliant (design); value at NFR; U4 enforces | *(run 2)* The contract states and publishes the body bound (BR-SC-32; 973), under the floor (BR-SC-35; 984-990); U4 checks it first (M2-TECH-10; `errors.md` *Check order* step 1). Run 1: "N/A at U2: the operation and its body cap are U4's (DO-6)" |
+| SECURITY-05 | Length/size bounds: strings | Compliant (design); values at NFR; *(run 2; RV61-Q1 A)* set there: NFR-SC-05, 06, 08 and §6; *(run 2)* re-confirmed RV55: a continuation's `name` bounded at the span name bound plus 9 on the base schema, other spans tightened (SC-FD-A21 A) | Every request-side string carries `maxLength` under `checkBounds` (BR-SC-16, 17); values SC-NFR-Q1 |
+| SECURITY-05 | Length/size bounds: arrays inside an item | Compliant (design); values at NFR; *(run 2; RV61-Q1 A)* set there: NFR-SC-05, 07, 08 and §6 | `maxItems` on attributes, events, links, `AnyValue` arrays (BR-SC-17) |
+| SECURITY-05 | Length/size bounds: submission-level arrays | *(run 2)* Compliant (design); values at NFR; *(run 2; RV61-Q1 A)* set there: NFR-SC-02, 04 and §6; re-confirmed RV55: group arrays carry `maxItems` at least half the body bound (SC-FD-A18 A), and U4 counts the item bound (SC-FD-A17 A) | *(run 2)* GAP-SC-001 answered by OBS v1.1: the item bound counts every item in submission order (BR-SC-18; 971, 975-980); the group arrays carry bounds that admit any submission within it (981-983). Run 1: "Unresolved: GAP-SC-001" |
+| SECURITY-05 | Length/size bounds: payloads; "Request body size limits are configured" | *(run 2)* Compliant (design); value at NFR; *(run 2; RV61-Q1 A)* set there: NFR-SC-03 and §6; U4 enforces | *(run 2)* The contract states and publishes the body bound (BR-SC-32; 973), under the floor (BR-SC-35; 984-990); U4 checks it first (M2-TECH-10; `errors.md` *Check order* step 1). Run 1: "N/A at U2: the operation and its body cap are U4's (DO-6)" |
 | SECURITY-05 | Format validation | Compliant | Identifier patterns by reference (BR-SC-03); `th` syntax (BR-SC-20); 64-bit and 32-bit integer strings in plain digits by exact-range pattern (BR-SC-19, SC-FD-A6 C, SC-FD-A7 A, SC-FD-A8 A) |
 | SECURITY-05 | Sanitization; injection prevention | N/A at U2 | No rendering and no query in U2; content is recorded as given by U4, read by U4's readers |
 | SECURITY-08 | Every clause | N/A at U2 | No endpoint. Platform-only stamping is enforced by rejecting reserved keys (BR-SC-10, 11), applied by U4 |

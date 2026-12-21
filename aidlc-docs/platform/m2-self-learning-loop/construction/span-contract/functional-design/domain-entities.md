@@ -5,7 +5,7 @@ records that hold them (the trace item, the sampling setting) are U4's and U5's.
 
 | Entity | What it is | Defined in | Identity and constraints | Owner of behaviour |
 |---|---|---|---|---|
-| **Span contract version** | An integer naming one version of span semantics; the first is `1` | `span-contract.md` §Version | Declared per submission in `Soorma-Span-Contract-Version`; accepted set `{1}`; a window when v2 ships (length at NFR) | U4 refuses outside the window |
+| **Span contract version** | An integer naming one version of span semantics; the first is `1` | `span-contract.md` §Version | Declared per submission in `Soorma-Span-Contract-Version`; accepted set `{1}`; a window when v2 ships (length at NFR; *(run 2; RV61-Q1 A)* settled at U2's NFR Requirements: NFR-SC-17, SC-NFR-Q5 A, the length published with v2) | U4 refuses outside the window |
 | **Span item** | One span, judged with its resource and scope | `span-item.schema.json` `$defs/Span` (in `ResourceSpans`, `ScopeSpans`) | Identity on the record is (environment, trace, span) (OBS §7b *Namespacing*); in a submission, a JSON pointer | U4 judges, stamps, records |
 | **Span kind** | OTLP's enum, as an integer 1 to 5 | Schema `Span.kind` | Integer only (OTLP JSON) | — |
 | **Recognised kind** | Agent invocation, model call, tool call, publish, delivery processing, platform call (OBS §7b); *(run 2)* continuation (OBS v1.1 936-940) | `span-contract.md` §Kinds; schema `if`/`then` | Recognised by the conventions' operation attribute, or by CLIENT and a listed name (platform call); *(run 2)* a continuation by kind INTERNAL and the name prefix `continue ` (SC-FD-A19 A) | U4 records unrecognised items as asserted |
