@@ -4745,3 +4745,123 @@ OUT OF BOUNDS:
 **Context**: INCEPTION - Requirements Analysis, run 2. Awaiting the user's approval; User Stories not started.
 
 ---
+
+## Requirements Analysis: run 2 approval; review block RV50 (human input)
+**Timestamp**: 2026-12-21T05:30:25Z
+**User Input**: "soorma-core M2, RV50: approve Requirements Analysis run 2; re-check User Stories against every revised requirement, stop at its approval
+
+VERIFIED STATE (review, 2026-12-21)
+- dev = origin/dev = c75be3d87625a56e2e13baffa0ebf9c560307d40; working tree clean. Message has "for #62" and the Co-Authored-By trailer; closing_keywords.py exit 0. CI run 50734797641 on c75be3d (push, dev): success.
+- audit.md grew 162 0 from cca154e (append-only). requirements.md revised M2-FR-02, 03, 04, 12, 13, 17, M2-NFR-09, 12, and added M2-TECH-10, each marked (run 2).
+- On disk: requirements-approval-questions.md, RA-A3 Awaiting Answer, your recommendation B.
+- contract/conventions/errors.md "Check order" step 1 is body size (payload_too_large), before the credential: M2-TECH-10 follows it.
+- stories.md's traceability table: stories tracing a run-2-revised requirement are US-04 (FR-13), US-06 (FR-02, 03, 12, 13), US-07 (FR-13), US-08 (FR-04), US-09 (FR-04), US-17 (FR-17), US-25 (FR-04, FR-17), US-28 (FR-02, FR-04, FR-12).
+- RV50-Q1, the User Stories re-check scope: A) every story tracing a requirement revised in run 2 (the list above, and any other the trace finds), each changed only where a revision reaches it (prd-intake.md Step 9.6); B) US-06 only, as listed in RV49.
+
+HUMAN DECISION: RA-A3 B; RV50-Q1 A
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u, using cat >> audit.md with a quoted heredoc. Never open audit.md in an editor tool, never rewrite it, never change an existing entry. Quote the HUMAN DECISION line at the top of your reply. Log each answer by question ID; record RA-A3's at its [Answer]: tag and set its Status to Answered. Record commit c75be3d and CI run 50734797641 (success).
+2. git fetch origin. Confirm dev equals origin/dev at c75be3d and git merge-base --is-ancestor origin/main origin/dev succeeds; if origin/dev moved, stop and report what moved it.
+3. Record Requirements Analysis run 2 as approved in aidlc-state.md, as the rules say.
+4. Re-run User Stories scoped per RV50-Q1 as answered on the decision line and prd-intake.md Step 9.6, following inception/user-stories.md for that scope: for each story in scope, re-check its acceptance criteria and traceability against the revised requirements, and change it only where a revision reaches it. Where a requirement leaves a story's criterion silent or contradictory, raise a question with options and your recommendation (with sources); never pick an answer.
+5. Commit the changed durable files on dev. Put the message in the command (git commit -F - with a quoted heredoc), with "for #62" and the Co-Authored-By trailer (Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>), and check the message for closing keywords. git push origin dev. Run gh run watch on that commit's CI run in the foreground, with the Bash timeout 600000. If it times out before the run ends, run the same watch once more and report. Watching again is not a rerun of CI. A failing run is a stop.
+6. Present User Stories' approval message for the re-run and stop at it. Do not start Application Design or any later re-opened stage. Report:
+   - the HUMAN DECISION line, quoted;
+   - step 2's output;
+   - each story checked, changed or unchanged, and for each change the old and new criterion in brief and the requirement it follows;
+   - any question raised, with options and your recommendation;
+   - what the re-run hands to Application Design and the QA specs;
+   - the commit SHA and origin/dev after the push; the CI run ID and its conclusion;
+   - the audit.md entries added, with their timestamps, and git diff --numstat for audit.md against c75be3d before the commit;
+   - git status --short;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - Re-opened stages re-run only as far as the change reaches; each later approved stage re-checks only what the re-opened stage changed (prd-intake.md Step 9.6).
+  - User Stories waits for explicit approval (spine, User Stories, step 9).
+  - Every answer is logged in audit.md by question ID (question-format-guide.md).
+  - PRD-scoped IDs are qualified by the PRD's key.
+  - A question the PRDs underdetermine is classified via prd-gap-classification.md before it is resolved.
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output; the file is never rewritten whole (spine, Prompts Logging Requirements).
+- The human's decisions and preferences:
+  - The decision line above; RV49-Q1 B and RI2-Q1 A stand.
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18). Never write a command that reads stdin with nothing piped to it.
+  - Commit messages go in the command; "for #N", never a closing keyword.
+  - Dependabot PRs and dependency upgrades are the human's separate maintenance work.
+- The review's rules:
+  - Pacing: this round ends at User Stories' approval.
+  - Where a requirement or story is silent or contradictory on a case, raise it as a question with options and your recommendation; never pick an answer.
+  - A change to U1's or M1's code, tests or contract is a stop.
+  - Seams for deferred scope: anything left to a later stage keeps a named seam now.
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, run ID and timestamp is copied from the output of the command that produced it (hazard 27).
+  - Report anything decided without asking.
+  - Your scratch folder is /tmp/gen-69e9931b/.
+- Network:
+  - git fetch origin in soorma-core, soorma-prd, soorma-sdk and soorma-aidlc;
+  - git push origin dev in soorma-core;
+  - read-only gh calls (pr view, run list, run view, run watch, issue list, issue view, api GET) against soorma-ai/soorma-core, soorma-ai/soorma-prd and soorma-ai/soorma-sdk;
+  - nothing else.
+- Reads: soorma-prd files at tags and commits through git show or git diff (read-only).
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/ in soorma-core; your scratch folder.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS:
+- Application Design, the QA specs, the L1 gate and U2 Functional Design this round;
+- NFR Requirements and any other unit;
+- archiving or resetting artifacts;
+- any code, test, contract, workflow or dependency change;
+- installing packages;
+- any gh write (no issue comments, edits or labels; no PRs);
+- edits to files in soorma-prd, soorma-sdk, soorma-aidlc or memory;
+- tags;
+- Docker, servers or containers;
+- ending any process;
+- Dependabot PRs and branches;
+- edits under aidlc-docs/tooling/;
+- settings and alerts;
+- rebase, amend and force-push;
+- pushing any branch but dev;
+- reading ~/.claude or any agent transcript.
+"
+**AI Response**: "Received. Answers logged by question ID below; Requirements Analysis run 2 recorded approved; User Stories re-checked per RV50-Q1 A."
+**Context**: INCEPTION - Requirements Analysis run 2: the user's approval (RA-A3 B); User Stories re-check scope (RV50-Q1 A).
+
+---
+
+## Requirements Analysis: Run 2, Answers Recorded
+**Timestamp**: 2026-12-21T05:30:37Z
+**User Input**: "(the RV50 block, logged above: HUMAN DECISION: RA-A3 B; RV50-Q1 A)"
+**AI Response**: "**Answers Recorded**:
+- RA-A3 — Requirements Analysis approval, run 2: **B**, approve and continue to User Stories. Recorded at its [Answer]: tag in inception/requirements/requirements-approval-questions.md (git-ignored); Status Answered; file All Answered.
+- RV50-Q1 — the User Stories re-check scope: **A**. Every story tracing a requirement revised in run 2 is in scope: US-04, 06, 07, 08, 09, 17, 25, 28, and any other the trace finds. Each changes only where a revision reaches it (prd-intake.md Step 9.6). This widens RV49's 'US-06 only'.
+- Recorded: commit c75be3d87625a56e2e13baffa0ebf9c560307d40 (Requirements Analysis run 2) and CI run 50734797641 on it: success."
+**Context**: INCEPTION - Requirements Analysis run 2 APPROVED; User Stories re-run (run 2) follows.
+
+---
+
+## User Stories: Run 2 Re-run (re-opened by PRD re-intake run 2; RV50-Q1 A)
+**Timestamp**: 2026-12-21T05:35:03Z
+**User Input**: "(none; RV50 steps 3 and 4, logged above)"
+**AI Response**: "Step 3: recorded Requirements Analysis run 2 APPROVED 2026-12-21T05:30:37Z (RA-A3 B) in aidlc-state.md (checkbox [x], commit c75be3d), and widened the User Stories re-open note per RV50-Q1 A. Step 4: re-ran User Stories scoped per RV50-Q1 A and prd-intake.md Step 9.6, against requirements.md run 2 and OBS @ prd-observability-v1.1 (read via git show). In scope: every story tracing M2-FR-02, 03, 04, 12, 13, 17 or M2-NFR-09, 12: US-04, US-06, US-07, US-08, US-09, US-17, US-25, US-28 (the trace table and Requirements to stories name no other; NFR-09 and NFR-12's revised parts were cited by no story). stories.md revised in place, each changed criterion marked (run 2):
+- US-06: accepted submission now 'produces one attribution record' (M2-FR-03, 12; OBS FR-008); malformed now names 'a member beyond its bound' (M2-FR-12; OBS §7b); added items beyond the item bound rejected as 'beyond bound', in submission order, whatever their form (M2-FR-12; OBS v1.1 FR-008, §7b); refusal grounds add a body over the body bound and an unparseable body, and a refusal records nothing, the attribution record included (M2-FR-12, 13); added continuation spans recorded as any child item, no decision or feedback lost at the bound (M2-FR-02; OBS v1.1 §7a §1, FR-006); added the availability failure (ingest unavailable, or the attribution store under C-1): nothing recorded, no settings, not a refusal, agent unaffected (M2-FR-04, 12, 13; M2-NFR-12; OBS v1.1 FR-008, FR-011, §9).
+- US-07: the sampling criterion now applies to spans within the item bound; an item beyond it is rejected as beyond bound, not counted dropped (M2-FR-12, 13; OBS v1.1 §7b 'the rest are recorded, subject to the sampling rule').
+- US-25: a refused cross-environment submission records nothing in E, the attribution record included (M2-FR-04, 12; OBS v1.1 FR-008).
+- US-28: span contract v1 as published with its bounds; added a raw client that does not split meets the bounds enforced as US-06 states, without the SDK (M2-FR-02, 12; OBS v1.1 FR-024, §7b); added the floor: any single well-formed item, even at every member bound, fits the body bound (M2-FR-02; M2-NFR-09; OBS v1.1 §7b).
+- Unchanged: US-04 (FR-13's change concerns refused and failed submissions, held by US-06), US-08 and US-09 (FR-04's refused-writes-no-record for reads restates M1's built rule BR-AT-09; its C-1 change is ingest-only), US-17 (FR-17's change is the SDK's split and the server publishing and enforcing bounds, held by US-28).
+- Trace tables: US-06 adds M2-FR-04; US-07 adds M2-FR-12; US-25 adds M2-FR-12; Requirements to stories updated to match. Criteria by the Given/Refused line count: 109 to 114. No persona changed. No other story reached (US-10 cites spans of any kind; a continuation is an ordinary item, OBS v1.1 §7a §1).
+- No question raised: no revised requirement leaves a criterion silent or contradictory once OBS v1.1 is read. Checked and left: an over-bound content value under 'drop content' is malformed (OBS v1.1 §7b member bounds, no exception), US-07's capture criterion unchanged; the body-before-credential order (M2-TECH-10) is how, not a story criterion; how an availability failure's response is marked is the wire contract unit's; raising or lowering a bound is a later version's, not testable in M2, left to M2-NFR-09 and the QA specs.
+- Approval question US-A2 added to user-stories-approval-questions.md (git-ignored), recommendation B."
+**Context**: INCEPTION - User Stories run 2 (re-opened, scoped per RV50-Q1 A; prd-intake.md Step 9.6)
+
+---
+
+## User Stories: Run 2 Approval Prompt
+**Timestamp**: 2026-12-21T05:35:08Z
+**User Input**: "(none)"
+**AI Response**: "Approval prompt (user-stories.md Steps 19 to 21): '# 📚 User Stories Complete' (run 2, scoped re-check). Review stories.md and personas.md. You may: Request Changes - ask for modifications to the stories or personas; Approve & Continue - approve User Stories run 2 and proceed to the next re-opened stage, Application Design (contract-design.md §6, the component-methods.md ingest row). Question US-A2 in inception/user-stories/user-stories-approval-questions.md, Awaiting Answer; generator's recommendation B."
+**Context**: INCEPTION - User Stories run 2, awaiting approval (US-A2)
+
+---
