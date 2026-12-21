@@ -5233,3 +5233,126 @@ RV52's commit 5573518a3052297a5bfdc368650a4c6325fcec57, CI run 50739934930: succ
 **Context**: End of Inception, QA inception specs run 2 approval; QA-Q2 A, the run-2 Inception PR (RV53)
 
 ---
+## Inception PR Gate, run 2: PR Opened (QA-Q2 A)
+**Timestamp**: 2026-12-21T06:27:29Z
+**User Input**: "(none; RV53 step 4)"
+**AI Response**: "Step 3: QA-Q1 A, no spec change; aidlc-state.md records the QA inception specs re-check (run 2) APPROVED (QA-A1 B). Step 4a: aidlc-state.md's PR Checkpoint State gains the departure note from pr-checkpoint §1 (QA-Q2 A, audit 2026-12-21T06:19:15Z), beside RV8-Q1 A's, and '### Inception PR Gate — run 2', Status PENDING. Step 4b: committed on dev as 3b1f351f51ca3786a4cb2f0e0a29c61f29efe0bb (aidlc-state.md, audit.md; message inline, 'For #62', trailer, closing-keyword check exit 1); pushed 5573518..3b1f351; origin/dev = 3b1f351f51ca3786a4cb2f0e0a29c61f29efe0bb; CI run 50742000892: success. Step 4c: description at /tmp/gen-69e9931b/pr-inception-run2-body.md, built as §4.2 scoped to run 2; closing-keyword check on the text as is and with line breaks joined: no match (two phrases reworded first so that no keyword-like word appears). Step 4d: gh pr create, base main, head dev: https://github.com/soorma-ai/soorma-core/pull/79; head 3b1f351f51ca3786a4cb2f0e0a29c61f29efe0bb; closingIssuesReferences []. Step 4e: gh pr checks 79 --watch exit 0. Build, check, and test: pass (runs 50742000892, 50742570035). Changed files: pass. Dependency review: pass on 50742570035, skipped on 50742000892. cla-assistant: pass (50742570074). SBOM for main's commit and the image job: skipped. mergeStateStatus CLEAN. Stopped at the run-2 Inception PR gate: the human merges. This entry is appended after the PR's head and is not committed this round, so the PR's head and checks stay as reported."
+**Context**: End of Inception, Inception PR Gate — run 2 (QA-Q2 A), PENDING, RV53 step 4f
+
+---
+## U2 span-contract: resume after the run-2 Inception PR; review block RV54 (human input)
+**Timestamp**: 2026-12-21T06:32:35Z
+**User Input**: "soorma-core M2, RV54: PR 79 merged as 75cf1c8; sync dev, record the gate, re-run U2's L1 gate at v1.1 and resume U2 Functional Design, stop at its questions
+
+VERIFIED STATE (review, 2026-12-21)
+- soorma-ai/soorma-core#79 is MERGED (2026-12-21T06:29:19Z) as 75cf1c887b9cce40045d991ed5720c0c04d0069a = origin/main; its parents are 08dba2e and 3b1f351; its tree 181d49c2000fca70369cac7613a264555c878929 equals 3b1f351's, the tree CI tested (push run 50742000892, PR run 50742570035, cla-assistant 50742570074). closingIssuesReferences stayed []; no issue closed.
+- origin/dev = 3b1f351f51ca3786a4cb2f0e0a29c61f29efe0bb, the merge's second parent, so dev fast-forwards to origin/main. Your uncommitted audit.md change (the "PR Opened" entry, 06:27:29Z) is the only change in the tree; the merge changes no file.
+- Required checks on main read live from the ruleset: cla-assistant; Build, check, and test; the image job (skipped by its own if, as every path is under aidlc-docs/); Dependency review.
+- The human confirmed this merge; RV53's answers QA-Q1 A, QA-Q2 A, QA-A1 B stand.
+- Still ahead for U2 span-contract: the L1 gate's re-open (row 10, §7a §5 at v1.1; the rows v1.1 adds: §7b Submission Bounds and §7a §1's continuation span); Functional Design held at its gate; SC-FD-A17 to A20 and TD-FD-R1 drafted in your RV48 audit entry; contract-design.md §6 names A17, A19 and A20 as U2's Functional Design, the bound values as U2's NFR Requirements.
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u, using cat >> audit.md with a quoted heredoc (the timestamp put in with printf). Never open audit.md in an editor tool, never rewrite it, never change an existing entry. Your uncommitted "PR Opened" entry stays where it is, above this one.
+2. git fetch origin. Confirm origin/main = 75cf1c8 and origin/dev = 3b1f351; then on dev, git merge --ff-only origin/main, and confirm dev = 75cf1c8. If any ref moved or the fast-forward fails, stop and report.
+3. In aidlc-state.md, record the run-2 Inception PR gate as APPROVED: PR 79, merge 75cf1c8, merged 2026-12-21T06:29:19Z on the human's confirmation, head 3b1f351, its check runs as above. Then Unit Initialization for U2 span-contract as the rules require (load the enabled extensions' rules and log it), since the unit resumes.
+4. Re-run U2's L1 Domain Coverage Gate as its re-open note scopes it, with OBS loaded at prd-observability-v1.1: row 10 and every row v1.1 adds, each traced to an implementation target and a verification target (the run-2 test cases where they exist). Log the result (covered / non-applicable / missing). A missing row from the PRD is a specification gap: classify it via prd-gap-classification.md; never invent the answer.
+5. Resume U2 Functional Design (functional-design.md, Part 2 revision), scoped to what OBS v1.1 and the run-2 artifacts change: revise the Functional Design artifacts only where they already decide (mark each change (run 2) and cite the line); keep every bound value out (U2's NFR Requirements). Then raise SC-FD-A17 to A20 from your RV48 draft, re-checked against the run-2 requirements, stories, design and test cases, plus any other question the revision finds, each with options and your recommendation (with sources). Do not apply any answer. TD-FD-R1 stays U4's; do not raise it here.
+6. Commit the changed durable files on dev, the "PR Opened" audit entry included. Put the message in the command (git commit -F - with a quoted heredoc), with "for #62" and the trailer Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>, and check it for closing keywords. git push origin dev. Run gh run watch on that commit's CI run in the foreground, with the Bash timeout 600000. If it times out before the run ends, run the same watch once more and report. Watching again is not a rerun of CI. A failing run is a stop.
+7. Stop at the Functional Design questions. Do not present the Functional Design gate, and do not start NFR Requirements. Report:
+   - step 2's output;
+   - what step 3 recorded;
+   - the L1 gate result, row by row for the re-opened rows, with each row's targets;
+   - each Functional Design change, old and new in brief, with the line it follows;
+   - each question, with options and your recommendation;
+   - the commit SHA and origin/dev after the push; the CI run ID and its conclusion;
+   - the audit.md entries added, with their timestamps, and git diff --numstat for audit.md against 3b1f351 before the commit;
+   - git status --short;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - Unit Initialization and the L1 Domain Coverage Gate run at the start of the unit; an approved PRD's sections are the most authoritative L1 source, loaded at the recorded tag (spine, Per-Unit Loop).
+  - A Missing L1 row from an approved PRD is a specification gap, routed via prd-gap-classification.md (spine, L1 gate step 5).
+  - Re-opened stages re-run only as far as the change reaches (prd-intake.md Step 9.6).
+  - Functional Design waits for explicit approval with its 2-option completion message (functional-design.md); this round stops before it.
+  - Every answer is logged in audit.md by question ID (question-format-guide.md); PRD-scoped IDs are qualified by the PRD's key.
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output; the file is never rewritten whole (spine, Prompts Logging Requirements).
+- The human's decisions and preferences:
+  - RV8-Q1 A and QA-Q2 A, the recorded departures from pr-checkpoint, stand, with every answer through QA-A1 B.
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18). Never write a command that reads stdin with nothing piped to it.
+  - Commit messages go in the command; "for #N", never a closing keyword.
+  - Test-first, red then green, for every code change (later, at Code Generation).
+  - Dependabot PRs and dependency upgrades are the human's separate maintenance work.
+- The review's rules:
+  - Pacing: this round ends at the Functional Design questions.
+  - Where a source is silent or contradictory, raise a question with options and your recommendation; never pick an answer.
+  - Seams for deferred scope: anything left to a later stage (the bound values, TD-FD-R1, U4's ingest order) keeps a named seam now.
+  - A change to U1's or M1's code, tests or contract is a stop.
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, run ID and timestamp is copied from the output of the command that produced it (hazard 27).
+  - Report anything decided without asking.
+  - Your scratch folder is /tmp/gen-69e9931b/.
+- Network:
+  - git fetch origin in soorma-core, soorma-prd, soorma-sdk and soorma-aidlc;
+  - git push origin dev in soorma-core;
+  - read-only gh calls (pr view, pr checks, run list, run view, run watch, issue list, issue view, api GET) against soorma-ai/soorma-core, soorma-ai/soorma-prd and soorma-ai/soorma-sdk;
+  - nothing else.
+- Reads: soorma-prd files at tags and commits through git show or git diff (read-only).
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/ in soorma-core; your scratch folder.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1 and QA-Q2 A, the human's recorded departures. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS:
+- presenting the Functional Design gate, NFR Requirements, any later stage and any other unit;
+- applying any answer to SC-FD-A17 to A20;
+- any gh write (no PRs, issue comments, edits or labels);
+- spec, code, test, contract, workflow or dependency changes outside U2's Functional Design artifacts and the records;
+- archiving or resetting artifacts;
+- installing packages;
+- edits to files in soorma-prd, soorma-sdk, soorma-aidlc or memory;
+- tags;
+- Docker, servers or containers;
+- ending any process;
+- Dependabot PRs and branches;
+- edits under aidlc-docs/tooling/;
+- settings and alerts;
+- rebase, amend and force-push;
+- pushing any branch but dev;
+- reading ~/.claude or any agent transcript.
+"
+**AI Response**: "Received RV54; steps follow."
+**Context**: Construction, U2 span-contract resumes (RV54)
+
+---
+## Unit Initialization: span-contract (resumed, RV54)
+**Timestamp**: 2026-12-21T06:34:21Z
+**User Input**: "(none; RV54 step 3)"
+**AI Response**: "Recorded the run-2 Inception PR gate as APPROVED in aidlc-state.md: PR 79, head 3b1f351f51ca3786a4cb2f0e0a29c61f29efe0bb, merge 75cf1c887b9cce40045d991ed5720c0c04d0069a at 2026-12-21T06:29:19Z on the human's confirmation, push CI run 50742000892, PR CI run 50742570035, cla-assistant run 50742570074, closingIssuesReferences []. End of Inception marked [x]. Unit Initialization: loaded extension rules for [security-baseline, soorma-platform-invariants, pr-checkpoint, qa-test-cases, tickets] (unit: span-contract). inception/prd-gap-classification.md loaded and active (## PRD Intake exists). construction/functional-design.md loaded."
+**Context**: Construction, U2 span-contract, Unit Initialization (resumed after the run-2 Inception PR)
+
+---
+
+## L1 Domain Coverage Gate: span-contract (re-run, run 2, RV54)
+**Timestamp**: 2026-12-21T06:41:38Z
+**User Input**: "(none; RV54 step 4, logged at 2026-12-21T06:32:35Z)"
+**AI Response**: "Re-ran U2's L1 Domain Coverage Gate as its re-open note scopes it, with OBS loaded at `prd-observability-v1.1` (tag object `ebf58df`, commit `f3bc2db7a8254ecefe2151bfef78a0cd69fe84d3`, read with `git show`; the cache `/tmp/gen-69e9931b/obs-v1.1.md` is cmp-identical). Revised `construction/span-contract/functional-design/l1-coverage-matrix.md`, each change marked *(run 2)* with its OBS v1.1 line.
+- Re-traced: row 10; the rows whose sources v1.1 amends (1, 2, 3, 5, 7, 8, 11a, 13, 14); added rows 16 to 27, one per requirement v1.1 adds (continuation span; item bound and submission order; member bounds; body bound; grouping; the floor; Q13 A; undefined members; unparseable body; evolution and per version; derived items; what the SDK owes). Rows 4, 6, 9, 11b, 12, 15 unchanged.
+- Each row has an implementation target (a BR-SC rule and a `span-contract.md` section or schema location) and a verification target (run-2 cases TC-SC-008 to 014; U4's TC-TD-005, 013 to 017).
+- Row 10: Covered (GAP-SC-001 answered by OBS v1.1; `prd-gaps/specification-gaps.md` already Resolved — PRD amended).
+**Result**: covered 24, non-applicable 4 (rows 11b, 12, 24, 26), missing 0. No specification gap raised. Five build-time choices v1.1 leaves to technical design are classified technology and raised as Functional Design questions: SC-FD-A17 (where the item count is made), A18 (group bounds), A19 (recognising a continuation), A20 (reason names), A21 (a continuation's name against the name bound)."
+**Context**: CONSTRUCTION, U2 span-contract, L1 Domain Coverage Gate re-run (run 2). Covered/non-applicable/missing: 24/4/0.
+
+---
+
+## Functional Design: span-contract, Part 2 revised (run 2) and questions raised (RV54)
+**Timestamp**: 2026-12-21T06:46:36Z
+**User Input**: "(none; RV54 step 5, logged at 2026-12-21T06:32:35Z)"
+**AI Response**: "Resumed U2 Functional Design (functional-design.md, Part 2 revision), scoped to what OBS v1.1 and the run-2 artifacts change. Every change is marked *(run 2)* with its OBS v1.1 line; no bound value is stated (U2's NFR Requirements).
+- business-rules.md: Answers list (RV54) and Sources (OBS v1.1, commit `f3bc2db`); BR-SC-02 continuation row (recognition: SC-FD-A19); BR-SC-07 events beyond the events bound on continuations (806-810, 336); new section *Continuation spans* with BR-SC-33 (803, 845, 936-940, 957-959); BR-SC-16 every defined member bounded (972, 2081-2082); BR-SC-17 member beyond its bound malformed (972, 354), `AnyValue` depth now required by the floor (984-990); BR-SC-18 rewritten as the item bound (971, 975-980, 2080, 2085, 2086) with the group clause (981-983), option D's fixture not carried forward as written; new BR-SC-32 body bound (973, 1001-1003, 1865-1880; M2-TECH-10), BR-SC-34 what the SDK owes (906, 908, 972, 806-810, 318, 498), BR-SC-35 bounds per version under the floor, one-of-each and grouping (1020-1022, 1011, 984-1000, 981-983, 1010); BR-SC-28 nine rows and the continuation statement (954-959, 1006-1010); SC-NFR-Q1 to Q3 annotated; SECURITY-05 submission-level arrays and payload clauses Compliant (design), Result revised; SECURITY-11 misuse cases extended.
+- business-logic-model.md: §1 item bound counted first, whatever the form (971); *Not judged per item* revised; §5 continuation change breaking, raise compatible under the floor (954, 959, 1006-1010).
+- domain-entities.md: continuation in Recognised kind; rows Continuation span, Submission bounds, *Beyond bound*; Relationships.
+- invariant-coverage-matrix.md: re-checked at OBS §15 v1.1 (1943-1944); I2, I7 extended; I8 Covered (§12 1865-1880, §15 1944); Result Covered 5, N/A 6, Missing 0.
+- Questions raised in span-contract-functional-design-approval-questions.md (git-ignored), each Awaiting Answer, with options and the generator's recommendation: SC-FD-A17 (where the item bound is counted; rec. A), SC-FD-A18 (group array bounds; rec. A), SC-FD-A19 (recognising a continuation; rec. A), SC-FD-A20 (reason names and who names the wire reason: a conflict between SC-FD-A3 A item 6 and contract-design.md §6 run 2, raised, not decided; rec. A), SC-FD-A21 (a continuation's name against the name bound; new; rec. A). No answer applied. TD-FD-R1 not raised (U4's).
+- FD completion message not presented; NFR Requirements not started (RV54 stops at the questions)."
+**Context**: CONSTRUCTION, U2 span-contract, Functional Design Part 2 revision (run 2); SC-FD-A17 to A21 Awaiting Answer.
+
+---

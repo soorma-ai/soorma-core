@@ -10,6 +10,19 @@ this stage.
 
 An item is one span in its context: `(resource, scope, span)`. A submission is judged item by item.
 
+*(run 2)* Before any item is judged, the **item bound** is counted over every item in **submission order**,
+whatever its form (OBS v1.1 971, 975-980; BR-SC-18). Items from the one after the bound onward are
+rejected per item as ***beyond bound*** and are not judged below. Where the count is made (in U4, in
+what U2 ships, or both) is SC-FD-A17. Ingest's order of the whole-submission checks before it is U4's.
+
+```text
+n = 0
+for each item in submission order (resourceSpans[r], scopeSpans[s], spans[i]; depth first)
+  n = n + 1
+  n > item bound  -> rejected: beyond bound (not judged for its form)        (run 2)
+  otherwise       -> judged as below
+```
+
 ```text
 for each resourceSpans[r]
   for each scopeSpans[s]
@@ -39,7 +52,11 @@ item, it uses this order; that is U4's to confirm.
 A reserved key on a resource or scope rejects every item under it, each listed with its own pointer.
 
 **Not judged per item**: the declared version (whole submission, BR-SC-24); the body's size and
-parse (U4, DO-6); submission-level counts (**held**, GAP-SC-001).
+parse (U4, DO-6); submission-level counts (**held**, GAP-SC-001). *(run 2)* Now: the declared version
+(BR-SC-24); the body bound (BR-SC-32), checked first, and the parse (refused whole; U4, M2-TECH-10;
+OBS v1.1 973, 1004-1005); the item bound, counted as above before items are judged (BR-SC-18). Each
+item's members are judged against their member bounds at step 4 (BR-SC-17; 972). A continuation is
+judged as any item, recognised as SC-FD-A19 decides.
 
 ## 2. Version declaration and the window (OBS FR-007, §7b *Versioning*; SC-Q9 A)
 
@@ -99,8 +116,9 @@ a change to contract/span-contract/
   conventions pin moved, renaming or removing a role's attribute?   -> breaking
   sampling mapping changed?                                          -> breaking (vectors change)
   a bound tightened?                                                 -> breaking (a valid fixture turns invalid)
+  what a continuation span carries changed?                          -> breaking (run 2; OBS v1.1 959)
   optional attribute, kind or event added; class values widened;
-  a bound loosened                                                   -> compatible
+  a bound loosened, the floor and one-of-each still held             -> compatible (run 2: the condition, 954, 1006-1010)
 breaking -> a new span contract version, the window, a changelog row
 ```
 
