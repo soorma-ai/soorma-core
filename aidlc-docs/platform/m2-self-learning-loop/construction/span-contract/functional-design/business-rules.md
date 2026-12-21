@@ -47,6 +47,7 @@ passage is a line of `aiprd-docs/observability/requirements/prd.md` at that tag.
 | `contract/span-contract/v1/fixtures/valid/`, `fixtures/invalid/` | Whole OTLP JSON requests, one reason per invalid fixture, named in the file name (SC-Q6 A) | The fixture test; the protection check |
 | `contract/span-contract/v1/fixtures/sampling/vectors.json` (**Confirmed**, SC-FD-A3 A) | The sampling rule's test vectors (BR-SC-21) | The vectors test; the protection check |
 | `contract/span-contract/v1/fixtures/submission-order/` *(run 2; SC-FD-A17 A)* | Whole OTLP JSON requests of awkward shapes, each with the list of its item pointers in submission order; no bound value, no expected outcome | U2's check, by a depth-first walk (BR-SC-29); outside the per-item fixture test |
+| `contract/span-contract/v1/bounds.json` *(run 2; SC-NFR-Q10 A)* | Every bound value of v1: the item bound, the body bound, the group values, each member bound by schema pointer, the content budget and depth; its SPDX header in a `$comment` | U2's publication check: every `maxLength` and `maxItems` in `span-item.schema.json` equals its entry, and `span-contract.md` §Bounds agrees (BR-SC-35) |
 
 ---
 
@@ -165,6 +166,19 @@ identifier) are agent-asserted and interpreted at the pinned conventions version
 version is pinned at U2's NFR Requirements (carried question SC-NFR-Q4). Implementation:
 `span-contract.md` §Attributes and §Conventions pin. Verification: review at NFR Requirements; the
 fixtures use the pinned keys.
+*(run 2; SC-NFR-Q12 A, which sets the pins with SC-NFR-Q4 A)* **Two pins, each moved on its own**: the
+GenAI roles at **semantic-conventions-genai `v0.1.0`** (tag commit `d0e74ba6c48bcc4ded473b1828a8212f06b23753`;
+Development; builds on semantic-conventions `v1.45.0`); messaging and `error.type` at **semantic-conventions
+`v1.46.0`**. The role attributes above keep their names at v0.1.0, except the token-usage cache write count,
+`gen_ai.usage.cache_write.input_tokens` (BR-SC-27). *(run 2; SC-NFR-Q12 A, SC-NFR-Q3 G)* **The content keys**
+at the GenAI pin are nine: `gen_ai.tool.call.arguments`, `gen_ai.tool.call.result`, `gen_ai.tool.definitions`,
+`gen_ai.retrieval.documents`, `gen_ai.memory.records`, `gen_ai.system_instructions`, `gen_ai.input.messages`,
+`gen_ai.output.messages`, `gen_ai.prompt.variables`. Each is content (BR-SC-13), which the pin requires as
+structured `AnyValue` (semantic-conventions-genai `docs/gen-ai/gen-ai-spans.md`:516-518), and is bounded by
+the content budget on a span's attributes (BR-SC-17). Code Generation re-reads both pins; a newer release
+found then is raised as a question, not adopted silently (SC-NFR-Q4 A). The GenAI pin's unreleased breaking
+changes are recorded as a known upcoming move (`nfr-requirements.md` §5). Verification adds: the fixtures
+use the nine keys at the pin; review at Code Generation's re-read.
 
 **BR-SC-06: No span for span submission** (OBS §7a §1, CF-16). The contract states it as an emitter
 obligation. Ingest cannot tell such a span apart, so it is advisory. Implementation: `span-contract.md`
@@ -299,6 +313,11 @@ per capped key); `span-contract.md` §Attributes. Verification:
   the cap requires nothing) and `{nn}-attribute-key-repeated-uncapped.json` (a key the contract does not
   name, repeated on a span, accepted).
 
+*(run 2; SC-NFR-Q3 G)* **The nine content keys (BR-SC-05) join the capped keys** on a span's attributes, by
+the same `contains`/`minContains` 0/`maxContains` 1 mechanism and the same reason `attribute-key-repeated`,
+so the content budget (BR-SC-17) applies once per key. Verification adds the invalid
+`attribute-key-repeated--content.json` (`gen_ai.output.messages` twice on one span).
+
 **Proved at Code Generation, test-first**: U1's validator is Ajv2020 (`contract/scripts/validator.ts:16`,
 `103`), which has `minContains` and `maxContains`; whether U1's checks (`contract/scripts/checks/rules.ts`)
 accept them as written is unproven. A red test shows it first. If U1's checks reject them, that is a
@@ -357,6 +376,21 @@ not misread as *beyond bound*. U4 names its wire value (SC-FD-A3 A item 6 stands
 the floor rests on every defined member being bounded, in size and, for a repeated member, in how many it
 holds, and an unbounded depth leaves no maximum-size well-formed item (984-990). How the depth is
 expressed and its value stay at NFR Requirements (SC-NFR-Q3). Verification adds TC-SC-012.
+*(run 2; SC-NFR-Q3 G, SC-NFR-Q1 G)* **Depth and the content budget.** An attribute value is depth 1 (a
+primitive, or an `arrayValue` or `kvlistValue` of primitives), unrolled in the schema, except a content key's
+value on a span's attributes (BR-SC-05): that value is at most **8 containers deep**, unrolled to eight
+levels, and within a **content budget Bc = 98,304 bytes** under SC-NFR-Q7 A's measure. On events, links, the
+resource and the scope, the content keys take the general bounds. Inside a content value, every string is at
+most Bc code points and every array and key-value list at most ⌊Bc/3⌋ = 32,768 entries: ceilings for U1's
+`checkBounds`, which the budget always binds before. An item whose content value is deeper or over Bc is
+`member-over-bound`. **The budget is the one bound not expressed as `maxLength` or `maxItems`**: JSON Schema
+cannot state a byte size, and Ajv strict admits no custom keyword (NFR-WC-10). It is published in
+`bounds.json` and judged in code after the schema: by U2's protection check over the fixtures
+(`checks/span-contract.ts`, BR-SC-29), and by U4 at ingest (DO-9). Implementation adds the content `$defs`
+(BR-SC-31). Verification adds the invalid `member-over-bound--depth.json` (a general value at depth 2),
+`member-over-bound--content-depth.json` (depth 9) and `member-over-bound--content-budget.json` (Bc + 1 bytes;
+Ajv passes, the budget judge rejects); the valid `{nn}-content-at-budget.json` (exactly Bc bytes) and
+`{nn}-content-output-messages-reasoning.json` (a structured output message with a reasoning part).
 
 **BR-SC-18: The item bound** *(run 2; rewritten. Run 1's text: "Submission-level counts. Unbuilt under
 GAP-SC-001, option D (RV37)", with the three `maxItems`, the invalid fixture
@@ -422,6 +456,11 @@ conforming SDK's obligations. soorma-sdk builds them; U2 decides nothing for soo
 - send no member the contract does not define (1001-1003);
 - submit within the item bound and the body bound, splitting each export under them, and never retry an
   over-size body as it was (908; FR-024 498).
+- *(run 2; SC-NFR-Q3 G)* record each content key (BR-SC-05) in the structured form the GenAI pin requires
+  and bring it within the content budget and depth (BR-SC-17) before submitting, keeping the item: truncate
+  individual contents while keeping the JSON structure (semantic-conventions-genai `gen-ai-spans.md`:526-527),
+  filter output messages (138-141) or leave out optional properties (165-167). soorma-sdk's truncation is its
+  seam.
 
 The server enforces every bound whatever the client does (M2-FR-17). Implementation: `span-contract.md`
 §Obligations. Verification: TC-SC-014.
@@ -441,10 +480,25 @@ Requirements (SC-NFR-Q1), and must keep:
 A member a later version defines carries a bound from that version on (1010). Implementation:
 `span-contract.md` §Bounds, the values in a table per version (its form at NFR). Verification: TC-SC-008,
 TC-SC-009, TC-SC-010; U4's TC-TD-017.
+*(run 2; SC-NFR-Q10 A)* **The form**: `bounds.json` holds every value of v1 and `span-contract.md` §Bounds
+the table and the measure; a contract check asserts every `maxLength` and `maxItems` in the schema equals its
+`bounds.json` entry and that the table agrees. U4 reads the body bound and Bc from it; soorma-sdk reads the
+same file. *(run 2; SC-NFR-Q1 G)* The values are `nfr-requirements.md` §3. *(run 2; SC-NFR-Q11 A, with
+SC-NFR-Q3 G)* **Verification adds a fail-closed floor check** in `check:contract`: it computes the
+maximum-size item from the schema's own `maxLength` and `maxItems`, counting Bc once per content key in place
+of the content ceilings, and asserts the floor ≤ the body bound; each group `maxItems` ≥ the body bound ÷ 2;
+the continuation name bound = the span name bound + 9; the span name bound ≥ the longest recognised
+operation + 1 + the string bound; one of each; and that the content ceilings never bind before the budget.
 
 BR-SC-32 to 35 are numbered after BR-SC-31 so that no existing ID changes.
 
 **BR-SC-19: Encodings** (OTLP 1.12.0 § *JSON Protobuf Encoding*, derived):
+- *(run 2; SC-NFR-Q8 A)* **An `AnyValue` carries at most one value member** (OTLP's `oneof` of eight; a
+  conforming ProtoJSON serializer "MUST NOT emit ... multiple fields within the same `oneof`",
+  <https://protobuf.dev/programming-guides/json/>, read 2026-12-20). Two or more make the item malformed,
+  reason `type`; an empty `AnyValue` stays accepted. It holds at every level, the content levels included.
+  Implementation: `$defs/AnyValue` and each content level, the form built test-first at Code Generation.
+  Verification adds the invalid `type--any-value-two-members.json`;
 - `kind` and `status.code` are integers; enum name strings are malformed. `kind` is 1 to 5 (BR-SC-01);
   **a `kind` outside 1 to 5 is malformed (`type`)** (SC-FD-A16 A, RV45), `0` (`SPAN_KIND_UNSPECIFIED`,
   `opentelemetry/proto/trace/v1/trace.proto:158` @ `0373fe874d44dc914aff4d7e9bc1e064d4a10a50`)
@@ -694,6 +748,13 @@ no file under `contract/fixtures/` changes.
 owed no compatibility. Where v1 and M1 overlap, v1 keeps M1's names unless the pinned conventions
 name them otherwise, and each such rename is listed as breaking in `span-contract.md` §Changelog. The
 pin's renames are checked at NFR Requirements (SC-NFR-Q4).
+*(run 2; SC-NFR-Q12 A, SC-NFR-Q4 A)* Checked. At semantic-conventions `v1.46.0`, `messaging.system` is
+replaced by `messaging.system.name`; v1 follows it, and §Changelog lists it as breaking against M1's shape
+(1606-1609). M1 emitted no GenAI spans (1611-1612), so no GenAI difference breaks a shipped emitter;
+§Changelog names v0.1.0's differences from v1.41.0 for BR-SC-05's roles: `gen_ai.usage.cache_creation.input_tokens`
+becomes `gen_ai.usage.cache_write.input_tokens`; the provider value `mistral_ai` becomes `mistral`;
+`gen_ai.agent.id`, `gen_ai.provider.name` and the cache token counts are removed from the internal
+agent-invocation span.
 
 ---
 
@@ -735,6 +796,10 @@ check (OBS §7b). Stated in `span-contract.md` §Compatibility.
 is edited. The `$defs` names are **Confirmed** (SC-FD-A3 A): `ExportTraceServiceRequest`, `ResourceSpans`,
 `Resource`, `ScopeSpans`, `InstrumentationScope`, `Span`, `SpanEvent`, `SpanLink`, `SpanStatus`,
 `KeyValue`, `AnyValue`, `ArrayValue`, `KeyValueList`, `SamplingThreshold` if kept here.
+*(run 2; SC-NFR-Q3 G)* Added for the content keys' unrolled values: one entry per level,
+`ContentAnyValue1` to `ContentAnyValue8` and `ContentLeafValue` (primitives only), with the content key-value
+that selects them; the exact names are fixed at Code Generation under this pattern. Each is listed in
+`requestSide` (F1, as written); no U1 rule is edited.
 
 ---
 
