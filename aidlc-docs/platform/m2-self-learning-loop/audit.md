@@ -5741,3 +5741,115 @@ OUT OF BOUNDS:
 **Context**: CONSTRUCTION, U2 span-contract, NFR Requirements; SC-NFR-Q1, Q3, Q12 presented (RV58)
 
 ---
+
+## U2 span-contract NFR Requirements: SC-NFR-Q12, Q3 and Q1 held for a redraft against semantic-conventions-genai v0.1.0 (RV59-Q1 A); review block RV59 (human input)
+**Timestamp**: 2026-12-21T16:41:30Z
+**User Input**: "soorma-core M2, RV59: read semantic-conventions-genai v0.1.0; redraft SC-NFR-Q12, Q3 and Q1 against it; stop at them
+
+VERIFIED STATE (review, 2026-12-21)
+- dev = origin/dev = f50d3717af5cf7a7cf7f0ff337c4e037c94b9ac9, one commit on 296b83f; origin/main 75cf1c8 is in origin/dev. Message has "for #62" and the Co-Authored-By trailer; closing_keywords.py exit 0. CI run 50831551438 on f50d371: success.
+- audit.md grew 102 0 from 296b83f (append-only; entries 15:05:06Z, 15:14:52Z); aidlc-state.md 2 2.
+- On disk: the NFR plan, 646 lines; SC-NFR-Q2 and Q4 to Q11 Answered A; SC-NFR-Q1, Q3 and Q12 Awaiting Answer.
+- The review's own read of open-telemetry/semantic-conventions-genai (to be confirmed by your read): its only release is v0.1.0, published 2026-11-21, tag commit d0e74ba6c48bcc4ded473b1828a8212f06b23753. docs/gen-ai/gen-ai-spans.md, Recording content on attributes (about lines 503-527): "These attributes MUST be recorded as AnyValue values conforming to their JSON schemas." The review found no JSON-string allowance in that file or in docs/registry/attributes/gen-ai.md. The registry lists nine any-typed keys: input.messages, output.messages, system_instructions, tool.definitions, tool.call.arguments, tool.call.result, retrieval.documents, memory.records, prompt_variables. model/gen-ai/gen-ai-output-messages.json keeps ReasoningPart and adds CompactionPart and TranscriptionPart.
+- So SC-NFR-Q12 A with SC-NFR-Q3 E, as drafted, would reject the form the pinned conventions require.
+- RV59-Q1: A) hold SC-NFR-Q12, Q3 and Q1 for a redraft against semantic-conventions-genai v0.1.0; B) answer SC-NFR-Q12 B, Q3 E and Q1 D now.
+
+HUMAN DECISION: RV59-Q1 A
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u, using cat >> audit.md with a quoted heredoc (the timestamp put in with printf). Never open audit.md in an editor tool, never rewrite it, never change an existing entry. Quote the HUMAN DECISION line at the top of your reply. Log RV59-Q1's answer by ID. Record commit f50d371 and CI run 50831551438 (success).
+2. git fetch origin. Confirm dev equals origin/dev at f50d371 and git merge-base --is-ancestor origin/main origin/dev succeeds; if a ref moved, stop and report what moved it.
+3. If RV59-Q1 is A:
+   a. Read semantic-conventions-genai at v0.1.0 by its tag commit, saving files under your scratch folder: gen-ai-spans.md (whole), gen-ai-events.md, the attribute registry, and the JSON schemas of every any-typed content key. Confirm or correct each point of the review's read above, with file and line. List every key BR-SC-05 names that v0.1.0 renames, removes or changes in type against v1.41.0; each is a named break (OBS 1606-1609). Record v0.1.0's stated stability.
+   b. Redraft SC-NFR-Q12 on that read. Keep option B (v1.41.0) and say what each option means for an instrumentation that follows the current conventions.
+   c. Redraft SC-NFR-Q3 for each Q12 option: which form each content key may take; the depth and widths the structured form needs at v0.1.0 (its schemas' nesting, counted in AnyValue containers); and, for any option that admits only a string where the pin requires structure, the departure stated plainly as one. Include at least one option that admits the structured form at bounded depth and widths, built literally with its floor, headroom and memory figures, and one that keeps content within a single bound across its structure if the measure allows.
+   d. Redraft SC-NFR-Q1 to match: each option's body bound, content bounds, the reasoning carried at most, the floor built literally, headroom, memory figures, and OBS's Evolution rule (raising compatible, lowering breaking).
+   e. Give each of Q12, Q3 and Q1 your recommendation, with reasoning and sources, marked as yours, and say how the three fit together. If the read finds something OBS does not settle (for example, whether a structured form the conventions require may be refused), classify it via prd-gap-classification.md before recommending.
+   If RV59-Q1 is B: record SC-NFR-Q12 B, SC-NFR-Q3 E and SC-NFR-Q1 D in the plan, skip a to e, and stop after step 5 reporting that every NFR question is answered.
+4. Append an audit.md entry, the same way as step 1, recording the read and the redrafted questions presented (the approval prompt, logged before asking).
+5. Commit the changed durable files on dev. Put the message in the command (git commit -F - with a quoted heredoc), with "for #62" and the trailer Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>, and check it for closing keywords. git push origin dev. Run gh run watch on that commit's CI run in the foreground, with the Bash timeout 600000. If it times out before the run ends, run the same watch once more and report. Watching again is not a rerun of CI. A failing run is a stop.
+6. Stop at the redrafted questions. Report:
+   - the HUMAN DECISION line, quoted;
+   - step 2's output;
+   - step 3a's read, with citations, including where it confirms or corrects the review's read;
+   - SC-NFR-Q12, Q3 and Q1 as redrafted, each with options, your recommendation and its arithmetic;
+   - the commit SHA and origin/dev after the push; the CI run ID and its conclusion;
+   - the audit.md entries added, with their timestamps, and git diff --numstat for audit.md against f50d371 before the commit;
+   - git status --short;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - NFR Requirements follows nfr-requirements.md: artifacts only after every question is answered; it waits for explicit approval with its 2-option message (spine, NFR Requirements). This round stops at the redrafted questions.
+  - A question the PRDs underdetermine is classified via prd-gap-classification.md before it is resolved; a bound value is a technology question the build answers.
+  - Every answer is logged in audit.md by question ID (question-format-guide.md); every approval prompt is logged before asking (spine, Prompts Logging Requirements).
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output; the file is never rewritten whole (spine, Prompts Logging Requirements).
+  - Plan checkboxes are marked in the same interaction as the work (spine, Plan-Level Checkbox Enforcement).
+- The human's decisions and preferences:
+  - The decision line above; SC-NFR-Q2 and Q4 to Q11 A, RV58-Q1 A, RV56-Q1 A, SC-FD-A17 to A21 A, SC-FD-A20 A's departure from SC-FD-A3 A item 6, RV8-Q1 A, QA-Q2 A and every earlier answer stand.
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18). Never write a command that reads stdin with nothing piped to it.
+  - Commit messages go in the command; "for #N", never a closing keyword.
+  - Test-first, red then green, for every code change (later, at Code Generation).
+  - Dependabot PRs and dependency upgrades are the human's separate maintenance work.
+- The review's rules:
+  - Pacing: this round ends at the redrafted SC-NFR-Q12, Q3 and Q1.
+  - Every question carries options and your recommendation, with sources, marked as yours; never pick an answer.
+  - Seams for deferred scope: U4's count, ingest order, permits and memory, TD-FD-R1 (DO-8) and soorma-sdk's splitter keep named seams; a later move of the GenAI pin keeps one too.
+  - A figure from a scratch script is labelled as yours, not a source; a figure from the formula alone is labelled so.
+  - A change to U1's or M1's code, tests or contract is a stop.
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, run ID and timestamp is copied from the output of the command that produced it (hazard 27).
+  - Report anything decided without asking.
+  - Your scratch folder is /tmp/gen-69e9931b/.
+- Network:
+  - git fetch origin in soorma-core, soorma-prd, soorma-sdk and soorma-aidlc;
+  - git push origin dev in soorma-core;
+  - read-only gh calls (pr view, pr checks, run list, run view, run watch, issue list, issue view, api GET) against soorma-ai/soorma-core, soorma-ai/soorma-prd and soorma-ai/soorma-sdk;
+  - read-only gh api GET against open-telemetry/semantic-conventions, open-telemetry/semantic-conventions-genai, open-telemetry/opentelemetry-specification and open-telemetry/opentelemetry-proto, at a tag or commit;
+  - nothing else.
+- Reads: soorma-prd files at tags and commits through git show or git diff (read-only); soorma-core files; the OpenTelemetry files above, saved under your scratch folder.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/ in soorma-core; your scratch folder.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1 and QA-Q2 A, the human's recorded departures. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS:
+- answering SC-NFR-Q1, Q3, Q12 or any new question; writing the NFR artifacts; NFR Design, QA enrichment, the design PR, Code Generation and any other unit;
+- changing U2's approved Functional Design artifacts (a needed change is a question);
+- changing an answered NFR question (a needed change is a question);
+- any gh write (no PRs, issue comments, edits or labels);
+- code, test, contract, workflow or dependency changes;
+- archiving or resetting artifacts;
+- installing packages;
+- edits to files in soorma-prd, soorma-sdk, soorma-aidlc or memory;
+- tags;
+- Docker, servers or containers;
+- ending any process;
+- Dependabot PRs and branches;
+- edits under aidlc-docs/tooling/;
+- settings and alerts;
+- rebase, amend and force-push;
+- pushing any branch but dev;
+- reading ~/.claude or any agent transcript."
+**AI Response**: "Answer logged by question ID: RV59-Q1 A (hold SC-NFR-Q12, SC-NFR-Q3 and SC-NFR-Q1, Awaiting Answer, for a redraft against open-telemetry/semantic-conventions-genai v0.1.0). Recorded: commit f50d3717af5cf7a7cf7f0ff337c4e037c94b9ac9 on dev, CI run 50831551438 success. Next: step 2 fetch and ref check; step 3a read of semantic-conventions-genai v0.1.0 at its tag commit; steps 3b to 3e redraft."
+**Context**: CONSTRUCTION, U2 span-contract, NFR Requirements; RV59-Q1 A (RV59)
+
+---
+
+## U2 span-contract NFR Requirements: semantic-conventions-genai v0.1.0 read; SC-NFR-Q12, Q3 and Q1 redrafted (RV59); approval prompt
+**Timestamp**: 2026-12-21T16:56:56Z
+**User Input**: "(none in this entry; acting on RV59-Q1 A, logged above)"
+**AI Response**: "Read open-telemetry/semantic-conventions-genai v0.1.0, its only release (published 2026-11-21T00:29:01Z; tag commit d0e74ba6c48bcc4ded473b1828a8212f06b23753), through gh api at the tag commit, saved under /tmp/gen-69e9931b/rv59/genai/ with SHA256SUMS. Findings, cited in the plan by file and line:
+- stability development (model/manifest.yaml:7-8; every page Status Development); builds on semantic-conventions v1.45.0; error.md identical at v1.45.0 and v1.46.0;
+- content attributes MUST be recorded as AnyValue conforming to their JSON schemas (docs/gen-ai/gen-ai-spans.md:503, 516-518); the JSON-string fallback for spans removed (CHANGELOG.md:106-108, #634); MAY truncate preserving JSON structure (526-527);
+- nine any-typed content keys, each unbounded_size: true (model/gen-ai/registry.yaml 619, 641, 667, 862, 941, 974, 1034, 1106, 1221); the review's 'prompt_variables' is gen_ai.prompt.variables;
+- ReasoningPart kept (gen-ai-output-messages.json:336-341); CompactionPart (59-64) and TranscriptionPart (544-549) added;
+- against v1.41.0 for BR-SC-05's keys: gen_ai.usage.cache_creation.input_tokens renamed gen_ai.usage.cache_write.input_tokens (CHANGELOG 56-58); provider value mistral_ai renamed mistral (72-74); gen_ai.agent.id, gen_ai.provider.name and the cache token counts removed from the internal invoke_agent span (34-36, 40-42, 67-71); the other role keys unchanged in name and type. M1 emitted no GenAI spans (OBS 1611-1612).
+The review's read is confirmed, with the one key name corrected. The structured messages need 5 AnyValue containers (a server tool call part's required object), correcting RV58's 4.
+Redrafted in the plan (construction/working/span-contract-nfr-requirements-plan.md, git-ignored), all Awaiting Answer:
+- SC-NFR-Q12: A v0.1.0 for GenAI plus v1.46.0 for the rest; B v1.41.0 (kept); C v1.46.0 alone; each with what it means for an instrumentation following the current conventions. Classified technology, with one constraint: under A, a Q3 option refusing the structured form would be a specification gap against soorma-prd (OBS 318). Generator's recommendation (mine): A.
+- SC-NFR-Q3: A to E as before, marked by pin (under Q12 A they need the specification gap); F rebuilt at depth 5; G new, structured within a single JCS-byte budget Bc per content key, depth 8, amending BR-SC-05 and BR-SC-17's implementation. Generator's recommendation (mine): G.
+- SC-NFR-Q1: A to C unchanged; D, E (with Q3 E, Q12 B or C); F 64 MiB (Q3 F); G 16 MiB, Bc 98,304 bytes; H 32 MiB, Bc 786,432 bytes (Q3 G). Floors built literally with nine and seven keys (G: 16,273,706 bytes, headroom 503,510, 3.00%; 16,098,134, 4.05%). Generator's recommendation (mine): G.
+How they fit: Q12 A fixes nine keys and the structured MUST, leaving Q3 F or G; G keeps the 16 MiB body bound. Fallback: Q12 B with Q3 G (or E) and Q1 G (or D).
+Approval prompt: the human is asked to answer SC-NFR-Q12, SC-NFR-Q3 and SC-NFR-Q1 (in that order) in the plan's [Answer]: tags or by question ID. No NFR artifact written; no bound value decided; no Functional Design file changed."
+**Context**: CONSTRUCTION - U2 span-contract, NFR Requirements, RV59 step 3 and 4: read and redraft; stop at SC-NFR-Q12, Q3 and Q1
+
+---
