@@ -13,7 +13,7 @@ Gaps found while building U2, classified under `prd-gap-classification.md`. A Te
 **Owner**: Observability (OBS)
 **Unit**: U2 `span-contract` (the count); U4 `trace-data` (ingest applies the count, and the body-size cap, DO-6, folded in by RV37-Q1 A)
 **Issue**: https://github.com/soorma-ai/soorma-prd/issues/54 (raised 2026-12-20, RV37, linking this entry at `fb6e114`)
-**Resolved by**: —
+**Resolved by**: OBS @ `prd-observability-v1.1` (annotated tag on `f3bc2db7a8254ecefe2151bfef78a0cd69fe84d3`, PR #55's merge commit) §22; §7b *Submission Bounds*; FR-008; §7a *Span Semantics* §1 and §5; §9 *Failure Modes*; §12 *Enforcement Position*
 
 ### What the build needs
 
@@ -115,4 +115,38 @@ The human chose **A with D**:
 
   U2's Functional Design is not reported complete while this gap blocks part of it.
 
-**Status**: Open. Worked around under option D (RV37): see *Route*
+**Status**: **Resolved — PRD amended** (PRD re-intake run 2, 2026-12-21, RV48). Worked around under
+option D (RV37) until then; the work-around comes out (`prd-intake.md` Step 9.4 item 5).
+
+### Resolution (re-intake run 2, Step 9.4)
+
+Read at `prd-observability-v1.1`, the tag the slice now draws on. #54 closed 2026-12-21T03:47:32Z
+(COMPLETED, by PR #55); the closed issue is not the evidence, the sections are. What the build needs,
+answered:
+
+- **May core bound how many spans one submission carries?** Yes: an **item bound** (§7b *Submission
+  Bounds*; §22, Q1 A, Q2 A). Not a numeric cap, by the splitting test (§12 *Enforcement Position*; §15
+  I8). §7a §5 now reads "any number of them across submissions, each submission within the span
+  contract's bounds".
+- **What happens to a submission over it?** Not refused. The items beyond the bound, in **submission
+  order** (document order, depth-first: each resource group, each scope group, each span), are rejected
+  per item with the reason ***beyond bound***, distinct from *malformed*, "whatever their form"; the
+  rest are judged as before (FR-008; §7b; §9 *Failure Modes*). The item bound counts every item,
+  whatever its validity. Where the encoding bounds its resource or scope groups, those bounds admit any
+  submission within the item bound.
+- **May span submission cap its body size (DO-6)?** Yes: a **body bound** in core. An over-size body is
+  refused whole, nothing recorded, the attribution record included. **The floor**: it admits any single
+  maximum-size well-formed item. Its order against the credential check is technical design (FR-008;
+  §9; Q3 A). An **unparseable body** is refused whole, nothing recorded (Q5 A). Both are refusal grounds
+  FR-008 names.
+- **Values**: none in the PRD (I11). Each is set in technical design and **published with the span
+  contract version**; raising one is compatible while the floor holds, lowering one is breaking (§7b
+  *Compatibility Policy*, *Versioning*; Q4 A).
+
+v1.1 decides more than the gap asked: every member the contract defines carries a bound, each
+repeated member a count bound (Q7 A, RV4-Q1 A, Q11 A); the SDK's handling of content and counts
+beyond their bound (Q9 A, Q12 A); each bound admits what a kind requires or names (Q13 A); continuation
+spans (Q14 A); no attribution record for a refused submission (Q6 A, R-10 owed by PF); an unavailable
+ingest or attribution store is an availability failure (Q10 A). Their effect on U2 and U4 is in
+`audit.md`, RV48's re-intake entry, and is taken up when the re-opened stages and U2's Functional
+Design resume.

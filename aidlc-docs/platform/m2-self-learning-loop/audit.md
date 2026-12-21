@@ -4305,3 +4305,281 @@ No new question. Step 4: nothing in U2's Functional Design is unsettled other th
 **Context**: CONSTRUCTION, U2 span-contract, Functional Design Part 2, RV45 steps 2 to 4. FD completion message held (GAP-SC-001, soorma-prd#54).
 
 ---
+
+## Construction - U2 span-contract - Functional Design: review block RV46 (human input); U2 parked
+**Timestamp**: 2026-12-20T21:37:25Z
+**User Input**:
+```text
+soorma-core M2, RV46: U2 span-contract parked on soorma-prd#54; record 3c1e463, then wait
+
+VERIFIED STATE (review, 2026-12-20)
+- dev = origin/dev = 3c1e46369f89198447841fdc43407100469a5ae1; working tree clean; origin/main 08dba2ea0925d7aceea97ab7d4bc854d82d81ca0 is an ancestor of dev. Message has "for #62" and the Co-Authored-By trailer; closing_keywords.py exit 0.
+- CI run 50682185202 on 3c1e463 (push, dev): success. 3c1e463 and run 50682185202 are not yet in audit.md.
+- On disk: SC-FD-A16 [Answer]: A (RV45), Status Answered; no question awaiting an answer.
+- soorma-ai/soorma-prd#54 is OPEN, no comments, no linked PR. U2's Functional Design gate stays held under RV38-Q1 A.
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u, using cat >> audit.md with a quoted heredoc. Never open audit.md in an editor tool, never rewrite it, never change an existing entry. In the same entry, record commit 3c1e463 and CI run 50682185202 (success).
+2. git fetch origin. Confirm dev equals origin/dev at 3c1e463. If origin/dev moved, do not fast-forward; stop and report what moved it.
+3. Do not commit or push this round: the audit.md entry goes in with the next commit, after #54 is answered.
+4. U2 stays parked (RV38-Q1 A; RV45). Do no further U2 work, do not present the Functional Design completion message, and do not start NFR Requirements or another unit, until a block tells you #54's answer is tagged. Stop and report:
+   - step 2's output;
+   - the audit.md entry added, with its timestamp, and git diff --numstat for audit.md against 3c1e463;
+   - git status --short (expected: only audit.md modified);
+   - #54's state;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output, and the file is never rewritten whole (spine, Prompts Logging Requirements).
+  - Option D keeps the gap Open, and no stage is reported complete with an unresolved gap blocking part of it (prd-gap-classification.md, On D).
+  - A raised gap is not resolved until re-intake confirms it (prd-gap-classification.md, Where Resolution Happens; prd-intake.md Step 9).
+  - Each unit is completed before the next begins (spine, Construction).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18). Never write a command that reads stdin with nothing piped to it.
+  - RV38-Q1 A stands: U2 waits for #54's answer as a new OBS tag.
+  - Dependabot PRs and dependency upgrades are the human's separate maintenance work.
+- The review's rules:
+  - audit.md changes only by appending (step 1); an existing entry is never edited.
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, run ID and timestamp is copied from the output of the command that produced it (hazard 27).
+  - Report anything decided without asking.
+  - Your scratch folder is /tmp/gen-69e9931b/.
+- Network:
+  - git fetch origin in soorma-core;
+  - read-only gh issue view against soorma-ai/soorma-prd;
+  - nothing else.
+- Allowed writes: audit.md under aidlc-docs/platform/m2-self-learning-loop/; your scratch folder.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS:
+- commits and pushes this round;
+- any edit other than the audit.md append;
+- the Functional Design completion message;
+- NFR Requirements and any other unit;
+- any code, test, contract, workflow or dependency change;
+- installing packages;
+- any gh write (no issue comments, edits or labels; no PRs);
+- edits to files in soorma-prd, soorma-sdk, soorma-aidlc or memory;
+- tags;
+- Docker, servers or containers;
+- ending any process;
+- Dependabot PRs and branches;
+- edits under aidlc-docs/tooling/;
+- settings and alerts;
+- rebase, amend and force-push;
+- reading ~/.claude or any agent transcript.
+```
+**AI Response**: Recorded: RV45's commit 3c1e46369f89198447841fdc43407100469a5ae1 on dev, pushed; CI run 50682185202 on it, conclusion success. No commit or push this round; this entry goes in with the next commit, after soorma-ai/soorma-prd#54 is answered. U2 stays parked (RV38-Q1 A; RV45): no further U2 work until a block reports #54's answer tagged.
+**Context**: CONSTRUCTION, U2 span-contract, Functional Design held on GAP-SC-001; review block RV46.
+
+---
+
+## Construction - PRD re-intake: review block RV48 (human input)
+**Timestamp**: 2026-12-21T04:47:06Z
+**User Input**:
+```text
+soorma-core M2, RV48: soorma-prd#54 answered by prd-observability-v1.1; run PRD re-intake (prd-intake Step 9), stop at its approval
+
+VERIFIED STATE (review, 2026-12-21)
+- soorma-ai/soorma-prd#54: CLOSED (completed) 2026-12-21T03:47:32Z, closed by soorma-ai/soorma-prd PR #55, MERGED into main as f3bc2db7a8254ecefe2151bfef78a0cd69fe84d3.
+- Tag prd-observability-v1.1 is annotated and peels to f3bc2db7a8254ecefe2151bfef78a0cd69fe84d3; prd-observability-v1.0 is unchanged. No other PRD this initiative draws on has a newer tag than the one recorded (PF v1.4, ID v1.1, MEM v1.1, EVAL v1.0).
+- OBS at v1.1 reads Approved; its Approval Sign-Off has an "Amendment to v1.1 (§22)" row, approved via PR #55, 2026-12-21. §22 is the amendment for GAP-SC-001.
+- soorma-ai/soorma-prd PR #56 MERGED as ab0ba400cded228585572856344648ea63f95230 = soorma-prd origin/main. The brief backlog/m2-self-learning-loop.md last changed at 64b1065, on origin/main; it cites OBS @ prd-observability-v1.1. The initiative's recorded brief pin is 57b1cf6 (Intake History run 1).
+- soorma-core: dev = origin/dev = 3c1e46369f89198447841fdc43407100469a5ae1 at the last review; audit.md had an uncommitted RV46 entry (2026-12-20T21:37:25Z), and may have an RV47 entry if that block was sent.
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u, using cat >> audit.md with a quoted heredoc. Never open audit.md in an editor tool, never rewrite it, never change an existing entry.
+2. git fetch origin in soorma-core and soorma-prd. Confirm soorma-core dev equals origin/dev at 3c1e463 and git merge-base --is-ancestor origin/main origin/dev succeeds; if origin/dev moved, stop and report what moved it. Confirm the soorma-prd facts above yourself (tag peel, PR #55 and #56 merge commits, #54 state); don't take them from this block.
+3. Run PRD re-intake per prd-intake.md Step 9, in order (9.1 to 9.7), triggered by #54's closing. In particular:
+   - 9.2: re-read the brief at its new pin on origin/main and diff soorma-core's column, scope rows and decide-at-intake items against 57b1cf6.
+   - 9.3: delta intake of OBS at prd-observability-v1.1: Step 2 at the new tag, including PR #55's review discussion; read §22 and every other change in git diff prd-observability-v1.0 prd-observability-v1.1 -- aiprd-docs/observability/; re-assess only the coverage-map rows they touch. Then the cross-PRD checks.
+   - 9.4: re-assess GAP-SC-001 against what the build needs, at v1.1, and every other unresolved gap. GAP-SC-001 was worked around under option D: carry it into 9.6.
+   - 9.6: update every row citing the OBS tag, including the platform invariants row and its tag check, and identify which approved stages re-open and how far each reaches.
+4. While reading v1.1, list for U2 span-contract what it changes in the held Functional Design, without editing business-rules.md or the other U2 design files this round: at least BR-SC-18 and its fixture, L1 row 10, the SECURITY-05 submission-array clause, the new "beyond bound" outcome, the body bound and its floor, the unparseable body, the per-member and repeated-member bounds against BR-SC-16 and 17, and "undefined members count against the body" against SC-FD-A2 B. Where v1.1 leaves a case to technical design, say so; where it conflicts with an answered SC-FD question, or leaves the design silent or contradictory, draft a question with options and your recommendation (with sources), to be raised in U2's questions file after the re-intake approval. Do the same for any other unit v1.1 reaches (U4 and later).
+5. If v1.1 changes anything U1 wire-contract built (merged in PR 72 as 6f591cc), or any other completed work, stop and report it with the section and the U1 file; do not change it.
+6. Commit the changed durable files, including the pending audit.md entries, on dev. Put the message in the command (git commit -F - with a quoted heredoc), with "for #62" and the Co-Authored-By trailer (Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>), and check the message for closing keywords. git push origin dev. Run gh run watch on that commit's CI run in the foreground, with the Bash timeout 600000. If it times out before the run ends, run the same watch once more and report. Watching again is not a rerun of CI. A failing run is a stop.
+7. Present the 9.7 message (Step 7's message, with gaps resolved, scope added and stages re-opened) and stop at its approval. Report:
+   - step 2's output;
+   - the brief's new pin and the diff of soorma-core's column against 57b1cf6;
+   - each coverage-map row re-assessed, and each OBS change outside §22 you found;
+   - each gap's new status, with Resolved by;
+   - the Extension Configuration rows updated;
+   - the stages re-opened and how far each reaches;
+   - step 4's list and the drafted questions with your recommendations;
+   - anything for step 5;
+   - the commit SHA and origin/dev after the push; the CI run ID and its conclusion;
+   - the audit.md entries added, with their timestamps, and git diff --numstat for audit.md against 3c1e463 before the commit;
+   - git status --short;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - Re-intake is Step 9 of inception/prd-intake.md; 9.7 waits for explicit approval, logged in audit.md.
+  - A gap is resolved only when the section at a tag this slice draws on answers what the build needs; a closed issue is not enough (Step 9.4).
+  - A worked-around gap's resolution changes requirements; the work-around comes out (Step 9.4, item 5).
+  - PRD-scoped IDs are qualified by the PRD's key (OBS FR-008).
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output; the file is never rewritten whole (spine, Prompts Logging Requirements).
+  - A question the PRDs underdetermine is classified via prd-gap-classification.md before it is resolved.
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18). Never write a command that reads stdin with nothing piped to it.
+  - Commit messages go in the command; "for #N", never a closing keyword.
+  - RV38-Q1 A: U2 waited for #54's answer as a new OBS tag, then re-runs PRD intake at that tag and finishes GAP-SC-001.
+  - Dependabot PRs and dependency upgrades are the human's separate maintenance work.
+- The review's rules:
+  - Pacing: this round ends at the 9.7 approval. Mark re-opened stages and say how far each reaches, but don't re-run any of them, and don't edit U2's design files, this round. If your rules require a re-run before the 9.7 message, stop and report the conflict.
+  - Steps 9.4 (item 4) and 9.5 ask for issue comments; this block allows no gh write. If either is needed, stop and report the comment you would post.
+  - Where the PRD or design is silent or contradictory on a case, raise it as a question with options and your recommendation; never pick an answer.
+  - A change to U1's or M1's code, tests or contract is a stop (step 5).
+  - A fact from an outside source is cited by tag or commit, file and section, or labelled unverified (hazard 22).
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, run ID and timestamp is copied from the output of the command that produced it (hazard 27).
+  - Report anything decided without asking.
+  - Your scratch folder is /tmp/gen-69e9931b/.
+- Network:
+  - git fetch origin in soorma-core, soorma-prd, soorma-sdk and soorma-aidlc;
+  - git push origin dev in soorma-core;
+  - read-only gh calls (pr view, run list, run view, run watch, issue list, issue view, api GET) against soorma-ai/soorma-core, soorma-ai/soorma-prd and soorma-ai/soorma-sdk;
+  - nothing else.
+- Reads: soorma-prd files at tags and commits through git show or git diff (read-only).
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/ in soorma-core; your scratch folder.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1, the human's recorded departure. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS:
+- re-running any re-opened stage, the Functional Design completion message, NFR Requirements, and any other unit;
+- edits to U2's design files (business-rules.md, business-logic-model.md, domain-entities.md, the coverage matrices) this round;
+- any code, test, contract, workflow or dependency change;
+- installing packages;
+- any gh write (no issue comments, edits or labels; no PRs);
+- edits to files in soorma-prd, soorma-sdk, soorma-aidlc or memory;
+- tags;
+- Docker, servers or containers;
+- ending any process;
+- Dependabot PRs and branches;
+- edits under aidlc-docs/tooling/;
+- settings and alerts;
+- rebase, amend and force-push;
+- pushing any branch but dev;
+- reading ~/.claude or any agent transcript.
+```
+**AI Response**: Re-intake started (prd-intake.md Step 9), triggered by soorma-ai/soorma-prd#54's closing. Steps 2 onward follow in later entries.
+**Context**: CONSTRUCTION (U2 parked), PRD re-intake Step 9; review block RV48, step 1.
+
+---
+
+## PRD Intake: Re-Intake Run 2, Steps 9.1 to 9.6 (RV48)
+**Timestamp**: 2026-12-21T05:01:12Z
+**User Input**: "(none; the RV48 block, logged above, directs this work)"
+**AI Response**: "Re-intake run 2 at prd-observability-v1.1 (prd-intake.md Step 9):
+- Step 2 facts: soorma-core dev = origin/dev = 3c1e46369f89198447841fdc43407100469a5ae1; the ancestor check passes (exit 0). soorma-prd origin/main ab0ba400cded228585572856344648ea63f95230. prd-observability-v1.1 is annotated and peels to f3bc2db7a8254ecefe2151bfef78a0cd69fe84d3. PR #55: MERGED as f3bc2db7…, 2026-12-21T03:47:31Z, closingIssuesReferences [#54]. PR #56: MERGED as ab0ba400…, 2026-12-21T04:27:02Z. #54: CLOSED (COMPLETED) 2026-12-21T03:47:32Z. No newer tag for PF, ID, MEM or EVAL.
+- 9.1: not needed; the state is already multi-PRD.
+- 9.2: brief re-pinned at 64b1065a1c0127e0d6b1224c64cefde80d624a8c (Status Ready). The diff from 57b1cf6 (11 insertions, 9 deletions) re-cites OBS only: the status revision note; Draws on; the Not yet specified OBS paragraph and owner line; the In and Out observability headings; three In rows re-worded (FR-004 to 006 add the bounds and continuation spans; FR-007 and 008 add the item, member and body bounds; FR-024 and 026 add splitting under the bounds). soorma-core's column, Decide at intake and every Out row are unchanged. Scope added: none.
+- 9.3: delta intake of OBS at v1.1. Approved, kind plane, Version 1.1; upstream unchanged (PF v1.4, ID v1.0). PR #55 has no review, no comment and no inline comment; the reasoning is in §22 and the step-8 comment on #54 (2026-12-21T04:19:00Z). The OBS changes outside §22 are listed by section in the coverage map, *Re-Intake Run 2*. Cross-PRD: MEM v1.1 and EVAL v1.0 declare OBS v1.0, which is RI2-Q1. MEM cites OBS §9; EVAL cites OBS FR-005 and FR-007; what each relies on holds at v1.1. build-sequence.md on origin/main ab0ba400 draws on OBS v1.1. Reported, not blocking: §12's sign-off line at the tag (prd.md line 1893) still reads 'pending the human's acknowledgment (§22)', while §21 and aiprd-state.md record it at 2026-12-21T02:51:34Z.
+- 9.4: GAP-SC-001 is Resolved — PRD amended. Resolved by OBS @ prd-observability-v1.1 §22 (Q1 to Q14, RV3-Q1, RV4-Q1), §7b Submission Bounds, FR-008, §7a §1 and §5, §9 Failure Modes and §12 Enforcement Position. The option D work-around comes out and is carried into the re-opened stages. The other gaps are unchanged: M1 GAP-INT-003, 006, 007, 009, GAP-AE-001 and GAP-ET-001; OBS v1.1 classifies the reading-1 outage as an availability failure, but #31 stays PF's. OBS R-10 is recorded as an open risk owed by PF. No issue comment is owed.
+- 9.5: N/A, no intake gaps.
+- 9.6: the Extension Configuration invariants row was re-read at the five run-2 tags; invariants.md is identical at all six tags read (sha256 c66c017052310db1…, 205 lines). OBS v1.1 §15 I1 to I11 are still all Addressed; the I4, I7, I8 and I11 evidence is amended. DO-6's classification is answered (U2 states the body bound, its value at NFR; U4 enforces it).
+- Stages re-opened, none re-run (RV48 pacing; the restart needs the 9.7 approval):
+  - Requirements Analysis: M2-FR-02, M2-FR-12, M2-FR-13.
+  - User Stories: US-06 re-check only.
+  - Application Design: contract-design.md §6 and the component-methods.md ingest row.
+  - QA inception specs: TC-SC-001 to 007, and TC-TD-005 to 008 and 012.
+  - U2: the L1 gate (row 10 and the v1.1 rows), then Functional Design.
+  - Workflow Planning and Units Generation: re-checked, not re-opened.
+- U1 (step 5): nothing in U1 changes, so no stop.
+  - contract/conventions/errors.md already has payload_too_large 413 and malformed_request 400 ('The body is not JSON, or fails the schema'), and its check order puts body size first, which v1.1 leaves to technical design.
+  - contract/conventions/spans.md leaves the operation to the unit that builds span submission (U4).
+  - packages/service-kit/src/http/http.ts:29 BODY_LIMIT, with routeBodyLimits, is a seam U4 uses.
+- Files:
+  - aidlc-state.md;
+  - inception/prd-intake/prd-coverage-map.md;
+  - construction/span-contract/prd-gaps/specification-gaps.md;
+  - inception/prd-intake/prd-intake-run-2-questions.md (git-ignored; RI2-Q1).
+
+Step 4: what OBS v1.1 changes in U2's held Functional Design. No design file was edited.
+
+1. BR-SC-18 becomes the item bound.
+   - The bound is cumulative across groups in submission order (depth first over resourceSpans, scopeSpans, spans), so three per-array maxItems cannot express it.
+   - Items beyond it are reported 'beyond bound', a reason distinct from malformed and from BR-SC-17's over-bound.
+   - It applies 'whatever their form', so it precedes per-item judging (business-logic-model §1's order changes).
+   - The fixture over-bound--submission-count is renamed, for example beyond-bound--item-count.
+   - Group arrays need bounds that admit any submission within the item bound. See SC-FD-A17 and A18.
+2. L1 row 10 (l1-coverage-matrix.md:19) resolves. §7a §5 now reads 'any number of them across submissions, each submission within the span contract's bounds', covered by BR-SC-18 and the body bound.
+3. SECURITY-05 (business-rules.md, the rows around lines 649 to 655):
+   - the submission-arrays clause resolves (item bound and group bounds);
+   - the payload/body clause is no longer 'N/A at U2': U2 publishes the body bound's value, and U4 enforces it.
+4. The beyond-bound outcome is new: it is a per-item reason, the item is not stored, and the submission is accepted. Its name is SC-FD-A20.
+5. The body bound:
+   - It is part of span contract v1 and published with its version, so U2 states it and NFR sets its value.
+   - Its floor is at least the largest well-formed item: every defined member at its bound, with its groups.
+   - This conflicts with SC-NFR-Q1's recommendation ('no string bound below U4's body cap'), which would put the string bound above the body bound. SC-NFR-Q1 is a carried NFR question, not an answered SC-FD one; its options are redrafted at NFR Requirements.
+   - Its order against the credential check is left to technical design (OBS v1.1 FR-008, §9). errors.md already puts the body first.
+6. The unparseable body is a refusal ground (FR-008). Where unparseable ends and per-item malformed begins is U4's, drafted as TD-FD-R1.
+7. Per-member and repeated-member bounds against BR-SC-16 and BR-SC-17:
+   - They are largely covered: every request-side string and array is bounded under U1's checkBounds, and inside an item a bound is well-formedness.
+   - v1.1 adds that every attribute collection (item, events, links, resource, scope) and the events and links counts are bounded.
+   - Each bound must admit one of each member a kind requires or names (Q13).
+   - SC-NFR-Q3's AnyValue depth bound becomes required: the floor needs every value bounded in size.
+   - The SDK's obligations (FR-004: shorten a content value; leave out tenant attributes and unnamed events beyond a count, never a structure member or a contract-named event) supersede SC-NFR-Q2's SpanLimits note. OTel's attribute count limit drops attributes arbitrarily and could drop a structure member. This is the SDK's to build; U2 states the obligation.
+8. 'Undefined members count against the body' (§7b Submission Bounds) is consistent with SC-FD-A2 B, which accepts and ignores unknown members and changes nothing else. BR-SC-11a's 'counts toward bounds as sent' holds. No conflict and no question.
+9. The continuation span is a new recognised kind.
+   - BR-SC-02 and span-contract.md add 'continuation'.
+   - BR-SC-08 already allows the three reserved events on any span.
+   - How it is recognised is SC-FD-A19.
+10. I8 in invariant-coverage-matrix.md: 'Covered except BR-SC-18' resolves through §12 Enforcement Position (two tests, no delta).
+11. SC-Q13 A (exceeding a bound) is consistent.
+
+Drafted questions, to be raised in U2's questions file (or U4's) after the 9.7 approval. Numbering is provisional.
+
+SC-FD-A17: Where is the item bound enforced?
+A) span-contract.md states the item bound and submission order; U4's ingest counts items in submission order before per-item judging; U2 supplies the fixture.
+B) U2 ships a reference judge that counts items, and U4 calls it.
+C) Per-array maxItems only.
+X) Other.
+Recommendation: A. C cannot express a count cumulative across groups. B moves judging into the contract package against SC-Q-era decisions that U4 judges. Sources: OBS @ prd-observability-v1.1 §7b Submission Bounds (submission order); FR-008.
+
+SC-FD-A18: What bounds the group arrays?
+§7b says the encoding's group bounds admit any submission within the item bound. Read literally, groups holding no item rule out any finite group maxItems, but U1's checkBounds and SECURITY-05 require every array to be bounded.
+A) Group maxItems of at least ceil(body bound / 3): the smallest group, '{}' plus a comma, is 3 bytes, so the body bound binds first and every submission within it is admitted.
+B) Bound only groups that hold items (maxContains), leaving empty groups to the body bound.
+C) Raise it as a specification gap against OBS v1.1 §7b.
+X) Other.
+Recommendation: A. It satisfies the PRD's grouping clause through the body bound and U1's checkBounds with plain JSON Schema. Sources: OBS v1.1 §7b Submission Bounds (grouping); U1 checkBounds; SECURITY-05.
+
+SC-FD-A19: How is a continuation span recognised?
+A) By its name, 'continue ' followed by the continued span's name, with kind INTERNAL and parented on the continued span; no recognising attribute.
+B) By a marker attribute the contract requires.
+X) Other.
+And what ingest does when a continuation carries members the contract does not require of it.
+Recommendation: A, with such members recorded as asserted, a departure, not rejected. OBS v1.1 §7a §1 defines it by name, kind and parent, and says it 'carries no member the contract does not require of it', so a marker attribute would add a member. Sources: OBS v1.1 §7a §1 (the continuation row); §7b Recognised Kinds.
+
+SC-FD-A20: What is the reason name for items beyond the item bound, and does BR-SC-17's over-bound keep its name?
+A) beyond_bound as the reason; rename over-bound to member-over-bound.
+B) beyond_bound; keep over-bound.
+X) Other.
+Recommendation: A. The PRD's glossary term is 'beyond bound', and over-bound is close enough to be misread. Sources: OBS v1.1 §17 (beyond bound), FR-008.
+
+TD-FD-R1 (for U4 trace-data, at its Functional Design): Where does an unparseable body end and a malformed item begin?
+A) A body that is not JSON, or fails the structure above the items (resourceSpans, scopeSpans), is refused whole as malformed_request. A failure inside an item is per-item malformed.
+B) Only non-JSON is unparseable.
+C) Any decoding failure.
+X) Other.
+Recommendation: A. It matches errors.md's malformed_request ('not JSON, or fails the schema') and FR-008's per-item judging. Sources: OBS v1.1 FR-008, §9 Failure Modes; contract/conventions/errors.md.
+
+U4 also has two checks, not questions:
+- that M1's perimeter writes no attribution record on a refusal (OBS v1.1 FR-008, R-10);
+- that TC-TD-012's wording ('refused as unavailable') reads as the availability failure: nothing recorded, no settings returned (FR-008, FR-011).
+
+U5, U7 and U9 have no requirement change: readers read events across continuations, and pins with ancestors already cover them.
+
+RI2-Q1 (prd-intake-run-2-questions.md): MEM v1.1 and EVAL v1.0 declare OBS v1.0 while the brief draws on OBS v1.1. Options A (accept, proceed against the brief's tags), B (halt and raise against MEM and EVAL), C (proceed and raise a non-blocking issue, the human's to open). AI recommendation: A, sourced to OBS v1.1 §22, FR-005, FR-007 and §9, and to PI-Q4 A and PI-Q5 A."
+**Context**: INCEPTION - PRD Intake, re-intake run 2 (Steps 9.1 to 9.6). Stages re-opened, none re-run. RI2-Q1 Awaiting Answer.
+
+---
+
+## PRD Intake: Re-Intake Run 2, Approval Prompt (Step 9.7)
+**Timestamp**: 2026-12-21T05:01:20Z
+**User Input**: "(none; approval prompt logged before asking)"
+**AI Response**: "Presented the Step 9.7 message: Step 7's message plus gaps resolved (GAP-SC-001, Resolved — PRD amended, with Resolved by), scope added (none) and stages re-opened (Requirements Analysis, User Stories, Application Design, the QA inception specs, U2's L1 gate and Functional Design; how far each reaches). Asked: A) Request Changes — the coverage map or divergence assessment needs revision; B) Continue to Next Stage. RI2-Q1 is to be answered with it."
+**Context**: INCEPTION - PRD Intake, re-intake run 2, Step 9.7. Awaiting the user's approval; no re-opened stage re-runs until it is given.
+
+---
