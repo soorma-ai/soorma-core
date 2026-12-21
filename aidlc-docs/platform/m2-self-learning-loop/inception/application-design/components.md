@@ -19,7 +19,7 @@ interfaces.
 | P4 | `packages/registry` | Registrations, standing sets, ceiling snapshots, grants; the accepted-identifier set | **Acceptance widened** (RE-Q2 A): flat identifiers the planes declare for M2's operations; family members matched by prefix and judged by a **`FamilyValidity`** interface each declaring plane implements; "matched literally" kept for flat identifiers; tenant-defined identifiers still refused. **Grant provenance read** for Memory and Eval | M2-FR-05, 10, 27, 31 |
 | P5 | `packages/credentials` | Agent credentials, revocation read and cache | None | — |
 | P6 | `packages/identity-resolution` | Identity resolution (human and agent halves) | None | — |
-| P7 | `packages/attribution` | Typed attribution records in E's store, written fail closed | New operation names and actor shapes: the instance alone for span submission (no chain, no origin), agents with chain and origin for S5's other operations, humans for S2's; the internal paths write none (#28's work-around) | M2-FR-03, 04 |
+| P7 | `packages/attribution` | Typed attribution records in E's store, written fail closed | New operation names and actor shapes: the instance alone for span submission (no chain, no origin), **only when accepted**: none for a refused or failed submission (OBS @ v1.1 FR-008; M1's BR-AT-09) *(run 2)*; agents with chain and origin for S5's other operations, humans for S2's; the internal paths write none (#28's work-around) | M2-FR-03, 04 |
 | P8 | `packages/abuse-bound` | Bootstrap and sign-in attempt bounds | None | — |
 | P9 | `packages/config` | Tenancy configuration, per-environment parts | Configuration for S5 per environment (keys, store role, ports) | M2-FR-04 |
 | P10 | `packages/org-identity` | Human principals, materials, sign-ins at the organization level | **Register a human** (a `pending` principal with enrollment material) and an **organization-scoped attribution record** (a new organization-store table), called through S1's internal listener (AD-Q2 A) | M2-FR-06 to 09 |
@@ -35,7 +35,9 @@ interfaces.
 
 ### `packages/trace` (the Observability plane; AD-Q5 A)
 - **Responsibility**: the trace record and its identity (OBS FR-001); the class and the stamped
-  identifiers (FR-002, FR-003); per-item validation against span contract v1 (FR-008); the
+  identifiers (FR-002, FR-003); per-item validation against span contract v1 (FR-008), under its item and
+  member bounds, items beyond the item bound rejected *beyond bound* (OBS @ v1.1 FR-008, §7b)
+  *(run 2)*; the
   sampling and capture settings and their enforcement at ingest (FR-009 to FR-011, FR-018);
   citation pins with ancestors (FR-013); the human's and the agent's reads (FR-016, FR-017); the
   one ***reaches*** predicate that Memory and Eval's citation checks use (FR-022); Eval's internal
@@ -93,7 +95,11 @@ interfaces.
 
 ### S5 `plane-gateway` (a new per-environment deployable; AD-Q1 A)
 - **Responsibility**: the Gateway's **data face for M2's agent operations**: span submission
-  (credential-only) and every envelope-bearing agent operation of Observability, Memory and Eval
+  (credential-only) and every envelope-bearing agent operation of Observability, Memory and Eval.
+  For span submission it refuses a body over span contract v1's body bound **first**
+  (`payload_too_large`, M2-TECH-10), through M1's per-route body limit in `service-kit`
+  (`routeBodyLimits`, M1's U7, NP-ET-04), the value read from what the span contract publishes
+  *(run 2)*
 - **Face and NFR**: environment, data; OBS §9, MEM §9 and EVAL §9 profiles (each operation keeps
   its plane's frequency class; `services.md`)
 - **Closure**: `component-dependency.md`, §2, checked by CI like S2 to S4

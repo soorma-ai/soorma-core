@@ -1745,3 +1745,92 @@ Reading the README's Getting started next."
 **Context**: CONSTRUCTION, Build and Test, Steps 1a to 8
 
 ---
+
+## Build and Test: records committed; pull request #73 green; approval prompt
+**Timestamp**: 2026-12-20T07:43:00Z
+**User Input**: "(none)"
+**AI Response**: "Records commit message checked both ways for closing keywords (none) and for @-mentions (only the attribution e-mail). Staged by name: README.md, the initiative's audit.md, aidlc-state.md, code-summary.md and the five construction/build-and-test files (git diff --cached --name-only: those 9; M2's audit.md not staged). git commit -F - (inline heredoc): [dev 55771b4] 'aidlc(dependency-maintenance-2026-12): Build and Test; the README links it', 9 files changed, 520 insertions(+), 3 deletions(-); the committed message equals the checked draft. git push origin dev: 27a766e..55771b4 dev -> dev; HEAD = origin/dev = 55771b4a79d7535dd19de1defb5d107c7fba016a. CI run 50596638314 (push, created 2026-12-20T07:29:35Z): success: 'Build, check, and test' success; 'Changed files (does the image job run?)' success; 'Images, image secret scans, stack smoke test, and the S1-stopped demonstration' success; 'Dependency review' and 'SBOM for main's commit' skipped. PR body written to the scratchpad; closing-keyword check both ways clean, title included; no @ in the body (digests written without '@'). gh pr create --repo soorma-ai/soorma-core --base main --head dev: https://github.com/soorma-ai/soorma-core/pull/73 (exit 0). gh pr checks 73 --watch exit 0. PR run 50597297960: 'Build, check, and test' pass; 'Changed files (does the image job run?)' pass; 'Dependency review' pass; 'Images, image secret scans, stack smoke test, and the S1-stopped demonstration' pass; 'SBOM for main's commit' skipping; 'cla-assistant' pass (run 50597298165). gh pr view 73: state OPEN, headRefOid 55771b4a79d7535dd19de1defb5d107c7fba016a, baseRefOid 6f591cc3f261e4f4fad30d48b968144724d09133 (= origin/main), mergeStateStatus CLEAN, closingIssuesReferences []. Presented Build and Test's completion (build-and-test.md Step 9) and stopped at its approval; the merge is the human's. This entry and the state update are uncommitted (a push would change #73's head)."
+**Context**: CONSTRUCTION, Build and Test, Steps 8 to 10: awaiting approval
+
+---
+
+## #73 merged; Build and Test approved (round 10)
+**Timestamp**: 2026-12-20T07:50:48Z
+**User Input**: "soorma-core dependency maintenance, round 10: #73 merged; sync dev; record the close; watch main's run; report the Dependabot pull requests
+
+VERIFIED STATE (review, 2026-12-20)
+- PR soorma-ai/soorma-core#73 (dev into main, head 55771b4a79d7535dd19de1defb5d107c7fba016a) was merged by the review on the human's confirmation, at 2026-12-20T07:49:06Z, as merge commit 08dba2ea0925d7aceea97ab7d4bc854d82d81ca0 (parents 6f591cc and 55771b4).
+- origin/main = 08dba2e, and its tree equals 55771b4's. closingIssuesReferences was []; no issue closed.
+- Before the merge, all four required checks passed on 55771b4: PR run 50597297960 and push run 50596638314.
+- origin/dev = 55771b4, one merge commit behind main.
+- Your working tree holds round 9b's uncommitted state and audit entries, plus M2's audit.md (never staged).
+- Still open right after the merge: the Dependabot pull requests #49 to #59.
+
+Question ID:
+- RV10-Q1 (the review's), Build and Test's approval: A = approved (the human confirmed the merge of #73); B = request changes.
+
+HUMAN DECISION: RV10-Q1 A
+
+STEPS
+1. Sync first: git fetch origin; git merge --ff-only origin/main on dev; git push origin dev. If the fast-forward fails, stop. Never a merge commit.
+2. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input (Edit or a quoted heredoc delimiter), with a timestamp copied from date -u output. Log the answer by question ID. Quote the decision line in your reply.
+3. Watch main's push run for 08dba2e in the foreground (gh run list --branch main --commit 08dba2ea0925d7aceea97ab7d4bc854d82d81ca0, then gh run watch <id> --exit-status), and show each job's conclusion, SBOM for main's commit included. If it is red, stop and report its cause from gh run view --log-failed. Never rerun it.
+4. List the open Dependabot pull requests (gh pr list --repo soorma-ai/soorma-core --state open --author app/dependabot). For each, say whether main now holds its version, and what FR-08 expects: Dependabot ends it itself (inference unless sourced), the human closes it (#56, #50, #53), or it stays deferred (#51).
+5. Record in aidlc-state.md and the Build and Test summary:
+   - the merge, as the merge commit above;
+   - main's run and its result;
+   - Build and Test's approval (RV10-Q1);
+   - the initiative's completion per your rules, with Operations as the placeholder.
+   Commit the records with explicit paths and push to dev. The commit message ends with \"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" and uses \"for #N\", never a closing keyword. Watch dev's push run in the foreground.
+6. Stop and report:
+   - the sync (git rev-parse origin/dev origin/main before the records commit);
+   - main's run ID, head SHA and each job's conclusion;
+   - the Dependabot list with step 4's assessment;
+   - the records commit SHA and its dev run;
+   - git status;
+   - anything you decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules: the AI-DLC spine and its rule details in soorma-aidlc govern the initiative. audit.md entries go at the bottom, verbatim, with timestamps from date -u. Stage tracking is in aidlc-state.md. Closing keywords are governed by common/content-validation.md.
+- The review's rules:
+  - After a merge, the work branch is fast-forwarded to the base before anything else (hazard 16).
+  - Where the rules or facts are silent or contradictory, stop and ask, with a recommendation; never pick an answer.
+  - A failing run is a stop; never rerun it.
+  - Every SHA, PR number, run ID and timestamp is copied from the output of the command that produced it (hazard 27).
+  - Tool or service behaviour needs a source, or it is labelled inference.
+  - A refused command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every command has a description. No 2>/dev/null. No 2>&1 piped into a filter that drops lines.
+  - No command reads standard input it isn't given: no bare cat, read or tee.
+  - No zsh-only syntax, and no $var followed by a colon outside bash -c.
+  - Stage explicit paths only, never M2's files.
+- Foreground only: no background tasks, with a Bash timeout of 600000; on a watch timeout, one more watch (the human's). No build agent (the review's).
+- Security (the review's):
+  - Never read the real ~/.claude, ~/.ccw, ~/.soorma-harness or ~/.gitconfig, your own transcript and session files included, and that includes tool output Claude Code saves there. Read no soorma-dev checkout and no plugin cache. Don't read or touch the human's harness app, its clone /Users/amit/tmp/tmp/soorma-ccw, or its data folder.
+  - Never ask for, accept, read or hold a credential or token-like value. If one appears, stop and say so without repeating it.
+- Network: git fetch and git push origin dev on soorma-core; gh run list, watch and view on soorma-core; gh pr list and gh pr view (read only) on soorma-core. Nothing else.
+- Precedence: where this block conflicts with your rules, the rules win. Stop and report the conflict rather than following either silently.
+
+OUT OF BOUNDS:
+- closing, commenting on or rebasing any pull request (closing #56, #50 and #53 is the human's);
+- opening a pull request;
+- merges, tags and settings;
+- any code, manifest, lockfile, Dockerfile, CI or config change;
+- installs, builds and docker commands;
+- pushes to any branch but dev;
+- the M2 initiative's folder and tickets;
+- any repository other than soorma-core (soorma-aidlc is read only, for the rules);
+- the harness app, its clone and data folder."
+**AI Response**: "**Answer Recorded**:
+- RV10-Q1 (the review's) — Build and Test's approval: A — approved (the human confirmed the merge of #73)
+Sync done first (hazard 16): git fetch origin exit 0 (it also fetched a new branch, dependabot/npm_and_yarn/dev/fastify-5.12.9); dev was 55771b4a79d7535dd19de1defb5d107c7fba016a; git merge --ff-only origin/main: 'Updating 55771b4..08dba2e', Fast-forward, exit 0; git push origin dev: 55771b4..08dba2e dev -> dev, exit 0; HEAD = origin/dev = origin/main = 08dba2ea0925d7aceea97ab7d4bc854d82d81ca0. Watching main's push run next."
+**Context**: CONSTRUCTION, Build and Test: approved; sync; answer logged by question ID
+
+---
+
+## main's run; the Dependabot pull requests; initiative complete
+**Timestamp**: 2026-12-20T07:53:00Z
+**User Input**: "(none)"
+**AI Response**: "gh run list --branch main --commit 08dba2ea0925d7aceea97ab7d4bc854d82d81ca0: CI run 50598359187 (event push, created 2026-12-20T07:49:09Z) and two CLA Assistant runs (event issue_comment: 50598493830 success, 50598527099 queued). gh run watch 50598359187 --exit-status exit 0: conclusion success; 'SBOM for main's commit' success; 'Images, image secret scans, stack smoke test, and the S1-stopped demonstration', 'Build, check, and test', 'Dependency review' and 'Changed files (does the image job run?)' skipped (a push to main runs only the SBOM). gh pr list --state open --author app/dependabot, first read: #74 (base dev, fastify 5.12.8 to 5.12.9, created 07:50:36Z), #58, #57, #55, #54 (base main, each with Dependabot's 'Looks like ... is up-to-date now, so this is no longer needed.' at 07:51:18Z to 07:51:28Z), #51 (base main), #50 (base dev). Re-read with gh pr view at 07:51:51Z: closed by Dependabot with its own comment: #49 07:51:04Z, #52 07:51:10Z, #59 07:51:13Z, #58 07:51:20Z, #54 07:51:27Z, #57 07:51:27Z, #55 07:51:30Z ('... is up-to-date now ...'); #53 07:51:13Z ('Looks like these dependencies are no longer updatable, so this is no longer needed.'); #56 07:50:41Z ('Superseded by #74.'). Open: #51 (base main, deferred, untouched); #50 (base dev, head 1b87351c7b2d193fe16d1e497e174e21b8c00976, updated 07:51:15Z): now distroless 98f3e55 to 1999add, its body: 'Cooldown could not be applied because no publication date was available from the registry.' (1999add was uploaded 2026-12-17, inside the cooldown until 2026-12-24T20:55:48Z); #74 (base dev, head ea648d2318eea797453f6bc3106ab7eb5f5292c7): fastify 5.12.8 to 5.12.9, its release notes: 'This release fixes the following vulnerabilities.' including 'Denial of Service via memory amplification from tiny request body chunks'; on its own it splits the tree against platform-fastify 12.6.3's pin (Follow-ups 1). No pull request was touched. Recorded: aidlc-state.md (initiative complete; Build and Test approved RV10-Q1 A; the merge 08dba2e; main's run; Operations placeholder; the #74 and #50 findings as follow-ups); build-and-test-summary.md (the after-merge table, follow-ups 9 and 10, The merge, Overall Status: approved, complete). One wording changed after the closing-keyword check matched it in the summary."
+**Context**: Build and Test approved; initiative complete
+
+---

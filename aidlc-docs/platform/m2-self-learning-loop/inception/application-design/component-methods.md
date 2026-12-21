@@ -1,6 +1,9 @@
 # Component Methods: soorma-core M2
 
 **Stage**: Application Design (comprehensive)
+**Revised**: 2026-12-21 (run 2, re-opened by PRD re-intake run 2; OBS @ `prd-observability-v1.1`):
+scoped per prd-intake.md Step 9.6 to what requirements.md run 2 and stories.md run 2 change; every
+revised line is marked *(run 2)*
 **Notation**: TypeScript-style signatures; `E` is an environment reference (organization, project,
 environment), always taken from the presenting credential (O4) or, on an internal path, from the
 record or request it serves (MEM FR-027; EVAL FR-022). Types are named, not defined: shapes are
@@ -61,7 +64,7 @@ M2-FR-04).
 
 | Method | In → Out | Purpose | Requirements |
 |---|---|---|---|
-| `ingest(E, instance, submission)` | `{declaredVersion, items[]} → {recorded, rejected[{item, reason}], droppedBySampling, settings}` | Per-item validation under span contract v1; reserved-namespace refusal; stamping; class `asserted`; sampling and capture applied | M2-FR-11 to 13; OBS FR-002, FR-003, FR-007 to FR-011 |
+| `ingest(E, instance, submission)` | `{declaredVersion, items[]} → {recorded, rejected[{item, reason}], droppedBySampling, settings}`; or **refused** (no settings) or **`unavailable`** (no settings) *(run 2)* | Called by S5 after its refusal checks in `errors.md`'s *Check order*: the body bound first (`payload_too_large`, M2-TECH-10), then the credential-only checks and the versions; an unparseable body is `malformed_request`, its place and its line against a malformed item U4's (TD-FD-R1). Items after span contract v1's item bound, in submission order, rejected *beyond bound* whatever their form; per-item validation of the rest under the declared version (a member beyond its bound is malformed); reserved-namespace refusal; stamping; class `asserted`; sampling and capture applied; continuation spans recorded as ordinary items *(run 2)*. Writes the items and P7's one record in **one transaction** in E's store (M1's pattern, `packages/attribution/src/record.ts`), so a refused submission, or an availability failure (C-1), records nothing, the attribution record included *(run 2)* | M2-FR-02, 04, 11 to 13; M2-TECH-10; OBS FR-002, FR-003, FR-007 to FR-011; OBS @ v1.1 FR-008, §7b, §9 *(run 2)* |
 | `settings(E)` / `setSettings(E, human, change, effectiveFrom)` | `→ {sampling, capture}` | Read and set; never retroactive | M2-FR-13, 14; OBS FR-009, FR-010, FR-018 |
 | `readItems(E, selection, reader)` | `→ page of items` | The human's and the agent's reads, filtered to what the reader's trace read reaches | M2-FR-15; OBS FR-016, FR-017 |
 | `reachesSpan(E, span, effectiveSet)` | `→ boolean` | The one *reaches* answer: a trace read contained in the effective set reaches the span (asked through P11). Used by Memory and Eval | M2-FR-17, 19, 37; OBS FR-022 |

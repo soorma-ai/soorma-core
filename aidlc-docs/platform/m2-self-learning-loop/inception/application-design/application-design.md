@@ -4,6 +4,10 @@
 **Plan**: `inception/working/application-design-plan.md` (AD-Q1 to AD-Q5: A)
 **Base**: `inception/reverse-engineering/baseline.md` @ `f6a433d`; `inception/requirements/requirements.md`; `inception/user-stories/stories.md`
 
+**Revised**: 2026-12-21 (run 2, re-opened by PRD re-intake run 2; OBS @ `prd-observability-v1.1`):
+scoped per prd-intake.md Step 9.6 to what requirements.md run 2 and stories.md run 2 change; every
+revised line is marked *(run 2)*
+
 This document consolidates the stage's artifacts:
 - `components.md`: what each component is responsible for, check (a) and the *Out*-scope seams
 - `component-methods.md`: signatures
@@ -96,8 +100,8 @@ stories: `services.md`, §2.
 | Requirement | Home |
 |---|---|
 | M2-FR-01 | `contract-design.md` §1 to §5; `contract/` in Code Generation |
-| M2-FR-02 | `contract-design.md` §6 |
-| M2-FR-03 | S5 `submitSpans` (CO); P1; P7 (instance actor); `env-store` migration widening `0005` |
+| M2-FR-02 | `contract-design.md` §6 (with the bounds, continuation spans and the SDK's obligations *(run 2)*) |
+| M2-FR-03 | S5 `submitSpans` (CO); P1; P7 (instance actor, when accepted *(run 2)*); `env-store` migration widening `0005` |
 | M2-FR-04 | Every operation's authority path (`services.md` §2); P3; P7 |
 | M2-FR-05 | P3 `isHumanOnly`; P4 `accept`, `FamilyValidity`; S2 `grantToHuman`, `registerAgent` |
 | M2-FR-06 | S2 `registerHuman` → S1 internal; P10 `registerHuman` |
@@ -106,7 +110,7 @@ stories: `services.md`, §2.
 | M2-FR-09 | P10's organization-scoped record; P7 in E |
 | M2-FR-10 | S2 `grantToHuman`; P4 `checkGrantCeiling` |
 | M2-FR-11 | `trace.ingest` (class, stamping, reserved namespace) |
-| M2-FR-12 | S5 `submitSpans`; `trace.ingest` (per-item validation) |
+| M2-FR-12 | S5 `submitSpans` (the body bound first, M2-TECH-10; an unparseable body refused *(run 2)*); `trace.ingest` (per-item validation; *beyond bound*; one transaction with P7 *(run 2)*) |
 | M2-FR-13 | `trace.ingest`, `trace.settings`; `SubmissionResult` |
 | M2-FR-14 | S2 `setTraceSettings`, `readTraceSettings` |
 | M2-FR-15 | S5 and S2 `readTraces`; `trace.readItems` |
@@ -143,7 +147,7 @@ stories: `services.md`, §2.
 | US-25 | Every Observability operation on S5 and S2: O4 and caller-scope refusal; `trace`'s environment keying |
 | US-26 | Every Memory operation on S5 and S2, likewise |
 | US-27 | Every Eval operation on S5 and S2, likewise |
-| US-28 | Every surface in `contract-design.md`, reached with raw calls; the `0.1.0` client against `0.2.0` |
+| US-28 | Every surface in `contract-design.md`, reached with raw calls; the `0.1.0` client against `0.2.0`; span contract v1's bounds enforced at S5 and `trace.ingest` whatever the client does, and the floor (`contract-design.md` §6, §7) *(run 2)* |
 
 ---
 
@@ -157,7 +161,7 @@ stories: `services.md`, §2.
 | SECURITY-02 | N/A at this stage (no load balancer or API gateway product; Infrastructure Design); hosted clauses carried | — |
 | SECURITY-03 | Compliant as designed: S5 uses `service-kit`'s structured logging, as S2 to S4; the centralized log service carried | — |
 | SECURITY-04 | N/A | No HTML is served |
-| SECURITY-05 | Compliant | Every operation validates against the contract's schema (`contract-design.md`); per-item span validation; the record rules (`invalid_request`) |
+| SECURITY-05 | Compliant | Every operation validates against the contract's schema (`contract-design.md`); per-item span validation, with every member, the items per submission and the body bounded, an over-size or unparseable body refused (`contract-design.md` §6) *(run 2)*; the record rules (`invalid_request`) |
 | SECURITY-06 | Compliant as designed | Per-access database roles for the internal paths (AD-Q3 A); S5's own role |
 | SECURITY-07 | N/A at this stage (Infrastructure Design); hosted clauses carried | — |
 | SECURITY-08 | Compliant | Deny by default on every operation (authority paths CO, AE, HC); object-level reach (`reachesSpan`, Memory's and Eval's reach); human-only and per-domain checks server-side |
@@ -176,12 +180,12 @@ stories: `services.md`, §2.
 | Code | Outcome | Where |
 |---|---|---|
 | I1 Isolation | Compliant | Every package method takes E; internal paths take E from the record or request; S2 and S5 never call each other |
-| I2 Perimeter enforcement | Compliant | Every operation enforced on S5 or S2, independent of the SDK; span submission validated per item at ingest |
+| I2 Perimeter enforcement | Compliant | Every operation enforced on S5 or S2, independent of the SDK; span submission validated per item at ingest, its bounds enforced at S5 and ingest *(run 2)* |
 | I3 Portable credential | Compliant | S5 identifies by the presented agent credential only (CO, AE) |
-| I4 Attribution recoverable | Compliant | P7 on every operation with the right actor shape; the organization-scoped record for registration |
+| I4 Attribution recoverable | Compliant | P7 on every operation with the right actor shape; one record per accepted span submission, none for a refused or failed one *(run 2)*; the organization-scoped record for registration |
 | I5 Monotonic authority | Compliant | `isHumanOnly` by shape on every path; containment through P11; the seam never grants |
 | I6 Two faces | Compliant | S5 data only, S2 control only; the two dual operations split into two |
-| I7 Contract compatibility | Compliant | `0.1.0` stays accepted; span contract versioned with a window; compatibility proof designed |
+| I7 Contract compatibility | Compliant | `0.1.0` stays accepted; span contract versioned with a window; its bounds published with the version, raising compatible while the floor holds, lowering breaking *(run 2)*; compatibility proof designed |
 | I8 Packaging rule | Compliant | Only core assignments built; the seam's single-actor default only; *Out* absent with its attachment point named |
 | I9 Mechanism, not instance | Compliant | Content opaque; ranking over content only for a presenter who reads every ranked record (MEM FR-032); no score computed |
 | I10 Runtime-later | Compliant | No managed-runtime dependency; trial binding by platform-stamped identifiers |

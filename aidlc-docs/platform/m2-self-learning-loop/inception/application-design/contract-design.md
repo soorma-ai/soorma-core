@@ -13,6 +13,10 @@ operations require. The wire contract unit's Functional Design finalizes them; a
 this document comes back to the human before Code Generation, is recorded there, and is announced
 before the tag.
 
+**Revised**: 2026-12-21 (run 2, re-opened by PRD re-intake run 2; OBS @ `prd-observability-v1.1`):
+scoped per prd-intake.md Step 9.6 to what requirements.md run 2 and stories.md run 2 change; every
+revised line is marked *(run 2)*
+
 **Governing conventions**: `contract/conventions/` at `contract-v0.1.0+core.2` (versioning,
 errors, envelope, credentials, identifiers, pre-release, adding an operation). M2 follows them;
 where M2 extends one, this document says so.
@@ -67,7 +71,7 @@ carries an envelope draft and is evaluated on authority path AE (`services.md`, 
 
 | Operation | Shape | Draft | Request | Response | Requires |
 |---|---|---|---|---|---|
-| `submitSpans` | `POST /spans` | **No** (credential-only) | A batch of one instance's items, its declared span contract version (§6) | `SubmissionResult`: accepted count, rejected items with reasons, count dropped by sampling, current `Settings` (OBS FR-011) | A valid agent credential |
+| `submitSpans` | `POST /spans` | **No** (credential-only) | A batch of one instance's items, its declared span contract version, within span contract v1's item and body bounds (§6) *(run 2)* | `SubmissionResult`: accepted count, rejected items with reasons (*beyond bound* among them, distinct from *malformed*, §6 *(run 2)*), count dropped by sampling, current `Settings` (OBS FR-011); a refusal or an availability failure carries no settings (§5, §6) *(run 2)* | A valid agent credential |
 | `readTraces` | `POST /trace-reads` | Yes | A selection (a trace, or items by time and kind), a page bound | A page of `TraceItem`s the reader's read reaches | `trace:read` |
 | `writeMemoryRecord` | `POST /memory/records` | Yes | `tier` (`working` or `episodic`), content, optional `citations[]` | The record's reference | `memory:write` |
 | `recall` | `POST /memory/recalls` | Yes | Optional query; filters (tier, approval state, domain, scope); a result bound | Ranked `MemoryRecord`s with their `ApprovalRecord`s | `memory:read` |
@@ -157,7 +161,14 @@ M1's codes are reused with their meanings: `malformed_request`, `unknown_field`,
 | `not_settled` | 409 | The promotion-approval seam did not settle the act | MEM FR-018, FR-030 |
 
 A failed pin, an internal query with no answer, or an attribution-store outage is `unavailable`
-(503, `Retry-After`), never a pass (M2-NFR-12). A grant naming a family member whose plane answers
+(503, `Retry-After`), never a pass (M2-NFR-12). **At span submission** *(run 2)*, `unavailable` is
+the **availability failure** (OBS @ v1.1 FR-008, §9): an unavailable ingest, or the attribution
+store under C-1; not a refusal ground; nothing is recorded, the attribution record included, and
+no settings are returned (M2-FR-04, 12, 13; US-06). A body over span contract v1's body bound is
+`payload_too_large`, checked first (M2-TECH-10; `errors.md` *Check order* step 1); a body that is
+not JSON is `malformed_request` (`errors.md`). Both are refusals: nothing recorded, no settings.
+Every code is U1's, unchanged; where an unparseable body ends and a malformed item begins is U4's
+Functional Design (TD-FD-R1, drafted in RV48's audit entry). A grant naming a family member whose plane answers
 *no* is `unknown_permission`; with **no answer**, `unavailable`. EVAL FR-019 is followed
 literally (AD-A3 A): when Memory gives Eval no answer, Eval answers *no*, so that grant refuses as
 `unknown_permission`.
@@ -173,13 +184,17 @@ FR-009, FR-026 and §7a *Span Semantics*; ingest validates against it (OBS FR-00
 | Part | Design |
 |---|---|
 | **Version** | `spanContractVersion: 1`, declared on every submission. Ingest accepts the current and the previous version through a **published transition window**, its length set at NFR Requirements (OBS §14) |
-| **Spans** | Agent invocation, model call, tool call, messaging send and receive, a platform-call span for each other SDK call to the platform (acquire, renew, subscribe, the trace read); **none** for span submission (OBS FR-004) |
+| **Spans** | Agent invocation, model call, tool call, messaging send and receive, a platform-call span for each other SDK call to the platform (acquire, renew, subscribe, the trace read); **none** for span submission (OBS FR-004); and **continuation** spans (below) *(run 2)* |
 | **Names, kinds, attributes** | By role, under the OpenTelemetry GenAI and messaging semantic conventions at **one pinned version**, chosen in the span contract's unit (intake N-2); M1's names kept unless that version renames them, each rename listed as breaking (OBS FR-026) |
-| **Parenting** | Children of the received context; an ambient span becomes a link; an unparseable context makes a root (OBS FR-005) |
-| **Span events** | `decision`, `human_override`, `human_feedback` on the agent-invocation span; names and times are structure, what they say is content (OBS FR-006) |
+| **Parenting** | Children of the received context; an ambient span becomes a link; an unparseable context makes a root; a batch links each received context, those beyond the span's links bound on its continuation spans (OBS FR-005; OBS @ v1.1 §7a §3) *(run 2)* |
+| **Span events** | `decision`, `human_override`, `human_feedback` on the agent-invocation span, those beyond its events bound on its continuation spans *(run 2)*; names and times are structure, what they say is content (OBS FR-006) |
 | **Reserved namespace** | A prefix the platform owns, proposed `soorma.` *(final in the unit)*: environment, logical agent, instance, class, content state, recorded at, contract version are stamped there at ingest; an item setting any is rejected (OBS FR-003) |
 | **Structure and content** | The listed structure attributes, by namespace and role; every other attribute and event payload is content (OBS FR-010, §7a *The Structure/Content Line*) |
 | **Sampling rule** | A deterministic rule over the trace identifier, the same in the SDK and at ingest; default: every trace. The mapping from a setting to keep or drop is part of the contract, defined in its unit; changing it is breaking (OBS FR-009, §14) |
+| **Bounds** *(run 2)* | Span contract v1 states, and publishes with each span contract version, an **item bound** (items per submission, counted in **submission order**: depth first over resource group, scope group, span), a **member bound** on every member it defines (each value on its own; each repeated member's count: every attribute collection, on the item, its events and links, and its groups; the item's events and links) and a **body bound** (one submission's body size) (M2-FR-02; OBS @ v1.1 §7b *Submission Bounds*). **Values: not here.** They are set at the span contract unit's NFR Requirements (U2) and published with the version: that publication is the seam ingest (U4) and `soorma-sdk` read. The values must keep **the floor** (the body bound admits any single maximum-size well-formed item, counting only the members the contract defines), let **each bound admit one of each member a kind requires or names** (OBS GAP-SC-001-Q13 A), and let **group bounds admit any submission within the item bound**. A submission is judged under the bounds of the version it declares (`Soorma-Span-Contract-Version`, U1 BR-WC2-25) |
+| **Beyond a bound** *(run 2)* | Items after the item bound, in submission order, are rejected per item with the reason ***beyond bound***, whatever their form; the items within it are judged as any item is, then sampled (OBS @ v1.1 §7b). A member beyond its bound makes its item **malformed**. A body over the body bound refuses the submission whole (`payload_too_large`, §5). Names and placement are the units': the reason's wire name (SC-FD-A20) and where the item count is made (SC-FD-A17) are U2's Functional Design; ingest's order is U4's (M2-FR-12; US-06, US-07) |
+| **Continuation spans** *(run 2)* | A recognised kind, part of v1: an **Internal child of the span it continues**, named *continue* then the continued span's name, carrying in order the contract-named events or links beyond that span's count bound, each continuation within its own bounds; its start, end and status are the continued span's, and it carries no member the contract does not require of it. Otherwise an **ordinary item**: sampled, retained, pinned and read as any child is; a reader reads a span's events and links across its continuations. Changing what a continuation carries is breaking (M2-FR-02; OBS @ v1.1 §7a §1, §7b *Compatibility Policy*; US-06). How ingest recognises one is U2's Functional Design (SC-FD-A19) |
+| **What the SDK owes the bounds** *(run 2)* | Stated in the contract for `soorma-sdk` (OBS @ v1.1 FR-004, FR-024): bring a content value within its bound, keeping the item; leave out tenant attributes and unnamed events beyond a count, never a structure member or a contract-named event; put contract-named events and links beyond a bound on continuation spans; split each export under the item and body bounds; never retry an over-size body as it was. The server enforces every bound whatever the client does (M2-FR-17; US-28) |
 | **Submission's wire format** | Decided in the wire contract's unit (RA-Q6 A). The lean, for `soorma-sdk` to plan around: an OTLP/HTTP JSON body, with soorma's per-item results and settings in a soorma-defined response |
 
 ---
@@ -190,4 +205,8 @@ FR-009, FR-026 and §7a *Span Semantics*; ingest validates against it (OBS FR-00
   M2-FR-39's end-to-end proofs)
 - A submission at the previous span contract version is accepted within the window, and refused
   after it
+- The published bounds *(run 2)*: raising a value is compatible while the floor holds; lowering
+  one is breaking, a new span contract version; a fixture at every member bound shows the floor,
+  and the bounds admit one of each member each kind requires or names (M2-NFR-09; OBS @ v1.1 §7b
+  *Compatibility Policy*, *Submission Bounds*; US-28)
 - Fixtures for every new record are classified under `versioning.md`, *Fixture classification*

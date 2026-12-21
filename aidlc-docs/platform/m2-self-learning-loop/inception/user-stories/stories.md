@@ -5,6 +5,10 @@
 **Personas**: `inception/user-stories/personas.md`
 **Sources**: `inception/requirements/requirements.md` (M2-FR-01 to M2-FR-39); the PRDs at their
 tags: OBS, MEM and EVAL §1 Trace 1 for the journey
+**Revised**: 2026-12-21 (run 2, re-opened by PRD re-intake run 2; OBS @ `prd-observability-v1.1`):
+scoped by RV50-Q1 A to the stories tracing a requirement Requirements Analysis run 2 revised
+(M2-FR-02, 03, 04, 12, 13, 17; M2-NFR-09, 12), each changed only where a revision reaches it
+(prd-intake.md Step 9.6). Every revised criterion is marked *(run 2)*
 
 **How the stories are shaped** (the human's answers):
 - **Organized by user journey along the loop**, groups G1 to G7, each story tagged with its
@@ -140,22 +144,38 @@ record the platform keeps.*
 **Acceptance criteria**
 - **Given** the agent holds a valid, unrevoked credential for E, **when** it submits a batch of
   its spans under span contract v1, with no envelope, **then** the submission is accepted under
-  no origin, and attributed with the instance as actor and no chain (M2-FR-03, 12; PF §25;
-  OBS FR-007)
+  no origin, and produces one attribution record, with the instance as actor and no chain
+  (M2-FR-03, 12; PF §25; OBS FR-007, FR-008) *(run 2)*
 - **Given** the batch holds an agent-invocation span, model-call and tool-call spans, a decision
   event and a human-feedback event, **then** each is recorded with class `asserted` and the
   platform-stamped environment, logical agent, instance, content state, recorded-at time and
   contract version (M2-FR-02, 11; OBS FR-002 to FR-006)
+- **Given** the invocation span's decision or feedback events, or a span's links, number more
+  than their bound allows, and those beyond it arrive on continuation spans (each an Internal
+  child of the span it continues, named *continue* then that span's name), **then** each
+  continuation is recorded as any child item is, and no decision or feedback is lost at the
+  bound (M2-FR-02; OBS @ v1.1 §7a §1, FR-006) *(run 2)*
 - **Given** the submission is accepted, **then** its response carries the environment's current
   sampling and capture settings, the rejected items and the count dropped (M2-FR-13; OBS FR-011)
-- **Given** one item in the batch is malformed under the declared span contract version,
-  **then** that item is rejected and listed with its reason, and the rest are recorded (M2-FR-12;
-  OBS FR-008)
+- **Given** one item in the batch is malformed under the declared span contract version (a
+  required attribute of its kind missing, an identifier not well-formed, or a member beyond its
+  bound), **then** that item is rejected and listed with its reason, and the rest are recorded
+  (M2-FR-12; OBS FR-008, §7b *Submission Bounds*) *(run 2)*
+- **Given** a submission carrying more items than the item bound, **then** the items after the
+  bound, in submission order, are rejected and listed with the reason *beyond bound*, whatever
+  their form, and the items within it are judged as any item is (M2-FR-12; OBS @ v1.1 FR-008,
+  §7b *Submission Bounds*) *(run 2)*
 - **Refused**: **given** an item that sets a reserved attribute itself, **then** that item is
   rejected (M2-FR-11; OBS FR-003)
 - **Refused**: **given** a submission presenting a delegation credential, a revoked or expired
-  credential, or an undeclared or unaccepted span contract version, **then** the whole submission
-  is refused and its response carries no settings (M2-FR-12, 13; OBS FR-007, FR-008, FR-011)
+  credential, an undeclared or unaccepted span contract version, a body over the body bound, or
+  a body that cannot be parsed, **then** the whole submission is refused: nothing is recorded,
+  the attribution record included, and its response carries no settings (M2-FR-12, 13;
+  OBS FR-007, FR-008, FR-011) *(run 2)*
+- **Given** ingest is unavailable, or the attribution store cannot record (C-1), **when** the
+  agent submits, **then** it is an availability failure, not a refusal: nothing is recorded, the
+  attribution record included, no settings are returned, and the agent is unaffected
+  (M2-FR-04, 12, 13; M2-NFR-12; OBS @ v1.1 FR-008, FR-011, §9; OBS FR-024) *(run 2)*
 
 ### US-07: Sampling and capture apply at ingest
 **Persona**: Working agent · **Plane**: Observability · **Done when**: 1
@@ -167,9 +187,11 @@ dropped whole and content is kept only as a human decided.*
 **Acceptance criteria**
 - **Given** the sampling rule keeps every trace (the default), **when** the agent submits a
   run's spans, **then** every item of the run is recorded (M2-FR-13; OBS FR-009)
-- **Given** a sampling rule that does not keep a trace, **when** spans of that trace arrive,
-  whatever their sampled flag, **then** ingest drops them all, and reports the count dropped
-  (M2-FR-13; OBS FR-009, FR-011)
+- **Given** a sampling rule that does not keep a trace, **when** spans of that trace arrive
+  within the item bound, whatever their sampled flag, **then** ingest drops them all, and reports
+  the count dropped; an item beyond the item bound is rejected as *beyond bound* (US-06), not
+  counted dropped (M2-FR-12, 13; OBS FR-009, FR-011; OBS @ v1.1 §7b *Submission Bounds*)
+  *(run 2)*
 - **Given** the capture setting `drop content` (US-04), **when** spans arrive, **then** their
   structure is recorded and their content is not, content state `not captured`, by namespace
   and role, never by inspecting a value (M2-FR-13; OBS FR-010)
@@ -528,7 +550,8 @@ environment, so that environments stay hard-isolated.*
 **Acceptance criteria**
 - **Given** a credential issued in environment F, **when** it reads E's traces, submits spans
   into E, or names E's spans in a citation, **then** each is refused and retrieves nothing of E
-  (M2-FR-17; OBS FR-023; PF O4)
+  (M2-FR-17; OBS FR-023; PF O4); a refused submission records nothing in E, the attribution
+  record included (M2-FR-04, 12; OBS @ v1.1 FR-008) *(run 2)*
 - **Given** any Observability operation, **when** a caller supplies a scope beside its credential,
   **then** the request is refused (M2-FR-04, 17; OBS FR-023)
 - **Given** settings, pins and every internal path, **then** each keys on its environment, and
@@ -572,9 +595,19 @@ against the published contract, and my M1 client keeps working, so that the plat
 enforcement and compatibility never depend on the SDK.*
 
 **Acceptance criteria**
-- **Given** the wire contract `0.2.0` and span contract v1 as published, **when** the Developer
-  makes every call of *done when* 1 to 9 raw, without the SDK, **then** each succeeds or is
-  refused exactly as US-01 to US-27 state (M2-FR-01, 02, 39; PF FR-023)
+- **Given** the wire contract `0.2.0` and span contract v1 as published, its bounds published
+  with it, **when** the Developer makes every call of *done when* 1 to 9 raw, without the SDK,
+  **then** each succeeds or is refused exactly as US-01 to US-27 state (M2-FR-01, 02, 39;
+  PF FR-023) *(run 2)*
+- **Given** a raw client that does not split what it submits, **when** it submits more items
+  than the item bound, or a body over the body bound, **then** ingest enforces the bounds as
+  US-06 states, without the SDK: the items beyond the bound rejected as *beyond bound*, the
+  over-size body refused whole and nothing recorded (M2-FR-02, 12; OBS @ v1.1 FR-024, §7b
+  *Submission Bounds*) *(run 2)*
+- **Given** span contract v1's published bounds, **when** the Developer submits any single
+  well-formed item alone, even one at every member bound, **then** its body is within the body
+  bound and the item is judged as any item is: the floor (M2-FR-02; M2-NFR-09; OBS @ v1.1 §7b
+  *Submission Bounds*) *(run 2)*
 - **Given** a client declaring contract version `0.1.0`, **when** it calls M1's operations,
   **then** they behave as at `0.1.0`: the accepted set is `{0.1.0, 0.2.0}` (M2-FR-01;
   `contract/conventions/versioning.md`; I7)
@@ -610,8 +643,8 @@ Generated from the stories above: each story's *Done when* line and every M2-FR 
 | US-03 Grant domain approval and ground-truth authority | G1 | Admin | Identity, Memory, Eval | precondition of 3, 5, 7 | M2-FR-05, M2-FR-10, M2-FR-28, M2-FR-37 |
 | US-04 Configure capture and sampling | G1 | Admin | Observability | precondition of 1 | M2-FR-05, M2-FR-13, M2-FR-14 |
 | US-05 Register the tenant's agents with M2's permissions | G1 | Developer | Platform Foundations | precondition of 1 to 5 | M2-FR-05 |
-| US-06 The working agent's run is recorded | G2 | Working agent | Observability | 1 | M2-FR-02, M2-FR-03, M2-FR-11, M2-FR-12, M2-FR-13 |
-| US-07 Sampling and capture apply at ingest | G2 | Working agent | Observability | 1 | M2-FR-13 |
+| US-06 The working agent's run is recorded | G2 | Working agent | Observability | 1 | M2-FR-02, M2-FR-03, M2-FR-04, M2-FR-11, M2-FR-12, M2-FR-13 |
+| US-07 Sampling and capture apply at ingest | G2 | Working agent | Observability | 1 | M2-FR-12, M2-FR-13 |
 | US-08 Read a run | G2 | Developer | Observability | 1, 4 | M2-FR-04, M2-FR-15 |
 | US-09 Read a run out of the request path | G3 | Reflecting agent | Observability | 2 | M2-FR-04, M2-FR-15 |
 | US-10 Write an episodic record citing the run's spans | G3 | Reflecting agent | Memory | 2 | M2-FR-18, M2-FR-19 |
@@ -629,7 +662,7 @@ Generated from the stories above: each story's *Done when* line and every M2-FR 
 | US-22 Score each trial | G6 | Evaluator | Eval | 5 | M2-FR-34, M2-FR-36, M2-FR-37 |
 | US-23 Compare before and after, and see what changed | G6 | Developer | Eval, Memory | 5 | M2-FR-28, M2-FR-35 |
 | US-24 Read results without seeing what I may not | G6 | Developer | Eval | 5 | M2-FR-36 |
-| US-25 Observability holds the environment boundary | G7 | Admin | Observability | 8, 9 | M2-FR-04, M2-FR-17 |
+| US-25 Observability holds the environment boundary | G7 | Admin | Observability | 8, 9 | M2-FR-04, M2-FR-12, M2-FR-17 |
 | US-26 Memory holds the environment boundary | G7 | Admin | Memory | 8, 9 | M2-FR-29 |
 | US-27 Eval holds the environment boundary | G7 | Admin | Eval | 8, 9 | M2-FR-38 |
 | US-28 Reach the whole loop with raw calls, on a stable contract | G7 | Developer | Contracts, Platform Foundations | 1 to 9 | M2-FR-01, M2-FR-02, M2-FR-04, M2-FR-12, M2-FR-39 |
@@ -655,7 +688,7 @@ Generated from the stories above: each story's *Done when* line and every M2-FR 
 | M2-FR-01 | US-28 |
 | M2-FR-02 | US-06, US-28 |
 | M2-FR-03 | US-06 |
-| M2-FR-04 | US-08, US-09, US-25, US-28 |
+| M2-FR-04 | US-06, US-08, US-09, US-25, US-28 |
 | M2-FR-05 | US-02, US-03, US-04, US-05, US-18, US-20 |
 | M2-FR-06 | US-01 |
 | M2-FR-07 | US-01 |
@@ -663,7 +696,7 @@ Generated from the stories above: each story's *Done when* line and every M2-FR 
 | M2-FR-09 | US-01 |
 | M2-FR-10 | US-03 |
 | M2-FR-11 | US-06 |
-| M2-FR-12 | US-06, US-28 |
+| M2-FR-12 | US-06, US-07, US-25, US-28 |
 | M2-FR-13 | US-04, US-06, US-07 |
 | M2-FR-14 | US-04 |
 | M2-FR-15 | US-08, US-09, US-17 |

@@ -4,7 +4,7 @@
 - **Project**: soorma-core: dependency maintenance, 2026-12 (the open Dependabot pull requests, #49 to #59)
 - **Project Type**: Brownfield
 - **Start Date**: 2026-12-19T22:26:34Z
-- **Current Stage**: CONSTRUCTION - Build and Test (minimal): instruction files and summary written; Step 1a (README from a fresh clone at 27a766e) passed; the records commit, the dev to main pull request and its checks next
+- **Current Stage**: COMPLETE. Build and Test approved (RV10-Q1 A); #73 merged into main as 08dba2ea0925d7aceea97ab7d4bc854d82d81ca0 (2026-12-20T07:49:06Z); main's push run 50598359187 success; dev fast-forwarded to main; Operations: placeholder
 - **Milestone**: none (no slice brief). Maintenance between M2 stages; M2 (platform/m2-self-learning-loop) is paused mid-Construction and is not touched
 - **Specification**: the human's request (audit.md, first entry) and the open Dependabot pull requests
 - **Requirements depth**: Minimal
@@ -71,6 +71,8 @@ None.
 - Inference, outside this initiative: running `pnpm stack:up` again on a live stack appears to empty org-db's secrets (org.sh L27 and subpath mounts): requirements.md, *Follow-ups* 6
 - The 26.13.0 toolchain (.node-version, engines, README.md L82, org-gateway README L25, configuration.test.ts) moves to a patched Node in its own change (DMR7-Q2 D): requirements.md, *Follow-ups* 7
 - TC-AR-059 runs at about 94% of its 30 s budget locally (28332 ms on group B's images; CI 15406 ms), for its owning unit, U5 agent-registration: requirements.md, *Follow-ups* 8
+- After the merge (2026-12-20T07:50 to 07:51Z), Dependabot opened #74 against dev: fastify 5.12.8 to 5.12.9, whose release notes list a fixed denial-of-service vulnerability. fastify 5.12.8 is the version @nestjs/platform-fastify 12.6.3 pins, so #74 alone splits the tree (Follow-ups 1); it needs a platform-fastify release pinning 5.12.9 or a recorded override: the human's decision
+- #50, retargeted to dev by Dependabot, now proposes distroless 98f3e55 to 1999add (uploaded 2026-12-17, inside the 7-day cooldown until 2026-12-24T20:55:48Z); its body says Dependabot could not apply the cooldown (no publication date from the registry): not to be merged before then; the human's decision
 
 ## Execution Plan Summary
 - **Plan**: inception/working/execution-plan.md (session artifact, git-ignored; its decisions are recorded here and in audit.md)
@@ -102,7 +104,9 @@ None.
 - [ ] Infrastructure Design: SKIP
 - [x] Code Generation Part 1 (plan): construction/working/dependency-bumps-code-generation-plan.md (29 steps, groups A to D); approved 2026-12-20T03:07:40Z (DMR5-Q1 A; CGP-Q1 A, CGP-Q2 A, CGP-Q3 A)
 - [x] Code Generation Part 2 (groups A, B, C, D): all four groups on dev: A 4da6636 (run 50578570413), B 5661ee9 (run 50580575701), C 818f10d (Node 26.15.0, run 50591351987), D 27a766e (run 50593108751), each green; approved 2026-12-20T07:00:07Z (DMR9-Q1 A)
-- [ ] Build and Test (minimal): construction/build-and-test/ (build, unit, integration and e2e instructions; summary: 17 runs, every failure with its cause; open obligations: 0 deferred questions, DU-1, 6 carried security rules); Step 1a passed; README links it; the dev to main pull request pending
+- [x] Build and Test (minimal): construction/build-and-test/ (build, unit, integration and e2e instructions; summary: 17 runs, every failure with its cause; open obligations: 0 deferred questions, DU-1, 6 carried security rules); Step 1a passed; README links it; pull request #73 (head 55771b4) green and CLEAN, merged as 08dba2e (2026-12-20T07:49:06Z); main's run 50598359187 success (SBOM for main's commit success); approved (RV10-Q1 A)
 
 ### 🟡 OPERATIONS PHASE
 - [ ] Operations: placeholder, not applicable
+
+**Initiative complete** (2026-12-20). Open after it: DU-1 (#51), and the follow-ups below and in requirements.md; #74 (fastify 5.12.9, a security fix, blocked by the fastify-pin coupling) and #50 (distroless 1999add, inside the cooldown) for the human

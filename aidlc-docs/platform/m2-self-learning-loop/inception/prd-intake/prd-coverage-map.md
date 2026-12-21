@@ -1,10 +1,10 @@
 # PRD Coverage Map
 
 **Entry point**: slice brief
-**Slice brief**: soorma-prd/backlog/m2-self-learning-loop.md @ `57b1cf607c6c96589b6cc3d0b5de38053948dd4c` (Status: Ready, 2026-11-24, via soorma-prd PR #53). The pin is the last commit on soorma-prd `origin/main` that changed the brief (`git log -1 origin/main -- backlog/m2-self-learning-loop.md`); `origin/main` itself was `545e4bcebcb901a3c9e6d5b9d85819be649a2268` when read
+**Slice brief**: soorma-prd/backlog/m2-self-learning-loop.md @ `64b1065a1c0127e0d6b1224c64cefde80d624a8c` (Status: Ready; re-intake run 2, 2026-12-21: the brief's revision note of 2026-12-21 re-cites OBS to `prd-observability-v1.1`). Run 1 read it @ `57b1cf607c6c96589b6cc3d0b5de38053948dd4c` (Status: Ready, 2026-11-24, via soorma-prd PR #53). The pin is the last commit on soorma-prd `origin/main` that changed the brief (`git log -1 origin/main -- backlog/m2-self-learning-loop.md`); `origin/main` itself was `545e4bcebcb901a3c9e6d5b9d85819be649a2268` when read
 **Milestone**: M2, Self-learning loop (matches `aiprd-docs/build-sequence.md` on soorma-prd `origin/main`)
 **Scope**: `soorma-core` column of *Repositories and sessions*
-**Intake run**: 1 (2026-12-18T04:55:42Z). **Approved** by the user, PI-Q6 B (audit, 2026-12-18T05:07:17Z)
+**Intake run**: 1 (2026-12-18T04:55:42Z). **Approved** by the user, PI-Q6 B (audit, 2026-12-18T05:07:17Z). **Run 2** (re-intake at `prd-observability-v1.1`, 2026-12-21, RV48): see *Re-Intake Run 2* at the end; **Approved** by the user, RV49-Q1 B, with RI2-Q1 A (audit, 2026-12-21T05:18:48Z)
 
 > The PRDs state the **target**. The slice brief decides only **delivery scope**.
 > Where they appear to conflict, the PRD wins.
@@ -18,7 +18,7 @@ soorma-prd's unless written otherwise.
 |---|---|---|---|---|---|---|---|
 | PF | `platform-foundations` | 1.4 | `prd-platform-foundations-v1.4` | `3bba87f5e7b390fe8795ca1909fb7e8e6b56e704` | plane (declared; matches the brief) | Approved, 2026-09-10, via soorma-prd PR #4 (header at the tag) | soorma-prd #4 (v1.0), #5 (v1.1), #19 (v1.2), #21 (v1.3), #46 (v1.4) |
 | ID | `identity` | 1.1 | `prd-identity-v1.1` | `f16e179e54cc81cccd57cefec3ac10928f96fa7f` | plane (declared; matches) | Approved, 2026-10-26, via soorma-prd PR #21 | soorma-prd #21 (v1.0), #49 (v1.1) |
-| OBS | `observability` | 1.0 | `prd-observability-v1.0` | `3bba87f5e7b390fe8795ca1909fb7e8e6b56e704` | plane (declared; matches) | Approved, 2026-11-22, via soorma-prd PR #46 | soorma-prd #46 |
+| OBS | `observability` | 1.1 (run 2; run 1: 1.0 @ `prd-observability-v1.0`, `3bba87f5e7b390fe8795ca1909fb7e8e6b56e704`) | `prd-observability-v1.1` | `f3bc2db7a8254ecefe2151bfef78a0cd69fe84d3` (annotated tag, peeled) | plane (declared; matches) | Approved, 2026-11-22, via soorma-prd PR #46; amendment v1.1 via PR #55 (merged 2026-12-21T03:47:31Z) | soorma-prd #46 (v1.0), #55 (v1.1) |
 | MEM | `memory` | 1.1 | `prd-memory-v1.1` | `1758908ad5b45bd814d01162b8dd85efeea2eb7e` | plane (declared; matches) | Approved, 2026-11-24, via soorma-prd PR #49 | soorma-prd #49 (v1.0), #51 (v1.1) |
 | EVAL | `eval` | 1.0 | `prd-eval-v1.0` | `1758908ad5b45bd814d01162b8dd85efeea2eb7e` | plane (declared; matches) | Approved, 2026-11-24, via soorma-prd PR #51 | soorma-prd #51 |
 
@@ -31,11 +31,11 @@ Each tag exists (`git tag -l`), the `**Version**:` at each tag matches the tag n
 |---|---|---|
 | Upstream consistency: ID | **Differs**: ID v1.1's header declares PF @ `prd-platform-foundations-v1.3`; the brief draws on PF @ `prd-platform-foundations-v1.4` | PI-Q4 **A**: proceed against the brief's tags; the difference is accepted (audit, 2026-12-18T05:07:17Z). See the correction note below |
 | Upstream consistency: OBS | PF @ v1.4: consistent. **Differs**: ID @ `prd-identity-v1.0` declared; the brief draws on ID @ `prd-identity-v1.1` | PI-Q5 **A**: proceed against the brief's tags; the difference is accepted (audit, 2026-12-18T05:07:17Z) |
-| Upstream consistency: MEM | PF @ v1.4, ID @ v1.1, OBS @ v1.0: consistent | — |
-| Upstream consistency: EVAL | PF @ v1.4, ID @ v1.1, OBS @ v1.0, MEM @ v1.1: consistent | — |
+| Upstream consistency: MEM | PF @ v1.4, ID @ v1.1: consistent. **Differs (run 2)**: OBS @ `prd-observability-v1.0` declared; the brief draws on OBS @ `prd-observability-v1.1` | **RI2-Q1 A**: proceed against the brief's tags; the difference is accepted (audit 2026-12-21T05:18:48Z). OBS v1.1 §22 *Unchanged*: MEM v1.1 and EVAL v1.0 "rely on nothing this amendment changes"; checked at the tags: MEM cites none of OBS FR-004 to FR-008, FR-011, FR-024, §7a *Span Semantics* or §7b. It cites OBS §9 once (MEM @ `prd-memory-v1.1` prd.md, #31 reading 1: "Observability's ingest was off the request path"); v1.1 §9 keeps ingest off the request path and calls a reading-1 outage an availability failure, which is consistent |
+| Upstream consistency: EVAL | PF @ v1.4, ID @ v1.1, MEM @ v1.1: consistent. **Differs (run 2)**: OBS @ `prd-observability-v1.0` declared; the brief draws on OBS @ `prd-observability-v1.1` | **RI2-Q1 A**: proceed against the brief's tags; the difference is accepted (audit 2026-12-21T05:18:48Z). EVAL cites OBS FR-005 for a trial's parenting on the runner's context (EVAL @ `prd-eval-v1.0` prd.md, *PF — the trace-context field* row); v1.1 changes FR-005 only for a batch's links beyond the bound, which a trial's binding is not. EVAL also cites OBS FR-007, for the runner's and B's spans being ingested "under its own rules" (§1 Trace 1 step 6; §8a *Present a task, with trace context*): v1.1 adds the bounds to those rules, which EVAL defers to. Its other OBS citations (FR-003, FR-013, FR-022, FR-025) are unchanged at v1.1 |
 | Upstream consistency: PF | None declared | — |
-| Newer approved tag than the brief cites | None. Newest per PRD: PF v1.4, ID v1.1, OBS v1.0, MEM v1.1, EVAL v1.0 | — |
-| Milestone against `build-sequence.md` | Matches: *M2 — Self-learning loop (Ready)*, its *Slice brief* link points at this brief, and its *Draws on* names the same five tags | — |
+| Newer approved tag than the brief cites | None (run 2, after `git fetch --tags`). Newest per PRD: PF v1.4, ID v1.1, OBS v1.1, MEM v1.1, EVAL v1.0 | — |
+| Milestone against `build-sequence.md` | Matches: *M2 — Self-learning loop (Ready)*, its *Slice brief* link points at this brief, and its *Draws on* names the same five tags (run 2: OBS at `prd-observability-v1.1`, soorma-prd `origin/main` `ab0ba400cded228585572856344648ea63f95230`) | — |
 
 **Correction note (2026-12-18), to PI-Q4's rationale.** PI-Q4's recommendation said "nothing
 ID specifies rests on" PF v1.4's changes. That is too broad: v1.4 rewords O9, and ID's
@@ -127,7 +127,7 @@ repository's scope.
 |---|---|---|
 | PF §7a; PF §7b; PF §8a; PF §8b (O1 to O12, the human-only class); PF §6; PF FR-025; PF §25 | M1's records (envelope, registration, credentials, grants, attribution records) as M2 extends them; the credential-only class | Every new operation's perimeter and attribution; span submission |
 | ID §7a (Human Principal, Human Authentication Material, Human Environment Credential); ID FR-002, FR-007; ID FR-015 with §18 (*Plane-declared parameterised family*); ID §8a *Register a human*, grant row; ID §22 | The second human's registration; family-member validity; the ceiling check asking the declaring plane | Identity control face |
-| OBS §6; OBS §7a (Trace Item, Citation Pin, Capture Setting, the Structure/Content Line, Sampling Setting, Attribution References, Span Semantics §1 to §5); OBS §7b; OBS §8a; OBS §17 | The trace record and its identity; asserted/observed class; stamped identifiers; settings; pins; span contract v1 | Observability faces; span contract v1 |
+| OBS §6; OBS §7a (Trace Item, Citation Pin, Capture Setting, the Structure/Content Line, Sampling Setting, Attribution References, Span Semantics §1 to §5, §1's continuation row at v1.1); OBS §7b (with *Submission Bounds*, v1.1); OBS §8a; OBS §17; OBS §22 (run 2) | The trace record and its identity; asserted/observed class; stamped identifiers; settings; pins; span contract v1 | Observability faces; span contract v1 |
 | MEM §6 (with *What a Record's Scope Bounds*); MEM §7a (Memory Record, State transitions, Citation, Approval Record, Knowledge Domain, Pin); MEM §7b; MEM §8a; MEM §12 *Seam: Promotion Approval* and its containment table; MEM §17 | Records, scope, the approval-state machine, citations, approval records, domains, pins, the seam | Memory faces |
 | EVAL §6; EVAL §7a (Domain Record, Dataset, Item, Evaluation, Run, Trial, Score, Comparison, Pin); EVAL §7b; EVAL §8a; EVAL §17 | Ground truth, runs, trials, scores, comparisons, Eval's pins | Eval faces |
 
@@ -162,6 +162,8 @@ Health; MEM sessions (FR-004). Each applies when its operations come into scope.
 |---|---|---|---|
 | Technology selection: stores, index, embedding model, retrieval technique, collector, statistics library | I11; OBS §2 *What This Is Not*; MEM §2; EVAL §2 | Excluded from PRDs by design | Per unit |
 | The OpenTelemetry GenAI and messaging conventions version span contract v1 pins | OBS FR-004; §11 *From M1 to v1*; §14 | M1's names, kinds, attributes and parenting kept unless the pinned conventions rename them, each rename listed as breaking (OBS FR-026); moving the pin is breaking if it renames or removes a role's attribute (OBS §7b) | Span contract v1's unit |
+| **Span contract v1's bound values (run 2)**: the item bound, every member bound (each value, each repeated member's count) and the body bound | OBS @ v1.1 §7b *Submission Bounds*, *Versioning*; §22 Q4 A, Q13 A | Published with the span contract version; **the floor**: the body bound admits any single maximum-size well-formed item (every member at its bound, defined members only); each member bound admits one of each member a kind requires or names; group bounds admit any submission within the item bound; raising compatible while the floor holds, lowering breaking | Span contract v1's unit (U2), NFR Requirements (SC-NFR-Q1, redrafted) |
+| **The body check's order against the credential check (run 2)** | OBS @ v1.1 FR-008; §9 *Failure Modes*; §22 Q3 A | Either order records nothing; the wire contract's check order already puts body size first (`contract/conventions/errors.md`, *Check order*, step 1) | Recorded at Requirements Analysis run 2 as M2-TECH-10 (body size first, as the wire contract's check order); built at the Observability data face (U4) |
 | Span contract v1's transition window | OBS §14; §11 (CF-32) | Ingest accepts the current and the previous version through a **published** window | Span contract v1's unit, NFR Requirements |
 | The sampling rule's mapping from a setting to a keep/drop decision | OBS FR-009; §14 | Deterministic over the trace identifier; the same rule in the SDK and at ingest; a change to the mapping is breaking | Span contract v1's unit |
 | Span ingest's acknowledgement time | OBS §9 *NFR Profile*, per export | Within the SDK's export cycle; never in a request path | Observability data face, NFR Requirements |
@@ -190,6 +192,7 @@ The SDK-side bounds (OBS FR-024 buffer; MEM FR-029 recall repeat; EVAL §11 scor
 | PF R-1 | Access Policy's model may not satisfy L1 for hierarchical or wildcard permissions | Substantive | Access Policy PRD | M2's permissions are flat and opaque; untouched |
 | PF R-3 | Registry & Schema may not express the envelope's compatibility policy | Substantive | Registry & Schema PRD | M2 adds operations; the envelope is unchanged |
 | OBS R-2; MEM R-2; EVAL R-2 (soorma-prd #31) | Whether the attribution store is the data face's availability floor | Substantive | PF | Carried (C-1): M1's fail-closed work-around extends; every PRD holds under either reading |
+| OBS R-10 (run 2; OBS @ v1.1) | Refusal attribution: OBS FR-008 v1.1 reads PF FR-025's *operation* as one performed, so a refused submission produces no attribution record; PF is silent | Substantive | PF | Built as OBS v1.1 states (U4): no attribution record for a refused span submission; if PF reads FR-025 the other way, OBS follows by amendment and re-intake picks it up |
 | OBS R-3; MEM R-3; EVAL R-1 (soorma-prd #28) | Whether internal paths are attributed | Substantive | PF | Carried (C-2): M1's no-record work-around extends |
 | OBS R-6 | Event's OB-21 (derived traces) | Execution | Event PRD | Not touched: OBS FR-012 is Out; M2 relies on emitted spans |
 | MEM R-6; ID R-9, R-11 | Access Policy's obligations (OB-35, OB-16) | Execution; Substantive | Access Policy PRD | Not touched: no richer permission model in M2 |
@@ -210,7 +213,7 @@ made (the brief's re-citation).
 
 Read with `gh pr view {n} --json body,comments,reviews` and `gh api .../pulls/{n}/comments`.
 No PR has an inline review comment; only #4 has a review (gnulib, COMMENTED: "looks good").
-Conversation comments: none on any of the seven.
+Conversation comments: none on any of the eight (run 2 adds #55).
 
 | PR | PRDs | Point | Effect |
 |---|---|---|---|
@@ -220,6 +223,7 @@ Conversation comments: none on any of the seven.
 | soorma-prd #21 | ID v1.0, PF v1.3 | M1's identity scope | None for M2 |
 | soorma-prd #46 | OBS v1.0, PF v1.4 | PF v1.4 answers the bootstrap and renewal envelope question for #27 (M1 GAP-INT-008): M1's work-around is now the specification. The M1 brief stays at PF v1.3 | M1 GAP-INT-008 needs no code change; its row in M1's register still reads Open (see *Carried from M1*) |
 | soorma-prd #49 | MEM v1.0, ID v1.1 | The seam settles an authorized act or leaves it unsettled, and decides no authority; R-4 is a build note for `soorma-core` | Containment is core whatever PI-Q1 decides; R-4 is in scope |
+| soorma-prd #55 (run 2) | OBS v1.1 | No review and no comment on the PR (`gh pr view 55 --json reviews,comments`: both empty; `gh api .../pulls/55/comments`: 0). The reasoning is in OBS §22 and the step-8 comment on #54 (2026-12-21T04:19:00Z) | None beyond the PRD |
 | soorma-prd #51 | EVAL v1.0, MEM v1.1 | FR-009 and FR-010: what *improved* means is set in core; R-3 is a build note for `soorma-core` | Method v1 is built as stated; R-3 is in scope |
 
 ## Carried from M1
@@ -356,3 +360,89 @@ No new gap file: `inception/prd-intake/specification-gaps.md` is not created.
   later widens what reaches a span without changing any recorded citation.
 - **N-3, N-4, N-7**: technology, decided at Requirements Analysis or in the unit, under the
   constraints cited.
+
+## Re-Intake Run 2
+
+**Run**: 2, 2026-12-21 (RV48). **Trigger**: GAP-SC-001 (soorma-prd #54) answered: PR #55 merged
+as `f3bc2db7a8254ecefe2151bfef78a0cd69fe84d3` (2026-12-21T03:47:31Z), #54 closed by it
+(2026-12-21T03:47:32Z), OBS tagged `prd-observability-v1.1` (annotated; peels to `f3bc2db`). PR
+#56 (`ab0ba400`, bookkeeping) changed only OBS `aiprd-state.md` and `audit.md`; `prd.md` is
+unchanged after the tag. **Status**: approved (Step 9.7), RV49-Q1 B, with RI2-Q1 A (audit 2026-12-21T05:18:48Z).
+
+### 9.1 to 9.5
+
+- **9.1**: not needed; the state is already in the multi-PRD format.
+- **9.2**: the brief is re-pinned at `64b1065` (Status: Ready). The diff from `57b1cf6` (11
+  insertions, 9 deletions) only re-cites OBS:
+  - the status revision note;
+  - the *Draws on* row (OBS `prd-observability-v1.1`);
+  - the *Not yet specified* OBS paragraph and its owner line;
+  - the *In* and *Out* `observability` headings (v1.1);
+  - three *In* rows, re-worded:
+    - FR-004 to FR-006 adds "its bounds and continuation spans";
+    - FR-007 and FR-008 add "under the item, member and body bounds";
+    - FR-024 and FR-026 add "splits under the item and body bounds (OBS §22)".
+
+  *Repositories and sessions* (soorma-core's column), *Decide at intake* and every *Out* row are
+  unchanged. **Scope added: none**: the same In rows, which now carry the bounds and continuation
+  spans.
+- **9.3**: delta intake of OBS at v1.1 (Step 2 re-run for OBS; the other four tags are unchanged,
+  with no newer tag). OBS is still `Approved`, kind `plane`, and Version 1.1 matches the tag. Its
+  upstream line is unchanged (PF v1.4, ID v1.0). PR #55's review discussion is empty (see *From
+  PR Review*). The cross-PRD checks give one new difference, RI2-Q1 (MEM v1.1 and EVAL v1.0
+  declare OBS v1.0); no newer tag.
+- **9.4**: GAP-SC-001 is **Resolved — PRD amended** (`construction/span-contract/prd-gaps/specification-gaps.md`).
+  Every other unresolved gap is unchanged (`aidlc-state.md`, *Re-assessed at re-intake run 2*).
+  No issue comment is owed.
+- **9.5**: N/A. No intake gap exists to move.
+
+### OBS changes at v1.1, outside §22 (read at the tag)
+
+| Section | Change | Rows re-assessed here |
+|---|---|---|
+| Header, §1 | Version 1.1 with an amendment line. Traces 1 to 4 re-traced: Trace 1 holds with continuations (steps 5 to 7); Traces 2 to 4 hold | L1 sources (OBS) |
+| FR-004, FR-005, FR-006 | A **continuation span** carries the contract-named events or links beyond their bound. The SDK brings a content value within its bound, and leaves out tenant attributes and unnamed events beyond a count, counting them locally, never a structure member or a contract-named event. Links beyond the bound go on continuations | *Handed to AI-DLC* (bound values) |
+| FR-007, FR-008, FR-011 | Each submission is within the item and body bounds. *Malformed* includes a member beyond its bound. Items beyond the item bound, in submission order, are reported ***beyond bound***. Two refusal grounds are added: a body over the body bound and an unparseable body. An unavailable ingest, or the attribution store under PF reading 1, is an **availability failure**. An accepted submission gets one attribution record; a refused or failed one gets none. No settings are returned on a refusal or an availability failure | *Handed to AI-DLC* (body check order); *Open Risks* (OBS R-10) |
+| FR-024 | The SDK splits each export under the item and body bounds and never retries an over-size body as it was | None (the SDK's; the server adds nothing) |
+| §7a | §1 adds the continuation span row (Internal; named "*continue*, then the continued span's name"; a child of the span it continues). The span-submission row: an accepted submission is attributed, a refused one is not. Span events: contract-named events take places first. The §3 batch row. §5: "any number of them across submissions, each submission within the span contract's bounds" | L1 sources (OBS); U2 L1 row 10 |
+| §7b | Obligations (every member within its bound). Recognised kinds add *continuation*. Compatibility: raising a bound while the floor holds is compatible; lowering one is breaking; the continuation span is part of v1. **Submission Bounds**: the item, member and body bounds, submission order, grouping, the floor, Q13, undefined members against the body, an unparseable body refused, evolution, per version, derived items not submitted. Versioning: each version publishes its bounds | L1 sources (OBS); *Handed to AI-DLC* (bound values) |
+| §9 | Failure modes add: a body over the bound (refused; the order against the credential check is technical design); an unparseable body (refused); more items than the item bound; malformed including a member beyond its bound; the attribution store unavailable (an availability failure). *#31, as it reaches ingest*: no refused submission is attributed (R-10's premise). Volume | GAP-ET-001 (unchanged); *Open Risks* |
+| §11 | Emit and Submit span rows; prohibitions; the omission check; *From M1 to v1* | None beyond §7b's |
+| §12 | K-1, K-3, B-2, T-1, T-3. *Enforcement Position*: two tests (splitting for the item and body bounds; well-formedness for member bounds); no delta | U2 invariant matrix (I8) |
+| §13 to §21 | §13's Gateway row and OB-22: the Gateway enforces the bounds and refuses over-size or unparseable bodies. §14 rows. §15 I4, I7, I8 and I11 evidence (all still Addressed, none N/A). §17 adds eight terms, among them *continuation span*, *beyond bound* and *submission order*. §18 summary. §19: R-2's impact and a new R-10 (owed by PF). §20 rows 22 to 37. §21 sign-off | Extension Configuration (invariants); *Open Risks* |
+| Layers | P3, P5, P6 and P7 amended in step with `prd.md` | None beyond `prd.md` |
+
+**An inconsistency at the tag (reported, not blocking)**:
+- §12's sign-off line at v1.1 (`prd.md` line 1893) reads "**Re-taken for v1.1**: pending the
+  human's acknowledgment (§22)".
+- §21's row records the acknowledgment at 2026-12-21T02:51:34Z, and the PRD header reads Approved.
+- The PRD's approval does not depend on the §12 line. If soorma-prd corrects it, that is an erratum.
+
+### Handed over, run 2
+
+- **Deferred questions**: 0. OBS's open-questions files at v1.1 are all Answered.
+- **Technical-design decisions**: 15 (run 1's 13 plus two):
+  - the span contract's bound values (U2, NFR Requirements);
+  - the body check's order (U4).
+- **Open-risk rows**: 10 (run 1's 9, plus OBS R-10, owed by PF).
+- **Classified at intake**: run 1's counts stand (15 answered by a PRD, 5 work-arounds, 4
+  technology, 0 gaps, 0 errata). GAP-SC-001 was raised in Construction and is now resolved.
+- **L1 sources**: run 1's 30 section references, plus OBS §22: 31. §7b *Submission Bounds* and
+  §7a §1's continuation row are named within sections already registered.
+
+### Stages re-opened (9.6)
+
+Recorded in `aidlc-state.md`, `## Stage Progress`. None is re-run before the 9.7 approval:
+workflow-changes.md, *Restarting Previous Stage*, needs the user's confirmation, and the approval
+gives it.
+
+- **Requirements Analysis**: M2-FR-02, M2-FR-12 and M2-FR-13.
+- **User Stories**: re-check US-06 only.
+- **Application Design**: `contract-design.md` §6 and `component-methods.md`'s `ingest` row.
+- **QA inception specs**:
+  - span-contract: TC-SC-001 to 007;
+  - trace-data: TC-TD-005 to 008 and 012.
+- **U2 `span-contract`**: the L1 gate (row 10 and the v1.1 rows), then Functional Design. Its
+  questions are drafted for raising after the approval.
+
+Workflow Planning and Units Generation are re-checked, not re-opened.
