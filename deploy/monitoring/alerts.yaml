@@ -43,6 +43,8 @@ events:
   - registration.refused
   - secret.issued
   - secret.refused
+  # Each environment's S2, M2 U3's grant ceiling (BR-IC-33; NFR-IC-13).
+  - grant.ceiling_refused
   # Each environment's S3 (U6 NFR-AC-22). credential.issued, credential.renewed,
   # store.unavailable, and throttle.refused are S2's names too, listed once above.
   - bootstrap.refused
@@ -155,6 +157,16 @@ rules:
     threshold: { count: 20, windowMinutes: 15 }
     severity: warning
     description: A burst of one registration refusal reason across the environment.
+
+  # Each environment's S2, M2 U3's grant ceiling (NFR-IC-13): M1's 5 in 15
+  # minutes, per human. The event names no parameter and no plane answer
+  # (NFR-IC-17); its code is no or no_answer.
+  - id: grant-ceiling-refused-repeated
+    event: grant.ceiling_refused
+    groupBy: pseudonym
+    threshold: { count: 5, windowMinutes: 15 }
+    severity: warning
+    description: Repeated refusals of one human's grants of a plane-declared family member (not valid, or no answer).
 
   # Each environment's S3 (U6 NFR-AC-23). Thresholds as U4's: a burst is 5 in
   # 15 minutes (credential-refused-repeated); a single occurrence that matters is

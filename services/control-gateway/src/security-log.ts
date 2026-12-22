@@ -25,6 +25,8 @@ export const SECURITY_EVENTS = [
   'registration.refused',
   'secret.issued',
   'secret.refused',
+  // M2 U3 identity-control (BR-IC-33; CG-IC-A5 A)
+  'grant.ceiling_refused',
 ] as const;
 
 export type SecurityEvent = (typeof SECURITY_EVENTS)[number];

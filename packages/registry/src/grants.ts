@@ -106,6 +106,50 @@ export async function applyFirstGrant(
   };
 }
 
+/** One grant that holds a permission (M2 U3 BR-IC-14). */
+export interface GrantProvenance {
+  readonly id: string;
+  readonly grantedBy: GrantedBy;
+  readonly grantedAt: Date;
+  readonly selfGrant: boolean;
+}
+
+/**
+ * Every grant in E to `principal` whose set holds `permission`, ordered by
+ * granted-at, then grant identifier (M2 U3 BR-IC-14; IC-Q8 A). An empty list
+ * means none. An internal read with no principal, writing no attribution (C-2);
+ * keyed on E (I1). Which grant a Memory or Eval record captures is U6's and
+ * U8's (DO-10).
+ */
+export async function grantProvenance(
+  store: Queryable,
+  environment: EnvironmentRef,
+  principal: string,
+  permission: string,
+): Promise<GrantProvenance[]> {
+  const rows = await store.query<{
+    id: string;
+    granted_by_kind: 'principal' | 'configuration';
+    granted_by_principal: string | null;
+    granted_by_credential: string | null;
+    self_grant: boolean;
+    granted_at: Date;
+  }>(SQL.grantProvenance, [...environmentParams(environment), principal, permission]);
+  return rows.map((r) => ({
+    id: r.id,
+    grantedBy:
+      r.granted_by_kind === 'configuration'
+        ? { kind: 'configuration' }
+        : {
+            kind: 'principal',
+            principal: r.granted_by_principal ?? '',
+            credential: r.granted_by_credential ?? '',
+          },
+    grantedAt: r.granted_at,
+    selfGrant: r.self_grant,
+  }));
+}
+
 /** P11's GrantSource, by shape (U3 D-AE-02): P4 does not import P11. */
 export interface GrantSource {
   grantsOf(principal: PrincipalRef, environment: EnvironmentRef): Promise<Iterable<PermissionId>>;

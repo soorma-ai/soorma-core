@@ -28,7 +28,7 @@ import { createEdgeApp } from './apps.ts';
 import { ContractValidator } from './contract-validator.ts';
 import { applyConfiguredFirstGrant } from './first-grant.ts';
 import { OrgLevelClient } from './org-level.ts';
-import { assembleRuntime } from './runtime.ts';
+import { assembleRuntime, wiringUntilPlanes } from './runtime.ts';
 import { SecurityLog } from './security-log.ts';
 import {
   PERMIT_WAIT_MS,
@@ -128,6 +128,7 @@ export async function start(options: {
     validator: new ContractValidator(),
     requests,
     logPseudonymKey: asSecretBytes(secrets.logPseudonymKey),
+    familyValidity: wiringUntilPlanes(),
   });
 
   await applyConfiguredFirstGrant(runtime, settings.firstAdmin);

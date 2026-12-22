@@ -10,7 +10,8 @@ import {
   applyFirstGrant,
   createGrant,
   createHumanGrantSource,
-  isAcceptedIdentifier,
+  accept,
+  grantProvenance,
   unacceptedPositions,
 } from '../src/index.ts';
 import { testEnvDatabase, type TestEnvDatabase } from '../../env-store/test/harness/database.ts';
@@ -54,11 +55,25 @@ describe('TC-EHA-013 (the accepted set): exactly the nine plane-declared identif
         'event:subscribe',
         'grant:human',
         'human:manage',
+        'trace:read',
+        'trace:configure',
+        'memory:write',
+        'memory:read',
+        'memory:propose',
+        'memory:domain-manage',
+        'eval:domain-manage',
+        'eval:define',
+        'eval:run',
+        'eval:score',
+        'eval:compare',
+        'eval:read',
+        'eval:reference-read',
       ].sort(),
     );
-    for (const p of HUMAN_ONLY_PERMISSIONS) expect(isAcceptedIdentifier(p), p).toBe(true);
-    expect(isAcceptedIdentifier('tenant:custom')).toBe(false);
-    expect(isAcceptedIdentifier('Agent:register')).toBe(false);
+    for (const p of HUMAN_ONLY_PERMISSIONS.filter((q) => q !== 'memory:inspect'))
+      expect(accept(p), p).toEqual({ kind: 'flat' });
+    expect(accept('tenant:custom').kind).toBe('unknown');
+    expect(accept('Agent:register').kind).toBe('unknown');
   });
 });
 
@@ -169,5 +184,95 @@ describe('TC-EHA-035 (P4): the configured first grant is written once', () => {
     } finally {
       await app.end();
     }
+  });
+});
+
+describe('M2 U3 BR-IC-14: grantProvenance, every grant in E holding the permission, in order', () => {
+  const at = (iso: string) => new Date(iso);
+  const write = (id: string, principal: string, permissions: string[], by: string, when: Date) =>
+    withTransaction(db.store, (tx) =>
+      createGrant(tx, {
+        id,
+        environment: E,
+        principal,
+        permissions,
+        grantedBy: { principal: by, credential: `c-${by}` },
+        grantedAt: when,
+      }),
+    );
+
+  it('TC-IC-016: none, one, then all holding it by granted-at then id; one not holding it excluded', async () => {
+    const h = someone();
+    expect(await grantProvenance(db.store, E, h, 'memory:approve:tax')).toEqual([]);
+    await write(
+      `g-${h}-b`,
+      h,
+      ['memory:approve:tax'],
+      'a1@example.com',
+      at('2026-12-22T10:00:00Z'),
+    );
+    expect((await grantProvenance(db.store, E, h, 'memory:approve:tax')).map((g) => g.id)).toEqual([
+      `g-${h}-b`,
+    ]);
+    await write(`g-${h}-a`, h, ['memory:approve:tax', 'trace:read'], h, at('2026-12-22T10:00:00Z'));
+    await write(
+      `g-${h}-0`,
+      h,
+      ['memory:approve:tax'],
+      'a2@example.com',
+      at('2026-12-22T11:00:00Z'),
+    );
+    await write(
+      `g-${h}-x`,
+      h,
+      ['memory:approve:legal'],
+      'a1@example.com',
+      at('2026-12-22T09:00:00Z'),
+    );
+    const found = await grantProvenance(db.store, E, h, 'memory:approve:tax');
+    expect(found).toEqual([
+      {
+        id: `g-${h}-a`,
+        grantedBy: { kind: 'principal', principal: h, credential: `c-${h}` },
+        grantedAt: at('2026-12-22T10:00:00Z'),
+        selfGrant: true,
+      },
+      {
+        id: `g-${h}-b`,
+        grantedBy: {
+          kind: 'principal',
+          principal: 'a1@example.com',
+          credential: 'c-a1@example.com',
+        },
+        grantedAt: at('2026-12-22T10:00:00Z'),
+        selfGrant: false,
+      },
+      {
+        id: `g-${h}-0`,
+        grantedBy: {
+          kind: 'principal',
+          principal: 'a2@example.com',
+          credential: 'c-a2@example.com',
+        },
+        grantedAt: at('2026-12-22T11:00:00Z'),
+        selfGrant: false,
+      },
+    ]);
+  });
+
+  it('TC-IC-016: the configured first grant is shown as configuration', async () => {
+    const h = someone();
+    await withTransaction(db.store, (tx) =>
+      applyFirstGrant(tx, {
+        id: `f-${h}`,
+        environment: E,
+        principal: h,
+        permissions: ['grant:human', 'human:manage'],
+        grantedAt: now,
+      }),
+    );
+    expect(await grantProvenance(db.store, E, h, 'grant:human')).toEqual([
+      { id: `f-${h}`, grantedBy: { kind: 'configuration' }, grantedAt: now, selfGrant: false },
+    ]);
   });
 });

@@ -55,12 +55,13 @@ import {
   type ProblemCode,
 } from '@soorma/perimeter';
 import {
+  checkGrantCeiling,
   createGrant,
   findRegistration,
   generateRegistrationSecret,
   insertRegistration,
   insertSecretUnderCap,
-  isAcceptedIdentifier,
+  accept,
   unacceptedPositions,
 } from '@soorma/registry';
 import { UnavailableError } from '@soorma/service-kit';
@@ -68,7 +69,7 @@ import type { SignInStatus } from '@soorma/service-kit';
 import { checkOperationVersion, rawBody } from '@soorma/service-kit/http';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 import type { Runtime } from '../runtime.ts';
-import { CREDENTIAL_LIFETIME_MS } from '../settings.ts';
+import { CREDENTIAL_LIFETIME_MS, RETRY_AFTER_SECONDS } from '../settings.ts';
 
 type Schemas = components['schemas'];
 
@@ -283,7 +284,8 @@ export class EdgeHandlers {
     const { claims } = await this.presented(request);
     const actor = claims.principal;
     this.contractVersion(request, 'grantToHuman');
-    // Step 6: the schema, then the accepted identifiers, before authority.
+    // Step 6: the schema, then the accepted identifiers (flat, or a well-formed family
+    // member: M2 U3 BR-IC-09), before authority. No plane is asked here.
     const value = this.json_(request);
     const errors = this.rt.validator.validate('GrantRequest', value);
     if (errors.length > 0) throw new ProblemError('malformed_request', { errors });
@@ -321,6 +323,28 @@ export class EdgeHandlers {
       throw new ProblemError('unknown_principal', {
         errors: [{ pointer: '/target', detail: 'No such principal in this organization' }],
       });
+    // Step 11: the ceiling, before the write (M2 U3 BR-IC-11 to 13). A family member's
+    // declaring plane is asked, with no principal; no is unknown_permission, no answer
+    // is unavailable, never a pass. The event names no parameter (BR-IC-33; NFR-IC-17).
+    const ceiling = await checkGrantCeiling(
+      this.rt.environment,
+      body.permissions,
+      this.rt.familyValidity,
+    );
+    if (ceiling.kind !== 'ok') {
+      this.rt.log.event('grant.ceiling_refused', request.id, {
+        pseudonym: this.rt.pseudonym(actor),
+        code: ceiling.kind === 'no' ? 'no' : 'no_answer',
+      });
+      if (ceiling.kind === 'no')
+        throw new ProblemError('unknown_permission', {
+          errors: ceiling.positions.map((i) => ({
+            pointer: `/permissions/${i}`,
+            detail: 'Not a valid permission in this environment',
+          })),
+        });
+      throw new ProblemError('unavailable', { retryAfterSeconds: RETRY_AFTER_SECONDS });
+    }
     const now = this.rt.clock.now();
     const grant = await withTransaction(this.rt.store, async (tx) => {
       const g = await createGrant(tx, {
@@ -372,7 +396,26 @@ export class EdgeHandlers {
     const standing = body.standingPermissions;
     const declared = body.reBroadeningDeclaration ?? [];
     const autonomyDeclared = body.autonomyDeclared ?? false;
-    const notAccepted = (p: string): boolean => !isAcceptedIdentifier(p);
+    const check = checkRegistrationRequest({ policy: this.rt.policy, standing, declared });
+    // M2 U3 BR-IC-07: the human-only class first, over both sets, before acceptance, so a
+    // family member never reaches acceptance on this path. Pointers as sorted pointer
+    // strings, as unknown_permission's below (CG-IC-A4 A).
+    if (check.humanOnly.length > 0 || check.humanOnlyDeclared.length > 0)
+      this.refuseRegistration(
+        request,
+        'human_only_permission',
+        check.humanOnly.length > 0 ? 'human_only_in_standing' : 'human_only_in_declaration',
+        sponsor,
+        [
+          ...check.humanOnly.map((i) => `/standingPermissions/${i}`),
+          ...check.humanOnlyDeclared.map((i) => `/reBroadeningDeclaration/${i}`),
+        ]
+          .sort()
+          .slice(0, MAX_POINTERS)
+          .map((pointer) => ({ pointer, detail: 'A human-only permission' })),
+      );
+    // Then acceptance: an agent's permission must be flat (BR-IC-07).
+    const notAccepted = (p: string): boolean => accept(p).kind !== 'flat';
     const unaccepted = [
       ...indexesOf(standing, notAccepted).map((i) => `/standingPermissions/${i}`),
       ...indexesOf(declared, notAccepted).map((i) => `/reBroadeningDeclaration/${i}`),
@@ -387,15 +430,6 @@ export class EdgeHandlers {
         'unknown_permission',
         sponsor,
         unaccepted,
-      );
-    const check = checkRegistrationRequest({ policy: this.rt.policy, standing, declared });
-    if (check.humanOnly.length > 0)
-      this.refuseRegistration(
-        request,
-        'human_only_permission',
-        'human_only_in_standing',
-        sponsor,
-        pointersAt('standingPermissions', check.humanOnly, 'A human-only permission'),
       );
     if (check.outsideStanding.length > 0)
       this.refuseRegistration(

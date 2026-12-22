@@ -43,7 +43,7 @@ export {
   type EvaluationInput,
   type EvaluationReason,
 } from './evaluate.ts';
-export { HUMAN_ONLY_PERMISSIONS } from './human-only.ts';
+export { HUMAN_ONLY_PERMISSIONS, HUMAN_ONLY_PREFIXES, isHumanOnly } from './human-only.ts';
 export {
   evaluateHeld,
   evaluateHuman,

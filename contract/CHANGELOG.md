@@ -115,6 +115,16 @@ The OpenAPI diff against `contract-v0.1.0+core.2`: no difference is breaking.
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | New span contract v1 in `span-contract/v1/`, its version `1` declared in `Soorma-Span-Contract-Version`: the normative text `span-contract.md`, the item schema `span-item.schema.json`, the bounds `bounds.json`, the structure list `structure.json`, and its fixtures (per item, the sampling vectors, the submission order) | Compatible: a new document with its own version; no `*.openapi.yaml` and no file under `fixtures/` changes |
 
+### Changed by M2 U3 `identity-control` (for #63)
+
+| Change                                                                                                                                                                                              | Classification                                                                                                  |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `human_only_permission` covers a registration's standing set or re-broadening declaration, and the class is the one the plane PRDs declare, not M1's three by name (`errors.md`, the code's _When_) | Compatible: a wider _When_ for an existing code; a request refused before is still refused                      |
+| Check-order step 6, for a registration: the human-only class in both sets before the accepted identifiers, then the declaration within the standing set (`errors.md`)                               | Compatible: no request passes that was refused before; where both apply, the refusal is `human_only_permission` |
+| Check-order step 11, appended: for a grant, the ceiling (`unknown_permission` on _no_, `unavailable` on no answer) is its operation rule, before the act (`errors.md`)                              | Compatible: it applies only to plane-declared family members, which `0.1.0` did not accept                      |
+
+No fixture classifications: no fixture's outcome has changed. No OpenAPI document changes.
+
 ## 0.1.0 (tagged `contract-v0.1.0` on `c1e3d7f`)
 
 The baseline. Every element is new, so each is classified **compatible (initial)**. The fixtures

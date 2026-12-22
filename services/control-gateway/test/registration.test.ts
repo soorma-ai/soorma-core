@@ -191,7 +191,7 @@ describe('TC-AR-010, 011, 012, 013, 030, 035: the request sets, decided at step 
     expect(pointers(r)).toEqual(['/reBroadeningDeclaration/0']);
   });
 
-  it('unknown_permission in either set, before the human-only class', async () => {
+  it('unknown_permission in either set, after the human-only class', async () => {
     const standing = await register(g, h.credential, {
       agent: agentId(),
       standingPermissions: ['invoice:approve'],
@@ -200,11 +200,11 @@ describe('TC-AR-010, 011, 012, 013, 030, 035: the request sets, decided at step 
     expect(pointers(standing)).toEqual(['/standingPermissions/0']);
     const both = await register(g, h.credential, {
       agent: agentId(),
-      standingPermissions: ['grant:human', 'billing:approve'],
+      standingPermissions: ['billing:approve'],
       reBroadeningDeclaration: ['invoice:approve'],
     });
     expect(problem(both).code).toBe('unknown_permission');
-    expect(pointers(both)).toEqual(['/reBroadeningDeclaration/0', '/standingPermissions/1']);
+    expect(pointers(both)).toEqual(['/reBroadeningDeclaration/0', '/standingPermissions/0']);
   });
 
   it('a caller without agent:register gets the step-6 codes, which disclose no state', async () => {
@@ -694,5 +694,84 @@ describe('TC-AR-066, 069: events, and the clock', () => {
     const s = await issueSecret(g, h.credential, a);
     expect(r.body.registeredAt).toBe(g.clock.now().toISOString());
     expect(s.body.issuedAt).toBe(g.clock.now().toISOString());
+  });
+});
+
+const M2_AGENT_HOLDABLE = [
+  'trace:read',
+  'memory:write',
+  'memory:read',
+  'memory:propose',
+  'eval:run',
+  'eval:score',
+  'eval:compare',
+  'eval:read',
+  'eval:reference-read',
+];
+
+describe('TC-IC-004 (M2 U3 BR-IC-01, 07, 08): an agent registers with M2’s agent-holdable permissions', () => {
+  it('each is accepted, within a sponsor who holds them', async () => {
+    const s = await member(g, ['agent:register', ...M2_AGENT_HOLDABLE]);
+    const r = await register(g, s.credential, {
+      agent: agentId(),
+      standingPermissions: M2_AGENT_HOLDABLE,
+      reBroadeningDeclaration: ['trace:read'],
+    });
+    expect(r.status).toBe(200);
+    expect([...(r.body.standingPermissions as string[])].sort()).toEqual(
+      [...M2_AGENT_HOLDABLE].sort(),
+    );
+  });
+
+  it('the sponsor ceiling is M1’s: a permission the sponsor does not hold is exceeds_sponsor_ceiling', async () => {
+    const s = await member(g, ['agent:register', 'trace:read']);
+    const r = await register(g, s.credential, {
+      agent: agentId(),
+      standingPermissions: ['trace:read', 'memory:read'],
+    });
+    expect(problem(r)).toEqual({ status: 403, code: 'exceeds_sponsor_ceiling' });
+    expect(pointers(r)).toEqual(['/standingPermissions/1']);
+  });
+});
+
+describe('TC-IC-007 (M2 U3 BR-IC-07): any human-only permission, in either set, is refused first', () => {
+  it.each([
+    ['trace:configure'],
+    ['memory:domain-manage'],
+    ['eval:domain-manage'],
+    ['eval:define'],
+    ['memory:inspect'],
+    ['memory:approve:tax'],
+    ['eval:reference:legal'],
+  ])('%s in the standing set, or in the declaration: human_only_permission', async (p) => {
+    const inStanding = await register(g, h.credential, {
+      agent: agentId(),
+      standingPermissions: ['event:publish', p],
+    });
+    expect(problem(inStanding)).toEqual({ status: 400, code: 'human_only_permission' });
+    expect(pointers(inStanding)).toEqual(['/standingPermissions/1']);
+    const inDeclaration = await register(g, h.credential, {
+      agent: agentId(),
+      standingPermissions: ['event:publish'],
+      reBroadeningDeclaration: [p],
+    });
+    expect(problem(inDeclaration)).toEqual({ status: 400, code: 'human_only_permission' });
+    expect(pointers(inDeclaration)).toEqual(['/reBroadeningDeclaration/0']);
+    expect(g.log.named('registration.refused').at(-1)).toMatchObject({
+      code: 'human_only_in_declaration',
+    });
+  });
+
+  it('pointers across both sets as sorted pointer strings (CG-IC-A4 A), before acceptance', async () => {
+    const r = await register(g, h.credential, {
+      agent: agentId(),
+      standingPermissions: ['grant:human', 'billing:approve', 'event:publish'],
+      reBroadeningDeclaration: ['memory:approve:tax'],
+    });
+    expect(problem(r)).toEqual({ status: 400, code: 'human_only_permission' });
+    expect(pointers(r)).toEqual(['/reBroadeningDeclaration/0', '/standingPermissions/0']);
+    expect(g.log.named('registration.refused').at(-1)).toMatchObject({
+      code: 'human_only_in_standing',
+    });
   });
 });

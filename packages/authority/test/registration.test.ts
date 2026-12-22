@@ -109,3 +109,25 @@ describe('TC-AR-010, 011, 012, 030 (P3): checkRegistrationRequest', () => {
     expect(c.reads).toBe(0);
   });
 });
+
+describe('M2 U3 BR-IC-07 (P3): the human-only class over both sets', () => {
+  it('TC-IC-007 (P3): humanOnlyDeclared names each human-only declaration entry, a family member included', () => {
+    const check = checkRegistrationRequest({
+      policy,
+      standing: ['event:publish', 'memory:approve:tax', 'trace:read'],
+      declared: ['event:publish', 'eval:define', 'memory:approve:Tax', 'trace:read'],
+    });
+    expect(check.humanOnly).toEqual([1]);
+    expect(check.humanOnlyDeclared).toEqual([1, 2]);
+  });
+
+  it('an empty declaration, or one with no human-only entry, names none', () => {
+    const standing = ['event:publish', 'trace:read'];
+    expect(checkRegistrationRequest({ policy, standing, declared: [] }).humanOnlyDeclared).toEqual(
+      [],
+    );
+    expect(
+      checkRegistrationRequest({ policy, standing, declared: ['trace:read'] }).humanOnlyDeclared,
+    ).toEqual([]);
+  });
+});

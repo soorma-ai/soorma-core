@@ -23,7 +23,8 @@ import { createEdgeApp } from '../src/apps.ts';
 import { ContractValidator } from '../src/contract-validator.ts';
 import { applyConfiguredFirstGrant } from '../src/first-grant.ts';
 import { OrgLevelUnavailableError, type OrgLevel } from '../src/org-level.ts';
-import { assembleRuntime, type Runtime } from '../src/runtime.ts';
+import type { FamilyWiring } from '@soorma/registry';
+import { assembleRuntime, wiringUntilPlanes, type Runtime } from '../src/runtime.ts';
 import { SecurityLog, type LogSink } from '../src/security-log.ts';
 import { PERMIT_WAIT_MS, REQUEST_PERMITS, RETRY_AFTER_SECONDS } from '../src/settings.ts';
 import { VerifyKeyCache } from '../src/verify-keys.ts';
@@ -181,6 +182,8 @@ export async function gateway(
     stub?: StubOrgLevel;
     loadKeys?: boolean;
     admin?: string;
+    /** M2 U3 BR-IC-13: S2's family wiring; S2's own (plane-not-built) by default. */
+    familyValidity?: FamilyWiring;
   } = {},
 ): Promise<Gateway> {
   const clock = options.clock ?? new TestClock('2026-11-11T12:00:00Z');
@@ -208,6 +211,7 @@ export async function gateway(
         retryAfterSeconds: RETRY_AFTER_SECONDS,
       }),
     logPseudonymKey: asSecretBytes(randomBytes(32)),
+    familyValidity: options.familyValidity ?? wiringUntilPlanes(),
   });
   const admin = options.admin ?? unique();
   await applyConfiguredFirstGrant(runtime, admin);

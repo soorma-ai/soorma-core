@@ -41,6 +41,9 @@ class ManualTimers implements Timers {
   }
 }
 
+/** The family member's parameter the ceiling flow asks about (NFR-IC-17). */
+const CEILING_PARAMETER = 'ceiling-probe-domain';
+
 async function everyFlow(g: Gateway, timers: ManualTimers): Promise<string[]> {
   const secrets: string[] = [g.admin];
   const admin = await credentialFor(g, g.admin);
@@ -52,6 +55,8 @@ async function everyFlow(g: Gateway, timers: ManualTimers): Promise<string[]> {
   const jc = await credentialFor(g, j); // credential.issued
   secrets.push(jc.credential, jc.sid);
   await grant(g, jc.credential, g.admin, ['agent:register']); // grant.denied
+  // M2 U3 (E-16): grant.ceiling_refused, no answer until the planes are built.
+  await grant(g, admin.credential, j, [`memory:approve:${CEILING_PARAMETER}`]);
   await post(g.edge, '/environment-credentials/current/renewal', { credential: jc.credential }); // renewed
   await post(g.edge, '/environment-credentials/current/end', { credential: jc.credential }); // ended
   await post(g.edge, '/environment-credentials/current/end', { credential: jc.credential }); // refused
@@ -131,12 +136,22 @@ describe('TC-EHA-053, 054: logs carry no secret, and every event is emitted', ()
     const emitted = new Set(g.log.events().map((e) => e.event));
     for (const event of SECURITY_EVENTS) expect(emitted, event).toContain(event);
   });
+
+  it('NFR-IC-17: grant.ceiling_refused names no parameter and no plane answer', () => {
+    const refused = g.log.events().filter((e) => e.event === 'grant.ceiling_refused');
+    expect(refused).toHaveLength(1);
+    expect(Object.keys(refused[0]!).sort()).toEqual(['code', 'event', 'pseudonym', 'requestId']);
+    expect(refused[0]).toMatchObject({ code: 'no_answer' });
+    expect(g.log.lines.join('\n')).not.toContain(CEILING_PARAMETER);
+  });
 });
 
 describe("NFR-EHA-19: S2's source emits exactly its ten events, and U5's four", () => {
   it('each listed event is named in the source, and the list is the ten and the four', () => {
     expect([...SECURITY_EVENTS].sort()).toEqual(
       [
+        // M2 U3's one (BR-IC-33; E-16)
+        'grant.ceiling_refused',
         // U5's four (D-CG-AR-17; NFR-AR-18)
         'registration.created',
         'registration.refused',

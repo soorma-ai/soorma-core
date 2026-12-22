@@ -4,17 +4,32 @@
 // (U4), the accepted-identifier set (BR-ACC); registrations and registration
 // secrets (U5): the secret's format and verifier, shared with U6's bootstrap.
 export {
+  accept,
   ACCEPTED_PERMISSIONS,
-  isAcceptedIdentifier,
+  DOMAIN_NAME,
   MAX_UNACCEPTED_POINTERS,
+  PERMISSION_FAMILIES,
   unacceptedPositions,
+  type Acceptance,
+  type PermissionFamily,
 } from './accepted.ts';
+export {
+  checkGrantCeiling,
+  FAMILY_CHECK_DEADLINE_MS,
+  PLANE_NOT_BUILT,
+  type CeilingOutcome,
+  type FamilyValidity,
+  type FamilyWiring,
+  type Validity,
+} from './ceiling.ts';
 export {
   applyFirstGrant,
   asStoredSet,
   createGrant,
   createHumanGrantSource,
+  grantProvenance,
   type GrantedBy,
+  type GrantProvenance,
   type GrantRecord,
   type GrantSource,
 } from './grants.ts';

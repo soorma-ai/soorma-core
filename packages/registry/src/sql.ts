@@ -28,6 +28,19 @@ export const SQL = {
        WHERE granted_by_kind = 'configuration' DO NOTHING
      RETURNING id`,
   ),
+  /**
+   * Grant provenance (M2 U3 BR-IC-14): every grant in E to a principal whose
+   * set holds a permission, by granted-at then id. $1 to $3 the environment,
+   * $4 principal, $5 permission.
+   */
+  grantProvenance: sql(
+    `SELECT id, granted_by_kind, granted_by_principal, granted_by_credential, self_grant,
+            granted_at
+       FROM grants
+      WHERE organization = $1 AND project = $2 AND environment = $3 AND principal = $4
+        AND $5 = ANY (permissions)
+      ORDER BY granted_at, id`,
+  ),
   /** The held set (NP-EHA-10): the union of a principal's grants in E. Uncached. */
   heldSet: sql(
     `SELECT DISTINCT unnest(permissions) AS permission FROM grants

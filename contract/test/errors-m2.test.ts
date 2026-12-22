@@ -103,3 +103,32 @@ describe('CG-WC-A8 A: the Problem members BR-WC2-03 and 25 imply', () => {
     expect(p(['1'])).toBe(false);
   });
 });
+
+describe('M2 U3 identity-control (for #63): the human-only class and the grant ceiling in errors.md', () => {
+  it('BR-IC-07: human_only_permission covers both sets, the class the plane PRDs declare', () => {
+    expect(errors).toMatch(
+      /\| `human_only_permission` \| 400 \| A registration's standing set or re-broadening declaration contains a human-only permission \(the class the plane PRDs declare\)[^|]* \| `errors\[\]`, a `pointer` to each such entry, at most 10 \|/,
+    );
+  });
+
+  it('BR-IC-07: step 6 puts the human-only class before the accepted identifiers for a registration', () => {
+    const order = errors.slice(errors.indexOf('## Check order'));
+    const step6 = order.slice(order.indexOf('6. Request body'), order.indexOf('7. Forwarded'));
+    const registration = step6.slice(step6.indexOf('for a registration'));
+    expect(registration.indexOf('`human_only_permission`')).toBeGreaterThan(-1);
+    expect(registration.indexOf('`human_only_permission`')).toBeLessThan(
+      registration.indexOf('`unknown_permission`'),
+    );
+    expect(registration.indexOf('`unknown_permission`')).toBeLessThan(
+      registration.indexOf('`declaration_outside_standing`'),
+    );
+  });
+
+  it("BR-IC-16: step 11 appends the grant's ceiling, U1's sentence unchanged before it", () => {
+    const order = errors.slice(errors.indexOf('## Check order'));
+    const u1 = 'or a dependency giving no answer (`unavailable`)';
+    const appended =
+      'For a grant, the ceiling (`unknown_permission` on _no_, `unavailable` on no answer) is its operation rule, before the act.';
+    expect(order).toContain(`${u1}. ${appended}`);
+  });
+});
