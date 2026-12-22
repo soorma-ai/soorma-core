@@ -8298,3 +8298,95 @@ OUT OF BOUNDS
 
 ---
 
+## Construction Design PR Gate - identity-control (RV86 step 5): PR opened, checks green
+**Timestamp**: 2026-12-22T20:40:20Z
+**User Input**: "(none; RV86 step 5)"
+**AI Response**: "Commit 57dd928357ab34ee7be3626e6df6f4b1c22a8f2d on dev, for #63 (message checked with closing_keywords.py, exit 0); 11 files, git-ignored files excluded; pushed 6ca6145..57dd928. Push CI run 51162985808: success (Changed files success; Build, check, and test success; SBOM, Dependency review, Images skipped). Commit messages in origin/main..origin/dev (57dd928, 6ca6145) and the PR body checked, exit 0 each. gh pr create: https://github.com/soorma-ai/soorma-core/pull/82, dev → main, head 57dd928357ab34ee7be3626e6df6f4b1c22a8f2d, base main, closingIssuesReferences [], mergeStateStatus CLEAN. gh pr checks 82 --watch exit 0: PR CI run 51163606152 (Build, check, and test pass; Changed files pass; Dependency review pass; Images skipping; SBOM skipping), cla-assistant run 51163606117 pass; required checks pass or skipping. aidlc-state.md records the PR under ## PR Checkpoint State (PENDING). Not merged, approved or edited."
+**Context**: CONSTRUCTION - U3 identity-control, Construction Design PR gate, PR open
+
+---
+
+## Construction Design PR Gate Prompt - identity-control (RV86 step 5)
+**Timestamp**: 2026-12-22T20:40:20Z
+**User Input**: "(none; RV86 step 5)"
+**AI Response**: "Presented pr-checkpoint §5.7's blocking message: REVIEW REQUIRED, construction design PR instructions for unit identity-control are ready at aidlc-docs/platform/m2-self-learning-loop/construction/working/identity-control-design-pr-checkpoint-instructions.md (PR 82 opened by the generator, RV8-Q1 A, checks green, closingIssuesReferences []); WHAT'S NEXT: 🔧 Request Changes, or ✅ Confirm PR Approved, proceed to Code Generation for identity-control. Awaiting the human."
+**Context**: CONSTRUCTION - U3 identity-control, Construction Design PR gate, approval prompt
+
+---
+
+## User Response (RV87)
+**Timestamp**: 2026-12-22T21:04:04Z
+**User Input**: "soorma-core M2, RV87: U3 design PR 82 merged; sync dev, confirm the design gate, then write U3's Code Generation plan (Part 1) and stop at its approval
+
+VERIFIED STATE (review, 2026-12-22)
+- PR soorma-ai/soorma-core#82 (dev → main) merged 2026-12-22T20:49:47Z by the review on the human's confirmation, as merge commit 0404ceeb79bbe8fd204f90d559cceba6172c54b3 (parents 4e9801533857a9a02dd30ff6b85d48193e94b910 and 57dd928357ab34ee7be3626e6df6f4b1c22a8f2d); origin/main = 0404cee; its tree 9e05ccf equals 57dd928's; closingIssuesReferences []; #62 and #63 open.
+- Before the merge: PR run 51163606152 (pull_request, head 57dd928) success: cla-assistant, Build, check, and test, Dependency review passed; Images skipped by its own path condition (aidlc-docs/ only); mergeStateStatus CLEAN; the body and both commit messages free of closing keywords, each with the trailer.
+- origin/dev = 57dd928. Uncommitted: aidlc-state.md and audit.md (the PR record and the gate prompt, through 20:40:20Z).
+- U3's test cases: TC-IC-001 to 020 (7 happy path, 13 negative). NFR-IC-02, 08, 09, 17 and BR-IC-27 (timing, failure injection, log content) are verification targets in the design artifacts, not QA cases.
+- RV87-Q1, the Construction Design PR gate (pr-checkpoint.md): A) Confirm PR Approved; B) Request Changes, with the changes stated after B.
+
+HUMAN DECISION: RV87-Q1 A
+
+STEPS
+1. Before any other command: append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u, using cat >> and a quoted heredoc (<<'EOF'), writing $ and " as they are. Quote the HUMAN DECISION line in your reply. If your context is compacted later, re-read this block from that entry, never from a transcript.
+2. git fetch origin; confirm origin/main = 0404cee and origin/dev = 57dd928. Fast-forward dev to origin/main (git merge --ff-only origin/main); if it is not a fast-forward, stop. Confirm the working tree holds only the aidlc-state.md and audit.md changes.
+3. If RV87-Q1 is B, record it, apply nothing, and stop with your plan for the changes. If A: record the design gate APPROVED (RV87-Q1 A, the audit timestamp) and PR 82 merged as 0404ceeb79bbe8fd204f90d559cceba6172c54b3 in aidlc-state.md and audit.md, as your pr-checkpoint rules write it.
+4. Commit the records on dev ("for #63" only, message inline via a heredoc to git commit -F -, your Co-Authored-By trailer, checked for closing keywords) and push to origin dev. Watch the run for your commit with gh run watch <run-id> --repo soorma-ai/soorma-core --exit-status in the foreground with the Bash timeout 600000 (one more watch on a timeout; watching again is not a rerun of CI). A failed job is a stop.
+5. U3's Code Generation Part 1 as code-generation.md writes it: the plan with checkbox steps in commit groups, each group test-first; the pre-commit gate in CI's build-job order with the test database as CG-SC-A1 A set it for U2; the changes to earlier units' code and tests named in advance (as U2's F1 to F4 were), each with its red test; every TC-IC and every NFR-IC and BR-IC verification target (NFR-IC-02, 08, 09, 17 and BR-IC-27 included) mapped to a step; the L1 rows mapped to implementation and verification targets; the cadence put to the human as a question (stop after each group, as RV66-Q1 A did for U2, or otherwise). Every question with your recommendation, reasoning and sources. Present the plan for approval in your workflow's form, log the prompt in audit.md, and stop.
+6. Stop. Report:
+   - step 2's sync, with the SHAs;
+   - the records commit SHA and its CI run ID with each job's conclusion;
+   - the plan: its groups, each with files, steps and TC IDs, the gate, the changes to earlier units, and the traceability of the five verification targets above;
+   - every question in full with your recommendation, plus a short table;
+   - git status --short;
+   - audit.md entries added, with timestamps;
+   - every network call, counted;
+   - whether your context was compacted, and where you resumed;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output; never rewrite earlier entries (spine, Prompts Logging Requirements). Append with cat >> and a quoted heredoc, never an editor tool. Every approval prompt is logged before it is asked.
+  - Code Generation Part 1 writes the plan with checkboxes and gets approval before Part 2 (spine; code-generation.md).
+  - The L1 coverage gate requires each applicable L1 row's implementation and verification targets in the code generation plan (spine, L1 Domain Coverage Gate).
+  - A build-time question a PRD or a consumed contract leaves open is classified by prd-gap-classification.md before it is resolved (spine).
+  - Write "for #N", never a closing keyword (spine, Closing Keywords).
+- The human's decisions and preferences:
+  - RV87-Q1, on the decision line; IC-Q1 to Q10, IC-FD-A1, A2, IC-NFR-Q1 to Q7, RV86-Q1 A; WP-Q2 A (dev → main).
+  - Every command in the foreground with the Bash timeout 600000; no background tasks.
+  - Test-first, red then green, for every code change.
+  - Deferred scope keeps its interface or seam now (DO-10; the FamilyValidity seam U6 and U8 wire).
+  - Every question to the human carries your recommendation, marked as yours.
+  - Dependabot PRs and dependency upgrades are the human's separate maintenance work; leave them alone.
+- The review's rules:
+  - Where the design or a PRD is silent or contradictory, raise a question with a recommendation; never pick an answer.
+  - A refused or declined command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop.
+  - Never run a command that reads stdin with nothing piped to it.
+  - Never read ~/.claude or any session transcript.
+  - Every SHA, timestamp and run ID is copied from its command's output.
+  - Report anything decided without asking.
+- Network: git fetch origin in soorma-core, soorma-prd, soorma-sdk and soorma-aidlc; git push origin dev in soorma-core; read-only gh calls (pr view, run list, run view, run watch, issue list, issue view, api GET) against soorma-ai/soorma-core, soorma-ai/soorma-prd and soorma-ai/soorma-sdk. Nothing else.
+- Reads: the soorma-core, soorma-prd, soorma-sdk and soorma-aidlc working trees.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/ (the records and U3's Code Generation plan); /tmp/gen-69e9931b/.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1 and QA-Q2 A, which are the human's recorded departures. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS
+- Any change outside aidlc-docs/: code, tests, contract, configuration.
+- Code Generation Part 2 (any code), Build and Test, or any later unit.
+- Opening, merging, approving or editing any PR; any gh write; tags; settings.
+- Docker, the test database, image builds, the stack.
+- Edits to approved U1, U2 or U3 design artifacts, inception artifacts, the PRDs, the slice brief, soorma-sdk or soorma-aidlc; rebase, amend and force-push.
+"
+**AI Response**: "Block recorded verbatim (RV87 step 1). Next: step 2's sync and fast-forward."
+**Context**: CONSTRUCTION - U3 identity-control, Construction Design PR gate confirmation (RV87)
+
+---
+
+## Construction Design PR Gate (U3 identity-control): APPROVED (RV87 steps 2, 3)
+**Timestamp**: 2026-12-22T21:04:22Z
+**User Input**: "(the RV87 block, recorded above at 2026-12-22T21:04:04Z)"
+**AI Response**: "Step 2: git fetch origin in soorma-core exit 0; origin/main = 0404ceeb79bbe8fd204f90d559cceba6172c54b3, origin/dev = 57dd928357ab34ee7be3626e6df6f4b1c22a8f2d; git merge --ff-only origin/main: fast-forward 57dd928..0404cee, exit 0; working tree holds only aidlc-state.md and audit.md. Step 3: RV87-Q1 A (Confirm PR Approved). pr-checkpoint §5.8: aidlc-state.md ## PR Checkpoint State, Construction Design PR Gate — identity-control: Status APPROVED, Approved 2026-12-22T21:04:04Z, PR 82 merged as 0404ceeb79bbe8fd204f90d559cceba6172c54b3 (parents 4e98015, 57dd928; tree 9e05ccf), closingIssuesReferences [] as the block states; U3 stage list: the gate [x], Code Generation Part 1 started."
+**Context**: CONSTRUCTION - U3 identity-control, Construction Design PR gate approved
+
+---
+
