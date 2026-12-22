@@ -243,7 +243,7 @@ Written at opt-in under `local-only` (security-baseline.md, *Deployment Context 
 - **Status**: PENDING
 - **Branch**: `dev` → `main` (WP-Q2 A; `origin/main` `75cf1c8` an ancestor of `dev` `a9f5cc1`, confirmed 2026-12-22, RV65)
 - **Instructions**: aidlc-docs/platform/m2-self-learning-loop/construction/working/span-contract-design-pr-checkpoint-instructions.md
-- **PR**: to be opened by the generator (RV8-Q1 A); link and head recorded once known
+- **PR**: https://github.com/soorma-ai/soorma-core/pull/80, opened by the generator with `gh pr create --body-file` (RV8-Q1 A); head at opening `a11c24be34923c8a0ee4eefcb5c30ad7fa7b49d2`; `closingIssuesReferences` `[]` at opening; `baseRefName` `main`. The records commit that adds this line moves the head; its checks are waited for and reported at the gate (RV65 step 6)
 - **Inception edit riding this PR (§5.4)**: `inception/application-design/contract-design.md` §6 rows *Beyond a bound* and *Continuation spans*, a pointer to SC-FD-A17 A, SC-FD-A20 A and SC-FD-A19 A, as recorded under U2's Functional Design (RV55)
 - **Created**: 2026-12-22T02:53:01Z
 - **Approved**: —
@@ -291,7 +291,7 @@ Written at opt-in under `local-only` (security-baseline.md, *Deployment Context 
   - [ ] NFR Design: SKIP (SC-Q10 A: U2 deploys nothing)
   - [ ] Infrastructure Design: SKIP (SC-Q10 A)
   - [x] QA enrichment (2026-12-22T02:35:01Z, RV64): TC-SC-001 to 014 refined in place, TC-SC-015 to 030 added (30 cases: 17 happy path, 13 negative); sources `construction/span-contract/functional-design/` and `nfr-requirements/`; test cases owed by U4 or soorma-sdk named as theirs; L1 verification-target check covered 24, N/A 4, missing 0. Next: Construction Design PR gate (pr-checkpoint §5), not started
-  - [ ] Construction Design PR gate: **PENDING** (RV65, created 2026-12-22T02:53:01Z); PR opened by the generator (RV8-Q1 A), dev → main
+  - [ ] Construction Design PR gate: **PENDING** (RV65, created 2026-12-22T02:53:01Z); PR https://github.com/soorma-ai/soorma-core/pull/80 opened by the generator (RV8-Q1 A), dev → main
 
 ### 🟡 OPERATIONS PHASE
 - [ ] Operations: placeholder
