@@ -164,7 +164,7 @@ provider, model, agent name and identifier, tool name, type and call identifier,
 reasons, conversation identifier, error type; for messaging, destination name, operation and message
 identifier) are agent-asserted and interpreted at the pinned conventions version (SC-Q8 A). The
 version is pinned at U2's NFR Requirements (carried question SC-NFR-Q4). Implementation:
-`span-contract.md` §Attributes and §Conventions pin. Verification: review at NFR Requirements; the
+`span-contract.md` §Attributes and §Conventions pin. Verification: review at NFR Requirements (*(run 2; RV62)* the pins set there: NFR-SC-15, 16, SC-NFR-Q4 A and SC-NFR-Q12 A); the
 fixtures use the pinned keys.
 *(run 2; SC-NFR-Q12 A, which sets the pins with SC-NFR-Q4 A)* **Two pins, each moved on its own**: the
 GenAI roles at **semantic-conventions-genai `v0.1.0`** (tag commit `d0e74ba6c48bcc4ded473b1828a8212f06b23753`;
@@ -375,7 +375,7 @@ fixture reason is renamed `member-over-bound`** (SC-FD-A20 A, RV55; no fixture i
 not misread as *beyond bound*. U4 names its wire value (SC-FD-A3 A item 6 stands for it). **`AnyValue` nesting depth is now bounded in v1**, no longer a choice:
 the floor rests on every defined member being bounded, in size and, for a repeated member, in how many it
 holds, and an unbounded depth leaves no maximum-size well-formed item (984-990). How the depth is
-expressed and its value stay at NFR Requirements (SC-NFR-Q3). Verification adds TC-SC-012.
+expressed and its value stay at NFR Requirements (SC-NFR-Q3; *(run 2; RV62)* set there: NFR-SC-07, 08 and §4, SC-NFR-Q3 G). Verification adds TC-SC-012.
 *(run 2; SC-NFR-Q3 G, SC-NFR-Q1 G)* **Depth and the content budget.** An attribute value is depth 1 (a
 primitive, or an `arrayValue` or `kvlistValue` of primitives), unrolled in the schema, except a content key's
 value on a span's attributes (BR-SC-05): that value is at most **8 containers deep**, unrolled to eight
@@ -410,7 +410,7 @@ bound, so that no group bound rejects an item the item bound admits. **How (SC-F
 each group array's `maxItems` is **at least the body bound divided by 2**, because every array entry takes
 at least two bytes with its separator. No body within the body bound can reach a group bound, and the
 body bound, checked first (M2-TECH-10), always binds before one does. `span-contract.md` §Bounds states
-it as a relation; the values are set at NFR with the body bound, and the relation is kept on every
+it as a relation; the values are set at NFR with the body bound (*(run 2; RV62)* set there: NFR-SC-04 and NFR-SC-03, SC-NFR-Q1 G), and the relation is kept on every
 change (BR-SC-28, 35).
 
 **Where the count is made (SC-FD-A17 A, RV55)** *(run 2)*. `span-contract.md` §Bounds states the count
@@ -478,7 +478,7 @@ Requirements (SC-NFR-Q1), and must keep:
   array's `maxItems` being at least the body bound divided by 2 (SC-FD-A18 A; BR-SC-18).
 
 A member a later version defines carries a bound from that version on (1010). Implementation:
-`span-contract.md` §Bounds, the values in a table per version (its form at NFR). Verification: TC-SC-008,
+`span-contract.md` §Bounds, the values in a table per version (its form at NFR; *(run 2; RV62)* set there: NFR-SC-11, SC-NFR-Q10 A). Verification: TC-SC-008,
 TC-SC-009, TC-SC-010; U4's TC-TD-017.
 *(run 2; SC-NFR-Q10 A)* **The form**: `bounds.json` holds every value of v1 and `span-contract.md` §Bounds
 the table and the measure; a contract check asserts every `maxLength` and `maxItems` in the schema equals its
@@ -734,7 +734,7 @@ Verification: review; U4's tests refuse a missing or unaccepted header.
 
 **BR-SC-24: The accepted set is `{1}`.** A version outside the published window refuses the whole
 submission (FR-008's declared-version ground; U1's `unsupported_contract_version` with
-`supportedSpanContractVersions`). The window's length is set at NFR Requirements (SC-NFR-Q5).
+`supportedSpanContractVersions`). The window's length is set at NFR Requirements (SC-NFR-Q5; *(run 2; RV62)* settled there: NFR-SC-17, SC-NFR-Q5 A, the length published with v2).
 Implementation: `span-contract.md` §Version and window. Verification: U4's tests.
 
 **BR-SC-25: The span changelog** is in `span-contract.md` §Changelog, starting with v1.
@@ -747,7 +747,7 @@ no file under `contract/fixtures/` changes.
 **BR-SC-27: The M1 shape is pre-contract** (FR-026). It declares no span contract version and is
 owed no compatibility. Where v1 and M1 overlap, v1 keeps M1's names unless the pinned conventions
 name them otherwise, and each such rename is listed as breaking in `span-contract.md` §Changelog. The
-pin's renames are checked at NFR Requirements (SC-NFR-Q4).
+pin's renames are checked at NFR Requirements (SC-NFR-Q4; *(run 2; RV62)* NFR-SC-15, 16, SC-NFR-Q4 A and SC-NFR-Q12 A).
 *(run 2; SC-NFR-Q12 A, SC-NFR-Q4 A)* Checked. At semantic-conventions `v1.46.0`, `messaging.system` is
 replaced by `messaging.system.name`; v1 follows it, and §Changelog lists it as breaking against M1's shape
 (1606-1609). M1 emitted no GenAI spans (1611-1612), so no GenAI difference breaks a shipped emitter;

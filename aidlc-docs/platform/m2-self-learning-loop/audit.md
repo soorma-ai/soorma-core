@@ -6073,3 +6073,106 @@ OUT OF BOUNDS:
 **Context**: CONSTRUCTION - U2 span-contract, NFR Requirements (RV61, Request Changes); question SC-NFR-Q13 Awaiting Answer
 
 ---
+
+## U2 span-contract NFR Requirements: SC-NFR-Q13 D; RV62-Q1 A; review block RV62 (human input)
+**Timestamp**: 2026-12-22T01:57:48Z
+**User Input**: "soorma-core M2, RV62: record SC-NFR-Q13; raise SC-NFR-Q14 on the empty content value; finish FD pointer notes; stop at Q14
+
+VERIFIED STATE (review, 2026-12-21)
+- dev = origin/dev = 15b740e57bbe39f483fec7e7aec82c5942f63f88; origin/main 75cf1c887b9cce40045d991ed5720c0c04d0069a is in origin/dev. Message has "For #62" and the Co-Authored-By trailer; closing_keywords.py exit 0. CI run 50920163315 on 15b740e: success.
+- Diff from 9ef88ea: audit.md 104 0; the FD and NFR changes are additions only at word level (each "removed" line is the line end a note was attached to).
+- At semantic-conventions-genai d0e74ba6c48bcc4ded473b1828a8212f06b23753 the review read three schemas itself: gen-ai-tool-call-result.json and gen-ai-prompt-variables.json are type object, gen-ai-input-messages.json is type array; they match your table.
+- On disk: SC-NFR-Q13 at plan line 856, Awaiting Answer.
+- Still saying "at NFR" in business-rules.md, not covered by RV61's list: lines 167, 378, 413, 481, 737 and 750 (numbered as at 9ef88ea).
+- Your turn-61 report names an open point: an empty AnyValue on a content key conforms to none of the nine schemas, and SC-NFR-Q8 A keeps it accepted.
+
+RV62-Q1 (the empty content value): A) raise it as SC-NFR-Q14 and stop at it, applying Q13 together with Q14's answer; B) leave SC-NFR-Q8 A as it stands for the content keys, apply SC-NFR-Q13 now and present the NFR Requirements completion message again.
+
+HUMAN DECISION: SC-NFR-Q13 D; RV62-Q1 A
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u, using cat >> audit.md with a quoted heredoc (the timestamp put in with printf). Never open audit.md in an editor tool, never rewrite it, never change an existing entry. Quote the HUMAN DECISION line at the top of your reply. Log each answer by question ID. Record commit 15b740e and CI run 50920163315 (success).
+2. git fetch origin. Confirm dev equals origin/dev at 15b740e and git merge-base --is-ancestor origin/main origin/dev succeeds; if a ref moved, stop and report what moved it.
+3. Record the SC-NFR-Q13 answer in the plan's [Answer]: tag and Status.
+4. If RV62-Q1 is A: add SC-NFR-Q14 to the plan in the question format, Status Awaiting Answer: "Under SC-NFR-Q13's answer, does a content key's value that is an empty AnyValue stay accepted (SC-NFR-Q8 A), or is it refused?" Give options (at least: keep it accepted; refuse it with reason type), each stating, with file and line: SC-NFR-Q8 A's reasoning and what it covers; the nine schemas at the pin; the evolution direction (OBS v1.1 947-955); the unreleased omit-nulls change (changelog.d/771) at the pin seam; what the schema, fixtures, U4 (DO-9) and soorma-sdk need. Classify it via prd-gap-classification.md. Give your recommendation, with reasoning, marked as yours. Do not apply Q13 to the NFR artifacts or the Functional Design yet; add one plan checkbox to apply Q13 and Q14 together.
+   If RV62-Q1 is B: apply SC-NFR-Q13's answer to the NFR artifacts and, as (run 2) amendments citing it, to the Functional Design rules it changes (schema shape at the content key's top level, the refusal reason, fixtures, what soorma-sdk owes as a named seam); replace NFR-SC-08's "open under SC-NFR-Q13" note with the answer; then present NFR Requirements' 2-option completion message again.
+5. Add (run 2; RV62) pointer notes, the same form as RV61's, at the business-rules.md places named in the verified state, each naming the NFR-SC row or SC-NFR answer that holds the value. Change no rule or wording beyond the added note. If a place is not a stale "at NFR" pointer, leave it and say why.
+6. Update aidlc-state.md for the stage as the rules say. Append an audit.md entry, the same way as step 1, recording the answer, Q14 raised (or Q13 applied), the notes added, and the question or completion message presented (logged before asking).
+7. Commit the changed durable files on dev. Put the message in the command (git commit -F - with a quoted heredoc), with "for #62" and the trailer Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>, and check it for closing keywords. git push origin dev. Run gh run watch on that commit's CI run in the foreground, with the Bash timeout 600000. If it times out before the run ends, run the same watch once more and report. Watching again is not a rerun of CI. A failing run is a stop.
+8. Stop at SC-NFR-Q14 (RV62-Q1 A) or at the completion message (RV62-Q1 B). Report:
+   - the HUMAN DECISION line, quoted;
+   - step 2's output;
+   - SC-NFR-Q14 as written, with each option's citations and your recommendation (or, under B, each artifact and FD change with its diff);
+   - each pointer note added, with its diff;
+   - the commit SHA and origin/dev after the push; the CI run ID and its conclusion;
+   - the audit.md entries added, with their timestamps, and git diff --numstat against 15b740e before the commit;
+   - git status --short;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - NFR Requirements follows nfr-requirements.md and waits for explicit approval with its standardized 2-option completion message (spine, NFR Requirements; NO EMERGENT BEHAVIOR). The completion message names the stage that actually runs next (spine, Resolving [next-stage-name]).
+  - Questions follow question-format-guide.md; every answer is logged in audit.md by question ID; every approval prompt is logged before asking (spine, Prompts Logging Requirements).
+  - A question the PRDs underdetermine is classified via prd-gap-classification.md before it is resolved.
+  - The L1 Domain Coverage Gate applies per unit; enabled extensions' applicable rules are blocking (spine, L1 gate; Extensions).
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output; the file is never rewritten whole (spine, Prompts Logging Requirements).
+  - Plan checkboxes are marked in the same interaction as the work (spine, Plan-Level Checkbox Enforcement).
+- The human's decisions and preferences:
+  - The decision line above; RV61-Q1 A, SC-NFR-Q12 A, Q3 G, Q1 G, SC-NFR-Q2 and Q4 to Q11 A, RV59-Q1 A, RV58-Q1 A, RV56-Q1 A, SC-FD-A17 to A21 A, SC-FD-A20 A's departure from SC-FD-A3 A item 6, RV8-Q1 A, QA-Q2 A and every earlier answer stand.
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18). Never write a command that reads stdin with nothing piped to it.
+  - Commit messages go in the command; "for #N", never a closing keyword.
+  - Test-first, red then green, for every code change (later, at Code Generation).
+  - Dependabot PRs and dependency upgrades are the human's separate maintenance work.
+- The review's rules:
+  - Pacing: this round ends at step 8's stop.
+  - Where a source is silent or contradictory, raise a question with options and your recommendation, marked as yours; never pick an answer.
+  - An answered option's conditional clauses bind the artifacts; a reading that departs from them is a question, not a choice.
+  - Seams for deferred scope: U4's count, ingest order, permits, memory and content-budget check (DO-9), TD-FD-R1 (DO-8), soorma-sdk's splitter, truncation and content deserialization, and the GenAI pin's later move keep named seams.
+  - A figure from a scratch script is labelled as yours, not a source.
+  - A change to U1's or M1's code, tests or contract is a stop.
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, run ID and timestamp is copied from the output of the command that produced it (hazard 27).
+  - Report anything decided without asking.
+  - Your scratch folder is /tmp/gen-69e9931b/.
+- Network:
+  - git fetch origin in soorma-core, soorma-prd, soorma-sdk and soorma-aidlc;
+  - git push origin dev in soorma-core;
+  - read-only gh calls (pr view, pr checks, run list, run view, run watch, issue list, issue view, api GET) against soorma-ai/soorma-core, soorma-ai/soorma-prd and soorma-ai/soorma-sdk;
+  - read-only gh api GET against open-telemetry/semantic-conventions, open-telemetry/semantic-conventions-genai, open-telemetry/opentelemetry-specification and open-telemetry/opentelemetry-proto, at a tag or commit;
+  - nothing else.
+- Reads: soorma-prd files at tags and commits through git show or git diff (read-only); soorma-core files; the OpenTelemetry files above, saved under your scratch folder.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/ in soorma-core; your scratch folder.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1 and QA-Q2 A, the human's recorded departures. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS:
+- answering SC-NFR-Q14 or the NFR Requirements gate; NFR Design, QA enrichment, the design PR, Code Generation and any other unit;
+- under RV62-Q1 A, applying SC-NFR-Q13 to the NFR artifacts or the Functional Design;
+- Functional Design changes beyond step 5's pointer notes (and, under RV62-Q1 B, step 4's amendments);
+- changing an answered question (a needed change is a question);
+- any gh write (no PRs, issue comments, edits or labels);
+- code, test, contract, workflow or dependency changes;
+- archiving or resetting artifacts;
+- installing packages;
+- edits to files in soorma-prd, soorma-sdk, soorma-aidlc or memory;
+- tags;
+- Docker, servers or containers;
+- ending any process;
+- Dependabot PRs and branches;
+- edits under aidlc-docs/tooling/;
+- settings and alerts;
+- rebase, amend and force-push;
+- pushing any branch but dev;
+- reading ~/.claude or any agent transcript.
+"
+**AI Response**: "Answers logged by question ID: SC-NFR-Q13 = D (as B, and the top-level container must also be the one the key's schema names: arrayValue for the six array keys, kvlistValue for the three object keys; refusal reason type); RV62-Q1 = A (raise SC-NFR-Q14 on the empty content value and stop at it; apply SC-NFR-Q13 together with Q14's answer). Recorded: commit 15b740e (15b740e57bbe39f483fec7e7aec82c5942f63f88) on dev; CI run 50920163315 on 15b740e: success. Proceeding with RV62 steps 2 to 8."
+**Context**: CONSTRUCTION - U2 span-contract, NFR Requirements; SC-NFR-Q13 answered D; RV62-Q1 A
+
+---
+
+## U2 span-contract NFR Requirements: SC-NFR-Q14 raised; FD pointer notes (RV62)
+**Timestamp**: 2026-12-22T02:00:45Z
+**User Input**: "(none new; carries out review block RV62, logged at 2026-12-22T01:57:48Z)"
+**AI Response**: "SC-NFR-Q13 answer D recorded in construction/working/span-contract-nfr-requirements-plan.md (git-ignored): Status Answered (RV62, audit 2026-12-22T01:57:48Z), [Answer]: D. Under RV62-Q1 A, SC-NFR-Q14 added, Status Awaiting Answer: 'Under SC-NFR-Q13's answer, does a content key's value that is an empty AnyValue stay accepted (SC-NFR-Q8 A), or is it refused?' Scope: the top level of a content key's value only; nested empties stay accepted under every option (the pin's schemas admit null on optional nested properties). Options: A) keep it accepted (SC-NFR-Q8 A, BR-SC-19:499); B) refuse it at the content key's top level, reason type, a (run 2) amendment to BR-SC-19 at that one place; C) accept the item and drop the empty content attribute with a warning (BR-SC-11a, SC-FD-A10 B's mechanism; U4, DO-9); X) Other. Not offered: refusing an empty AnyValue at every content level. Cited: common.proto:29-30 @ 0373fe874d44dc914aff4d7e9bc1e064d4a10a50; the specification's Common page as saved 2026-12-20 (version not pinned) 51-53, 61-63, 173; the nine schemas' top levels at v0.1.0 and their nested nulls; changelog.d/771 (the review's RV60 read); OBS v1.1 947-955, 354, 1338, 2173, 2241. Classified technology; FR-008 'closed list' and, under C, 2173/2241's 'no record change' flagged. Generator's recommendation (mine): B. SC-NFR-Q13 not applied to the NFR artifacts or the Functional Design (RV62-Q1 A); one plan checkbox added to apply Q13 and Q14 together (the RV61 apply-Q13 checkbox marked superseded). (run 2; RV62) pointer notes added in business-rules.md at lines 167 (NFR-SC-15, 16), 378 (NFR-SC-07, 08, §4), 413 (NFR-SC-04, 03), 481 (NFR-SC-11), 737 (NFR-SC-17) and 750 (NFR-SC-15, 16); no rule or wording changed beyond the notes. aidlc-state.md: NFR Requirements in progress, awaiting SC-NFR-Q14. Question SC-NFR-Q14 presented to the human (logged before asking); the round stops here."
+**Context**: CONSTRUCTION - U2 span-contract, NFR Requirements (RV62-Q1 A); question SC-NFR-Q14 Awaiting Answer
+
+---
