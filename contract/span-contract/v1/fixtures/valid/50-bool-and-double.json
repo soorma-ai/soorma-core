@@ -1,0 +1,270 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [{ "key": "service.name", "value": { "stringValue": "checkout" } }]
+      },
+      "scopeSpans": [
+        {
+          "scope": { "name": "soorma-sdk", "version": "0.1.0" },
+          "spans": [
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "0000000000000001",
+              "name": "compute totals",
+              "kind": 1,
+              "startTimeUnixNano": "1798000000000000000",
+              "endTimeUnixNano": "1798000000001000000",
+              "attributes": [{ "key": "v", "value": { "boolValue": true } }]
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "0000000000000002",
+              "name": "compute totals",
+              "kind": 1,
+              "startTimeUnixNano": "1798000000000000000",
+              "endTimeUnixNano": "1798000000001000000",
+              "attributes": [
+                { "key": "v", "value": { "arrayValue": { "values": [{ "boolValue": true }] } } }
+              ]
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "0000000000000003",
+              "name": "compute totals",
+              "kind": 1,
+              "startTimeUnixNano": "1798000000000000000",
+              "endTimeUnixNano": "1798000000001000000",
+              "attributes": [
+                {
+                  "key": "v",
+                  "value": {
+                    "kvlistValue": { "values": [{ "key": "k", "value": { "boolValue": true } }] }
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "0000000000000004",
+              "name": "compute totals",
+              "kind": 1,
+              "startTimeUnixNano": "1798000000000000000",
+              "endTimeUnixNano": "1798000000001000000",
+              "attributes": [{ "key": "v", "value": { "boolValue": false } }]
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "0000000000000005",
+              "name": "compute totals",
+              "kind": 1,
+              "startTimeUnixNano": "1798000000000000000",
+              "endTimeUnixNano": "1798000000001000000",
+              "attributes": [
+                { "key": "v", "value": { "arrayValue": { "values": [{ "boolValue": false }] } } }
+              ]
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "0000000000000006",
+              "name": "compute totals",
+              "kind": 1,
+              "startTimeUnixNano": "1798000000000000000",
+              "endTimeUnixNano": "1798000000001000000",
+              "attributes": [
+                {
+                  "key": "v",
+                  "value": {
+                    "kvlistValue": { "values": [{ "key": "k", "value": { "boolValue": false } }] }
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "0000000000000007",
+              "name": "compute totals",
+              "kind": 1,
+              "startTimeUnixNano": "1798000000000000000",
+              "endTimeUnixNano": "1798000000001000000",
+              "attributes": [{ "key": "v", "value": { "doubleValue": 1.5 } }]
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "0000000000000008",
+              "name": "compute totals",
+              "kind": 1,
+              "startTimeUnixNano": "1798000000000000000",
+              "endTimeUnixNano": "1798000000001000000",
+              "attributes": [
+                { "key": "v", "value": { "arrayValue": { "values": [{ "doubleValue": 1.5 }] } } }
+              ]
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "0000000000000009",
+              "name": "compute totals",
+              "kind": 1,
+              "startTimeUnixNano": "1798000000000000000",
+              "endTimeUnixNano": "1798000000001000000",
+              "attributes": [
+                {
+                  "key": "v",
+                  "value": {
+                    "kvlistValue": { "values": [{ "key": "k", "value": { "doubleValue": 1.5 } }] }
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "000000000000000a",
+              "name": "compute totals",
+              "kind": 1,
+              "startTimeUnixNano": "1798000000000000000",
+              "endTimeUnixNano": "1798000000001000000",
+              "attributes": [{ "key": "v", "value": { "doubleValue": -0.0 } }]
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "000000000000000b",
+              "name": "compute totals",
+              "kind": 1,
+              "startTimeUnixNano": "1798000000000000000",
+              "endTimeUnixNano": "1798000000001000000",
+              "attributes": [
+                { "key": "v", "value": { "arrayValue": { "values": [{ "doubleValue": -0.0 }] } } }
+              ]
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "000000000000000c",
+              "name": "compute totals",
+              "kind": 1,
+              "startTimeUnixNano": "1798000000000000000",
+              "endTimeUnixNano": "1798000000001000000",
+              "attributes": [
+                {
+                  "key": "v",
+                  "value": {
+                    "kvlistValue": { "values": [{ "key": "k", "value": { "doubleValue": -0.0 } }] }
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "000000000000000d",
+              "name": "compute totals",
+              "kind": 1,
+              "startTimeUnixNano": "1798000000000000000",
+              "endTimeUnixNano": "1798000000001000000",
+              "attributes": [{ "key": "v", "value": { "doubleValue": 2 } }]
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "000000000000000e",
+              "name": "compute totals",
+              "kind": 1,
+              "startTimeUnixNano": "1798000000000000000",
+              "endTimeUnixNano": "1798000000001000000",
+              "attributes": [
+                { "key": "v", "value": { "arrayValue": { "values": [{ "doubleValue": 2 }] } } }
+              ]
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "000000000000000f",
+              "name": "compute totals",
+              "kind": 1,
+              "startTimeUnixNano": "1798000000000000000",
+              "endTimeUnixNano": "1798000000001000000",
+              "attributes": [
+                {
+                  "key": "v",
+                  "value": {
+                    "kvlistValue": { "values": [{ "key": "k", "value": { "doubleValue": 2 } }] }
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "0000000000000010",
+              "name": "compute totals",
+              "kind": 1,
+              "startTimeUnixNano": "1798000000000000000",
+              "endTimeUnixNano": "1798000000001000000",
+              "attributes": [{ "key": "v", "value": { "doubleValue": 1e300 } }]
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "0000000000000011",
+              "name": "compute totals",
+              "kind": 1,
+              "startTimeUnixNano": "1798000000000000000",
+              "endTimeUnixNano": "1798000000001000000",
+              "attributes": [
+                { "key": "v", "value": { "arrayValue": { "values": [{ "doubleValue": 1e300 }] } } }
+              ]
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "0000000000000012",
+              "name": "compute totals",
+              "kind": 1,
+              "startTimeUnixNano": "1798000000000000000",
+              "endTimeUnixNano": "1798000000001000000",
+              "attributes": [
+                {
+                  "key": "v",
+                  "value": {
+                    "kvlistValue": { "values": [{ "key": "k", "value": { "doubleValue": 1e300 } }] }
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "0000000000000013",
+              "name": "compute totals",
+              "kind": 1,
+              "startTimeUnixNano": "1798000000000000000",
+              "endTimeUnixNano": "1798000000001000000",
+              "attributes": [{ "key": "v", "value": { "doubleValue": 5e-324 } }]
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "0000000000000014",
+              "name": "compute totals",
+              "kind": 1,
+              "startTimeUnixNano": "1798000000000000000",
+              "endTimeUnixNano": "1798000000001000000",
+              "attributes": [
+                { "key": "v", "value": { "arrayValue": { "values": [{ "doubleValue": 5e-324 }] } } }
+              ]
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "0000000000000015",
+              "name": "compute totals",
+              "kind": 1,
+              "startTimeUnixNano": "1798000000000000000",
+              "endTimeUnixNano": "1798000000001000000",
+              "attributes": [
+                {
+                  "key": "v",
+                  "value": {
+                    "kvlistValue": {
+                      "values": [{ "key": "k", "value": { "doubleValue": 5e-324 } }]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

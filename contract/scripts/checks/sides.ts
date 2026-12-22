@@ -65,6 +65,7 @@ export const requestSide: readonly string[] = [
   'span-contract/v1/span-item.schema.json#/$defs/Fixed32',
   'span-contract/v1/span-item.schema.json#/$defs/Uint32',
   'span-contract/v1/span-item.schema.json#/$defs/Int32',
+  'span-contract/v1/span-item.schema.json#/$defs/Double',
 ];
 
 export const receivedSide: readonly string[] = [

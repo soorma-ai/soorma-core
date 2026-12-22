@@ -647,11 +647,20 @@ BR-SC-32 to 35 are numbered after BR-SC-31 so that no existing ID changes.
     (`fixed32`, `uint32`: `4294967295`) and 11 (`int32`: `-2147483648`), built and checked as the
     64-bit patterns are (U1's `patternProblems`). The plain-digits departure from ProtoJSON's parser
     rule (SC-FD-A7 A) covers these strings too, stated once in `span-contract.md` §Departures;
+- *(CG-SC-A11 B, RV76)* **`boolValue` is a JSON boolean, and `doubleValue` is a JSON number or one of
+  the strings `"NaN"`, `"Infinity"` and `"-Infinity"`, at every `AnyValue` level; any other form, a
+  quoted number included, is malformed (`type`), a departure from ProtoJSON's parser rule ("Either numbers
+  or strings are accepted", `protocolbuffers/protocolbuffers.github.io` @
+  `d75b49a09168103d132dcccf7dc9d6e126ba1f98`, `content/programming-guides/json.md`:143 to 150) stated in
+  `span-contract.md` §Departures beside SC-FD-A7 A's;**
 - keys are lowerCamelCase.
 
 **Unknown members are ignored, never judged and never recorded** (SC-FD-A2 B, RV37). The schema allows
 members it does not define; the known members are OTLP's at the version `span-contract.md` names
-(SC-NFR-Q6). **U1's closed-body rule does not apply to the OTLP body**: `contract/conventions/README.md:59`
+(SC-NFR-Q6), *(CG-SC-A13 A, A14 A; RV76)* except `Resource.entityRefs` and `Span.type` (OTLP 1.12.0,
+Status Development; opentelemetry-proto @ `0373fe874d44dc914aff4d7e9bc1e064d4a10a50`,
+`opentelemetry/proto/resource/v1/resource.proto`:46, `opentelemetry/proto/trace/v1/trace.proto`:320),
+which v1 does not define and ignores as it ignores unknown members. **U1's closed-body rule does not apply to the OTLP body**: `contract/conventions/README.md:59`
 ("Request bodies are closed: a member a request schema does not define is `unknown_field`") yields to
 OTLP 1.12.0 § *JSON Protobuf Encoding* (<https://opentelemetry.io/docs/specs/otlp/>): "OTLP/JSON
 receivers MUST ignore message fields with unknown names and MUST unmarshal the message as if the unknown

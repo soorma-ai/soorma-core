@@ -144,6 +144,9 @@ export const REASON_TABLE: readonly ReasonRule[] = [
     schemaPath: /\/dependentSchemas\/[A-Za-z]+\/properties\/[A-Za-z]+\/false schema$/,
     reason: 'type',
   },
+  // CG-SC-A11 B: a `doubleValue` string other than the three special values fails both `Double`
+  // branches; the number branch's `type` error is mapped above, and the `enum` branch's here.
+  { keyword: 'enum', schemaPath: /\$defs\/Double\/oneOf\/1\/enum$/, reason: 'type' },
   // BR-SC-02: a recognised kind (its `if` matched) without an attribute it requires (its `then`'s
   // `contains` found no entry with the key).
   {

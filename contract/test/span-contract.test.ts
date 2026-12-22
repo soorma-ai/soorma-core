@@ -104,7 +104,12 @@ describe('the fixture judge (CG-SC-A5 A)', () => {
 
 /** The fixture sets, one per TC-SC test, as paths relative to SPAN_FIXTURES. */
 const SETS: Record<string, readonly string[]> = {
-  'TC-SC-001': ['valid/01-well-formed-item.json', 'valid/49-unknown-member.json'],
+  'TC-SC-001': [
+    'valid/01-well-formed-item.json',
+    'valid/49-unknown-member.json',
+    'valid/53-resource-entity-refs.json',
+    'valid/54-span-type.json',
+  ],
   'TC-SC-006': [
     'invalid/missing-member--span-name.json',
     'invalid/missing-member--span-kind.json',
@@ -152,6 +157,8 @@ const SETS: Record<string, readonly string[]> = {
     'valid/12-status-code-error.json',
     'valid/13-any-value-empty.json',
     'valid/14-any-value-array-of-primitives.json',
+    'valid/50-bool-and-double.json',
+    'valid/51-double-special-strings.json',
   ],
   'TC-SC-024': [
     'invalid/type--fixed64-string-over-max.json',
@@ -186,6 +193,11 @@ const SETS: Record<string, readonly string[]> = {
     'invalid/type--kind-out-of-range.json',
     'invalid/type--status-code-out-of-range.json',
     'invalid/type--any-value-two-members.json',
+    'invalid/type--bool-string.json',
+    'invalid/type--bool-number.json',
+    'invalid/type--double-object.json',
+    'invalid/type--double-numeric-string.json',
+    'invalid/type--double-special-misspelled.json',
   ],
   'TC-SC-015': [
     'valid/15-agent-invocation.json',
@@ -258,6 +270,8 @@ const SETS: Record<string, readonly string[]> = {
     'invalid/member-over-bound--string-value.json',
     'invalid/member-over-bound--inner-string.json',
     'invalid/member-over-bound--depth.json',
+    'valid/52-kvlist-key-at-bound.json',
+    'invalid/member-over-bound--kvlist-key.json',
   ],
 };
 

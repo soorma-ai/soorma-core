@@ -93,7 +93,7 @@ not a source.
 | String value S | 1024 | Yes (unlimited) |
 | Inner string | 64 | Yes (unlimited) |
 | `arrayValue.values`; `kvlistValue.values` | 16; 8 | — |
-| Attribute key | 128 | — |
+| Attribute key; key-value list entry key *(CG-SC-A12 B, RV76)* | 128 | — |
 | Span name; continuation name | 1088; 1097 | — |
 | Event name; `traceState`; `status.message` | 128; 512; 1024 | — |
 | Scope name; scope version; `schemaUrl` | 256; 128; 256 | — |

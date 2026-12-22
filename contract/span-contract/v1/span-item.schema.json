@@ -613,6 +613,12 @@
         "intValue": {
           "$ref": "#/$defs/Int64"
         },
+        "boolValue": {
+          "type": "boolean"
+        },
+        "doubleValue": {
+          "$ref": "#/$defs/Double"
+        },
         "arrayValue": {
           "$ref": "#/$defs/ArrayValue"
         },
@@ -734,6 +740,12 @@
               "intValue": {
                 "$ref": "#/$defs/Int64"
               },
+              "boolValue": {
+                "type": "boolean"
+              },
+              "doubleValue": {
+                "$ref": "#/$defs/Double"
+              },
               "stringValueStrindex": {
                 "$ref": "#/$defs/Int32"
               },
@@ -846,7 +858,7 @@
             "properties": {
               "key": {
                 "type": "string",
-                "maxLength": 64
+                "maxLength": 128
               },
               "value": {
                 "type": "object",
@@ -861,6 +873,12 @@
                   },
                   "intValue": {
                     "$ref": "#/$defs/Int64"
+                  },
+                  "boolValue": {
+                    "type": "boolean"
+                  },
+                  "doubleValue": {
+                    "$ref": "#/$defs/Double"
                   },
                   "stringValueStrindex": {
                     "$ref": "#/$defs/Int32"
@@ -1040,6 +1058,17 @@
           "type": "integer",
           "minimum": -2147483648,
           "maximum": 2147483647
+        }
+      ]
+    },
+    "Double": {
+      "description": "OTLP double (BR-SC-19; CG-SC-A11 B): a JSON number, or one of the strings \"NaN\", \"Infinity\" and \"-Infinity\". A quoted number is not accepted.",
+      "oneOf": [
+        {
+          "type": "number"
+        },
+        {
+          "enum": ["NaN", "Infinity", "-Infinity"]
         }
       ]
     }

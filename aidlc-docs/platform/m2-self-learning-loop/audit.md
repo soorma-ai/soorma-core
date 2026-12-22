@@ -7192,3 +7192,177 @@ OUT OF BOUNDS
 **Context**: Code Generation Part 2, span-contract (U2), G2; CG-SC-A10 A applied as F4; next step 7 (commit, push, CI)
 
 ---
+
+## Code Generation Part 2: span-contract G2 (RV75, human input)
+**Timestamp**: 2026-12-22T07:41:56Z
+**User Input**: "soorma-core M2, RV75: G2 verified; raise CG-SC-A11 (boolValue and doubleValue) and CG-SC-A12 (the key-value list key bound) with your recommendations, check entityRefs at the pin, and stop
+
+VERIFIED STATE (review, 2026-12-22)
+- dev = origin/dev = dcfd7143e4a15c49cec85415f200f8bc86f0dd17 (parent f36a8b8), 142 files; working tree clean. Message "for #62" with the trailer; no closing keyword.
+- CI run 50998077840 on dcfd714: success (Build, check, and test; Changed files; Images, image secret scans, stack smoke test, and the S1-stopped demonstration); SBOM and Dependency review skipped.
+- U1 changes as approved: validator.ts the export keyword only; checks.test.ts compileEveryDefinition and its import, no assertion changed; run.ts one import and one spread (CG-SC-A2 A); business-rules.md the F4 row only. audit.md: entries through 07:13:51Z, none removed; no entry yet for the commit or CI.
+- span-item.schema.json $defs/AnyValue.properties holds stringValue, bytesValue, intValue, arrayValue, kvlistValue, stringValueStrindex. boolValue and doubleValue appear only in dependentSchemas (the one-member rule), with no schema of their own, so any JSON value of any size is accepted there; the same holds inside ArrayValue and KeyValueList values. U1's checkBounds cannot see an untyped node.
+- business-rules.md states the item floor rests on every defined member being bounded (the BR-SC-16/17 text citing OBS 984-990); NFR-SC-05 bounds "a string inside an array or key-value list 64" and "attribute key 128"; the schema sets KeyValueList entry key maxLength 64 (your reading, not asked).
+- Resource in the schema has no entityRefs; no design artifact names it.
+
+STEPS
+1. Before any other command: append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u, using cat >> and a quoted heredoc (<<'EOF'), writing $ and " as they are. If your context is compacted later, re-read this block from that entry, never from a transcript.
+2. git fetch origin; confirm dev = origin/dev = dcfd714 and origin/main an ancestor. If not, stop and report.
+3. Append an audit.md entry recording G2's commit dcfd7143e4a15c49cec85415f200f8bc86f0dd17 and CI run 50998077840 with each job's conclusion (copied from gh run view output).
+4. Read, at the pins the plan records: the OTLP JSON encoding rules in opentelemetry-proto (and the proto3 JSON mapping they defer to, as the OTLP specification cites it) for bool and double; common.proto's AnyValue; resource.proto at the opentelemetry-proto pin for entityRefs (present or not, and its status). Also read every design and NFR line on AnyValue, value forms, bounds and unknown members (business-rules.md BR-SC-01, 16, 17, 19, 23; NFR-SC-05, 07, 11).
+5. Write into the plan's §5, each Awaiting Answer, with options A, B, ... and X, your recommendation marked as yours, its reasoning and sources by file and line:
+   - CG-SC-A11: the forms and bounds of boolValue and doubleValue (at every AnyValue level), including whether doubleValue accepts the proto3 JSON string forms ("NaN", "Infinity", "-Infinity", and numeric strings) and how any string form is bounded; the invalid and valid fixtures each option adds, and their reasons; how each option keeps U1's checkBounds and NFR-SC-11's publication check satisfied.
+   - CG-SC-A12: the KeyValueList entry key bound (64 as written, or 128 as an attribute key), with what bounds.json will list under each.
+   - If entityRefs exists at the pin: CG-SC-A13, how v1 treats it (as an unknown member under BR-SC-23, or defined and bounded), with your recommendation. If it does not exist at the pin, say so with the file and tag, and raise nothing.
+   - Add to G2, as an unticked step G2.7 before G3, the fix each answer will need (test-first), to be run once the human answers.
+6. Make no change to the schema, fixtures, tests or code in this round.
+7. Stop. Report:
+   - step 2's sync check;
+   - the audit.md entries added, with timestamps;
+   - CG-SC-A11, CG-SC-A12 and (if raised) CG-SC-A13 in full as written in the plan, each with your recommendation, and a short table of the options;
+   - what you found for entityRefs, with file, line and tag;
+   - every network call, counted;
+   - whether your context was compacted, and where you resumed;
+   - anything decided without asking.
+   From the next code round on, run pnpm exec prettier --check on the files you changed before the gate's first command.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output; never rewrite earlier entries (spine, Prompts Logging Requirements). Append with cat >> and a quoted heredoc, never an editor tool.
+  - A question the design does not settle is raised in the plan with options and recommendation, and its answer is logged by ID (spine, Question File Format; question-format-guide.md).
+  - Part 2 executes only what the approved plan writes; a change the plan did not foresee is added to the plan as a step before it is made (code-generation.md, Generation Phase Rules).
+  - An L1 requirement left without coverage blocks the stage (spine, L1 Domain Coverage Gate).
+- The human's decisions and preferences:
+  - CG-SC-A1 to A10 and the plan approval (RV67, RV70, RV71, RV74); RV66-Q1 A (stop after each group).
+  - Every command in the foreground with the Bash timeout 600000; no background tasks.
+  - Test-first, red then green, for every code change.
+  - Deferred scope keeps its interface or seam now (DO-7, DO-8, DO-9, the soorma-sdk content shaping).
+  - Every question to the human carries your recommendation, marked as yours.
+  - Dependabot PRs and dependency upgrades are the human's separate maintenance work; leave them alone.
+- The review's rules:
+  - Where the design is silent or contradictory on a case, stop and ask, with a recommendation; never pick an answer. A member left untyped or unbounded because the design is silent is such a case.
+  - A refused or declined command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop.
+  - Never run a command that reads stdin with nothing piped to it.
+  - Never read ~/.claude or any session transcript.
+  - Every SHA, timestamp and run ID is copied from its command's output.
+  - Report anything decided without asking.
+- Network: git fetch origin in soorma-core, soorma-prd, soorma-sdk and soorma-aidlc; read-only gh calls (run list, run view, issue view, api GET) against soorma-ai/soorma-core, soorma-ai/soorma-prd and soorma-ai/soorma-sdk; read-only gh api GET against open-telemetry/semantic-conventions, semantic-conventions-genai, opentelemetry-specification and opentelemetry-proto at a tag or commit. Nothing else.
+- Reads: the soorma-core, soorma-prd, soorma-sdk and soorma-aidlc working trees; the OpenTelemetry sources above.
+- Allowed writes: audit.md, aidlc-state.md and the plan under aidlc-docs/platform/m2-self-learning-loop/; /tmp/gen-69e9931b/.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1 and QA-Q2 A, which are the human's recorded departures. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS
+- Any change to contract/, REUSE.toml or any code, test, fixture or schema; G3 to G5.
+- Commits and pushes (the records stay uncommitted until the next code group).
+- Docker, the test database, image builds, the stack.
+- Opening, merging or approving any PR; any gh write; tags; settings.
+- Edits to business-rules.md, the NFR artifacts, the PRDs, the slice brief, soorma-sdk or soorma-aidlc; rebase, amend and force-push."
+**AI Response**: "Recorded verbatim before any other command (RV75 step 1). Proceeding to step 2 (sync check)."
+**Context**: Code Generation Part 2, span-contract (U2), G2 follow-up; questions CG-SC-A11, CG-SC-A12 and possibly CG-SC-A13 to raise; no code change this round
+
+---
+
+## Code Generation Part 2: span-contract G2 commit and CI (RV75 step 3)
+**Timestamp**: 2026-12-22T07:42:24Z
+**User Input**: "(none; RV75 step 3)"
+**AI Response**: "Step 2 sync: git fetch origin exit 0; HEAD = origin/dev = dcfd7143e4a15c49cec85415f200f8bc86f0dd17; origin/main 080bb4993c032887aecae982001e66c9e0ea0621 an ancestor (exit 0); branch dev. G2 commit dcfd7143e4a15c49cec85415f200f8bc86f0dd17, contract: span contract v1 item schema and fixtures (M2 U2, for #62), pushed to origin dev. CI run 50998077840 on dcfd7143e4a15c49cec85415f200f8bc86f0dd17: success. Jobs (gh run view): Build, check, and test: success; Changed files (does the image job run?): success; SBOM for main's commit: skipped; Dependency review: skipped; Images, image secret scans, stack smoke test, and the S1-stopped demonstration: success."
+**Context**: Code Generation Part 2, span-contract (U2), G2 recorded complete; next RV75 step 4 (reads for CG-SC-A11, A12, entityRefs)
+
+---
+
+## Code Generation Part 2: span-contract questions CG-SC-A11 to A14 raised (RV75)
+**Timestamp**: 2026-12-22T07:46:41Z
+**User Input**: "(none; RV75 steps 4 and 5)"
+**AI Response**: "Read at opentelemetry-proto 0373fe874d44dc914aff4d7e9bc1e064d4a10a50 (tag v1.12.0, ecc4a208ffff407fe3d29740ae7cc7f998e4a9d0, plus 4 commits touching only .github/workflows/ and dependencies.Dockerfile): common.proto (AnyValue 25 to 53; KeyValueList 67 to 75; KeyValue 79 to 101; EntityRef 126 to 160), resource.proto (entity_refs 39 to 46, Status Development, Since v1.6.0), trace.proto (Span type 309 to 320, Status Development, Since v1.12.0), docs/specification.md (JSON Protobuf Encoding 447 to 487). resource.proto and trace.proto are identical at v1.12.0. ProtoJSON's bool and double rows were not read: protobuf.dev is outside RV75's network list. Raised in the plan's section 5, each Awaiting Answer with options and the generator's recommendation marked as mine: CG-SC-A11 (boolValue and doubleValue forms and bounds; recommended B: boolean; double a number or NaN, Infinity, -Infinity; numeric strings refused, type), CG-SC-A12 (key-value list entry key bound; recommended B: 128, as the NFR floor arithmetic built it), CG-SC-A13 (Resource.entityRefs; recommended A: not defined in v1, ignored as an unknown member), CG-SC-A14 (Span.type, found by comparing every message field at the pin with the schema, not named in RV75; recommended A, as A13). Step G2.7 added to G2, unticked, with each answer's test-first fix. No schema, fixture, test or code change. aidlc-state.md records the questions."
+**Context**: Code Generation Part 2, span-contract (U2), G2 follow-up; CG-SC-A11 to A14 Awaiting Answer; RV75 stops here
+
+---
+
+## Code Generation Part 2: span-contract G2.7 (RV76, human input)
+**Timestamp**: 2026-12-22T07:52:08Z
+**User Input**: "soorma-core M2, RV76: answer CG-SC-A11 to A14; run G2.7 test-first, gate, commit, and stop after its CI
+
+VERIFIED STATE (review, 2026-12-22)
+- dev = origin/dev = dcfd7143e4a15c49cec85415f200f8bc86f0dd17; uncommitted: aidlc-state.md, audit.md (entries through 07:46:41Z, none removed). CG-SC-A11 to A14 Awaiting Answer in the plan's §5; G2.7 unticked before G3.
+- opentelemetry-proto @ 0373fe874d44dc914aff4d7e9bc1e064d4a10a50: resource.proto:46 "repeated opentelemetry.proto.common.v1.EntityRef entity_refs = 3;" (Development, since v1.6.0); trace.proto:320 "string type = 17;" (Development, since v1.12.0).
+- ProtoJSON, read by the review from protocolbuffers/protocolbuffers.github.io content/programming-guides/json.md at d75b49a09168103d132dcccf7dc9d6e126ba1f98: bool "true, false" (line 103 to 107); float, double "JSON value will be a number or one of the special string values "NaN", "Infinity", and "-Infinity". Either numbers or strings are accepted. Empty strings are invalid. Exponent notation is also accepted." (line 143 to 150). Your recollection in CG-SC-A11 matches it; replace "unverified" with this source.
+- construction/working/span-contract-nfr-requirements-plan.md:596 builds the floor with "a kvlistValue of 8 entries, each a 128-code-point key and a 64-code-point string".
+- The unknown-members rule is business-rules.md:652 to 654 (end of BR-SC-19); RV75's "BR-SC-23" meant L1 row 23.
+
+HUMAN DECISION: CG-SC-A11 B; CG-SC-A12 B; CG-SC-A13 A; CG-SC-A14 A
+
+STEPS
+1. Before any other command: append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u, using cat >> and a quoted heredoc (<<'EOF'), writing $ and " as they are. Quote the HUMAN DECISION line in your reply. If your context is compacted later, re-read this block from that entry, never from a transcript.
+2. git fetch origin; confirm dev = origin/dev = dcfd714 and origin/main an ancestor. If not, stop and report.
+3. Record each answer after its [Answer]: tag in the plan and set it Answered; replace CG-SC-A11's "unverified" ProtoJSON lines with the source above. Before any code, apply the answers to the plan as steps in G2.7 (and to G3.1 and G4 where they reach: the content levels' double form, §Departures naming the quoted-number refusal, entityRefs and Span.type), with G2.7's commit message in the plan ("for #62" only). Then make these design-record edits, each marked with its answer ID and RV76, and nothing else in those files:
+   - business-rules.md: one sentence at BR-SC-19 for the bool and double forms (CG-SC-A11 B); the known-members sentence at 652 to 654 naming entityRefs and Span.type as OTLP members v1 does not define, ignored as unknown members are (CG-SC-A13 A, A14 A);
+   - nfr-requirements.md §Bounds table: the key-value list entry key named with the attribute key at 128 (CG-SC-A12 B).
+   If any of these needs more than that to stay consistent, stop and report.
+4. G2.7, test-first, ticking each step in the same interaction as the work: each answer's fixtures shown failing by TC-SC ID, then the schema change (plus the F1 sides.ts entry for $defs/Double), then shown passing; U1's checks.test.ts, envelope and delivery tests unchanged and passing. An unmapped Ajv error, or a fixture outcome the answers do not settle, is a stop with your recommendation.
+5. Run pnpm exec prettier --check on the files you changed. Then the gate, the plan's §4 commands in order, each in the foreground with the Bash timeout 600000, under CG-SC-A1 A:
+   - If docker info fails, start Docker Desktop (docker desktop start --timeout 300) and wait in the foreground until docker info answers. If it was already running, leave it running at the end.
+   - pnpm db:test before pnpm test, and pnpm db:test:stop after it whatever pnpm test's result. If you started Docker Desktop, then docker desktop stop. Filter db:test's TEST_DATABASE_URL line out before anything is written to disk.
+   - Touch no other container, volume or image. Never end a process by PID or signal; a process in the way is a stop.
+   - Any red gate command is fixed, never rerun until it passes; the fix is added to the plan as a step before it is made; if the fix is outside G2.7's plan, stop.
+6. Commit G2.7's files and the records (aidlc-state.md, audit.md, the business-rules.md and nfr-requirements.md edits) on dev with the plan's message, "for #62" only. Put the message in the command (a heredoc to git commit -F -), end it with your Co-Authored-By trailer, and check it for closing keywords. Push to origin dev. Find the run whose head SHA is your commit with gh run list --branch dev --repo soorma-ai/soorma-core --limit 1 (list again if it still shows the old head), then gh run watch <run-id> --repo soorma-ai/soorma-core --exit-status in the foreground with the Bash timeout 600000. If it times out before the run ends, run the same watch once more and report. Watching again is not a rerun of CI. A failed job is a stop, never rerun.
+7. Stop after the CI run ends (RV66-Q1 A). Report:
+   - step 2's sync check;
+   - the plan, business-rules.md and nfr-requirements.md changes, by answer ID, with the exact sentences added;
+   - each answer's red output, then its green output, by TC-SC ID, with the final fixture counts (valid, invalid);
+   - the gate: each command's exit code, whether Docker Desktop was started by you, db:test and db:test:stop results;
+   - the commit SHA, the CI run ID with each job's conclusion;
+   - git status --short;
+   - audit.md entries added, with timestamps;
+   - every network call, counted;
+   - whether your context was compacted, and where you resumed;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output; never rewrite earlier entries (spine, Prompts Logging Requirements). Append with cat >> and a quoted heredoc, never an editor tool.
+  - Every answer is logged by question ID (spine, Question File Format).
+  - Part 2 executes only what the approved plan writes; a fix for a red run or an approved change the plan did not foresee is added to the plan as a step before it is made, and a deviation is a stop (code-generation.md, Generation Phase Rules).
+  - Plan checkboxes are ticked in the same interaction as the work (spine).
+  - Write "for #N", never a closing keyword (spine, Closing Keywords).
+  - An L1 requirement left without coverage blocks the stage (spine, L1 Domain Coverage Gate).
+- The human's decisions and preferences:
+  - CG-SC-A11 to A14, on the decision line; CG-SC-A1 to A10 and the plan approval (RV67, RV70, RV71, RV74); RV66-Q1 A (stop after each group).
+  - Every command in the foreground with the Bash timeout 600000; no background tasks.
+  - Test-first, red then green, for every code change.
+  - Deferred scope keeps its interface or seam now (DO-7, DO-8, DO-9, the soorma-sdk content shaping; the contract version as the seam for entityRefs and Span.type).
+  - Every question to the human carries your recommendation, marked as yours.
+  - Dependabot PRs and dependency upgrades are the human's separate maintenance work; leave them alone.
+- The review's rules:
+  - Where the design is silent or contradictory on a case, stop and ask, with a recommendation; never pick an answer. A member left untyped or unbounded because the design is silent is such a case.
+  - A change to U1's or M1's code or tests beyond F1 (sides.ts), F2, F4 and the CG-SC-A2 wiring is a stop.
+  - Never shape code, tests or fixtures to avoid a check. A red check is fixed, never rerun until it passes; a failing CI run is a stop.
+  - Scratch runs outside the repository write their caches under /tmp/gen-69e9931b/, never into the repository's node_modules.
+  - A refused or declined command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop.
+  - Never run a command that reads stdin with nothing piped to it.
+  - Never read ~/.claude or any session transcript.
+  - Every SHA, timestamp and run ID is copied from its command's output.
+  - Report anything decided without asking.
+- Network: git fetch origin in soorma-core, soorma-prd, soorma-sdk and soorma-aidlc; git push origin dev in soorma-core; the npm registry for the frozen install and pnpm audit; docker image pulls for the test database only; read-only gh calls (pr view, pr checks, run list, run view, run watch, issue list, issue view, api GET) against soorma-ai/soorma-core, soorma-ai/soorma-prd and soorma-ai/soorma-sdk; read-only gh api GET against open-telemetry/semantic-conventions, semantic-conventions-genai, opentelemetry-specification and opentelemetry-proto at a tag or commit, and protocolbuffers/protocolbuffers.github.io at d75b49a09168103d132dcccf7dc9d6e126ba1f98. Nothing else.
+- Reads: the soorma-core, soorma-prd, soorma-sdk and soorma-aidlc working trees; the sources above.
+- Allowed writes: contract/span-contract/v1/span-item.schema.json; contract/span-contract/v1/fixtures/valid/ and invalid/; contract/scripts/checks/sides.ts (F1 entries only); contract/scripts/checks/span-contract.ts (reason rows only, if a new path needs one); contract/test/span-contract.test.ts; business-rules.md and nfr-requirements.md (the step 3 edits only); the plan and other files under aidlc-docs/platform/m2-self-learning-loop/; /tmp/gen-69e9931b/; node_modules through the frozen install and the repository's own test and gate runs; Docker's own state for the test database.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1 and QA-Q2 A, which are the human's recorded departures. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS
+- G3 to G5 work (only their plan steps are amended); bounds.json, span-contract.md, the content $defs.
+- Any other edit to business-rules.md, nfr-requirements.md or another approved design artifact.
+- Image builds, the stack, or any container other than the test database; leaving the test database running.
+- Opening, merging or approving any PR; any gh write; tags; settings.
+- ci.yml or any workflow; any package change; loosening a lint, type or contract rule.
+- Edits to the PRDs, the slice brief, soorma-sdk or soorma-aidlc; rebase, amend and force-push."
+**AI Response**: "Recorded verbatim before any other command (RV76 step 1). Proceeding to step 2 (sync check)."
+**Context**: Code Generation Part 2, span-contract (U2), G2.7; HUMAN DECISION: CG-SC-A11 B; CG-SC-A12 B; CG-SC-A13 A; CG-SC-A14 A
+
+---
+
+## Code Generation Part 2: span-contract G2.7 done (RV76)
+**Timestamp**: 2026-12-22T08:01:17Z
+**User Input**: "(none; RV76 steps 2 to 5)"
+**AI Response**: "Step 2 sync: git fetch origin exit 0; HEAD = origin/dev = dcfd7143e4a15c49cec85415f200f8bc86f0dd17; origin/main 080bb4993c032887aecae982001e66c9e0ea0621 an ancestor (exit 0); branch dev. Step 3: answers recorded by ID in the plan: CG-SC-A11 B, CG-SC-A12 B, CG-SC-A13 A, CG-SC-A14 A, each Answered (RV76, audit 2026-12-22T07:52:08Z); CG-SC-A11's unverified ProtoJSON lines replaced by protocolbuffers/protocolbuffers.github.io @ d75b49a09168103d132dcccf7dc9d6e126ba1f98, content/programming-guides/json.md 103 to 107 and 143 to 150 (re-read in RV76, text matches); G2.7 rewritten as G2.7a to G2.7d with its commit message; G3.1 (content levels' bool and double forms), G3.3 (bounds.json lists the key-value list entry key at 128) and G4.5 (section Departures: the quoted-number refusal, entityRefs and Span.type) amended. Design records: business-rules.md BR-SC-19, one bullet for the bool and double forms (CG-SC-A11 B, RV76) and the known-members sentence naming Resource.entityRefs and Span.type (CG-SC-A13 A, A14 A; RV76); nfr-requirements.md section Bounds row Attribute key; key-value list entry key (CG-SC-A12 B, RV76). Step 4: G2.7a red (TC-SC-016 and TC-SC-024 not on disk; then TC-SC-024 27 items not rejected), schema $defs/Double, boolValue and doubleValue at the three G2 levels, sides.ts F1 entry, one REASON_TABLE row (enum at $defs/Double/oneOf/1/enum to type), green; G2.7b red (TC-SC-012 valid/52-kvlist-key-at-bound.json rejected by maxLength), key maxLength 64 to 128, green; G2.7c red (TC-SC-001 two files not on disk), written, green with no schema change. span-contract 23 of 23; checks, fit, envelope and delivery tests 76 of 76, unedited. Fixtures 54 valid, 88 invalid. Step 5: prettier --check on the 18 changed files clean; gate commands 1 to 13 exit 0; Docker Desktop already running (not started by me); db:test exit 0 (no image pull line), pnpm test 142 files passed, 9 skipped, 1892 tests passed, 32 skipped; db:test:stop exit 0 (Removed soorma-db-test); pnpm audit no known vulnerabilities. aidlc-state.md records G2.7 done."
+**Context**: Code Generation Part 2, span-contract (U2), G2.7; next step 6 (commit, push, CI)
+
+---
