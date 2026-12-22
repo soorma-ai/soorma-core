@@ -348,7 +348,7 @@ the working tree, not the local stack.
 
 ### TC-SC-013 — Span contract v1 states how its bounds may change *(run 2)*
 
-**Context**: An SDK splitting under an old value must stay within a new one. Raising a published bound's value is compatible while the floor holds; lowering one is breaking, a new span contract version; changing what a continuation carries is breaking. Covers M2-FR-02; M2-NFR-09. *(construction pass)* §Compatibility carries nine rows (OBS §7b's seven plus raising and lowering a bound). Within 16 MiB, Bc can rise to 154,249 with nine keys; beyond, the body bound rises with it (NFR-SC-19). The floor check runs on every change.
+**Context**: An SDK splitting under an old value must stay within a new one. Raising a published bound's value is compatible while the floor holds; lowering one is breaking, a new span contract version; changing what a continuation carries is breaking. Covers M2-FR-02; M2-NFR-09. *(construction pass)* §Compatibility carries nine rows (OBS §7b's seven plus raising and lowering a bound). Within 16 MiB, Bc can rise to 154,255 *(CG-SC-A18 A, RV79: was 154,249)* with nine keys; beyond, the body bound rises with it (NFR-SC-19). The floor check runs on every change.
 
 **Scenario**: A reviewer reads the span contract's compatibility statement for its bounds and continuation spans.
 

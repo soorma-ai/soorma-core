@@ -1,0 +1,71 @@
+{
+  "description": "Malformed and non-object entries among the spans: every entry of a spans array is an item, whatever its form (BR-SC-18).",
+  "request": {
+    "resourceSpans": [
+      {
+        "resource": {},
+        "scopeSpans": [
+          {
+            "scope": {},
+            "spans": [
+              {
+                "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                "spanId": "00f067aa0ba90001",
+                "name": "order 1",
+                "kind": 1,
+                "startTimeUnixNano": "1798000000000000000",
+                "endTimeUnixNano": "1798000000000001000"
+              },
+              {
+                "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                "kind": 1
+              },
+              null,
+              7,
+              "span",
+              [],
+              {},
+              {
+                "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                "spanId": "00f067aa0ba90002",
+                "name": "order 2",
+                "kind": 1,
+                "startTimeUnixNano": "1798000000000000000",
+                "endTimeUnixNano": "1798000000000001000"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "resource": {},
+        "scopeSpans": [
+          {
+            "scope": {},
+            "spans": [
+              {
+                "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                "spanId": "00f067aa0ba90003",
+                "name": "order 3",
+                "kind": 1,
+                "startTimeUnixNano": "1798000000000000000",
+                "endTimeUnixNano": "1798000000000001000"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "itemPointers": [
+    "/resourceSpans/0/scopeSpans/0/spans/0",
+    "/resourceSpans/0/scopeSpans/0/spans/1",
+    "/resourceSpans/0/scopeSpans/0/spans/2",
+    "/resourceSpans/0/scopeSpans/0/spans/3",
+    "/resourceSpans/0/scopeSpans/0/spans/4",
+    "/resourceSpans/0/scopeSpans/0/spans/5",
+    "/resourceSpans/0/scopeSpans/0/spans/6",
+    "/resourceSpans/0/scopeSpans/0/spans/7",
+    "/resourceSpans/1/scopeSpans/0/spans/0"
+  ]
+}

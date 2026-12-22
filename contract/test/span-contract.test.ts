@@ -17,6 +17,18 @@ import {
   floorFindings,
   floorFindingsOnDisk,
   measureFloor,
+  samplingKeeps,
+  SAMPLING_VECTORS_FILE,
+  vectorFindings,
+  vectorFindingsOnDisk,
+  orderFindings,
+  orderFindingsOnDisk,
+  loadOrderFixtures,
+  spanFreezeFindings,
+  spanFreezeFindingsOnDisk,
+  contentKeysOf,
+  boundsTableFindings,
+  SPAN_CONTRACT_TEXT,
 } from '../scripts/checks/span-contract.ts';
 import { createValidator } from '../scripts/validator.ts';
 
@@ -640,5 +652,666 @@ describe('the floor check (NFR-SC-12; BR-SC-35; CG-SC-A15 A)', () => {
       delete o.$defs.KeyValue.properties.key.maxLength;
     });
     expect(messages(unbounded)).toContain('no bound at /$defs/KeyValue/properties/key');
+  });
+});
+
+describe('the sampling vectors (BR-SC-20, 21; CG-SC-A7 A)', () => {
+  const read = (): string => readFileSync(join(contractRoot, SAMPLING_VECTORS_FILE), 'utf8');
+  type Vector = { id: string; traceId: string; th: string; decision: string };
+  /**
+   * The reference computation, by the reading business-logic-model.md section 3 gives: th is
+   * lowercase hex right-padded to a fixed width, so R >= T is the comparison of the two 14-character
+   * strings. The check computes it on integers, so the two readings check each other.
+   */
+  const reference = (traceId: string, th: string): string =>
+    traceId.slice(-14) >= th.padEnd(14, '0') ? 'keep' : 'drop';
+  /** BR-SC-21's table: (vector, trace identifier, th, decision). */
+  const TABLE = [
+    ['V1', '4bf92f3577b34da6a300000000000000', '0', 'keep'],
+    ['V2', '4bf92f3577b34da6a3ffffffffffffff', '0', 'keep'],
+    ['V3', '4bf92f3577b34da6a3ffffffffffffff', 'ffffffffffffff', 'keep'],
+    ['V4', '4bf92f3577b34da6a3fffffffffffffe', 'ffffffffffffff', 'drop'],
+    ['V5', '4bf92f3577b34da6a380000000000000', '8', 'keep'],
+    ['V6', '4bf92f3577b34da6a37fffffffffffff', '8', 'drop'],
+    ['V7', '4bf92f3577b34da6a380000000000000', '80', 'keep'],
+    ['V8', '4bf92f3577b34da6a3fd70a400000000', 'fd70a4', 'keep'],
+    ['V9', '4bf92f3577b34da6a3fd70a3ffffffff', 'fd70a4', 'drop'],
+    ['V10', 'ffffffffffffffffff7fffffffffffff', '8', 'drop'],
+    ['V11', '00000000000000000080000000000000', '8', 'keep'],
+  ];
+  const withVector = (id: string, change: (v: Vector) => void): string => {
+    const o = JSON.parse(read()) as { vectors: Vector[] };
+    const v = o.vectors.find((x) => x.id === id);
+    if (v) change(v);
+    return JSON.stringify(o);
+  };
+
+  it("TC-SC-019: vectors.json holds V1 to V11 as BR-SC-21 states them, each the rule's decision", () => {
+    const { vectors } = JSON.parse(read()) as { vectors: Vector[] };
+    expect(vectors.map((v) => [v.id, v.traceId, v.th, v.decision])).toEqual(TABLE);
+    for (const v of vectors) {
+      expect(v.th).toMatch(/^[0-9a-f]{1,14}$/);
+      expect(reference(v.traceId, v.th)).toBe(v.decision);
+      expect(samplingKeeps(v.traceId, v.th)).toBe(v.decision === 'keep');
+    }
+    expect(vectorFindingsOnDisk()).toEqual([]);
+  });
+
+  it('TC-SC-029: a changed decision is a finding', () => {
+    const changed = withVector('V4', (v) => {
+      v.decision = 'keep';
+    });
+    expect(vectorFindings(changed).map((f) => f.message)).toEqual([
+      'V4: the decision is keep, and the rule gives drop',
+    ]);
+  });
+
+  it('TC-SC-019: a th outside SamplingThreshold is a finding', () => {
+    for (const th of ['', 'FF', '8000000000000000', '0x8']) {
+      const changed = withVector('V5', (v) => {
+        v.th = th;
+      });
+      expect(vectorFindings(changed).map((f) => f.message)).toEqual([
+        `V5: th ${JSON.stringify(th)} is not a SamplingThreshold (^[0-9a-f]{1,14}$)`,
+      ]);
+    }
+  });
+
+  it('TC-SC-019: a malformed or zero trace identifier is a finding', () => {
+    for (const traceId of ['4BF92F3577B34DA6A380000000000000', '80000000000000', '0'.repeat(32)]) {
+      const changed = withVector('V5', (v) => {
+        v.traceId = traceId;
+      });
+      expect(vectorFindings(changed).map((f) => f.message)).toEqual([
+        `V5: traceId ${JSON.stringify(traceId)} is not a well-formed non-zero trace identifier`,
+      ]);
+    }
+  });
+
+  it('TC-SC-019: vectors.json missing, unparseable or without vectors fails closed', () => {
+    expect(vectorFindings(undefined).map((f) => f.message)).toEqual(['vectors.json is missing']);
+    expect(vectorFindings('{ not json').map((f) => f.message)).toEqual([
+      'vectors.json is not JSON',
+    ]);
+    expect(vectorFindings('{}').map((f) => f.message)).toEqual([
+      'vectors.json has no vectors array',
+    ]);
+  });
+});
+
+describe('the submission-order check (BR-SC-18, 29; SC-FD-A17 A)', () => {
+  const span = (n: number): unknown => ({ ...wellFormedSpan, name: `order ${n}` });
+  const p = (r: number, s: number, i: number): string =>
+    `/resourceSpans/${r}/scopeSpans/${s}/spans/${i}`;
+  const shaped = {
+    resourceSpans: [
+      { resource: {}, scopeSpans: [{ scope: {}, spans: [span(1), span(2)] }, { spans: [] }] },
+      { resource: {}, scopeSpans: [] },
+      { resource: {}, scopeSpans: [{ scope: {}, spans: [null, 7, span(3)] }] },
+    ],
+  };
+  const walk = [p(0, 0, 0), p(0, 0, 1), p(2, 0, 0), p(2, 0, 1), p(2, 0, 2)];
+  const fixture = (itemPointers: unknown): { path: string; data: unknown } => ({
+    path: '01-shaped.json',
+    data: { description: 'test', request: shaped, itemPointers },
+  });
+  const messages = (fs: { message: string }[]): string[] => fs.map((f) => f.message);
+
+  it('TC-SC-008: each order fixture on disk lists its items in submission order, with no bound or outcome', () => {
+    const fixtures = loadOrderFixtures();
+    expect(fixtures.map((f) => f.path)).toEqual([
+      '01-several-resource-groups.json',
+      '02-empty-groups.json',
+      '03-malformed-entries.json',
+    ]);
+    for (const f of fixtures)
+      expect(Object.keys(f.data as object).sort()).toEqual([
+        'description',
+        'itemPointers',
+        'request',
+      ]);
+    expect(orderFindingsOnDisk()).toEqual([]);
+  });
+
+  it('TC-SC-008: a list equal to the depth-first walk passes', () => {
+    expect(orderFindings([fixture(walk)])).toEqual([]);
+  });
+
+  it('TC-SC-029: a list that differs from the depth-first walk is a finding', () => {
+    const swapped = [walk[0], walk[2], walk[1], walk[3], walk[4]];
+    expect(messages(orderFindings([fixture(swapped)]))).toEqual([
+      `pointer 1 is "${p(2, 0, 0)}", and the depth-first walk gives ${p(0, 0, 1)}`,
+    ]);
+  });
+
+  it('TC-SC-029: a list missing an item is a finding', () => {
+    expect(messages(orderFindings([fixture(walk.slice(0, 4))]))).toEqual([
+      'the list holds 4 pointers, and the depth-first walk gives 5',
+    ]);
+  });
+
+  it('TC-SC-029: an order fixture without a request or a list, or no order fixture at all, fails closed', () => {
+    expect(
+      messages(orderFindings([{ path: '01-shaped.json', data: { request: shaped } }])),
+    ).toEqual(['no itemPointers array']);
+    expect(
+      messages(orderFindings([{ path: '01-shaped.json', data: { itemPointers: walk } }])),
+    ).toEqual(['no request object']);
+    expect(messages(orderFindings([]))).toEqual(['no submission-order fixture']);
+  });
+});
+
+describe('the freeze (BR-SC-29; SECURITY-15)', () => {
+  const b = (text: string): Buffer => Buffer.from(text, 'utf8');
+  const TAG = 'contract-v0.2.0';
+  /** A baseline at which span contract v1 is released. */
+  const released = (): Map<string, Buffer> =>
+    new Map([
+      [
+        'span-contract/v1/structure.json',
+        b('{"attributeKeys":["gen_ai.operation.name","gen_ai.request.model"]}'),
+      ],
+      ['span-contract/v1/fixtures/valid/01-a.json', b('{"a":1}')],
+      ['span-contract/v1/fixtures/invalid/type--a.json', b('{"a":2}')],
+      ['span-contract/v1/fixtures/sampling/vectors.json', b('{"v":1}')],
+      ['span-contract/v1/fixtures/submission-order/01-a.json', b('{"o":1}')],
+      ['span-contract/v1/span-item.schema.json', b('{}')],
+      ['span-contract/v1/bounds.json', b('{}')],
+      ['span-contract/v1/span-contract.md', b('text')],
+    ]);
+  const asked: string[] = [];
+  const source = (files: Map<string, Buffer>, reachable: string[] = [TAG]) => ({
+    allTags: reachable,
+    reachable,
+    filesAt: (tag: string): Map<string, Buffer> => {
+      asked.push(tag);
+      return files;
+    },
+  });
+  const run = (now: Map<string, Buffer>): string[] =>
+    spanFreezeFindings(source(released()), now).map((f) => `${f.location}: ${f.message}`);
+  const changed = (change: (m: Map<string, Buffer>) => void): Map<string, Buffer> => {
+    const m = released();
+    change(m);
+    return m;
+  };
+
+  it('TC-SC-029: nothing changed since the baseline passes', () => {
+    expect(run(released())).toEqual([]);
+  });
+
+  it('TC-SC-029: an edit, an addition or a removal of a released fixture is a finding', () => {
+    expect(
+      run(
+        changed((m) => {
+          m.set('span-contract/v1/fixtures/valid/01-a.json', b('{"a":3}'));
+          m.set('span-contract/v1/fixtures/valid/02-b.json', b('{}'));
+          m.delete('span-contract/v1/fixtures/invalid/type--a.json');
+        }),
+      ),
+    ).toEqual([
+      'span-contract/v1/fixtures/valid/01-a.json: a released fixture edited since the baseline: released fixtures are frozen',
+      'span-contract/v1/fixtures/invalid/type--a.json: a released fixture removed since the baseline: released fixtures are frozen',
+      'span-contract/v1/fixtures/valid/02-b.json: a released fixture added since the baseline: released fixtures are frozen',
+    ]);
+  });
+
+  it('TC-SC-029: a changed sampling vector or order fixture is a finding', () => {
+    expect(
+      run(
+        changed((m) => {
+          m.set('span-contract/v1/fixtures/sampling/vectors.json', b('{"v":2}'));
+          m.set('span-contract/v1/fixtures/submission-order/01-a.json', b('{"o":2}'));
+        }),
+      ),
+    ).toEqual([
+      'span-contract/v1/fixtures/sampling/vectors.json: a released fixture edited since the baseline: released fixtures are frozen',
+      'span-contract/v1/fixtures/submission-order/01-a.json: a released fixture edited since the baseline: released fixtures are frozen',
+    ]);
+  });
+
+  it('TC-SC-029: structure.json released and changed (a key moved across the line) is a finding', () => {
+    expect(
+      run(
+        changed((m) => {
+          m.set(
+            'span-contract/v1/structure.json',
+            b('{"attributeKeys":["gen_ai.operation.name"]}'),
+          );
+        }),
+      ),
+    ).toEqual([
+      'span-contract/v1/structure.json: a released fixture edited since the baseline: released fixtures are frozen',
+    ]);
+  });
+
+  it('TC-SC-029: the schema, bounds.json and the text are not frozen, nor is an unreleased version', () => {
+    expect(
+      run(
+        changed((m) => {
+          m.set('span-contract/v1/span-item.schema.json', b('{"x":1}'));
+          m.set('span-contract/v1/bounds.json', b('{"x":1}'));
+          m.set('span-contract/v1/span-contract.md', b('more text'));
+          m.set('span-contract/v2/structure.json', b('{}'));
+          m.set('span-contract/v2/fixtures/valid/01-a.json', b('{}'));
+        }),
+      ),
+    ).toEqual([]);
+  });
+
+  it('TC-SC-029: the baseline is the highest reachable contract tag', () => {
+    asked.length = 0;
+    spanFreezeFindings(
+      source(released(), ['contract-v0.1.0', TAG, 'contract-v0.1.0+core.2']),
+      released(),
+    );
+    expect(asked).toEqual([TAG]);
+  });
+
+  it('TC-SC-029: no baseline reachable fails closed', () => {
+    const findings = spanFreezeFindings(source(released(), []), released());
+    expect(findings.map((f) => `${f.check}: ${f.location}: ${f.message}`)).toEqual([
+      'span-freeze: contract-v*: no contract-v* tag is reachable from HEAD, so the span freeze has no baseline; it fails closed and never skips',
+    ]);
+  });
+
+  it('TC-SC-021: on the real tree no span version is released at the baseline, so the freeze gives nothing', () => {
+    expect(spanFreezeFindingsOnDisk()).toEqual([]);
+  });
+});
+
+describe('structure.json (BR-SC-09, 13, 14; CG-SC-A19 A)', () => {
+  const STRUCTURE = 'span-contract/v1/structure.json';
+  const STAMPED = [
+    'soorma.environment',
+    'soorma.logical_agent',
+    'soorma.instance',
+    'soorma.class',
+    'soorma.content_state',
+    'soorma.recorded_at',
+    'soorma.span_contract_version',
+  ];
+  /** The GenAI roles at semantic-conventions-genai v0.1.0, error.type and the messaging roles at v1.46.0. */
+  const ROLE_KEYS = [
+    'gen_ai.operation.name',
+    'gen_ai.provider.name',
+    'gen_ai.request.model',
+    'gen_ai.response.model',
+    'gen_ai.agent.name',
+    'gen_ai.agent.id',
+    'gen_ai.tool.name',
+    'gen_ai.tool.type',
+    'gen_ai.tool.call.id',
+    'gen_ai.usage.input_tokens',
+    'gen_ai.usage.output_tokens',
+    'gen_ai.usage.cache_read.input_tokens',
+    'gen_ai.usage.cache_write.input_tokens',
+    'gen_ai.usage.reasoning.output_tokens',
+    'gen_ai.usage.audio.input_tokens',
+    'gen_ai.usage.audio.output_tokens',
+    'gen_ai.usage.audio.cache_read.input_tokens',
+    'gen_ai.usage.image.input_tokens',
+    'gen_ai.usage.image.output_tokens',
+    'gen_ai.usage.image.cache_read.input_tokens',
+    'gen_ai.usage.text.input_tokens',
+    'gen_ai.usage.text.output_tokens',
+    'gen_ai.usage.text.cache_read.input_tokens',
+    'gen_ai.response.finish_reasons',
+    'gen_ai.conversation.id',
+    'error.type',
+    'messaging.operation.type',
+    'messaging.operation.name',
+    'messaging.destination.name',
+    'messaging.message.id',
+  ];
+  const read = (): string => readFileSync(join(contractRoot, STRUCTURE), 'utf8');
+
+  it('TC-SC-020: lists the structure members, every reserved name and the pinned role keys, keys only', () => {
+    const text = read();
+    expect(text.split('\n').slice(0, 10).join('\n')).toContain(
+      'SPDX-License-Identifier: Apache-2.0',
+    );
+    expect(JSON.parse(text)).toEqual({
+      $comment: 'SPDX-License-Identifier: Apache-2.0',
+      spanContractVersion: 1,
+      members: {
+        span: [
+          'traceId',
+          'spanId',
+          'parentSpanId',
+          'name',
+          'kind',
+          'startTimeUnixNano',
+          'endTimeUnixNano',
+          'status',
+          'events',
+          'links',
+        ],
+        event: ['name', 'timeUnixNano'],
+        link: ['traceId', 'spanId'],
+      },
+      attributeKeys: [...STAMPED, ...ROLE_KEYS],
+      reservedPrefix: 'soorma.',
+    });
+  });
+
+  it('TC-SC-020: every key the schema recognises or requires is structure, and no content key is', () => {
+    const { attributeKeys } = JSON.parse(read()) as { attributeKeys: string[] };
+    const schemaText = readFileSync(
+      join(contractRoot, 'span-contract/v1/span-item.schema.json'),
+      'utf8',
+    );
+    const named = new Set(
+      [...schemaText.matchAll(/"((?:gen_ai|messaging)\.[a-z_.]+)"/g)].map((m) => m[1] as string),
+    );
+    const content = new Set(contentKeysOf(JSON.parse(schemaText)));
+    expect(content.size).toBe(9);
+    for (const key of named) expect(attributeKeys.includes(key) || content.has(key)).toBe(true);
+    for (const key of content) expect(attributeKeys).not.toContain(key);
+    expect(new Set(attributeKeys).size).toBe(attributeKeys.length);
+  });
+});
+
+describe('the publication check, the table half (NFR-SC-11; CG-SC-A20 A)', () => {
+  const read = (file: string): string => readFileSync(join(contractRoot, file), 'utf8');
+  const text = (): string => read(SPAN_CONTRACT_TEXT);
+  const boundsText = (): string => read('span-contract/v1/bounds.json');
+  const messages = (md: string | undefined, bounds: string | undefined = boundsText()): string[] =>
+    boundsTableFindings(md, bounds).map((f) => f.message);
+  const POINTER = '/$defs/SpanEvent/properties/attributes/maxItems';
+
+  it('TC-SC-008: the §Bounds table has one row per bounds.json value, each agreeing', () => {
+    expect(messages(text())).toEqual([]);
+    const bounds = JSON.parse(boundsText()) as { members: Record<string, number> };
+    const bounds_ = text().slice(text().indexOf('\n## Bounds\n'));
+    const section = bounds_.slice(0, bounds_.indexOf('\n## ', 1));
+    const rows = [...section.matchAll(/^\|[^|\n]*\|\s*`([^`]+)`\s*\|/gm)].length;
+    expect(rows).toBe(6 + Object.keys(bounds.members).length);
+  });
+
+  it('TC-SC-030: a table row differing from bounds.json is a finding', () => {
+    const md = text().replace(/^(\|[^|\n]*\|\s*`itemBound`\s*\|\s*)512(\s*\|)$/m, '$1511$2');
+    expect(md).not.toBe(text());
+    expect(messages(md)).toEqual([
+      '`itemBound` is 511 in the §Bounds table and 512 in bounds.json',
+    ]);
+  });
+
+  it('TC-SC-030: a bounds.json value with no row is a finding', () => {
+    const md = text()
+      .split('\n')
+      .filter((line) => !line.includes(`\`${POINTER}\``))
+      .join('\n');
+    expect(messages(md)).toEqual([`\`${POINTER}\` has no row in the §Bounds table`]);
+  });
+
+  it('TC-SC-030: a row naming no bounds.json value, or a value with two rows, is a finding', () => {
+    const extra = text().replace(
+      /^(\|[^|\n]*\|\s*`itemBound`\s*\|[^\n]*)$/m,
+      '$1\n| A bound | `/$defs/Nowhere/maxItems` | 1 |\n| Item bound | `itemBound` | 512 |',
+    );
+    expect(messages(extra)).toEqual([
+      '`/$defs/Nowhere/maxItems` in the §Bounds table is not a bounds.json value',
+      '`itemBound` has 2 rows in the §Bounds table',
+    ]);
+  });
+
+  it('TC-SC-030: span-contract.md missing, with no §Bounds section, or bounds.json missing fails closed', () => {
+    expect(messages(undefined)).toEqual(['span-contract.md is missing']);
+    expect(messages('# Span contract v1\n')).toEqual(['span-contract.md has no ## Bounds section']);
+    expect(boundsTableFindings(text(), undefined).map((f) => f.message)).toEqual([
+      'bounds.json is missing',
+    ]);
+  });
+});
+
+describe('span-contract.md, the normative text (G4.5)', () => {
+  const doc = (): string => readFileSync(join(contractRoot, SPAN_CONTRACT_TEXT), 'utf8');
+  /** The text of `## {title}`, up to the next `## ` heading; a missing section fails the test. */
+  const section = (title: string): string => {
+    const text = doc();
+    const start = text.indexOf(`\n## ${title}\n`);
+    expect(start, `## ${title}`).toBeGreaterThanOrEqual(0);
+    const end = text.indexOf('\n## ', start + 1);
+    return text.slice(start, end < 0 ? undefined : end);
+  };
+  const structure = (): { attributeKeys: string[] } =>
+    JSON.parse(readFileSync(join(contractRoot, 'span-contract/v1/structure.json'), 'utf8')) as {
+      attributeKeys: string[];
+    };
+
+  it('TC-SC-001: carries its SPDX header, its version and the OTLP version, and every section the design names', () => {
+    const text = doc();
+    expect(text.split('\n')[0]).toBe('<!-- SPDX-License-Identifier: Apache-2.0 -->');
+    expect(text).toContain('**Span contract version**: `1`');
+    expect(text).toContain('OTLP 1.12.0');
+    expect([...text.matchAll(/^## (.+)$/gm)].map((m) => m[1])).toEqual([
+      'Files',
+      'Version and window',
+      'Kinds',
+      'Platform calls',
+      'Continuation',
+      'Events',
+      'Attributes',
+      'Conventions pin',
+      'Reserved names',
+      'Class',
+      'Structure and content',
+      'Parenting',
+      'Sampling',
+      'Encodings',
+      'Item judgement',
+      'Bounds',
+      'Submission',
+      'Obligations',
+      'Compatibility',
+      'Departures',
+      'Changelog',
+    ]);
+  });
+
+  it('TC-SC-001, 004, 007: §Version and window states the header, the first version, the set and the window', () => {
+    const v = section('Version and window');
+    for (const phrase of [
+      '`Soorma-Span-Contract-Version`',
+      'an integer',
+      'The first version is `1`',
+      'distinct from the envelope version and from the client contract version',
+      'The accepted set is `{1}`',
+      'the current version and the previous one',
+      'versioning.md',
+      'window length: set with v2',
+      '`unsupported_contract_version`',
+      '`supportedSpanContractVersions`',
+      'nothing in it is judged per item',
+    ]) {
+      expect(v).toContain(phrase);
+    }
+  });
+
+  it('TC-SC-001: kinds, the model-call operations and the span-kind statement (CG-SC-A3 B); no span for span submission', () => {
+    const k = section('Kinds');
+    for (const phrase of [
+      '`invoke_agent`',
+      '`chat`, `generate_content`, `text_completion` or `realtime_inference`',
+      '`execute_tool`',
+      '`send`',
+      '`receive`',
+      '`embeddings`',
+      'span kind is not judged',
+      'No span for span submission',
+      'recorded as asserted',
+    ]) {
+      expect(k).toContain(phrase);
+    }
+    const pc = section('Platform calls');
+    for (const phrase of [
+      '`subscribe {destination}`',
+      '`acquire credential`',
+      '`renew credential`',
+      '`operationId`',
+    ]) {
+      expect(pc).toContain(phrase);
+    }
+  });
+
+  it('TC-SC-002, 011: §Events, §Continuation, §Parenting and the continue prefix', () => {
+    const e = section('Events');
+    for (const name of [
+      '`soorma.decision`',
+      '`soorma.human_override`',
+      '`soorma.human_feedback`',
+    ]) {
+      expect(e).toContain(name);
+    }
+    expect(e).toContain("take the span's places first");
+    const c = section('Continuation');
+    for (const phrase of [
+      '`continue {name}`',
+      'the span name bound plus 9',
+      'advisory',
+      '`continuation-member`',
+    ]) {
+      expect(c).toContain(phrase);
+    }
+    const p = section('Parenting');
+    expect(p).toContain('departs from');
+    expect(p).toContain('one trace follows the event across hops');
+    expect(section('Reserved names')).toContain('`continue `');
+  });
+
+  it('TC-SC-003: §Conventions pin names both pins with their commits; §Changelog lists the named breaks', () => {
+    const pin = section('Conventions pin');
+    for (const phrase of [
+      'semantic-conventions-genai `v0.1.0`',
+      '`d0e74ba6c48bcc4ded473b1828a8212f06b23753`',
+      'Development',
+      'semantic-conventions `v1.46.0`',
+      '`e89c49e8010fc5e370b25dbd0b0e038b0bab21e2`',
+    ]) {
+      expect(pin).toContain(phrase);
+    }
+    const log = section('Changelog');
+    for (const phrase of [
+      '`messaging.system` becomes `messaging.system.name`',
+      '`gen_ai.usage.cache_creation.input_tokens` becomes `gen_ai.usage.cache_write.input_tokens`',
+      '`mistral_ai` becomes `mistral`',
+      '`gen_ai.agent.id`, `gen_ai.provider.name` and the cache token counts',
+    ]) {
+      expect(log).toContain(phrase);
+    }
+  });
+
+  it('TC-SC-020: §Reserved names, §Class, and the structure keys in §Attributes and §Structure and content', () => {
+    const r = section('Reserved names');
+    const { attributeKeys } = structure();
+    const stamped = attributeKeys.filter((k) => k.startsWith('soorma.'));
+    expect(stamped).toHaveLength(7);
+    for (const key of stamped) expect(r).toContain(`\`${key}\``);
+    const cls = section('Class');
+    for (const phrase of ['`asserted`', '`observed`', 'tolerate unknown values'])
+      expect(cls).toContain(phrase);
+    const sc = section('Structure and content');
+    const at = section('Attributes');
+    for (const key of attributeKeys) expect(sc).toContain(`\`${key}\``);
+    for (const key of attributeKeys.filter((k) => !k.startsWith('soorma.'))) {
+      expect(at).toContain(`\`${key}\``);
+    }
+  });
+
+  it('TC-SC-008: §Bounds states the measure, the bounds below a default, the order, beyond_bound and the floor', () => {
+    const b = section('Bounds');
+    for (const phrase of [
+      '`2 + 6n`',
+      'raw byte count',
+      'submission order',
+      '`beyond_bound`',
+      'at least the body bound divided by 2',
+      '16,273,652',
+      '503,564',
+      'attributes per event 8 (default 128)',
+      'rejected per item',
+    ]) {
+      expect(b).toContain(phrase);
+    }
+  });
+
+  it('TC-SC-013: §Compatibility has the nine rows, the continuation and operation statements, and the evolution', () => {
+    const c = section('Compatibility');
+    const rows = c.split('\n').filter((l) => /^\| (?!-)/.test(l) && !/^\|\s*Change\s*\|/.test(l));
+    expect(rows).toHaveLength(9);
+    for (const phrase of [
+      'provided the floor still holds',
+      "Lower a published bound's value",
+      'changing which members a continuation carries is breaking',
+      'Adding an operation to a recognised kind is breaking',
+      'a review obligation',
+      '154,255',
+      'at least half of it',
+    ]) {
+      expect(c).toContain(phrase);
+    }
+  });
+
+  it('TC-SC-014: §Obligations states what a conforming SDK owes the bounds and content', () => {
+    const o = section('Obligations');
+    for (const phrase of [
+      "span limits equal the contract's bounds",
+      'sends no member the contract does not define',
+      'never retries an over-size body as it was',
+      'never a structure member or a contract-named event',
+      'continuation spans',
+      'within Bc and depth 8',
+      '`kvlistValue`',
+      'leaves the attribute out',
+      'seams',
+    ]) {
+      expect(o).toContain(phrase);
+    }
+  });
+
+  it('TC-SC-001: §Departures states each departure with its source (CG-SC-A11 B, A13 A, A14 A)', () => {
+    const d = section('Departures');
+    for (const phrase of [
+      'ignored',
+      'lowercase',
+      'plain canonical digits',
+      '`doubleValue`',
+      '`"NaN"`, `"Infinity"` and `"-Infinity"`',
+      '`d75b49a09168103d132dcccf7dc9d6e126ba1f98`',
+      '`content/programming-guides/json.md`:143 to 150',
+      '`Resource.entityRefs`',
+      '`Span.type`',
+      'the contract version is the seam',
+      '`kind`',
+      '`status.code`',
+      'MUST be stored and passed on',
+    ]) {
+      expect(d).toContain(phrase);
+    }
+  });
+
+  it("TC-SC-021: CHANGELOG.md has U2's heading under 0.2.0 with one row, and no diff or fixture line", () => {
+    const log = readFileSync(join(contractRoot, 'CHANGELOG.md'), 'utf8');
+    const heading = '### Added by M2 U2 `span-contract` (for #62)';
+    const at = log.indexOf(`\n${heading}\n`);
+    expect(at).toBeGreaterThan(log.indexOf('\n## 0.2.0'));
+    expect(at).toBeLessThan(log.indexOf('\n## 0.1.0'));
+    const end = log.indexOf('\n#', at + 1);
+    const part = log.slice(at, end);
+    const rows = part
+      .split('\n')
+      .filter((l) => /^\| (?!-)/.test(l) && !/^\|\s*Change\s*\|/.test(l));
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toContain('span contract v1');
+    expect(part).not.toMatch(/^- (diff|fixture) /m);
+  });
+
+  it('TC-SC-021: conventions/README.md indexes span contract v1 in one row', () => {
+    const readme = readFileSync(join(contractRoot, 'conventions/README.md'), 'utf8');
+    const rows = readme
+      .split('\n')
+      .filter((l) => l.startsWith('|') && l.includes('../span-contract/v1/span-contract.md'));
+    expect(rows).toHaveLength(1);
   });
 });

@@ -10,6 +10,7 @@
 // fixture passes only when every item in it is rejected, and each item's set of reasons is exactly
 // the file's reason. An error the table does not map, or that belongs to no item, is a finding, so
 // the judge fails closed. No expected outcome is stored in a fixture.
+import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { ErrorObject, ValidateFunction } from 'ajv';
@@ -21,6 +22,7 @@ import {
   loadContract,
   type Finding,
 } from './model.ts';
+import { fixtureFindings, resolveBaseline } from './diff.ts';
 import { createValidator } from '../validator.ts';
 
 export const SPAN_SCHEMA_ID = 'https://soorma.ai/contract/span-contract/v1/span-item.schema.json';
@@ -409,7 +411,9 @@ export function loadSpanFixtures(root: string = contractRoot): SpanFixture[] {
 
 /**
  * U2's one entry point in `check:contract` (CG-SC-A2 A, CG-SC-A16 C): the fixture judge over every
- * per-item fixture on disk, the publication check (NFR-SC-11) and the floor check (NFR-SC-12).
+ * per-item fixture on disk, the publication check (NFR-SC-11), the floor check (NFR-SC-12), the
+ * sampling vectors check (BR-SC-21), the submission-order check (BR-SC-18, 29) and the freeze
+ * (BR-SC-29).
  */
 export function spanContractFindings(root: string = contractRoot): Finding[] {
   const validate = createValidator().ajv.getSchema(SPAN_SCHEMA_ID);
@@ -422,7 +426,14 @@ export function spanContractFindings(root: string = contractRoot): Finding[] {
           message: 'no compiled schema',
         },
       ];
-  return [...fixtures, ...publicationFindingsOnDisk(root), ...floorFindingsOnDisk(root)];
+  return [
+    ...fixtures,
+    ...publicationFindingsOnDisk(root),
+    ...floorFindingsOnDisk(root),
+    ...vectorFindingsOnDisk(root),
+    ...orderFindingsOnDisk(root),
+    ...spanFreezeFindingsOnDisk(root),
+  ];
 }
 
 /** The schema and the published bounds, relative to the contract root. */
@@ -513,13 +524,80 @@ export function publicationFindings(schemaText: string, boundsText: string | und
   return findings;
 }
 
-/** The publication check over the files on disk; a missing file fails closed. */
+/** The publication check over the files on disk, both halves; a missing file fails closed. */
 export function publicationFindingsOnDisk(root: string = contractRoot): Finding[] {
   const text = (file: string): string | undefined => {
     const path = join(root, file);
     return existsSync(path) ? readFileSync(path, 'utf8') : undefined;
   };
-  return publicationFindings(text(SPAN_SCHEMA_FILE) ?? '', text(SPAN_BOUNDS_FILE));
+  return [
+    ...publicationFindings(text(SPAN_SCHEMA_FILE) ?? '', text(SPAN_BOUNDS_FILE)),
+    ...boundsTableFindings(text(SPAN_CONTRACT_TEXT), text(SPAN_BOUNDS_FILE)),
+  ];
+}
+
+/** The normative text of span contract v1, relative to the contract root. */
+export const SPAN_CONTRACT_TEXT = 'span-contract/v1/span-contract.md';
+
+/** A row of the §Bounds table: the bound in words, where it is (a code span), the value. */
+const TABLE_ROW = /^\|[^|\n]*\|\s*`([^`]+)`\s*\|\s*([^|]*?)\s*\|\s*$/;
+
+/**
+ * NFR-SC-11, the table half (CG-SC-A20 A): `span-contract.md` §Bounds has one row per `bounds.json`
+ * value (each numeric top-level value by its name, each member by its pointer), and each row's value
+ * equals it. Fails closed: a missing file or a missing section is a finding.
+ */
+export function boundsTableFindings(
+  contractText: string | undefined,
+  boundsText: string | undefined,
+): Finding[] {
+  const finding = (message: string): Finding => ({
+    check: 'span-bounds',
+    location: SPAN_CONTRACT_TEXT,
+    message,
+  });
+  if (contractText === undefined) return [finding('span-contract.md is missing')];
+  if (boundsText === undefined) return [finding('bounds.json is missing')];
+  const bounds = parse(boundsText);
+  if (!isObject(bounds) || !isObject(bounds.members)) {
+    return [finding('bounds.json has no members object')];
+  }
+  const start = contractText.indexOf('\n## Bounds\n');
+  if (start < 0) return [finding('span-contract.md has no ## Bounds section')];
+  const end = contractText.indexOf('\n## ', start + 1);
+  const rows: [string, string][] = [];
+  for (const line of contractText.slice(start, end < 0 ? undefined : end).split('\n')) {
+    const m = TABLE_ROW.exec(line);
+    if (m) rows.push([m[1] as string, m[2] as string]);
+  }
+  const values = new Map<string, number>();
+  for (const [name, value] of Object.entries(bounds)) {
+    if (typeof value === 'number') values.set(name, value);
+  }
+  for (const [pointer, value] of Object.entries(bounds.members)) {
+    if (typeof value === 'number') values.set(pointer, value);
+  }
+  const findings: Finding[] = [];
+  for (const [name] of rows) {
+    if (!values.has(name)) {
+      findings.push(finding(`\`${name}\` in the §Bounds table is not a bounds.json value`));
+    }
+  }
+  for (const [name, value] of values) {
+    const own = rows.filter(([n]) => n === name);
+    if (own.length === 0) {
+      findings.push(finding(`\`${name}\` has no row in the §Bounds table`));
+    } else if (own.length > 1) {
+      findings.push(finding(`\`${name}\` has ${own.length} rows in the §Bounds table`));
+    } else if (own[0]?.[1] !== String(value)) {
+      findings.push(
+        finding(
+          `\`${name}\` is ${own[0]?.[1] ?? ''} in the §Bounds table and ${value} in bounds.json`,
+        ),
+      );
+    }
+  }
+  return findings;
 }
 
 type Node = Record<string, unknown>;
@@ -887,4 +965,222 @@ export function floorFindingsOnDisk(root: string = contractRoot): Finding[] {
     }
   ).components?.schemas;
   return floorFindings(text(SPAN_SCHEMA_FILE) ?? '', text(SPAN_BOUNDS_FILE), components);
+}
+
+/** The sampling rule's test vectors (BR-SC-21; SC-FD-A3 A item 7), relative to the contract root. */
+export const SAMPLING_VECTORS_FILE = 'span-contract/v1/fixtures/sampling/vectors.json';
+
+/** `SamplingThreshold`, the syntax of a `th` setting (BR-SC-20; CG-SC-A7 A). */
+export const SAMPLING_THRESHOLD = /^[0-9a-f]{1,14}$/;
+
+const TRACE_IDENTIFIER = /^[0-9a-f]{32}$/;
+
+/**
+ * BR-SC-20: keep the trace iff R >= T, R the unsigned integer of the trace identifier's last 14 hex
+ * characters (its 56 least significant bits), T the `th` setting right-padded with `0` to 14 hex
+ * digits. Integers only; an `rv` in the trace state plays no part.
+ */
+export function samplingKeeps(traceId: string, th: string): boolean {
+  const r = BigInt(`0x${traceId.slice(-14)}`);
+  const t = BigInt(`0x${th.padEnd(14, '0')}`);
+  return r >= t;
+}
+
+/**
+ * BR-SC-21: every vector is well-formed, and its decision is the rule's. Fails closed: a missing or
+ * unreadable file, or one with no vectors, is a finding.
+ */
+export function vectorFindings(text: string | undefined): Finding[] {
+  const finding = (message: string): Finding => ({
+    check: 'span-sampling',
+    location: SAMPLING_VECTORS_FILE,
+    message,
+  });
+  if (text === undefined) return [finding('vectors.json is missing')];
+  const data = parse(text);
+  if (data === undefined) return [finding('vectors.json is not JSON')];
+  if (!isObject(data) || !Array.isArray(data.vectors) || data.vectors.length === 0) {
+    return [finding('vectors.json has no vectors array')];
+  }
+  const findings: Finding[] = [];
+  data.vectors.forEach((vector: unknown, i) => {
+    const v = isObject(vector) ? vector : {};
+    const id = typeof v.id === 'string' ? v.id : `vectors[${i}]`;
+    const { traceId, th, decision } = v;
+    const before = findings.length;
+    if (typeof traceId !== 'string' || !TRACE_IDENTIFIER.test(traceId) || /^0+$/.test(traceId)) {
+      findings.push(
+        finding(
+          `${id}: traceId ${JSON.stringify(traceId)} is not a well-formed non-zero trace identifier`,
+        ),
+      );
+    }
+    if (typeof th !== 'string' || !SAMPLING_THRESHOLD.test(th)) {
+      findings.push(
+        finding(`${id}: th ${JSON.stringify(th)} is not a SamplingThreshold (^[0-9a-f]{1,14}$)`),
+      );
+    }
+    if (decision !== 'keep' && decision !== 'drop') {
+      findings.push(finding(`${id}: decision ${JSON.stringify(decision)} is not keep or drop`));
+    }
+    if (findings.length > before) return;
+    const rule = samplingKeeps(traceId as string, th as string) ? 'keep' : 'drop';
+    if (decision !== rule) {
+      findings.push(
+        finding(`${id}: the decision is ${decision as string}, and the rule gives ${rule}`),
+      );
+    }
+  });
+  return findings;
+}
+
+/** The vectors check over the file on disk; a missing file fails closed. */
+export function vectorFindingsOnDisk(root: string = contractRoot): Finding[] {
+  const path = join(root, SAMPLING_VECTORS_FILE);
+  return vectorFindings(existsSync(path) ? readFileSync(path, 'utf8') : undefined);
+}
+
+/** The submission-order fixtures (BR-SC-18; SC-FD-A17 A), relative to the contract root. */
+export const SUBMISSION_ORDER_FIXTURES = 'span-contract/v1/fixtures/submission-order';
+
+/** Reads every submission-order fixture: `{ description, request, itemPointers }`. */
+export function loadOrderFixtures(root: string = contractRoot): SpanFixture[] {
+  const dir = join(root, SUBMISSION_ORDER_FIXTURES);
+  if (!existsSync(dir)) return [];
+  return listFiles(dir).map((path) => ({
+    path,
+    data: parse(readFileSync(join(dir, path), 'utf8')),
+  }));
+}
+
+/**
+ * BR-SC-29 (SC-FD-A17 A): each order fixture's list equals the depth-first walk of its request's
+ * `spans` entries (`itemPointers`, the walk the judge also uses). Fails closed: no fixture, or a
+ * fixture with no request or no list, is a finding.
+ */
+export function orderFindings(fixtures: readonly SpanFixture[]): Finding[] {
+  if (fixtures.length === 0) {
+    return [
+      {
+        check: 'span-order',
+        location: SUBMISSION_ORDER_FIXTURES,
+        message: 'no submission-order fixture',
+      },
+    ];
+  }
+  return fixtures.flatMap(({ path, data }): Finding[] => {
+    const finding = (message: string): Finding => ({
+      check: 'span-order',
+      location: `${SUBMISSION_ORDER_FIXTURES}/${path}`,
+      message,
+    });
+    if (!isObject(data) || !isObject(data.request)) return [finding('no request object')];
+    const listed = data.itemPointers;
+    if (!Array.isArray(listed)) return [finding('no itemPointers array')];
+    const walk = itemPointers(data.request);
+    if (listed.length !== walk.length) {
+      return [
+        finding(
+          `the list holds ${listed.length} pointers, and the depth-first walk gives ${walk.length}`,
+        ),
+      ];
+    }
+    const at = walk.findIndex((pointer, i) => listed[i] !== pointer);
+    return at < 0
+      ? []
+      : [
+          finding(
+            `pointer ${at} is ${JSON.stringify(listed[at])}, and the depth-first walk gives ${walk[at]}`,
+          ),
+        ];
+  });
+}
+
+/** The order check over the fixtures on disk. */
+export const orderFindingsOnDisk = (root: string = contractRoot): Finding[] =>
+  orderFindings(loadOrderFixtures(root));
+
+/** A span contract version's folder, relative to the contract root. */
+const SPAN_VERSION = /^span-contract\/(v[0-9]+)\//;
+
+/** What the freeze holds in a released version: `structure.json` and every fixture (BR-SC-29). */
+const FROZEN = /^span-contract\/v[0-9]+\/(structure\.json|fixtures\/.+)$/;
+
+/** Where the freeze reads its baseline: the contract tags, and the span files at a tag. */
+export interface SpanBaselineSource {
+  allTags: readonly string[];
+  reachable: readonly string[];
+  /** The files under `span-contract/` at `tag`, by path relative to the contract root. */
+  filesAt: (tag: string) => ReadonlyMap<string, Buffer>;
+}
+
+const versionOf = (path: string): string | undefined => SPAN_VERSION.exec(path)?.[1];
+
+/**
+ * BR-SC-29: in every span contract version released at the baseline (the highest reachable
+ * `contract-v*` tag, U1's `resolveBaseline`), `structure.json` and the fixtures (per-item, sampling
+ * and submission-order) are frozen: an edit, an addition or a removal is a finding (U1's
+ * `fixtureFindings`). The schema, `bounds.json` and the text are not frozen. No baseline fails closed
+ * (SECURITY-15). A malformed tag is U1's diff finding, not repeated here.
+ */
+export function spanFreezeFindings(
+  source: SpanBaselineSource,
+  current: ReadonlyMap<string, Buffer>,
+): Finding[] {
+  const { baseline } = resolveBaseline(source.allTags, source.reachable);
+  if (baseline === undefined) {
+    return [
+      {
+        check: 'span-freeze',
+        location: 'contract-v*',
+        message:
+          'no contract-v* tag is reachable from HEAD, so the span freeze has no baseline; it fails closed and never skips',
+      },
+    ];
+  }
+  const was = source.filesAt(baseline);
+  const released = new Set<string>();
+  for (const path of was.keys()) {
+    const version = versionOf(path);
+    if (version !== undefined) released.add(version);
+  }
+  const frozen = (files: ReadonlyMap<string, Buffer>): Map<string, Buffer> =>
+    new Map(
+      [...files].filter(([path]) => FROZEN.test(path) && released.has(versionOf(path) ?? '')),
+    );
+  return fixtureFindings(frozen(was), frozen(current)).map((f) => ({ ...f, check: 'span-freeze' }));
+}
+
+/** The freeze's own git helper: local reads only (tags, a tree, a blob); never a network call. */
+function gitOut(root: string, args: string[]): Buffer {
+  return execFileSync('git', args, { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
+}
+
+const gitList = (root: string, args: string[]): string[] =>
+  gitOut(root, args)
+    .toString('utf8')
+    .split('\n')
+    .filter((line) => line !== '');
+
+/** The freeze over the working tree, against the baseline in the local repository. */
+export function spanFreezeFindingsOnDisk(root: string = contractRoot): Finding[] {
+  const source: SpanBaselineSource = {
+    allTags: gitList(root, ['tag', '--list', 'contract-v*']),
+    reachable: gitList(root, ['tag', '--merged', 'HEAD', '--list', 'contract-v*']),
+    filesAt: (tag) =>
+      new Map(
+        gitList(root, ['ls-tree', '-r', '--name-only', tag, '--', 'span-contract']).map((path) => [
+          path,
+          gitOut(root, ['show', `${tag}:./${path}`]),
+        ]),
+      ),
+  };
+  const current = new Map<string, Buffer>();
+  const dir = join(root, 'span-contract');
+  if (existsSync(dir)) {
+    for (const path of listFiles(dir)) {
+      current.set(`span-contract/${path}`, readFileSync(join(dir, path)));
+    }
+  }
+  return spanFreezeFindings(source, current);
 }

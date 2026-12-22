@@ -1,0 +1,82 @@
+{
+  "description": "Span contract v1 sampling rule test vectors (BR-SC-20, 21; span-contract.md section Sampling). R is the unsigned integer of the trace identifier's last 14 hex characters; T is th right-padded with 0 to 14 hex digits; keep iff R >= T. Frozen once released (BR-SC-29): a changed decision is a mapping change, which is breaking.",
+  "vectors": [
+    {
+      "id": "V1",
+      "traceId": "4bf92f3577b34da6a300000000000000",
+      "th": "0",
+      "decision": "keep",
+      "case": "th = 0 keeps every trace, even R = 0"
+    },
+    {
+      "id": "V2",
+      "traceId": "4bf92f3577b34da6a3ffffffffffffff",
+      "th": "0",
+      "decision": "keep",
+      "case": "th = 0, largest R"
+    },
+    {
+      "id": "V3",
+      "traceId": "4bf92f3577b34da6a3ffffffffffffff",
+      "th": "ffffffffffffff",
+      "decision": "keep",
+      "case": "lowest setting, R = T"
+    },
+    {
+      "id": "V4",
+      "traceId": "4bf92f3577b34da6a3fffffffffffffe",
+      "th": "ffffffffffffff",
+      "decision": "drop",
+      "case": "lowest setting, R = T - 1"
+    },
+    {
+      "id": "V5",
+      "traceId": "4bf92f3577b34da6a380000000000000",
+      "th": "8",
+      "decision": "keep",
+      "case": "short th padded; R = T"
+    },
+    {
+      "id": "V6",
+      "traceId": "4bf92f3577b34da6a37fffffffffffff",
+      "th": "8",
+      "decision": "drop",
+      "case": "short th padded; R = T - 1"
+    },
+    {
+      "id": "V7",
+      "traceId": "4bf92f3577b34da6a380000000000000",
+      "th": "80",
+      "decision": "keep",
+      "case": "trailing zeros: 80 equals 8"
+    },
+    {
+      "id": "V8",
+      "traceId": "4bf92f3577b34da6a3fd70a400000000",
+      "th": "fd70a4",
+      "decision": "keep",
+      "case": "a 1% threshold, R = T"
+    },
+    {
+      "id": "V9",
+      "traceId": "4bf92f3577b34da6a3fd70a3ffffffff",
+      "th": "fd70a4",
+      "decision": "drop",
+      "case": "a 1% threshold, R = T - 1"
+    },
+    {
+      "id": "V10",
+      "traceId": "ffffffffffffffffff7fffffffffffff",
+      "th": "8",
+      "decision": "drop",
+      "case": "the high 72 bits are ignored"
+    },
+    {
+      "id": "V11",
+      "traceId": "00000000000000000080000000000000",
+      "th": "8",
+      "decision": "keep",
+      "case": "high bits zero, identifier non-zero"
+    }
+  ]
+}
