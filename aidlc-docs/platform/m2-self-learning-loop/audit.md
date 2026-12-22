@@ -7757,3 +7757,84 @@ OUT OF BOUNDS
 **Context**: Code Generation Part 2, span-contract (U2), G4 done; next the G4 commit, push and CI
 
 ---
+
+## Code Generation Part 2: span-contract RV81 block (human input)
+**Timestamp**: 2026-12-22T16:23:07Z
+**User Input**: "soorma-core M2, RV81: G4 verified; run G5 (records, the U2 code PR dev to main), watch its checks, present Code Generation completion, and stop
+
+VERIFIED STATE (review, 2026-12-22)
+- dev = origin/dev = 75ba3b24b72578c0ffd82278d952e8634252d848 (parent 88aceb9), 13 files; working tree clean. Message "for #62" with the trailer; no closing keyword.
+- CI run 51104080795 on 75ba3b2: success (Build, check, and test; Changed files; Images, image secret scans, stack smoke test, and the S1-stopped demonstration); SBOM and Dependency review skipped.
+- CHANGELOG.md: one "### Added by M2 U2 `span-contract` (for #62)" section with one compatible row; conventions/README.md: one index row (prettier re-padded the table). Both as BR-SC-26 provides.
+- U2's groups on dev: f36a8b8 (G1), dcfd714 (G2), b2760b4 (G2.7), 88aceb9 (G3), 75ba3b2 (G4). Every U2 L1 row covered; 11b, 12, 24, 26 N/A per the plan. audit.md has no entry yet for 75ba3b2 or run 51104080795.
+
+STEPS
+1. Before any other command: append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u, using cat >> and a quoted heredoc (<<'EOF'), writing $ and " as they are. If your context is compacted later, re-read this block from that entry, never from a transcript.
+2. git fetch origin; confirm dev = origin/dev = 75ba3b2 and origin/main an ancestor. If not, stop and report.
+3. Append an audit.md entry recording G4's commit 75ba3b24b72578c0ffd82278d952e8634252d848 and CI run 51104080795 with each job's conclusion (copied from gh run view output).
+4. G5.1 exactly as the plan writes it: code-summary.md (files, groups with their commits, TC-SC-001 to 030 forward traceability, §3's changes to earlier units' tests: F1 to F4 and the CG-SC-A2/A16 wiring), the L1 and invariant coverage matrices, aidlc-state.md. Then the gate the plan names for a docs-only group, each command in the foreground with the Bash timeout 600000; commit on dev ("for #62" only, message inline via a heredoc to git commit -F -, your Co-Authored-By trailer, checked for closing keywords), push, and watch the run for your commit with gh run watch <run-id> --repo soorma-ai/soorma-core --exit-status in the foreground. If it times out before the run ends, run the same watch once more and report. Watching again is not a rerun of CI. A failed job is a stop.
+5. G5.2, the U2 code PR, as the plan and your pr-checkpoint rules write it: dev → main with gh pr create --repo soorma-ai/soorma-core --base main --head dev --body-file /tmp/gen-69e9931b/<file>. Before creating it, run closing_keywords-style checks on the body and on every commit message in origin/main..origin/dev (write "for #62", never a closing keyword), and end the body with the line "🤖 Generated with [Claude Code](https://claude.com/claude-code)". After creating it, show gh pr view <n> --json closingIssuesReferences is [], then gh pr checks <n> --repo soorma-ai/soorma-core --watch in the foreground with the Bash timeout 600000 (one more watch on a timeout; a failed check is a stop). If the body needs a correction after creation, stop and report rather than editing it.
+6. Record the code PR in aidlc-state.md under "### Code PR — span-contract" and in audit.md, uncommitted. Then present U2's Code Generation completion message in the standardized 2-option form code-generation.md defines ("Request Changes" or "Continue to Next Stage"), naming the next stage as your workflow resolves it, with the extension compliance summary. Log the prompt in audit.md before you stop.
+7. Stop. Report:
+   - step 2's sync check;
+   - G5.1's files and the coverage matrices' changes, in brief;
+   - the gate and its results; the records commit SHA and its CI run ID with each job's conclusion;
+   - the PR number, URL, head SHA, base, the closing-keyword check result and closingIssuesReferences, and each required check by name with its conclusion;
+   - the completion message as presented;
+   - git status --short;
+   - audit.md entries added, with timestamps;
+   - every network call, counted;
+   - whether your context was compacted, and where you resumed;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output; never rewrite earlier entries (spine, Prompts Logging Requirements). Append with cat >> and a quoted heredoc, never an editor tool. Every approval prompt is logged before it is asked.
+  - Part 2 executes only what the approved plan writes; a deviation is a stop (code-generation.md, Generation Phase Rules).
+  - Construction completion messages use the standardized 2-option form; no emergent menus (spine, NO EMERGENT BEHAVIOR; code-generation.md).
+  - The code PR runs inside Code Generation, before its completion message, and is never the next stage (spine, Resolving [next-stage-name]; pr-checkpoint.md §5A).
+  - Write "for #N", never a closing keyword; show closingIssuesReferences is [] before any PR gate (spine, Closing Keywords; content-validation.md).
+  - Plan checkboxes are ticked in the same interaction as the work (spine).
+- The human's decisions and preferences:
+  - CG-SC-A1 to A20 and the plan approval (RV67 to RV80); RV66-Q1 A (stop after each group); WP-Q2 A (dev → main).
+  - Every command in the foreground with the Bash timeout 600000; no background tasks.
+  - Every question to the human carries your recommendation, marked as yours.
+  - Dependabot PRs and dependency upgrades are the human's separate maintenance work; leave them alone.
+- The review's rules:
+  - The PR is opened by you and never merged, approved or edited by you; the merge is the human's, run by the review on their confirmation.
+  - A refused or declined command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop.
+  - Never run a command that reads stdin with nothing piped to it.
+  - Never read ~/.claude or any session transcript.
+  - Every SHA, timestamp, run ID and PR number is copied from its command's output.
+  - Report anything decided without asking.
+- Network: git fetch origin in soorma-core, soorma-prd, soorma-sdk and soorma-aidlc; git push origin dev in soorma-core; the npm registry for the frozen install and pnpm audit if the docs-only gate runs them; read-only gh calls (pr view, pr checks, run list, run view, run watch, issue list, issue view, api GET) against soorma-ai/soorma-core, soorma-ai/soorma-prd and soorma-ai/soorma-sdk; one gh pr create against soorma-ai/soorma-core (dev → main). Nothing else.
+- Reads: the soorma-core, soorma-prd, soorma-sdk and soorma-aidlc working trees.
+- Allowed writes: aidlc-docs/platform/m2-self-learning-loop/construction/span-contract/code/code-summary.md, the L1 and invariant coverage matrices, aidlc-state.md, audit.md and the plan; /tmp/gen-69e9931b/; the one PR.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1 and QA-Q2 A, which are the human's recorded departures. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS
+- Any change under contract/, REUSE.toml or any code, test, fixture or schema.
+- Merging, approving, editing or closing any PR; any gh write other than the one pr create; tags; settings.
+- Starting U3 or any later unit, or Build and Test.
+- Docker, the test database, image builds, the stack.
+- Edits to business-rules.md, nfr-requirements.md, the test specs, the PRDs, the slice brief, soorma-sdk or soorma-aidlc; rebase, amend and force-push."
+**AI Response**: "Recorded verbatim before any other command (RV81 step 1). Proceeding to step 2 (sync check)."
+**Context**: Code Generation Part 2, span-contract (U2), G5
+
+---
+
+## Code Generation Part 2: span-contract G4 commit and CI (RV81 steps 2, 3)
+**Timestamp**: 2026-12-22T16:23:18Z
+**User Input**: "(none; RV81 steps 2 and 3)"
+**AI Response**: "Step 2 sync: git fetch origin exit 0; HEAD = origin/dev = 75ba3b24b72578c0ffd82278d952e8634252d848; origin/main 080bb4993c032887aecae982001e66c9e0ea0621 an ancestor (exit 0); branch dev. G4 commit 75ba3b24b72578c0ffd82278d952e8634252d848, contract: span contract v1 text, structure and protection (M2 U2, for #62), pushed to origin dev. CI run 51104080795 on 75ba3b24b72578c0ffd82278d952e8634252d848: success. Jobs (gh run view): Changed files (does the image job run?): success; Build, check, and test: success; Dependency review: skipped; SBOM for main's commit: skipped; Images, image secret scans, stack smoke test, and the S1-stopped demonstration: success."
+**Context**: Code Generation Part 2, span-contract (U2), G4 recorded complete; next G5.1
+
+---
+
+## Code Generation Part 2: span-contract G5.1 records (RV81 step 4)
+**Timestamp**: 2026-12-22T16:27:10Z
+**User Input**: "(none; RV81 step 4)"
+**AI Response**: "G5.1 records written: construction/span-contract/code/code-summary.md (groups G1 to G4 with commits and CI runs, files, the changes to U1 and M1 files F1 to F4 and the run.ts wiring with diffs, TC-SC-001 to 030 forward traceability, security and invariant compliance); l1-coverage-matrix.md (Verified 13: rows 1, 3, 4, 5, 8, 9, 11a, 13, 14, 20, 22, 23, 25; Implemented 11: rows 2, 6, 7, 10, 15, 16, 17, 18, 19, 21, 27, the rest of each target a named later unit's; N/A 4; Missing 0); invariant-coverage-matrix.md (I2, I4, I7, I8, I9 Implemented; NFR-SC-11, 12 into I7); aidlc-state.md. Records gate, as U1's records group ran it (frozen install, lockfile unchanged, format:check, lint, check:secrets, check:breached): all exit 0. Commit, push and CI next."
+**Context**: Code Generation Part 2, span-contract (U2), G5.1
+
+---
