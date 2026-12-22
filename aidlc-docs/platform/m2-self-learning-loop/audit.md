@@ -6394,3 +6394,99 @@ OUT OF BOUNDS:
 **Context**: CONSTRUCTION - U2 span-contract, QA test case enrichment; correction before the Construction Design PR gate
 
 ---
+
+## U2 span-contract Construction Design PR gate; review block RV65 (human input)
+**Timestamp**: 2026-12-22T02:51:17Z
+**User Input**: "soorma-core M2, RV65: open U2's Construction Design PR (dev to main); stop at its gate
+
+VERIFIED STATE (review, 2026-12-22)
+- dev = origin/dev = a9f5cc10f31b0ce5061ac8f8abe55cef5afa83da (52a17fb, then a9f5cc1, on 442cbda); origin/main 75cf1c887b9cce40045d991ed5720c0c04d0069a is in origin/dev. Both messages have "for #62" and the Co-Authored-By trailer; closing_keywords.py exit 0 on each. CI run 50955391055 on 52a17fb: success; CI run 50955976425 on a9f5cc1: success.
+- Diff from 442cbda: audit.md 108 0; test-specs-narrative.md 505 57; test-case-index.md 18 2 (30 TC-SC rows). TC-SC-001 to 014 headings and forward links are unchanged; TC-SC-015 to 030 link to construction/span-contract/code/.
+- U2's design stages are complete (Functional Design approved; NFR Requirements approved; NFR Design and Infrastructure Design SKIP per SC-Q10 A); QA enrichment is done; Code Generation has not begun.
+- U1's precedent: Construction Design PR 71, opened by the generator (RV8-Q1 A), dev to main, merged by the review on the human's confirmation.
+- Open PRs on soorma-core now are Dependabot's only (50, 51, 74 to 78).
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u, using cat >> audit.md with a quoted heredoc (the timestamp put in with printf). Never open audit.md in an editor tool, never rewrite it, never change an existing entry. Record commits 52a17fb and a9f5cc1 and CI runs 50955391055 and 50955976425 (success).
+2. git fetch origin. Confirm dev equals origin/dev at a9f5cc1 and git merge-base --is-ancestor origin/main origin/dev succeeds; if a ref moved, stop and report what moved it.
+3. Run the Construction Design PR gate for span-contract under pr-checkpoint.md Section 5, as the rules say, with the human's recorded departure RV8-Q1 A (the generator opens the PR with gh pr create) and the branch dev to main as for PR 71:
+   a. 5.1 and 5.2: the artifacts present; NFR Design and Infrastructure Design N/A (SC-Q10 A).
+   b. 5.3: the description, with the unit summary and the four design-stage entries. Also list: the enriched inception test specs; every departure the Functional Design or NFR artifacts say is "listed at the gate" or listed in span-contract.md §Departures (each with its rule and the answer that decided it); the carried rows DO-8 and DO-9 for U4; the named seams for soorma-sdk. Check the description for closing keywords (content-validation.md) with closing_keywords.py and a grep both as written and with line breaks joined; write "for #62", never a closing keyword.
+   c. If aidlc-state.md or the Functional Design records an edit that rides this PR (for example the contract-design.md §6 change you named under SC-FD-A20 A, RV55), quote that record by file and line and make exactly that edit; if none is recorded, make none and say so.
+   d. 5.6: record the gate in aidlc-state.md ## PR Checkpoint State as PENDING, with the branch, the PR link and its head once known, as U1's entry does.
+4. Append an audit.md entry, the same way as step 1, recording the gate, the PR, and the blocking message presented (logged before presenting it).
+5. Commit the changed durable files on dev. Put the message in the command (git commit -F - with a quoted heredoc), with "for #62" and the trailer Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>, and check it for closing keywords. git push origin dev. Open the PR with gh pr create --repo soorma-ai/soorma-core --base main --head dev, its body from a file under your scratch folder. If recording the PR link needs one more commit, make it the same way and push it.
+6. For the PR's final head: run gh run watch on each CI run for that head in the foreground, with the Bash timeout 600000. If a watch times out before the run ends, run the same watch once more and report. Watching again is not a rerun of CI. A failing run is a stop. Then show gh pr view <n> --repo soorma-ai/soorma-core --json state,baseRefName,headRefOid,mergeStateStatus,statusCheckRollup,closingIssuesReferences. A non-empty closingIssuesReferences is a stop.
+7. Stop at the 5.7 blocking message. Do not merge, approve or comment on the PR. Report:
+   - step 2's output;
+   - the PR number, link, title and full body as posted, with the closing-keyword check output;
+   - step 3c's finding and, if an edit was made, its diff;
+   - the commit SHAs and origin/dev after the push; each CI run ID with its head and conclusion; step 6's gh pr view output;
+   - the aidlc-state.md PR Checkpoint State entry as written;
+   - the audit.md entries added, with their timestamps, and git diff --numstat against a9f5cc1;
+   - git status --short;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - The Construction Design PR gate follows pr-checkpoint.md Section 5 and fires after the unit's design stages and QA enrichment, before Code Generation (pr-checkpoint §1; qa-test-cases 2.6).
+  - Text posted to GitHub is checked for closing keywords, and closingIssuesReferences is shown empty before the gate (content-validation.md, Closing Keywords in Text Posted to GitHub; spine, Closing Keywords).
+  - Session artifacts (working/, enrichment-delta.md) stay git-ignored (artifact-durability.md).
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output; the file is never rewritten whole (spine, Prompts Logging Requirements).
+- The human's decisions and preferences:
+  - RV8-Q1 A: the generator opens the Inception and Construction Design PRs with gh pr create; the human approves and merges. QA-Q2 A and every earlier answer stand, including SC-NFR-Q14 B, SC-NFR-Q13 D, SC-NFR-Q12 A, Q3 G, Q1 G, SC-Q10 A, SC-FD-A17 to A21 A and SC-FD-A20 A's departure from SC-FD-A3 A item 6; U2 NFR Requirements: Continue to Next Stage (RV64).
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18). Never write a command that reads stdin with nothing piped to it.
+  - Commit messages go in the command; "for #N", never a closing keyword.
+  - Test-first, red then green, for every code change (later, at Code Generation).
+  - Dependabot PRs and dependency upgrades are the human's separate maintenance work.
+- The review's rules:
+  - Pacing: this round ends at the 5.7 blocking message, with the PR open and its checks green.
+  - Where a source is silent or contradictory, raise a question with options and your recommendation, marked as yours; never pick an answer.
+  - A change to U1's or M1's code, tests or contract is a stop.
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, run ID and timestamp is copied from the output of the command that produced it (hazard 27).
+  - Report anything decided without asking.
+  - Your scratch folder is /tmp/gen-69e9931b/.
+- Network:
+  - git fetch origin in soorma-core, soorma-prd, soorma-sdk and soorma-aidlc;
+  - git push origin dev in soorma-core;
+  - gh pr create --repo soorma-ai/soorma-core --base main --head dev, once, for this PR;
+  - read-only gh calls (pr view, pr checks, run list, run view, run watch, issue list, issue view, api GET) against soorma-ai/soorma-core, soorma-ai/soorma-prd and soorma-ai/soorma-sdk;
+  - read-only gh api GET against open-telemetry/semantic-conventions, open-telemetry/semantic-conventions-genai, open-telemetry/opentelemetry-specification and open-telemetry/opentelemetry-proto, at a tag or commit;
+  - nothing else.
+- Reads: soorma-prd files at tags and commits through git show or git diff (read-only); soorma-core files; the OpenTelemetry files above, saved under your scratch folder.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/ in soorma-core; your scratch folder.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1 and QA-Q2 A, the human's recorded departures. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS:
+- merging, approving, commenting on, editing or closing any PR; confirming the gate;
+- Code Generation and any other unit;
+- Functional Design, NFR or test case changes beyond step 3c's recorded edit (a needed change is a question);
+- changing an answered question;
+- any gh write other than the one gh pr create (no issue comments, edits or labels);
+- code, test, contract, workflow or dependency changes;
+- archiving or resetting artifacts;
+- installing packages;
+- edits to files in soorma-prd, soorma-sdk, soorma-aidlc or memory;
+- tags;
+- Docker, servers or containers;
+- ending any process;
+- Dependabot PRs and branches;
+- edits under aidlc-docs/tooling/;
+- settings and alerts;
+- rebase, amend and force-push;
+- pushing any branch but dev;
+- reading ~/.claude or any agent transcript.
+"
+**AI Response**: "Logged review block RV65. Recorded commits 52a17fbcf9c5df5b45446be1b11333b3ac2b622d and a9f5cc10f31b0ce5061ac8f8abe55cef5afa83da; CI runs 50955391055 (52a17fb) and 50955976425 (a9f5cc1), both success. Next: Construction Design PR gate for U2 span-contract (pr-checkpoint.md Section 5), generator opens the PR dev to main (RV8-Q1 A)."
+**Context**: CONSTRUCTION - U2 span-contract, Construction Design PR gate (pr-checkpoint §5); review block RV65
+
+---
+
+## U2 span-contract Construction Design PR gate: opened (RV65)
+**Timestamp**: 2026-12-22T02:53:22Z
+**User Input**: "(none in this step; continuing review block RV65, logged above)"
+**AI Response**: "Construction Design PR gate for span-contract (pr-checkpoint.md Section 5). 5.1: construction/span-contract/functional-design/ holds five durable .md files (business-logic-model, business-rules, domain-entities, l1-coverage-matrix, invariant-coverage-matrix). 5.2: NFR Requirements present (nfr-requirements.md, tech-stack-decisions.md); NFR Design and Infrastructure Design N/A (SC-Q10 A). 5.3: description built with the unit summary, the four design-stage entries, the specification gap record, the enriched QA specs (30 cases: 17 happy path, 13 negative), the inception edit, eight departures with rule and deciding answer, DO-8 and DO-9 for U4, and soorma-sdk's seams; closing_keywords.py exit 0; joined-text grep for a keyword before a reference exit 1; written for #62. Step 3c: aidlc-state.md line 280 records 'Inception edit to ride U2's Construction Design PR (pr-checkpoint §5.4): contract-design.md §6 rows Beyond a bound and Continuation spans get a pointer to the answers (A17 A: U4 counts, U2 ships order fixtures; A20 A: wire value beyond_bound; A19 A: recognised by kind and name).' Made exactly that edit: a pointer appended to each of the two rows. 5.5: instructions file construction/working/span-contract-design-pr-checkpoint-instructions.md (git-ignored); PR body at /tmp/gen-69e9931b/rv65/pr-body.md. 5.6: aidlc-state.md ## PR Checkpoint State records the gate PENDING, branch dev to main, created 2026-12-22T02:53:01Z; PR link and head added once known. The generator opens the PR with gh pr create (RV8-Q1 A). Blocking message to present (5.7): 'REVIEW REQUIRED: Construction design PR instructions for unit span-contract are ready at aidlc-docs/platform/m2-self-learning-loop/construction/working/span-contract-design-pr-checkpoint-instructions.md, and the PR is open (dev to main). Follow the steps, get your team's design review and approval, then return here to confirm. WHAT'S NEXT? You may: Request Changes (ask for adjustments to the PR instructions or description); Confirm PR Approved (confirm your team has reviewed and approved; proceed to Code Generation for span-contract).'"
+**Context**: CONSTRUCTION - U2 span-contract, Construction Design PR gate (pr-checkpoint §5.1 to §5.7); PENDING
+
+---
