@@ -175,7 +175,8 @@ at the GenAI pin are nine: `gen_ai.tool.call.arguments`, `gen_ai.tool.call.resul
 `gen_ai.retrieval.documents`, `gen_ai.memory.records`, `gen_ai.system_instructions`, `gen_ai.input.messages`,
 `gen_ai.output.messages`, `gen_ai.prompt.variables`. Each is content (BR-SC-13), which the pin requires as
 structured `AnyValue` (semantic-conventions-genai `docs/gen-ai/gen-ai-spans.md`:516-518), and is bounded by
-the content budget on a span's attributes (BR-SC-17). Code Generation re-reads both pins; a newer release
+the content budget on a span's attributes (BR-SC-17). *(run 2; SC-NFR-Q13 D, SC-NFR-Q14 B)* On a span's
+attributes its value is, at the top level, the container its schema names, anything else `type` (BR-SC-19). Code Generation re-reads both pins; a newer release
 found then is raised as a question, not adopted silently (SC-NFR-Q4 A). The GenAI pin's unreleased breaking
 changes are recorded as a known upcoming move (`nfr-requirements.md` §5). Verification adds: the fixtures
 use the nine keys at the pin; review at Code Generation's re-read.
@@ -389,7 +390,8 @@ cannot state a byte size, and Ajv strict admits no custom keyword (NFR-WC-10). I
 (`checks/span-contract.ts`, BR-SC-29), and by U4 at ingest (DO-9). Implementation adds the content `$defs`
 (BR-SC-31). Verification adds the invalid `member-over-bound--depth.json` (a general value at depth 2),
 `member-over-bound--content-depth.json` (depth 9) and `member-over-bound--content-budget.json` (Bc + 1 bytes;
-Ajv passes, the budget judge rejects); the valid `{nn}-content-at-budget.json` (exactly Bc bytes) and
+Ajv passes, the budget judge rejects); the valid `{nn}-content-at-budget.json` (exactly Bc bytes; *(run 2;
+SC-NFR-Q13 D)* its value the container its key's schema names) and
 `{nn}-content-output-messages-reasoning.json` (a structured output message with a reasoning part).
 
 **BR-SC-18: The item bound** *(run 2; rewritten. Run 1's text: "Submission-level counts. Unbuilt under
@@ -461,6 +463,15 @@ conforming SDK's obligations. soorma-sdk builds them; U2 decides nothing for soo
   individual contents while keeping the JSON structure (semantic-conventions-genai `gen-ai-spans.md`:526-527),
   filter output messages (138-141) or leave out optional properties (165-167). soorma-sdk's truncation is its
   seam.
+- *(run 2; SC-NFR-Q13 D, SC-NFR-Q14 B)* **content shaping**: set a content key only to the container its
+  schema names (BR-SC-19), never a top-level primitive, the other container or an empty value, since
+  each loses the whole item (OBS 1338, 2173). Deserialize a string for `gen_ai.tool.call.arguments` and
+  `gen_ai.tool.call.result` (registry 380-382, 394-396); where that fails, leave the attribute out or
+  wrap the string in a `kvlistValue` (*mine*: a wrapped string conforms, those schemas setting
+  `additionalProperties` true). With nothing to record, leave the attribute out (`NO_CONTENT`, the default,
+  `gen-ai-spans.md`:562); the SDK pipeline passes an empty value on (`specification/common/README.md`:61-63).
+  Which of leaving out or wrapping is soorma-sdk's choice: **content shaping is soorma-sdk's seam**, beside
+  its splitter and truncation (`nfr-requirements.md` NFR-SC-14).
 
 The server enforces every bound whatever the client does (M2-FR-17). Implementation: `span-contract.md`
 §Obligations. Verification: TC-SC-014.
@@ -498,7 +509,37 @@ BR-SC-32 to 35 are numbered after BR-SC-31 so that no existing ID changes.
   <https://protobuf.dev/programming-guides/json/>, read 2026-12-20). Two or more make the item malformed,
   reason `type`; an empty `AnyValue` stays accepted. It holds at every level, the content levels included.
   Implementation: `$defs/AnyValue` and each content level, the form built test-first at Code Generation.
-  Verification adds the invalid `type--any-value-two-members.json`;
+  Verification adds the invalid `type--any-value-two-members.json`. *(run 2; SC-NFR-Q14 B)* **One place
+  an empty `AnyValue` is malformed: a content key's top level** (next bullet); SC-NFR-Q8 A stands
+  everywhere else, nested content levels included;
+- *(run 2; SC-NFR-Q13 D, SC-NFR-Q14 B)* **A content key's top-level form.** On a span's attributes, the
+  value of each of the nine content keys (BR-SC-05) carries exactly one value member at its top level,
+  and it is the container that key's JSON schema names at the GenAI pin: `arrayValue` for
+  `gen_ai.input.messages`, `gen_ai.output.messages`, `gen_ai.system_instructions`, `gen_ai.tool.definitions`,
+  `gen_ai.retrieval.documents` and `gen_ai.memory.records`; `kvlistValue` for `gen_ai.tool.call.arguments`,
+  `gen_ai.tool.call.result` and `gen_ai.prompt.variables`. A top-level primitive (`stringValue`,
+  `boolValue`, `intValue`, `doubleValue`, `bytesValue`, `stringValueStrindex`; SC-NFR-Q13 D), the other
+  container (SC-NFR-Q13 D) or an empty `AnyValue` (SC-NFR-Q14 B) makes the item malformed, reason
+  `type`, per item (OBS 354, 1338). The reason: none conforms to the key's schema, and the pin requires
+  each key "recorded as an AnyValue conforming to its JSON schema" (`gen-ai-spans.md`:516-518; the
+  registry lines in `nfr-requirements.md` NFR-SC-08). Levels 2 to 8 judge no form; a nested empty
+  `AnyValue` stays accepted. The check is by key and member, never by value (I9). It is narrower than
+  OTLP's `AnyValue` ("valid for all values to be unspecified", `common.proto`:29-30 @
+  `0373fe874d44dc914aff4d7e9bc1e064d4a10a50`, and a `oneof` of eight), on these nine keys on a span
+  only, so it is stated in `span-contract.md` §Departures beside the closed `kind` and `status.code`
+  ranges, with that reason. §Departures also records SC-NFR-Q14 B's own note: it departs from the
+  specification's "AnyValues expressing an empty value ... MUST be stored and passed on"
+  (`specification/common/README.md`:61-63 @ `0600e6cfbf0b01174c853d478395bc1a099547fa`) for these nine
+  keys only, a line that binds the API and SDK pipeline. It is **not** a departure from that page's
+  "Empty Values" (152-155), which sits under "AnyValue representation for non-OTLP protocols" (102)
+  and governs a string encoding; OTLP/JSON carries `AnyValue` natively. Implementation: the two
+  top-level content entries (BR-SC-31), each requiring exactly one value member, its container;
+  `span-contract.md` §Attributes (the form per key) and §Departures. Verification adds the invalid
+  `type--content-top-level-primitive.json` (a `stringValue` on `gen_ai.input.messages`; a second on
+  `gen_ai.tool.call.arguments`), `type--content-container-kind.json` (a `kvlistValue` on
+  `gen_ai.input.messages`) and `type--content-empty-value.json` (an empty `AnyValue` on
+  `gen_ai.input.messages`; a second on `gen_ai.tool.call.result`). U4 needs no step of its own: the schema
+  it applies carries the form (DO-9);
 - `kind` and `status.code` are integers; enum name strings are malformed. `kind` is 1 to 5 (BR-SC-01);
   **a `kind` outside 1 to 5 is malformed (`type`)** (SC-FD-A16 A, RV45), `0` (`SPAN_KIND_UNSPECIFIED`,
   `opentelemetry/proto/trace/v1/trace.proto:158` @ `0373fe874d44dc914aff4d7e9bc1e064d4a10a50`)
@@ -799,7 +840,10 @@ is edited. The `$defs` names are **Confirmed** (SC-FD-A3 A): `ExportTraceService
 *(run 2; SC-NFR-Q3 G)* Added for the content keys' unrolled values: one entry per level,
 `ContentAnyValue1` to `ContentAnyValue8` and `ContentLeafValue` (primitives only), with the content key-value
 that selects them; the exact names are fixed at Code Generation under this pattern. Each is listed in
-`requestSide` (F1, as written); no U1 rule is edited.
+`requestSide` (F1, as written); no U1 rule is edited. *(run 2; SC-NFR-Q13 D, SC-NFR-Q14 B)* The top level
+is **two entries in place of `ContentAnyValue1`**, one admitting only `arrayValue` and one only
+`kvlistValue`, each selected by key (BR-SC-19) and each requiring exactly one value member; levels 2 to 8
+and `ContentLeafValue` are shared. Both are listed in `requestSide` (F1, as written).
 
 ---
 
@@ -823,8 +867,9 @@ Each becomes a question at U2's NFR Requirements, with these as the generator's 
 *(run 2; RV61-Q1 A)* **Settled at U2's NFR Requirements.** Each question below was answered there, and the row named
 holds its value (`../nfr-requirements/nfr-requirements.md`): SC-NFR-Q1 G (NFR-SC-03 to 06 and 09; §3 Values
 Table), Q2 A (NFR-SC-10), Q3 G (NFR-SC-07, 08; §4), Q4 A with SC-NFR-Q12 A (NFR-SC-15, 16), Q5 A (NFR-SC-17),
-Q6 A (NFR-SC-18); audit 2026-12-21T15:05:06Z and 2026-12-21T21:36:43Z. The recommendations below are kept as
-carried.
+Q6 A (NFR-SC-18); audit 2026-12-21T15:05:06Z and 2026-12-21T21:36:43Z. *(run 2; RV63)* SC-NFR-Q13 D and
+SC-NFR-Q14 B (NFR-SC-07, 08, 14; §4), audit 2026-12-22T01:57:48Z and 2026-12-22T02:07:54Z; BR-SC-05, 17, 19,
+31 and 34 amended. The recommendations below are kept as carried.
 
 **SC-NFR-Q1: The bound values (SC-Q11 A).** Recommendation (mine):
 - No bound below an OpenTelemetry SDK default where the default is finite: span attributes 128,
@@ -894,7 +939,7 @@ to the units that do (U4). Each rule below was checked clause by clause.
 
 | Rule | Clause | Outcome | Rationale |
 |---|---|---|---|
-| SECURITY-05 | Type checking | Compliant (design) | The schema types every member; OTLP enums as integers in closed ranges (`kind` 1 to 5, `status.code` 0 to 2, SC-FD-A13 A); the required members of a span, an event and a link (BR-SC-01, SC-FD-A14 A); a name sent as `""` or a time sent as `0` counts as absent (SC-FD-A15 B); a `kind` outside 1 to 5, `0` included, is `type`, and an identifier sent as `""` is `identifier-malformed` (SC-FD-A16 A); 64-bit integers by exact range in both forms (BR-SC-19, SC-FD-A6 C); 32-bit integers by exact range in both forms (BR-SC-19, SC-FD-A8 A). The Profiling-only `int32` members are judged by form, then dropped before recording (SC-FD-A9 A) |
+| SECURITY-05 | Type checking | Compliant (design) | The schema types every member; OTLP enums as integers in closed ranges (`kind` 1 to 5, `status.code` 0 to 2, SC-FD-A13 A); the required members of a span, an event and a link (BR-SC-01, SC-FD-A14 A); a name sent as `""` or a time sent as `0` counts as absent (SC-FD-A15 B); a `kind` outside 1 to 5, `0` included, is `type`, and an identifier sent as `""` is `identifier-malformed` (SC-FD-A16 A); 64-bit integers by exact range in both forms (BR-SC-19, SC-FD-A6 C); 32-bit integers by exact range in both forms (BR-SC-19, SC-FD-A8 A). The Profiling-only `int32` members are judged by form, then dropped before recording (SC-FD-A9 A). *(run 2; SC-NFR-Q13 D, SC-NFR-Q14 B)* A content key's top level is the container its schema names; a primitive, the other container or an empty `AnyValue` is `type` (BR-SC-19) |
 | SECURITY-05 | Length/size bounds: strings | Compliant (design); values at NFR; *(run 2; RV61-Q1 A)* set there: NFR-SC-05, 06, 08 and §6; *(run 2)* re-confirmed RV55: a continuation's `name` bounded at the span name bound plus 9 on the base schema, other spans tightened (SC-FD-A21 A) | Every request-side string carries `maxLength` under `checkBounds` (BR-SC-16, 17); values SC-NFR-Q1 |
 | SECURITY-05 | Length/size bounds: arrays inside an item | Compliant (design); values at NFR; *(run 2; RV61-Q1 A)* set there: NFR-SC-05, 07, 08 and §6 | `maxItems` on attributes, events, links, `AnyValue` arrays (BR-SC-17) |
 | SECURITY-05 | Length/size bounds: submission-level arrays | *(run 2)* Compliant (design); values at NFR; *(run 2; RV61-Q1 A)* set there: NFR-SC-02, 04 and §6; re-confirmed RV55: group arrays carry `maxItems` at least half the body bound (SC-FD-A18 A), and U4 counts the item bound (SC-FD-A17 A) | *(run 2)* GAP-SC-001 answered by OBS v1.1: the item bound counts every item in submission order (BR-SC-18; 971, 975-980); the group arrays carry bounds that admit any submission within it (981-983). Run 1: "Unresolved: GAP-SC-001" |
