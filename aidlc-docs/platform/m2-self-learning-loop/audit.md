@@ -6386,3 +6386,11 @@ OUT OF BOUNDS:
 **Context**: CONSTRUCTION - U2 span-contract, QA test case enrichment (qa-test-cases.md Section 2); stops before the Construction Design PR gate
 
 ---
+
+## U2 span-contract QA enrichment: correction to TC-SC-006 (RV64)
+**Timestamp**: 2026-12-22T02:39:23Z
+**User Input**: "(none in this step; continuing review block RV64, logged above)"
+**AI Response**: "Self-check after commit 52a17fb (CI run 50955391055 success) found an error in the enriched TC-SC-006: it named the fixtures missing-member--kind-unspecified.json and missing-member--{span,trace,link-span,link-trace}-id-empty.json, which come from SC-FD-A16 option B, not the recorded answer A (span-contract-functional-design-approval-questions.md SC-FD-A16, [Answer]: A (RV45); business-rules.md BR-SC-03 and BR-SC-19 kind). Corrected in place: step 2 now names one missing-member fixture per required member absent, kind among them; the B-option step is removed; the expected outcome states that SC-FD-A15 B covers the five members only, so an empty identifier is identifier-malformed (TC-SC-023) and a kind of 0 is type (TC-SC-024). Counts unchanged: 30 cases, 17 happy path, 13 negative. enrichment-delta.md's TC-SC-006 row updated (git-ignored). Every fixture file name in the narrative re-checked against business-rules.md and nfr-requirements.md: none missing."
+**Context**: CONSTRUCTION - U2 span-contract, QA test case enrichment; correction before the Construction Design PR gate
+
+---

@@ -178,11 +178,10 @@ the working tree, not the local stack.
 
 **Steps**:
 1. Validate the fixture with its span identifier removed
-2. *(construction pass)* Validate the invalid `missing-member` fixtures, one per required member absent, including `missing-member--event-name.json`, `missing-member--event-time.json`, `missing-member--link-trace-id.json` and `missing-member--link-span-id.json`, and `missing-member--kind-unspecified.json` (an absent `kind`)
+2. *(construction pass)* Validate the invalid `missing-member` fixtures, one per required member absent (`kind` among them), including `missing-member--event-name.json`, `missing-member--event-time.json`, `missing-member--link-trace-id.json` and `missing-member--link-span-id.json`
 3. *(construction pass)* Validate the fixtures with a member present at its default, each time in both forms: `missing-member--span-name-empty.json`, `missing-member--event-name-empty.json`, `missing-member--span-start-time-zero-number.json`, `missing-member--span-start-time-zero-string.json`, `missing-member--span-end-time-zero-number.json`, `missing-member--span-end-time-zero-string.json`, `missing-member--event-time-zero-number.json`, `missing-member--event-time-zero-string.json`
-4. *(construction pass)* Validate the present-default identifier fixtures `missing-member--span-id-empty.json`, `missing-member--trace-id-empty.json`, `missing-member--link-span-id-empty.json` and `missing-member--link-trace-id-empty.json`, if Code Generation builds them under these names; otherwise see TC-SC-023 (an identifier sent as `""` is `identifier-malformed`, SC-FD-A16 A)
 
-**Expected outcome**: Validation fails, and the reason names the missing field. *(construction pass)* Each fixture in steps 1 to 3 fails with `missing-member`. An identifier sent as `""` fails as `identifier-malformed`, never `missing-member` (TC-SC-023).
+**Expected outcome**: Validation fails, and the reason names the missing field. *(construction pass)* Each fixture in steps 1 to 3 fails with `missing-member`. SC-FD-A15 B covers the five members above only (SC-FD-A16 A): an identifier sent as `""` fails as `identifier-malformed` (TC-SC-023), and a `kind` of `0` as `type` (TC-SC-024).
 
 **Scope**: negative · **Priority**: Medium
 
