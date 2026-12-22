@@ -5,13 +5,18 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { ValidateFunction } from 'ajv';
 import { describe, expect, it } from 'vitest';
-import { contractRoot } from '../scripts/checks/model.ts';
+import { contractRoot, documentAt, loadContract } from '../scripts/checks/model.ts';
 import {
   judgeFixture,
   loadSpanFixtures,
   SPAN_FIXTURES,
   SPAN_SCHEMA_ID,
-  spanFixtureFindings,
+  spanContractFindings,
+  publicationFindings,
+  publicationFindingsOnDisk,
+  floorFindings,
+  floorFindingsOnDisk,
+  measureFloor,
 } from '../scripts/checks/span-contract.ts';
 import { createValidator } from '../scripts/validator.ts';
 
@@ -159,6 +164,7 @@ const SETS: Record<string, readonly string[]> = {
     'valid/14-any-value-array-of-primitives.json',
     'valid/50-bool-and-double.json',
     'valid/51-double-special-strings.json',
+    'valid/58-content-bool-and-double.json',
   ],
   'TC-SC-024': [
     'invalid/type--fixed64-string-over-max.json',
@@ -198,6 +204,8 @@ const SETS: Record<string, readonly string[]> = {
     'invalid/type--double-object.json',
     'invalid/type--double-numeric-string.json',
     'invalid/type--double-special-misspelled.json',
+    'invalid/type--content-bool-string.json',
+    'invalid/type--content-double-numeric-string.json',
   ],
   'TC-SC-015': [
     'valid/15-agent-invocation.json',
@@ -248,6 +256,7 @@ const SETS: Record<string, readonly string[]> = {
   'TC-SC-025': [
     'invalid/attribute-key-repeated--operation.json',
     'invalid/attribute-key-repeated--required.json',
+    'invalid/attribute-key-repeated--content.json',
   ],
   'TC-SC-011': ['valid/40-continuation-events.json', 'valid/41-continuation-links.json'],
   'TC-SC-026': [
@@ -272,6 +281,22 @@ const SETS: Record<string, readonly string[]> = {
     'invalid/member-over-bound--depth.json',
     'valid/52-kvlist-key-at-bound.json',
     'invalid/member-over-bound--kvlist-key.json',
+  ],
+  'TC-SC-018': [
+    'valid/55-content-output-messages-reasoning.json',
+    'valid/56-content-nested-empty.json',
+    'valid/57-content-at-depth-8.json',
+    'valid/59-content-at-budget.json',
+  ],
+  'TC-SC-027': [
+    'invalid/type--content-top-level-primitive.json',
+    'invalid/type--content-container-kind.json',
+    'invalid/type--content-empty-value.json',
+    'invalid/missing-member--content-value.json',
+  ],
+  'TC-SC-028': [
+    'invalid/member-over-bound--content-depth.json',
+    'invalid/member-over-bound--content-budget.json',
   ],
 };
 
@@ -349,6 +374,18 @@ describe('span contract v1 fixtures, each judged for the reason its name states'
     expect(judgeSet(SETS['TC-SC-012']!)).toBe('');
   });
 
+  it('TC-SC-018: structured content on a span is accepted within its budget and depth', () => {
+    expect(judgeSet(SETS['TC-SC-018']!)).toBe('');
+  });
+
+  it('TC-SC-027: a content key whose top level is not the container its schema names is invalid', () => {
+    expect(judgeSet(SETS['TC-SC-027']!)).toBe('');
+  });
+
+  it('TC-SC-028: a content value over its budget or depth is invalid', () => {
+    expect(judgeSet(SETS['TC-SC-028']!)).toBe('');
+  });
+
   it('every fixture on disk is in exactly one set, and the judge finds nothing', () => {
     const listed = Object.values(SETS).flat();
     expect(listed.length).toBe(new Set(listed).size);
@@ -357,6 +394,251 @@ describe('span contract v1 fixtures, each judged for the reason its name states'
         .map((f) => f.path)
         .filter((p) => !listed.includes(p)),
     ).toEqual([]);
-    expect(spanFixtureFindings()).toEqual([]);
+    expect(spanContractFindings()).toEqual([]);
+  });
+});
+
+describe('the publication check (NFR-SC-11; BR-SC-35)', () => {
+  const read = (file: string): string => readFileSync(join(contractRoot, file), 'utf8');
+  const schemaText = read('span-contract/v1/span-item.schema.json');
+  const boundsText = (): string => read('span-contract/v1/bounds.json');
+  type Json = Record<string, any>;
+  const mutated = (text: string, change: (o: Json) => void): string => {
+    const o = JSON.parse(text) as Json;
+    change(o);
+    return JSON.stringify(o);
+  };
+  const KV_KEY = '/$defs/KeyValueList/properties/values/items/properties/key/maxLength';
+  const CONTINUATION_NAME = '/$defs/Span/if/properties/name/maxLength';
+
+  it('TC-SC-008: bounds.json publishes every schema bound with the NFR values, and the files agree', () => {
+    expect(publicationFindingsOnDisk()).toEqual([]);
+    const b = JSON.parse(boundsText()) as Json;
+    expect(b.$comment).toBe('SPDX-License-Identifier: Apache-2.0');
+    expect([
+      b.spanContractVersion,
+      b.itemBound,
+      b.bodyBound,
+      b.contentBudget,
+      b.contentDepth,
+    ]).toEqual([1, 512, 16_777_216, 98_304, 8]);
+    expect(b.members[KV_KEY]).toBe(128);
+    expect(b.members['/$defs/KeyValue/properties/key/maxLength']).toBe(128);
+    expect(b.members['/$defs/ExportTraceServiceRequest/properties/resourceSpans/maxItems']).toBe(
+      8_388_608,
+    );
+    expect(b.members[CONTINUATION_NAME]).toBe(1097);
+    expect(b.members['/$defs/Span/else/properties/name/maxLength']).toBe(1088);
+    expect(b.members['/$defs/Span/then/properties/attributes/maxItems']).toBeUndefined();
+  });
+
+  it('TC-SC-030: a schema maxLength that differs from its entry is a finding', () => {
+    const schema = mutated(schemaText, (o) => {
+      o.$defs.KeyValue.properties.key.maxLength = 127;
+    });
+    expect(publicationFindings(schema, boundsText()).map((f) => f.message)).toEqual([
+      '/$defs/KeyValue/properties/key/maxLength is 127 in the schema and 128 in bounds.json',
+    ]);
+  });
+
+  it('TC-SC-030: a schema bound with no entry is a finding', () => {
+    const bounds = mutated(boundsText(), (o) => {
+      delete o.members[KV_KEY];
+    });
+    expect(publicationFindings(schemaText, bounds).map((f) => f.message)).toEqual([
+      `${KV_KEY} is 128 in the schema and has no bounds.json entry`,
+    ]);
+  });
+
+  it('TC-SC-030: an entry with no schema bound is a finding', () => {
+    const bounds = mutated(boundsText(), (o) => {
+      o.members['/$defs/Span/properties/flags/maxLength'] = 10;
+    });
+    expect(publicationFindings(schemaText, bounds).map((f) => f.message)).toEqual([
+      '/$defs/Span/properties/flags/maxLength is in bounds.json and not in the schema',
+    ]);
+  });
+
+  it('TC-SC-030: the continuation branch name bound differing from bounds.json is a finding', () => {
+    const schema = mutated(schemaText, (o) => {
+      o.$defs.Span.if.properties.name.maxLength = 1098;
+    });
+    expect(publicationFindings(schema, boundsText()).map((f) => f.message)).toEqual([
+      `${CONTINUATION_NAME} is 1098 in the schema and 1097 in bounds.json`,
+    ]);
+  });
+
+  it('TC-SC-030: a maxItems 0 other than the continuation rule is a bound with no entry', () => {
+    const schema = mutated(schemaText, (o) => {
+      o.$defs.Span.else.properties.events = { type: 'array', maxItems: 0 };
+    });
+    expect(publicationFindings(schema, boundsText()).map((f) => f.message)).toEqual([
+      '/$defs/Span/else/properties/events/maxItems is 0 in the schema and has no bounds.json entry',
+    ]);
+  });
+
+  it('TC-SC-030: a content budget differing from the judge is a finding', () => {
+    const bounds = mutated(boundsText(), (o) => {
+      o.contentBudget = 98_305;
+    });
+    expect(publicationFindings(schemaText, bounds).map((f) => f.message)).toEqual([
+      'contentBudget is 98305 in bounds.json and 98304 in the budget judge',
+    ]);
+  });
+
+  it('TC-SC-030: bounds.json missing or unparseable fails closed, and so does the schema', () => {
+    expect(publicationFindings(schemaText, undefined).map((f) => f.message)).toEqual([
+      'bounds.json is missing',
+    ]);
+    expect(publicationFindings(schemaText, '{ not json').map((f) => f.message)).toEqual([
+      'bounds.json is not JSON',
+    ]);
+    expect(publicationFindings('{ not json', boundsText()).map((f) => f.message)).toEqual([
+      'span-item.schema.json is not JSON',
+    ]);
+  });
+});
+
+describe('the floor check (NFR-SC-12; BR-SC-35; CG-SC-A15 A)', () => {
+  const read = (file: string): string => readFileSync(join(contractRoot, file), 'utf8');
+  const schemaText = read('span-contract/v1/span-item.schema.json');
+  const boundsText = read('span-contract/v1/bounds.json');
+  const components = (
+    documentAt(loadContract(), 'conventions/components.openapi.yaml').data as {
+      components: { schemas: unknown };
+    }
+  ).components.schemas;
+  type Json = Record<string, any>;
+  const mutated = (text: string, change: (o: Json) => void): string => {
+    const o = JSON.parse(text) as Json;
+    change(o);
+    return JSON.stringify(o);
+  };
+  const messages = (schema: string, bounds: string | undefined = boundsText): string[] =>
+    floorFindings(schema, bounds, components).map((f) => f.message);
+
+  it('TC-SC-009: the maximum-size well-formed item is 16,273,652 bytes, headroom 503,564', () => {
+    const { floor, problems } = measureFloor(JSON.parse(schemaText), components);
+    expect(problems).toEqual([]);
+    expect(floor).toBe(16_273_652);
+    expect(16_777_216 - floor).toBe(503_564);
+    expect(floorFindingsOnDisk()).toEqual([]);
+  });
+
+  it('TC-SC-009: a 1097 name on a span with attributes is never counted, and Ajv rejects it', () => {
+    const withoutElse = JSON.parse(schemaText) as Json;
+    delete withoutElse.$defs.Span.else.properties.name;
+    expect(measureFloor(withoutElse, components).floor).toBe(16_273_706);
+    const span = {
+      traceId: '4bf92f3577b34da6a3ce929d0e0e4736',
+      spanId: '00f067aa0ba902b7',
+      name: 'x'.repeat(1097),
+      kind: 1,
+      startTimeUnixNano: '1798000000000000000',
+      endTimeUnixNano: '1798000000001000000',
+      attributes: [{ key: 'order.id', value: { stringValue: 'o-1' } }],
+    };
+    const validate = createValidator().ajv.getSchema(SPAN_SCHEMA_ID)!;
+    expect(
+      validate({ resourceSpans: [{ resource: {}, scopeSpans: [{ scope: {}, spans: [span] }] }] }),
+    ).toBe(false);
+    expect(validate.errors?.map((e) => `${e.keyword} ${e.schemaPath}`)).toContain(
+      'maxLength #/else/properties/name/maxLength',
+    );
+  });
+
+  it('TC-SC-030: the floor above the body bound is a finding', () => {
+    const bounds = mutated(boundsText, (o) => {
+      o.bodyBound = 16_273_651;
+    });
+    expect(messages(schemaText, bounds)).toContain(
+      'the maximum-size item is 16273652 bytes, over the body bound 16273651',
+    );
+  });
+
+  it('TC-SC-030: a group maxItems below the body bound ÷ 2 is a finding', () => {
+    const schema = mutated(schemaText, (o) => {
+      o.$defs.ScopeSpans.properties.spans.maxItems = 8_388_607;
+    });
+    expect(messages(schema)).toEqual([
+      '/$defs/ScopeSpans/properties/spans/maxItems is 8388607, below the body bound ÷ 2 (8388608)',
+    ]);
+  });
+
+  it('TC-SC-030: a continuation name bound other than the span name bound + 9 is a finding', () => {
+    const schema = mutated(schemaText, (o) => {
+      o.$defs.Span.if.properties.name.maxLength = 1096;
+    });
+    expect(messages(schema)).toEqual([
+      'the continuation name bound 1096 is not the span name bound 1088 + 9',
+    ]);
+  });
+
+  it('TC-SC-030: a span name bound below the longest operation + 1 + S is a finding', () => {
+    const schema = mutated(schemaText, (o) => {
+      o.$defs.Span.else.properties.name.maxLength = 1040;
+      o.$defs.Span.if.properties.name.maxLength = 1049;
+    });
+    expect(messages(schema)).toEqual([
+      'the span name bound 1040 is below the longest operation 18 + 1 + S 1024',
+    ]);
+  });
+
+  it('TC-SC-030: a one-of-each bound too small is a finding', () => {
+    const cases: [(o: Json) => void, string][] = [
+      [
+        (o) => {
+          o.$defs.Span.properties.attributes.maxItems = 14;
+        },
+        'span attributes 14 is below the 15 keys the contract names',
+      ],
+      [
+        (o) => {
+          o.$defs.Span.properties.events.maxItems = 2;
+        },
+        'span events 2 is below the 3 reserved events',
+      ],
+      [
+        (o) => {
+          o.$defs.KeyValue.properties.key.maxLength = 25;
+        },
+        'the attribute key bound 25 is below the longest named key 26',
+      ],
+      [
+        (o) => {
+          o.$defs.SpanEvent.properties.name.maxLength = 20;
+        },
+        'the event name bound 20 is below the longest reserved event name 21',
+      ],
+    ];
+    for (const [change, message] of cases) {
+      expect(messages(mutated(schemaText, change))).toContain(message);
+    }
+  });
+
+  it('TC-SC-030: a content ceiling binding before the budget is a finding', () => {
+    const strings = mutated(schemaText, (o) => {
+      o.$defs.ContentAnyValue3.properties.stringValue.maxLength = 1000;
+    });
+    expect(messages(strings)).toEqual([
+      '/$defs/ContentAnyValue3/properties/stringValue/maxLength 1000 binds before the content budget 98304',
+    ]);
+    const entries = mutated(schemaText, (o) => {
+      o.$defs.ContentAnyValue3.properties.arrayValue.properties.values.maxItems = 100;
+    });
+    expect(messages(entries)).toEqual([
+      '/$defs/ContentAnyValue3/properties/arrayValue/properties/values/maxItems 100 binds before the content budget 98304',
+    ]);
+  });
+
+  it('TC-SC-030: an unreadable input or an unbounded member fails closed', () => {
+    expect(messages('{ not json')).toEqual(['span-item.schema.json is not JSON']);
+    expect(floorFindings(schemaText, undefined, components).map((f) => f.message)).toEqual([
+      'bounds.json is missing',
+    ]);
+    const unbounded = mutated(schemaText, (o) => {
+      delete o.$defs.KeyValue.properties.key.maxLength;
+    });
+    expect(messages(unbounded)).toContain('no bound at /$defs/KeyValue/properties/key');
   });
 });

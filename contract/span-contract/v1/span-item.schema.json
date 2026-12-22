@@ -170,7 +170,46 @@
         "attributes": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/KeyValue"
+            "if": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "enum": [
+                    "gen_ai.input.messages",
+                    "gen_ai.output.messages",
+                    "gen_ai.system_instructions",
+                    "gen_ai.tool.definitions",
+                    "gen_ai.retrieval.documents",
+                    "gen_ai.memory.records"
+                  ]
+                }
+              },
+              "required": ["key"]
+            },
+            "then": {
+              "$ref": "#/$defs/ContentKeyValueArray"
+            },
+            "else": {
+              "if": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "enum": [
+                      "gen_ai.tool.call.arguments",
+                      "gen_ai.tool.call.result",
+                      "gen_ai.prompt.variables"
+                    ]
+                  }
+                },
+                "required": ["key"]
+              },
+              "then": {
+                "$ref": "#/$defs/ContentKeyValueKvlist"
+              },
+              "else": {
+                "$ref": "#/$defs/KeyValue"
+              }
+            }
           },
           "allOf": [
             {
@@ -414,6 +453,123 @@
                 "properties": {
                   "key": {
                     "const": "messaging.destination.name"
+                  }
+                },
+                "required": ["key"]
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "const": "gen_ai.input.messages"
+                  }
+                },
+                "required": ["key"]
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "const": "gen_ai.output.messages"
+                  }
+                },
+                "required": ["key"]
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "const": "gen_ai.system_instructions"
+                  }
+                },
+                "required": ["key"]
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "const": "gen_ai.tool.definitions"
+                  }
+                },
+                "required": ["key"]
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "const": "gen_ai.retrieval.documents"
+                  }
+                },
+                "required": ["key"]
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "const": "gen_ai.memory.records"
+                  }
+                },
+                "required": ["key"]
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "const": "gen_ai.tool.call.arguments"
+                  }
+                },
+                "required": ["key"]
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "const": "gen_ai.tool.call.result"
+                  }
+                },
+                "required": ["key"]
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "const": "gen_ai.prompt.variables"
                   }
                 },
                 "required": ["key"]
@@ -983,6 +1139,1387 @@
             }
           },
           "maxItems": 8
+        }
+      }
+    },
+    "ContentKeyValueArray": {
+      "description": "A content attribute on a span (BR-SC-05, 31; NFR-SC-08): one of the content keys and its value.",
+      "type": "object",
+      "properties": {
+        "key": {
+          "enum": [
+            "gen_ai.input.messages",
+            "gen_ai.output.messages",
+            "gen_ai.system_instructions",
+            "gen_ai.tool.definitions",
+            "gen_ai.retrieval.documents",
+            "gen_ai.memory.records"
+          ]
+        },
+        "value": {
+          "$ref": "#/$defs/ContentAnyValue1Array"
+        },
+        "keyStrindex": {
+          "$ref": "#/$defs/Int32"
+        }
+      },
+      "required": ["key", "value"]
+    },
+    "ContentKeyValueKvlist": {
+      "description": "A content attribute on a span (BR-SC-05, 31; NFR-SC-08): one of the content keys and its value.",
+      "type": "object",
+      "properties": {
+        "key": {
+          "enum": [
+            "gen_ai.tool.call.arguments",
+            "gen_ai.tool.call.result",
+            "gen_ai.prompt.variables"
+          ]
+        },
+        "value": {
+          "$ref": "#/$defs/ContentAnyValue1Kvlist"
+        },
+        "keyStrindex": {
+          "$ref": "#/$defs/Int32"
+        }
+      },
+      "required": ["key", "value"]
+    },
+    "ContentAnyValue1Array": {
+      "description": "A content key's value at its top level (BR-SC-19, 31; NFR-SC-08; SC-NFR-Q13 D, SC-NFR-Q14 B): exactly one value member, `arrayValue`, the container the key's schema names for `gen_ai.input.messages`, `gen_ai.output.messages`, `gen_ai.system_instructions`, `gen_ai.tool.definitions`, `gen_ai.retrieval.documents`, `gen_ai.memory.records`.",
+      "type": "object",
+      "properties": {
+        "arrayValue": {
+          "type": "object",
+          "properties": {
+            "values": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ContentAnyValue2"
+              },
+              "maxItems": 32768
+            }
+          }
+        }
+      },
+      "not": {
+        "anyOf": [
+          {
+            "properties": {
+              "stringValue": true
+            },
+            "required": ["stringValue"]
+          },
+          {
+            "properties": {
+              "boolValue": true
+            },
+            "required": ["boolValue"]
+          },
+          {
+            "properties": {
+              "intValue": true
+            },
+            "required": ["intValue"]
+          },
+          {
+            "properties": {
+              "doubleValue": true
+            },
+            "required": ["doubleValue"]
+          },
+          {
+            "properties": {
+              "kvlistValue": true
+            },
+            "required": ["kvlistValue"]
+          },
+          {
+            "properties": {
+              "bytesValue": true
+            },
+            "required": ["bytesValue"]
+          },
+          {
+            "properties": {
+              "stringValueStrindex": true
+            },
+            "required": ["stringValueStrindex"]
+          }
+        ]
+      },
+      "anyOf": [
+        {
+          "properties": {
+            "arrayValue": true
+          },
+          "required": ["arrayValue"]
+        }
+      ]
+    },
+    "ContentAnyValue1Kvlist": {
+      "description": "A content key's value at its top level (BR-SC-19, 31; NFR-SC-08; SC-NFR-Q13 D, SC-NFR-Q14 B): exactly one value member, `kvlistValue`, the container the key's schema names for `gen_ai.tool.call.arguments`, `gen_ai.tool.call.result`, `gen_ai.prompt.variables`.",
+      "type": "object",
+      "properties": {
+        "kvlistValue": {
+          "type": "object",
+          "properties": {
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "maxLength": 98304
+                  },
+                  "value": {
+                    "$ref": "#/$defs/ContentAnyValue2"
+                  },
+                  "keyStrindex": {
+                    "$ref": "#/$defs/Int32"
+                  }
+                }
+              },
+              "maxItems": 32768
+            }
+          }
+        }
+      },
+      "not": {
+        "anyOf": [
+          {
+            "properties": {
+              "stringValue": true
+            },
+            "required": ["stringValue"]
+          },
+          {
+            "properties": {
+              "boolValue": true
+            },
+            "required": ["boolValue"]
+          },
+          {
+            "properties": {
+              "intValue": true
+            },
+            "required": ["intValue"]
+          },
+          {
+            "properties": {
+              "doubleValue": true
+            },
+            "required": ["doubleValue"]
+          },
+          {
+            "properties": {
+              "arrayValue": true
+            },
+            "required": ["arrayValue"]
+          },
+          {
+            "properties": {
+              "bytesValue": true
+            },
+            "required": ["bytesValue"]
+          },
+          {
+            "properties": {
+              "stringValueStrindex": true
+            },
+            "required": ["stringValueStrindex"]
+          }
+        ]
+      },
+      "anyOf": [
+        {
+          "properties": {
+            "kvlistValue": true
+          },
+          "required": ["kvlistValue"]
+        }
+      ]
+    },
+    "ContentAnyValue2": {
+      "description": "A content value at level 2 of 8 (BR-SC-31; NFR-SC-08): any one value member, a container's entries at level 3.",
+      "type": "object",
+      "properties": {
+        "stringValue": {
+          "type": "string",
+          "maxLength": 98304
+        },
+        "bytesValue": {
+          "type": "string",
+          "maxLength": 98304
+        },
+        "intValue": {
+          "$ref": "#/$defs/Int64"
+        },
+        "boolValue": {
+          "type": "boolean"
+        },
+        "doubleValue": {
+          "$ref": "#/$defs/Double"
+        },
+        "stringValueStrindex": {
+          "$ref": "#/$defs/Int32"
+        },
+        "arrayValue": {
+          "type": "object",
+          "properties": {
+            "values": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ContentAnyValue3"
+              },
+              "maxItems": 32768
+            }
+          }
+        },
+        "kvlistValue": {
+          "type": "object",
+          "properties": {
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "maxLength": 98304
+                  },
+                  "value": {
+                    "$ref": "#/$defs/ContentAnyValue3"
+                  },
+                  "keyStrindex": {
+                    "$ref": "#/$defs/Int32"
+                  }
+                }
+              },
+              "maxItems": 32768
+            }
+          }
+        }
+      },
+      "dependentSchemas": {
+        "stringValue": {
+          "properties": {
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "boolValue": {
+          "properties": {
+            "stringValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "intValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "doubleValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "arrayValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "kvlistValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "bytesValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "stringValueStrindex": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false
+          }
+        }
+      }
+    },
+    "ContentAnyValue3": {
+      "description": "A content value at level 3 of 8 (BR-SC-31; NFR-SC-08): any one value member, a container's entries at level 4.",
+      "type": "object",
+      "properties": {
+        "stringValue": {
+          "type": "string",
+          "maxLength": 98304
+        },
+        "bytesValue": {
+          "type": "string",
+          "maxLength": 98304
+        },
+        "intValue": {
+          "$ref": "#/$defs/Int64"
+        },
+        "boolValue": {
+          "type": "boolean"
+        },
+        "doubleValue": {
+          "$ref": "#/$defs/Double"
+        },
+        "stringValueStrindex": {
+          "$ref": "#/$defs/Int32"
+        },
+        "arrayValue": {
+          "type": "object",
+          "properties": {
+            "values": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ContentAnyValue4"
+              },
+              "maxItems": 32768
+            }
+          }
+        },
+        "kvlistValue": {
+          "type": "object",
+          "properties": {
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "maxLength": 98304
+                  },
+                  "value": {
+                    "$ref": "#/$defs/ContentAnyValue4"
+                  },
+                  "keyStrindex": {
+                    "$ref": "#/$defs/Int32"
+                  }
+                }
+              },
+              "maxItems": 32768
+            }
+          }
+        }
+      },
+      "dependentSchemas": {
+        "stringValue": {
+          "properties": {
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "boolValue": {
+          "properties": {
+            "stringValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "intValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "doubleValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "arrayValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "kvlistValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "bytesValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "stringValueStrindex": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false
+          }
+        }
+      }
+    },
+    "ContentAnyValue4": {
+      "description": "A content value at level 4 of 8 (BR-SC-31; NFR-SC-08): any one value member, a container's entries at level 5.",
+      "type": "object",
+      "properties": {
+        "stringValue": {
+          "type": "string",
+          "maxLength": 98304
+        },
+        "bytesValue": {
+          "type": "string",
+          "maxLength": 98304
+        },
+        "intValue": {
+          "$ref": "#/$defs/Int64"
+        },
+        "boolValue": {
+          "type": "boolean"
+        },
+        "doubleValue": {
+          "$ref": "#/$defs/Double"
+        },
+        "stringValueStrindex": {
+          "$ref": "#/$defs/Int32"
+        },
+        "arrayValue": {
+          "type": "object",
+          "properties": {
+            "values": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ContentAnyValue5"
+              },
+              "maxItems": 32768
+            }
+          }
+        },
+        "kvlistValue": {
+          "type": "object",
+          "properties": {
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "maxLength": 98304
+                  },
+                  "value": {
+                    "$ref": "#/$defs/ContentAnyValue5"
+                  },
+                  "keyStrindex": {
+                    "$ref": "#/$defs/Int32"
+                  }
+                }
+              },
+              "maxItems": 32768
+            }
+          }
+        }
+      },
+      "dependentSchemas": {
+        "stringValue": {
+          "properties": {
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "boolValue": {
+          "properties": {
+            "stringValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "intValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "doubleValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "arrayValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "kvlistValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "bytesValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "stringValueStrindex": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false
+          }
+        }
+      }
+    },
+    "ContentAnyValue5": {
+      "description": "A content value at level 5 of 8 (BR-SC-31; NFR-SC-08): any one value member, a container's entries at level 6.",
+      "type": "object",
+      "properties": {
+        "stringValue": {
+          "type": "string",
+          "maxLength": 98304
+        },
+        "bytesValue": {
+          "type": "string",
+          "maxLength": 98304
+        },
+        "intValue": {
+          "$ref": "#/$defs/Int64"
+        },
+        "boolValue": {
+          "type": "boolean"
+        },
+        "doubleValue": {
+          "$ref": "#/$defs/Double"
+        },
+        "stringValueStrindex": {
+          "$ref": "#/$defs/Int32"
+        },
+        "arrayValue": {
+          "type": "object",
+          "properties": {
+            "values": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ContentAnyValue6"
+              },
+              "maxItems": 32768
+            }
+          }
+        },
+        "kvlistValue": {
+          "type": "object",
+          "properties": {
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "maxLength": 98304
+                  },
+                  "value": {
+                    "$ref": "#/$defs/ContentAnyValue6"
+                  },
+                  "keyStrindex": {
+                    "$ref": "#/$defs/Int32"
+                  }
+                }
+              },
+              "maxItems": 32768
+            }
+          }
+        }
+      },
+      "dependentSchemas": {
+        "stringValue": {
+          "properties": {
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "boolValue": {
+          "properties": {
+            "stringValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "intValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "doubleValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "arrayValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "kvlistValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "bytesValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "stringValueStrindex": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false
+          }
+        }
+      }
+    },
+    "ContentAnyValue6": {
+      "description": "A content value at level 6 of 8 (BR-SC-31; NFR-SC-08): any one value member, a container's entries at level 7.",
+      "type": "object",
+      "properties": {
+        "stringValue": {
+          "type": "string",
+          "maxLength": 98304
+        },
+        "bytesValue": {
+          "type": "string",
+          "maxLength": 98304
+        },
+        "intValue": {
+          "$ref": "#/$defs/Int64"
+        },
+        "boolValue": {
+          "type": "boolean"
+        },
+        "doubleValue": {
+          "$ref": "#/$defs/Double"
+        },
+        "stringValueStrindex": {
+          "$ref": "#/$defs/Int32"
+        },
+        "arrayValue": {
+          "type": "object",
+          "properties": {
+            "values": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ContentAnyValue7"
+              },
+              "maxItems": 32768
+            }
+          }
+        },
+        "kvlistValue": {
+          "type": "object",
+          "properties": {
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "maxLength": 98304
+                  },
+                  "value": {
+                    "$ref": "#/$defs/ContentAnyValue7"
+                  },
+                  "keyStrindex": {
+                    "$ref": "#/$defs/Int32"
+                  }
+                }
+              },
+              "maxItems": 32768
+            }
+          }
+        }
+      },
+      "dependentSchemas": {
+        "stringValue": {
+          "properties": {
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "boolValue": {
+          "properties": {
+            "stringValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "intValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "doubleValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "arrayValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "kvlistValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "bytesValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "stringValueStrindex": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false
+          }
+        }
+      }
+    },
+    "ContentAnyValue7": {
+      "description": "A content value at level 7 of 8 (BR-SC-31; NFR-SC-08): any one value member, a container's entries at level 8.",
+      "type": "object",
+      "properties": {
+        "stringValue": {
+          "type": "string",
+          "maxLength": 98304
+        },
+        "bytesValue": {
+          "type": "string",
+          "maxLength": 98304
+        },
+        "intValue": {
+          "$ref": "#/$defs/Int64"
+        },
+        "boolValue": {
+          "type": "boolean"
+        },
+        "doubleValue": {
+          "$ref": "#/$defs/Double"
+        },
+        "stringValueStrindex": {
+          "$ref": "#/$defs/Int32"
+        },
+        "arrayValue": {
+          "type": "object",
+          "properties": {
+            "values": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ContentAnyValue8"
+              },
+              "maxItems": 32768
+            }
+          }
+        },
+        "kvlistValue": {
+          "type": "object",
+          "properties": {
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "maxLength": 98304
+                  },
+                  "value": {
+                    "$ref": "#/$defs/ContentAnyValue8"
+                  },
+                  "keyStrindex": {
+                    "$ref": "#/$defs/Int32"
+                  }
+                }
+              },
+              "maxItems": 32768
+            }
+          }
+        }
+      },
+      "dependentSchemas": {
+        "stringValue": {
+          "properties": {
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "boolValue": {
+          "properties": {
+            "stringValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "intValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "doubleValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "arrayValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "kvlistValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "bytesValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "stringValueStrindex": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false
+          }
+        }
+      }
+    },
+    "ContentAnyValue8": {
+      "description": "A content value at level 8 of 8 (BR-SC-31; NFR-SC-08): any one value member, a container's entries at level 9 (primitives only).",
+      "type": "object",
+      "properties": {
+        "stringValue": {
+          "type": "string",
+          "maxLength": 98304
+        },
+        "bytesValue": {
+          "type": "string",
+          "maxLength": 98304
+        },
+        "intValue": {
+          "$ref": "#/$defs/Int64"
+        },
+        "boolValue": {
+          "type": "boolean"
+        },
+        "doubleValue": {
+          "$ref": "#/$defs/Double"
+        },
+        "stringValueStrindex": {
+          "$ref": "#/$defs/Int32"
+        },
+        "arrayValue": {
+          "type": "object",
+          "properties": {
+            "values": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ContentLeafValue"
+              },
+              "maxItems": 32768
+            }
+          }
+        },
+        "kvlistValue": {
+          "type": "object",
+          "properties": {
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "maxLength": 98304
+                  },
+                  "value": {
+                    "$ref": "#/$defs/ContentLeafValue"
+                  },
+                  "keyStrindex": {
+                    "$ref": "#/$defs/Int32"
+                  }
+                }
+              },
+              "maxItems": 32768
+            }
+          }
+        }
+      },
+      "dependentSchemas": {
+        "stringValue": {
+          "properties": {
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "boolValue": {
+          "properties": {
+            "stringValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "intValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "doubleValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "arrayValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "kvlistValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "bytesValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "stringValueStrindex": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false
+          }
+        }
+      }
+    },
+    "ContentLeafValue": {
+      "description": "A content value below level 8 (BR-SC-31; NFR-SC-08): a primitive only; a ninth container has no schema path.",
+      "type": "object",
+      "properties": {
+        "stringValue": {
+          "type": "string",
+          "maxLength": 98304
+        },
+        "bytesValue": {
+          "type": "string",
+          "maxLength": 98304
+        },
+        "intValue": {
+          "$ref": "#/$defs/Int64"
+        },
+        "boolValue": {
+          "type": "boolean"
+        },
+        "doubleValue": {
+          "$ref": "#/$defs/Double"
+        },
+        "stringValueStrindex": {
+          "$ref": "#/$defs/Int32"
+        },
+        "arrayValue": false,
+        "kvlistValue": false
+      },
+      "dependentSchemas": {
+        "stringValue": {
+          "properties": {
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "boolValue": {
+          "properties": {
+            "stringValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "intValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "doubleValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "arrayValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "kvlistValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "kvlistValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "bytesValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "bytesValue": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "stringValueStrindex": false
+          }
+        },
+        "stringValueStrindex": {
+          "properties": {
+            "stringValue": false,
+            "boolValue": false,
+            "intValue": false,
+            "doubleValue": false,
+            "arrayValue": false,
+            "kvlistValue": false,
+            "bytesValue": false
+          }
         }
       }
     },
