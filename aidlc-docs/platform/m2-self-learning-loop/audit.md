@@ -6498,3 +6498,95 @@ OUT OF BOUNDS:
 **Context**: CONSTRUCTION - U2 span-contract, Construction Design PR gate; PENDING
 
 ---
+
+## U2 span-contract Construction Design PR merged; review block RV66 (human input)
+**Timestamp**: 2026-12-22T03:04:36Z
+**User Input**: "soorma-core M2, RV66: U2 design PR merged; sync dev, record the gate, then U2 Code Generation Part 1 (the plan) to its approval
+
+VERIFIED STATE (review, 2026-12-22)
+- soorma-ai/soorma-core#80 was merged by the review on the human's confirmation: merge commit 080bb4993c032887aecae982001e66c9e0ea0621 at 2026-12-22T03:00:53Z, parents 75cf1c8 and 3a625cb, on origin/main. Its tree (094a197) equals the reviewed head 3a625cb30fc57bbfeade0523cea0daa68a7bec7e, and #62 stays open.
+- Before the merge the review checked: CLEAN; Build, check, and test, Dependency review and cla-assistant passed on 3a625cb, with Images skipped by its own condition for a docs-only change; base 75cf1c8 was main's head; closingIssuesReferences []; no closing keyword in the body or the 13 commits; Co-Authored-By on each.
+- Your dev is at 3a625cb with a clean working tree; aidlc-state.md:242-249 holds U2's Construction Design gate as PENDING.
+
+HUMAN DECISION: U2 Construction Design PR approved and merged; RV66-Q1 A
+
+RV66-Q1 (the review's question, for the code stage): A, stop for review after each group of U2's Code Generation plan; B, run every group in one turn.
+
+STEPS
+1. Sync first: git fetch origin; git merge --ff-only origin/main on dev; git push origin dev. If the fast-forward fails, stop and report; never make a merge commit.
+2. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u. Quote the HUMAN DECISION line in your reply. Complete the Construction Design gate for U2 as pr-checkpoint.md §5.8 directs:
+   - show #80's closingIssuesReferences;
+   - set the gate to APPROVED with the merge commit and a timestamp from date -u;
+   - record RV66-Q1.
+3. Commit on dev aidlc-state.md and audit.md. Put the message in the command (a heredoc to git commit -F -), end it with your Co-Authored-By trailer, check it for closing keywords, and write "for #N" only. Push to origin dev. Wait for the push's CI run in the foreground: take the run ID from gh run list --branch dev --repo soorma-ai/soorma-core --limit 1, then run gh run watch <run-id> --repo soorma-ai/soorma-core --exit-status with the Bash timeout 600000. If it times out before the run ends, run the same watch once more and report. Watching again is not a rerun of CI. A failed job is a stop; never rerun it.
+4. Code Generation Part 1 for U2 (construction/code-generation.md): write the plan with checkbox steps, from U2's approved Functional Design (business-rules.md, business-logic-model.md, domain-entities.md, l1-coverage-matrix.md, invariant-coverage-matrix.md), NFR Requirements (nfr-requirements.md, tech-stack-decisions.md) and enriched QA specs (TC-SC-001 to 030). The plan must also hold:
+   - each group's files, its tests mapped to TC-SC IDs and L1 rows, and the local gate it runs before its commit;
+   - for each group, a check that its tests pass with only earlier groups built, listing any later-group dependency;
+   - test-first in every group: write each test, run it and show it failing on the code before the change, then make it pass;
+   - the foreseen changes F1 (sides.ts), F2 (REUSE.toml) and F3 (validator.ts:106) exactly as business-rules.md's table states them, each with its stated red test; no other change to U1's or M1's files or tests;
+   - an early test-first proof that U1's checks accept minContains and maxContains (BR-SC-11b); if they do not, that is a stop, as business-rules.md:325 records;
+   - bounds.json and the fixtures (valid, invalid, submission-order, continuation) as NFR-SC and BR-SC state them, with the floor check, at the GenAI pin semantic-conventions-genai v0.1.0 (SC-NFR-Q12 A);
+   - a local gate as wide as CI where the group's change reaches: for contract/ changes, at least pnpm run build, lint, format:check, check:contract, check:deps and pnpm test, each run in the foreground, never as one background task;
+   - the U2 code PR step (pr-checkpoint §5A), opened by you, with every check green before the stage completes;
+   - no package added, removed or upgraded (NFR-SC-20);
+   - the seams for deferred scope kept as the design states them: DO-8 and DO-9 to U4, DO-7 to U4 or U5, content shaping to soorma-sdk (NFR-SC-14, BR-SC-34).
+5. Read the whole plan first and collect every open point. Stop once, at the plan's approval point that code-generation.md defines, with every open point, most critical first, each with your recommendation, reasoning and sources, marked as yours. Write no code and commit nothing further in this round.
+6. Report at the stop:
+   - the sync result (origin/dev after a fetch, and that git merge-base --is-ancestor origin/main origin/dev exits 0);
+   - step 3's SHA and the CI run ID with each job's conclusion;
+   - the plan's groups, each with its files, TC-SC IDs, L1 rows, gate and later-group dependencies;
+   - open points in a table with your recommendations;
+   - git status --short;
+   - audit.md entries added, with timestamps;
+   - question files and their status on disk;
+   - every network call, counted;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output; never rewrite earlier entries (spine, Prompts Logging Requirements). Append with cat >> and a quoted heredoc, never an editor tool.
+  - Code Generation has two parts, and Part 2 follows the plan's approval (spine).
+  - The L1 gate blocks Code Generation's completion on a missing row (spine).
+  - Plan checkboxes are ticked in the same interaction as the work (spine).
+  - The code PR is opened inside Code Generation and the unit completes only when every check is green (pr-checkpoint §5A).
+  - Write "for #N", never a closing keyword (spine, Closing Keywords).
+- The human's decisions and preferences:
+  - Every command in the foreground with the Bash timeout 600000; no background tasks.
+  - Test-first, red then green, for every code change.
+  - Deferred scope keeps its interface or seam now, so later work is incremental.
+  - RV66-Q1, on the decision line.
+  - Every question to the human carries your recommendation, marked as yours.
+  - Dependabot PRs and dependency upgrades are the human's separate maintenance work; leave them alone.
+- The review's rules:
+  - Where the design is silent or contradictory on a case, stop and ask, with a recommendation; never pick an answer. Collect every open point and stop once.
+  - A change to a public interface, or a refusal or rule no design states, is a question for the human.
+  - A change to earlier approved work, or to M1's or U1's code or tests, is a stop unless the design names it as foreseen (F1 to F3).
+  - Never shape code or tests to avoid a check. A red check is fixed, never rerun until it passes, and a failing CI run is a stop.
+  - A refused or declined command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop.
+  - Never run a command that reads stdin with nothing piped to it. No Docker; never end a process you did not start.
+  - Never read ~/.claude or any session transcript.
+  - Every SHA, timestamp and run ID is copied from its command's output.
+  - Report anything decided without asking.
+- Network: git fetch origin in soorma-core, soorma-prd, soorma-sdk and soorma-aidlc; git push origin dev in soorma-core; read-only gh calls (pr view, pr checks, run list, run view, run watch, issue list, issue view, api GET) against soorma-ai/soorma-core, soorma-ai/soorma-prd and soorma-ai/soorma-sdk; read-only gh api GET against open-telemetry/semantic-conventions, semantic-conventions-genai, opentelemetry-specification and opentelemetry-proto, at a tag or commit. Nothing else.
+- Reads: the soorma-core, soorma-prd, soorma-sdk and soorma-aidlc working trees; the OpenTelemetry sources above.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/; /tmp/gen-69e9931b/.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1 and QA-Q2 A, which are the human's recorded departures. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS
+- Merging, tagging, closing issues, or changing repository settings.
+- Writing code, tests or contract files in this round; Part 2 waits for the plan's approval.
+- Any edit to the PRDs, the slice brief, soorma-sdk or soorma-aidlc.
+- Any package change, and any Dependabot PR.
+"
+**AI Response**: "Logged review block RV66. Answer: U2 Construction Design PR approved and merged (PR 80, merge commit 080bb4993c032887aecae982001e66c9e0ea0621); RV66-Q1 A (stop for review after each group of U2's Code Generation plan). Sync: git fetch origin; dev fast-forwarded 3a625cb..080bb49 with git merge --ff-only origin/main; pushed. Next: complete the Construction Design gate (pr-checkpoint §5.8), then Code Generation Part 1 for U2."
+**Context**: CONSTRUCTION - U2 span-contract, Construction Design PR gate confirmation (§5.8); review block RV66
+
+---
+
+## U2 span-contract Construction Design PR gate: approved (RV66)
+**Timestamp**: 2026-12-22T03:04:56Z
+**User Input**: "(none in this step; continuing review block RV66, logged above)"
+**AI Response**: "pr-checkpoint §5.8: gh pr view 80 shows state MERGED, mergeCommit 080bb4993c032887aecae982001e66c9e0ea0621, mergedAt 2026-12-22T03:00:53Z, closingIssuesReferences []. aidlc-state.md ## PR Checkpoint State: Construction Design PR Gate — span-contract set APPROVED 2026-12-22T03:04:45Z with the merge commit; RV66-Q1 A recorded as the Code Generation cadence (stop for review after each group). Stage progress: Construction Design PR gate [x]; Code Generation Part 1 started. Next: Code Generation Part 1 for U2 (construction/code-generation.md)."
+**Context**: CONSTRUCTION - U2 span-contract, Construction Design PR gate APPROVED; Code Generation Part 1 next
+
+---
