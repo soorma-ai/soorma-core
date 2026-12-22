@@ -7928,3 +7928,373 @@ OUT OF BOUNDS
 **Context**: Code Generation approval, span-contract (U2); U2 complete
 
 ---
+## Unit Initialization - identity-control
+**Timestamp**: 2026-12-22T17:24:39Z
+**User Input**: "(none; RV82 step 5)"
+**AI Response**: "Unit Initialization: loaded extension rules for [security-baseline, soorma-platform-invariants, pr-checkpoint, qa-test-cases, tickets] (unit: identity-control). Full rules files read: extensions/security/baseline/security-baseline.md, extensions/soorma-platform-invariants/soorma-platform-invariants.md, extensions/pr-checkpoint/pr-checkpoint.md, extensions/qa-test-cases/qa-test-cases.md, extensions/tickets/tickets.md. inception/prd-gap-classification.md loaded and kept active for this unit (spine, Construction Phase Initialization step 6; ## PRD Intake exists). construction/functional-design.md loaded for the stage to come."
+**Context**: CONSTRUCTION - U3 identity-control, Unit Initialization
+
+---
+
+## L1 Domain Coverage Gate - identity-control
+**Timestamp**: 2026-12-22T17:29:39Z
+**User Input**: "(none; RV82 step 5)"
+**AI Response**: "L1 gate for U3 identity-control against its L1 sources (unit-of-work.md U3): ID §7a, FR-002, FR-007, FR-015 with §18, §8a, §22 read at prd-identity-v1.1 (local tag resolves to f16e179e54cc81cccd57cefec3ac10928f96fa7f, the recorded commit); PF §8a, §8b, FR-025 (with §7a's Permission Grant record) read at prd-platform-foundations-v1.4 (local tag resolves to 3bba87f5e7b390fe8795ca1909fb7e8e6b56e704, the recorded commit); read with git show, never HEAD; no fetch. Rows: (1) ID §7a Human Principal, created pending, organization-scoped identifier composed with the organization, registered-at and registered-by, never pruned: covered (P10 registerHuman; M1's principals table records registered_by_environment only, so registered-by gains the registrar: a schema change, technology); (2) the Human Principal's suspended and deactivated states: N/A for U3 (Out in M2; M1 built pending and active only); (3) ID §7a Human Authentication Material, a class-K enrollment record at registration, established-by the registrar, enrollment to active on first authentication through M1's path: covered (M1's materials.enrolled_by allows only 'configuration', widened: technology); (4) ID §7a Human Environment Credential, obtained by the registered human once granted in E, as M1 built ID FR-010: covered (M1 unchanged; verified by US-01 end to end); (5) ID §7a Organization-Level Attribution via FR-018 (M2-FR-09): scope the organization, actor and credential presented, target, operation, environments checked, prunable: covered by design (the org store has no such record today; U3 adds it); the unit's L1 list names FR-018 through M2-FR-09 rather than this §7a row, so the row is added here; (6) ID FR-002: human:manage in some environment, a pending principal holding nothing, with enrollment material: covered; (7) ID FR-007: single-use enrollment material, the registrar never holds a working credential: covered, with DO-1 (a retried registerHuman) open as a Functional Design question; (8) ID FR-014 as it reaches registration (M2-FR-08): some environment, a denial names none, unknown coverage insufficient: covered; (9) ID FR-015 and PF §8a's grant row: any permission valid in E, self-grants recorded, never requires holding: covered (M1, unchanged); (10) ID FR-015 v1.1 and §8a's grant row: a family member valid while its parameter is registered and active in E, the ceiling check asks the declaring plane internally with no principal, refusing on no or on no answer: covered (P4 FamilyValidity and checkGrantCeiling; the real planes at U6 and U8, a test implementation in U3); (11) ID FR-015's check on a grant mapping's configuration: N/A (grant mappings Out in M2; checkGrantCeiling is the seam they reuse); (12) tenant-defined permissions stay refused (#24, C-3): covered as the carried work-around; (13) ID §18 grantable set and plane-declared parameterised family: covered; (14) ID §8a Register a human: never an agent, at the Gateway, control face: covered (S2, environment credentials of humans only); (15) ID §22: a grant naming a retired domain stays recorded and confers nothing: N/A for U3 (Memory refuses every act in a retired domain, U6; grants stay immutable as M1 built them); (16) PF §8a grant standing permissions at registration, within what the sponsor holds and with no human-only permission: covered (checkRegistration, isHumanOnly first); (17) PF §8b the human-only class, the union the plane PRDs declare, never grantable to an agent: covered (isHumanOnly by shape, the families by prefix, memory:inspect per RV14-Q1 A); (18) PF FR-025: every platform-resource operation records attribution (registerHuman, grantToHuman, registerAgent); the internal paths (family validity query, grantProvenance) write none under #28's work-around (C-2): covered; (19) PF §7a Permission Grant minimal model: flat opaque identifiers with set semantics, a family member stored as a flat string: covered. Result: covered 16, N/A 3, missing 0. No specification gap and no contract-backed question from the gate. Open design points go to Functional Design's questions, each classified there."
+**Context**: CONSTRUCTION - U3 identity-control, L1 Domain Coverage Gate
+
+---
+
+## Functional Design Part 1 - identity-control
+**Timestamp**: 2026-12-22T17:31:36Z
+**User Input**: "(none; RV82 step 5)"
+**AI Response**: "Functional Design plan written at construction/working/identity-control-functional-design-plan.md (git-ignored), questions IC-Q1 to IC-Q10, each Awaiting Answer with options and the generator's recommendation, marked as mine, with reasoning and sources. Recommendations: IC-Q1 A (DO-1: a second registerHuman naming an existing principal is refused with condition_not_met, new UnmetCondition principal_exists, after authority; a lost answer leaves a pending principal recoverable only by reset, Out in M2, a recorded delivery limit; options B and C re-issue material and read as ID FR-012, D excluded by ID FR-006); IC-Q2 A (S1 commits the principal, enrollment record and organization-level record atomically, then S2 writes E's record; E's failure is unavailable and collapses into IC-Q1 A); IC-Q3 A (generated 256-bit enrollment material, verifier only, returned once with no-store, no expiry as M1's first Admin); IC-Q4 A (request the identifier only; response the pending HumanPrincipalReference, state, registeredAt and enrollment material); IC-Q5 A (shape at step 6 before authority, the plane asked after authority as a step 11 operation rule; no is unknown_permission, else no answer is unavailable); IC-Q6 A (until U6 and U8, S2 wires a plane-not-built FamilyValidity answering no-answer, so a family grant is unavailable; U3 tests use a test implementation); IC-Q7 A (a family member whose parameter is not a DomainName is unknown at step 6; isHumanOnly still true for it); IC-Q8 A (grantProvenance returns every grant holding the permission, ordered; DO-10 registered for U6 and U8 to classify which grant MEM FR-021 and EVAL FR-003 mean); IC-Q9 A (S1 verifies the signature and that the registrar is an active principal of the organization, and records registered-by and enrolled-by); IC-Q10 A (NFR Requirements EXECUTE, NFR Design SKIP, Infrastructure Design SKIP). Section 3 states five technology decisions without a question (registered-by and enrolled-by columns; coverage at registration; isHumanOnly first on registerAgent; DO-4; S2's existing throttle). Gap classification: every question technology; no specification gap, no contract-backed question; IC-Q1 B and C, and IC-Q8 B and C, carry a classification warning and would be re-classified as specification before being built. Nothing written outside aidlc-docs/. Stopped at the questions (RV82 step 5)."
+**Context**: CONSTRUCTION - U3 identity-control, Functional Design Part 1, awaiting answers
+
+---
+
+## User Response (RV83)
+**Timestamp**: 2026-12-22T20:01:20Z
+**User Input**: "soorma-core M2, RV83: answer IC-Q1 to IC-Q10; write U3's Functional Design (Part 2) and present its completion message, then stop
+
+VERIFIED STATE (review, 2026-12-22)
+- origin/main = 4e9801533857a9a02dd30ff6b85d48193e94b910; origin/dev = 6ca61459a378161fbfc11e18d835f04cb4b1bfba (parent 4e98015), CI run 51121387939 success. Uncommitted: aidlc-state.md and audit.md (entries through 17:31:36Z, none removed). U3 identity-control (for #63): Unit Initialization and the L1 gate done; Functional Design Part 1 written (construction/working/identity-control-functional-design-plan.md); IC-Q1 to IC-Q10 Awaiting Answer.
+- prd-identity-v1.1 = f16e179e54cc81cccd57cefec3ac10928f96fa7f; prd-platform-foundations-v1.4 = 3bba87f5e7b390fe8795ca1909fb7e8e6b56e704 (local tags, as recorded).
+- ID FR-006: material held at the organization level only, K only in a verifiable form. ID FR-012: establishing or resetting another's material is organization-wide and needs organization-wide coverage. services.md:121 to 127 (AD-A2 A) names "a refusal naming the existing principal" as an acceptable retry behaviour. contract/conventions/components.openapi.yaml declares the condition reason "An open set".
+
+HUMAN DECISION: IC-Q1 A; IC-Q2 A; IC-Q3 A; IC-Q4 A; IC-Q5 A; IC-Q6 A; IC-Q7 A; IC-Q8 A; IC-Q9 A; IC-Q10 A
+
+STEPS
+1. Before any other command: append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u, using cat >> and a quoted heredoc (<<'EOF'), writing $ and " as they are. Quote the HUMAN DECISION line in your reply. If your context is compacted later, re-read this block from that entry, never from a transcript.
+2. git fetch origin; confirm origin/dev = 6ca6145 and origin/main = 4e98015. If not, stop and report.
+3. Record each answer after its [Answer]: tag and set it Answered; log each in audit.md by ID. Register in aidlc-state.md: DO-1 discharged by IC-Q1 A; DO-10 (IC-Q8 A: which grant MEM FR-021 and EVAL FR-003 mean, for U6 and U8); IC-Q1 A's delivery limit (a lost registration answer leaves the principal pending until reset, which is Out in M2), stated as a limit, not a gap; IC-Q10 A's stage plan.
+4. Functional Design Part 2 for U3, as functional-design.md and the plan's Part B write it: business logic, business rules, domain entities, the L1 and invariant coverage matrices, and security compliance per clause. Every L1 row traced to an implementation target and a verification target. Any question that a PRD or a consumed contract leaves open is classified by prd-gap-classification.md and raised with your recommendation, never decided.
+5. Present the Functional Design completion message in the standardized 2-option form functional-design.md defines ("Request Changes" or "Continue to Next Stage"), naming the next stage as your workflow resolves it (NFR Requirements under IC-Q10 A), with the extension compliance summary. Log the prompt in audit.md before you stop. Commit nothing this round.
+6. Stop. Report:
+   - step 2's sync check;
+   - the answers recorded, and the aidlc-state.md registrations;
+   - the artifacts written, each with its main content in brief, and the L1 matrix (covered / N/A / missing);
+   - any question raised, in full with your recommendation;
+   - the completion message as presented;
+   - git status --short;
+   - audit.md entries added, with timestamps;
+   - every network call, counted;
+   - whether your context was compacted, and where you resumed;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output; never rewrite earlier entries (spine, Prompts Logging Requirements). Append with cat >> and a quoted heredoc, never an editor tool. Every approval prompt is logged before it is asked.
+  - Every answer is logged by question ID; every Deferred question and design obligation is registered in aidlc-state.md (spine, Question File Format).
+  - The L1 gate's coverage is required in the Functional Design artifacts; a Missing row from an approved PRD is a specification gap, classified, never invented (spine, L1 Domain Coverage Gate).
+  - Construction completion messages use the standardized 2-option form; no emergent menus (spine, NO EMERGENT BEHAVIOR).
+  - Write "for #N", never a closing keyword (spine, Closing Keywords).
+- The human's decisions and preferences:
+  - IC-Q1 to IC-Q10, on the decision line; WP-Q2 A (dev → main).
+  - Every command in the foreground with the Bash timeout 600000; no background tasks.
+  - Deferred scope keeps its interface or seam now (DO-10 for U6 and U8; the plane-query seam U6 and U8 wire under IC-Q6 A).
+  - Every question to the human carries your recommendation, marked as yours.
+  - Dependabot PRs and dependency upgrades are the human's separate maintenance work; leave them alone.
+- The review's rules:
+  - Where the design or a PRD is silent or contradictory, raise a question with a recommendation; never pick an answer.
+  - A refused or declined command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop.
+  - Never run a command that reads stdin with nothing piped to it.
+  - Never read ~/.claude or any session transcript.
+  - Every SHA, timestamp and run ID is copied from its command's output.
+  - Report anything decided without asking.
+- Network: git fetch origin in soorma-core, soorma-prd, soorma-sdk and soorma-aidlc; read-only gh calls (pr view, run list, run view, issue list, issue view, api GET) against soorma-ai/soorma-core, soorma-ai/soorma-prd and soorma-ai/soorma-sdk. Nothing else.
+- Reads: the soorma-core, soorma-prd, soorma-sdk and soorma-aidlc working trees.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/ (U3's design artifacts, plan, matrices and the records); /tmp/gen-69e9931b/.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1 and QA-Q2 A, which are the human's recorded departures. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS
+- Any change outside aidlc-docs/: code, tests, contract, configuration.
+- NFR Requirements or any later stage; commits and pushes.
+- Opening, merging, approving or editing any PR; any gh write; tags; settings.
+- Docker, the test database, image builds, the stack.
+- Edits to approved U1 or U2 artifacts, inception artifacts, the PRDs, the slice brief, soorma-sdk or soorma-aidlc; rebase, amend and force-push.
+"
+**AI Response**: "Block recorded verbatim (RV83 step 1). Next: step 2's sync check, then recording IC-Q1 to IC-Q10."
+**Context**: CONSTRUCTION - U3 identity-control, Functional Design, answers received (RV83)
+
+---
+
+## Functional Design (U3 identity-control): answers recorded (RV83 steps 2, 3)
+**Timestamp**: 2026-12-22T20:01:38Z
+**User Input**: "(the RV83 block, recorded above at 2026-12-22T20:01:20Z)"
+**AI Response**: "Step 2: git fetch origin in soorma-core exit 0; origin/dev = 6ca61459a378161fbfc11e18d835f04cb4b1bfba, origin/main = 4e9801533857a9a02dd30ff6b85d48193e94b910, as the block states. Step 3, answers recorded by ID in construction/working/identity-control-functional-design-plan.md, each set Answered: IC-Q1 A (a second registerHuman naming an existing principal is refused with condition_not_met, reason principal_exists, after authority; DO-1 discharged); IC-Q2 A (S1 commits the principal, enrollment record and organization-level record in one transaction, then S2 writes E's record); IC-Q3 A (generated 256-bit enrollment material, verifier only, returned once with no-store, no expiry); IC-Q4 A (request the identifier only; response the pending HumanPrincipalReference, state, registeredAt and the enrollment material); IC-Q5 A (shape at step 6 before authority; the plane asked after authority and the target, before the write; no is unknown_permission, else no answer is unavailable); IC-Q6 A (until U6 and U8, S2 wires a plane-not-built FamilyValidity answering no-answer); IC-Q7 A (a family member whose parameter is not a DomainName is unknown at step 6); IC-Q8 A (grantProvenance returns every grant holding the permission, ordered; DO-10 registered for U6 and U8); IC-Q9 A (S1 verifies the signature and that the registrar is an active principal, records registered-by and enrolled-by); IC-Q10 A (NFR Requirements EXECUTE, NFR Design SKIP, Infrastructure Design SKIP). Registered in aidlc-state.md: DO-1 discharged; DO-10; the IC-Q1 A delivery limit; IC-Q10 A's stage plan."
+**Context**: CONSTRUCTION - U3 identity-control, Functional Design, answers recorded
+
+---
+
+## Functional Design Part 2 - identity-control (RV83 step 4)
+**Timestamp**: 2026-12-22T20:07:10Z
+**User Input**: "(none; RV83 step 4)"
+**AI Response**: "Wrote construction/identity-control/functional-design/: business-rules.md (BR-IC-01 to 34: the vocabulary, 22 flat accepted identifiers and two families by prefix with a DomainName parameter; accept and isHumanOnly; registerAgent with isHumanOnly first over both sets; grantToHuman shape at step 6 and the ceiling at step 11, no is unknown_permission, else no answer is unavailable; FamilyValidity, plane-not-built wiring until U6 and U8, S2 refuses to start with an unwired family; grantProvenance returning every grant, ordered; registerHuman POST /humans, request { principal }, answer with the pending principal and enrollment material, no-store; S2's check order; coverage [E]; S1's internal write with signature and active-registrar checks and one transaction; enrollment material soorma_em_ plus 32 random bytes base64url, verifier only, no expiry; principal_exists as condition_not_met; S2 calls S1 once; E's record after S1; DL-1; the organization-level record; registered-by and enrolled-by columns; the app role SELECT, INSERT only; S1's internal body; DO-4's constants and gate; logging; throttle; misuse cases; departures), business-logic-model.md (the three flows, the provenance read, versions; security compliance per clause), domain-entities.md, l1-coverage-matrix.md (19 rows: covered 16, N/A 3, missing 0, each covered row with its implementation and verification target), invariant-coverage-matrix.md (I1 to I10 Covered, I11 N/A; packaging table, every capability core per ID §12 and PF), identity-control-functional-design-approval-questions.md (IC-FD-A1: registerHuman's success status, 201 as IC-Q4 A's text says or 200 as every M1 create on S2 answers; generator recommends B, 200, marked as mine; classified technology; IC-FD-A2: approval). Decided by U1's rule BR-WC2-37, not asked: EnrollmentMaterial moves to components.openapi.yaml, shape unchanged, Code Generation confirms the OpenAPI diff. No specification gap, no contract-backed question. Plan Part B ticked. aidlc-state.md: DO-1 discharged, DO-10 registered, Delivery Limits DL-1 added, U3 stage list (NFR Requirements EXECUTE, NFR Design SKIP, Infrastructure Design SKIP). prettier --check exit 0. Nothing written outside aidlc-docs/; nothing committed."
+**Context**: CONSTRUCTION - U3 identity-control, Functional Design Part 2
+
+---
+
+## Functional Design Completion Prompt - identity-control (RV83 step 5)
+**Timestamp**: 2026-12-22T20:07:10Z
+**User Input**: "(none; RV83 step 5)"
+**AI Response**: "Presented the Functional Design completion message: '# 🔧 Functional Design Complete - identity-control', an AI summary, the extension compliance summary (security-baseline per rule; I1 to I11; qa-test-cases, pr-checkpoint, tickets N/A at this stage), the open approval question IC-FD-A1 (201 or 200; recommends B), and the standardized two options: 🔧 Request Changes, or ✅ Continue to Next Stage, approve functional design and proceed to NFR Requirements. Review path: aidlc-docs/platform/m2-self-learning-loop/construction/identity-control/functional-design/. Awaiting the human's choice."
+**Context**: CONSTRUCTION - U3 identity-control, Functional Design, approval prompt
+
+---
+
+## User Response (RV84)
+**Timestamp**: 2026-12-22T20:17:34Z
+**User Input**: "soorma-core M2, RV84: answer IC-FD-A1 and IC-FD-A2; on approval, start U3's NFR Requirements and stop at its questions
+
+VERIFIED STATE (review, 2026-12-22)
+- origin/dev = 6ca61459a378161fbfc11e18d835f04cb4b1bfba; origin/main = 4e9801533857a9a02dd30ff6b85d48193e94b910. Uncommitted: aidlc-state.md, audit.md (entries through 20:07:10Z, none removed); untracked construction/identity-control/functional-design/ (business-rules.md BR-IC-01 to 34, business-logic-model.md, domain-entities.md, l1-coverage-matrix.md 16/3/0, invariant-coverage-matrix.md, the approval questions with IC-FD-A1 and IC-FD-A2 Awaiting Answer).
+- contract/control-gateway.openapi.yaml's success codes: '200' five times, '204' once, no 201. BR-IC-19 is written with 201 and names IC-FD-A1.
+- BR-WC2-37 (U1) puts a definition both surfaces use into components.openapi.yaml; EnrollmentMaterial is today only in org-gateway.openapi.yaml (lines 224, 336). components.md §3's table names "Registration: the re-broadening declaration" as a path of the human-only check.
+- IC-FD-A1: A) 201; B) 200, as every M1 create on S2. IC-FD-A2: A) Request Changes (described after A); B) Continue to Next Stage (NFR Requirements, IC-Q10 A).
+
+HUMAN DECISION: IC-FD-A1 B; IC-FD-A2 B
+
+STEPS
+1. Before any other command: append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u, using cat >> and a quoted heredoc (<<'EOF'), writing $ and " as they are. Quote the HUMAN DECISION line in your reply. If your context is compacted later, re-read this block from that entry, never from a transcript.
+2. git fetch origin; confirm origin/dev = 6ca6145 and origin/main = 4e98015. If not, stop and report.
+3. Record both answers after their [Answer]: tags and log them by ID. Apply IC-FD-A1 B: BR-IC-19 answers 200, and the plan's IC-Q4 A note says so (marked "IC-FD-A1 B, RV84"); nothing else changes. If IC-FD-A2 is A, apply the changes described and stop with the completion message again. If B: record U3's Functional Design APPROVED in aidlc-state.md (with the audit timestamp), DO-1's discharge now effective.
+4. On approval, start NFR Requirements for U3 as nfr-requirements.md writes it, through Part 1 only: the plan and its questions (the two new waits IC-Q10 A named, S2's call to S1's registerHuman and the plane query, each with a bound; the org_attributions retention; any other NFR the design needs), each with your recommendation, reasoning and sources. Stop at the first point that needs the human's answer.
+5. Commit nothing this round. Stop. Report:
+   - step 2's sync check;
+   - the answers recorded and BR-IC-19's change;
+   - the NFR Requirements plan and every question in full with your recommendation, plus a short table;
+   - git status --short;
+   - audit.md entries added, with timestamps;
+   - every network call, counted;
+   - whether your context was compacted, and where you resumed;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output; never rewrite earlier entries (spine, Prompts Logging Requirements). Append with cat >> and a quoted heredoc, never an editor tool.
+  - Every answer is logged by question ID (spine, Question File Format).
+  - A build-time question a PRD or a consumed contract leaves open is classified by prd-gap-classification.md before it is resolved (spine).
+  - Construction completion messages use the standardized 2-option form (spine, NO EMERGENT BEHAVIOR).
+  - Write "for #N", never a closing keyword (spine, Closing Keywords).
+- The human's decisions and preferences:
+  - IC-FD-A1 and IC-FD-A2, on the decision line; IC-Q1 to IC-Q10 (RV83); WP-Q2 A.
+  - Every command in the foreground with the Bash timeout 600000; no background tasks.
+  - Deferred scope keeps its interface or seam now.
+  - Every question to the human carries your recommendation, marked as yours.
+  - Dependabot PRs and dependency upgrades are the human's separate maintenance work; leave them alone.
+- The review's rules:
+  - Where the design or a PRD is silent or contradictory, raise a question with a recommendation; never pick an answer.
+  - A refused or declined command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop.
+  - Never run a command that reads stdin with nothing piped to it.
+  - Never read ~/.claude or any session transcript.
+  - Every SHA, timestamp and run ID is copied from its command's output.
+  - Report anything decided without asking.
+- Network: git fetch origin in soorma-core, soorma-prd, soorma-sdk and soorma-aidlc; read-only gh calls (pr view, run list, run view, issue list, issue view, api GET) against soorma-ai/soorma-core, soorma-ai/soorma-prd and soorma-ai/soorma-sdk. Nothing else.
+- Reads: the soorma-core, soorma-prd, soorma-sdk and soorma-aidlc working trees.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/ (U3's design artifacts, plans, questions and the records); /tmp/gen-69e9931b/.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1 and QA-Q2 A, which are the human's recorded departures. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS
+- Any change outside aidlc-docs/: code, tests, contract, configuration.
+- NFR Requirements Part 2 or any later stage; commits and pushes.
+- Opening, merging, approving or editing any PR; any gh write; tags; settings.
+- Docker, the test database, image builds, the stack.
+- Edits to approved U1 or U2 artifacts, inception artifacts, the PRDs, the slice brief, soorma-sdk or soorma-aidlc; rebase, amend and force-push.
+"
+**AI Response**: "Block recorded verbatim (RV84 step 1). Next: step 2's sync check, then recording IC-FD-A1 and IC-FD-A2."
+**Context**: CONSTRUCTION - U3 identity-control, Functional Design approval (RV84)
+
+---
+
+## Functional Design (U3 identity-control): APPROVED (RV84 steps 2, 3)
+**Timestamp**: 2026-12-22T20:20:13Z
+**User Input**: "(the RV84 block, recorded above at 2026-12-22T20:17:34Z)"
+**AI Response**: "Step 2: git fetch origin in soorma-core exit 0; origin/dev = 6ca61459a378161fbfc11e18d835f04cb4b1bfba, origin/main = 4e9801533857a9a02dd30ff6b85d48193e94b910, as the block states. Step 3, answers recorded by ID in identity-control-functional-design-approval-questions.md, each Answered: IC-FD-A1 B (registerHuman's success status is 200, as every M1 create on S2); IC-FD-A2 B (Continue to Next Stage). Applied IC-FD-A1 B: business-rules.md BR-IC-19 now reads 200 (IC-FD-A1 B, RV84; IC-Q4 A's text said 201), and its Departures item 1 records the answer; the plan's IC-Q4 A response line and IC-Q3 A's 'returned once' line marked (IC-FD-A1 B, RV84); business-logic-model.md §1's diagram line 201 changed to 200 to match BR-IC-19. aidlc-state.md: U3 Functional Design APPROVED 2026-12-22T20:17:34Z; DO-1's discharge effective at that time; Current Stage updated."
+**Context**: CONSTRUCTION - U3 identity-control, Functional Design approved
+
+---
+
+## NFR Requirements Part 1 - identity-control (RV84 step 4)
+**Timestamp**: 2026-12-22T20:20:13Z
+**User Input**: "(none; RV84 step 4)"
+**AI Response**: "nfr-requirements.md loaded. Plan written at construction/working/identity-control-nfr-requirements-plan.md (git-ignored): Step 1.5 seeded from ID §10 NFR Profile at prd-identity-v1.1, each property carried verbatim with U3's reading, no data-face property added; questions IC-NFR-Q1 to IC-NFR-Q7, each Awaiting Answer with the generator's recommendation, marked as mine. Recommendations: IC-NFR-Q1 B (registerHuman's call to S1: one attempt, a 5-second deadline for this call only, M1's shared 8 permits and 1-second wait, 64 KiB answer cap; the reads keep 2 seconds); IC-NFR-Q2 A (the family check: 1 second for all of a grant's questions, asked one member at a time); IC-NFR-Q3 A (organization-level records kept, never pruned in M2, as E's attribution records); IC-NFR-Q4 A (S1's internal body bound 4 KiB); IC-NFR-Q5 A (no replay store: the body binds the principal, a replay is principal_exists, pre-delivery theft is the transport's to prevent; M1's read-only comment amended); IC-NFR-Q6 A (alert rules on human.registration_refused and grant.ceiling_refused, none on human.registered); IC-NFR-Q7 A (M1's Argon2id verifier for generated material). Section 4 states decisions without a question: DO-4's constants; S2's throttle and M1's carried per-principal limits; E's store guarantees; no capacity target. Every question classified technology; no specification gap, no contract-backed question. Stopped at the questions."
+**Context**: CONSTRUCTION - U3 identity-control, NFR Requirements Part 1, awaiting answers
+
+---
+
+## User Response (RV85)
+**Timestamp**: 2026-12-22T20:22:58Z
+**User Input**: "soorma-core M2, RV85: answer IC-NFR-Q1 to Q7; write U3's NFR Requirements (Part 2) and present its completion message, then stop
+
+VERIFIED STATE (review, 2026-12-22)
+- origin/dev = 6ca61459a378161fbfc11e18d835f04cb4b1bfba; origin/main = 4e9801533857a9a02dd30ff6b85d48193e94b910. Uncommitted: aidlc-state.md, audit.md (entries through 20:20:13Z, none removed); untracked construction/identity-control/.
+- U3 Functional Design APPROVED 2026-12-22T20:17:34Z (IC-FD-A2 B); BR-IC-19 answers 200 (IC-FD-A1 B); DO-1 discharged.
+- construction/working/identity-control-nfr-requirements-plan.md: IC-NFR-Q1 to Q7 Awaiting Answer (lines 95 to 261). IC-NFR-Q5 A rests on the token binding the body (internal-request.ts, M1 P-06), BR-IC-24's principal_exists refusal, and TLS 1.3 with the local CA as the only trust root (org-level.ts).
+
+HUMAN DECISION: IC-NFR-Q1 B; IC-NFR-Q2 A; IC-NFR-Q3 A; IC-NFR-Q4 A; IC-NFR-Q5 A; IC-NFR-Q6 A; IC-NFR-Q7 A
+
+STEPS
+1. Before any other command: append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u, using cat >> and a quoted heredoc (<<'EOF'), writing $ and " as they are. Quote the HUMAN DECISION line in your reply. If your context is compacted later, re-read this block from that entry, never from a transcript.
+2. git fetch origin; confirm origin/dev = 6ca6145 and origin/main = 4e98015. If not, stop and report.
+3. Record each answer after its [Answer]: tag and log each in audit.md by ID.
+4. NFR Requirements Part 2 for U3, as nfr-requirements.md and the plan's Part B write it: nfr-requirements.md (NFR-IC-nn, each with its verification), tech-stack-decisions.md, the matrix re-checks and security compliance per clause. IC-NFR-Q5 A's reasoning and the amended M1 comment's text are stated in the NFR artifact as written; each answer's verification is named. A question a PRD or a consumed contract leaves open is classified by prd-gap-classification.md and raised with your recommendation, never decided.
+5. Present the NFR Requirements completion message in the standardized 2-option form nfr-requirements.md defines ("Request Changes" or "Continue to Next Stage"), naming the next stage as your workflow resolves it, with the extension compliance summary. Log the prompt in audit.md before you stop. Commit nothing this round.
+6. Stop. Report:
+   - step 2's sync check;
+   - the answers recorded;
+   - the artifacts written, each with its main content in brief, and the NFR list (ID, property, value, verification);
+   - any question raised, in full with your recommendation;
+   - the completion message as presented;
+   - git status --short;
+   - audit.md entries added, with timestamps;
+   - every network call, counted;
+   - whether your context was compacted, and where you resumed;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output; never rewrite earlier entries (spine, Prompts Logging Requirements). Append with cat >> and a quoted heredoc, never an editor tool. Every approval prompt is logged before it is asked.
+  - Every answer is logged by question ID (spine, Question File Format).
+  - A build-time question a PRD or a consumed contract leaves open is classified by prd-gap-classification.md before it is resolved (spine).
+  - Construction completion messages use the standardized 2-option form (spine, NO EMERGENT BEHAVIOR).
+  - Write "for #N", never a closing keyword (spine, Closing Keywords).
+- The human's decisions and preferences:
+  - IC-NFR-Q1 to Q7, on the decision line; IC-Q1 to IC-Q10 (RV83); IC-FD-A1 B, IC-FD-A2 B (RV84); WP-Q2 A.
+  - Every command in the foreground with the Bash timeout 600000; no background tasks.
+  - Deferred scope keeps its interface or seam now.
+  - Every question to the human carries your recommendation, marked as yours.
+  - Dependabot PRs and dependency upgrades are the human's separate maintenance work; leave them alone.
+- The review's rules:
+  - Where the design or a PRD is silent or contradictory, raise a question with a recommendation; never pick an answer.
+  - A refused or declined command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop.
+  - Never run a command that reads stdin with nothing piped to it.
+  - Never read ~/.claude or any session transcript.
+  - Every SHA, timestamp and run ID is copied from its command's output.
+  - Report anything decided without asking.
+- Network: git fetch origin in soorma-core, soorma-prd, soorma-sdk and soorma-aidlc; read-only gh calls (pr view, run list, run view, issue list, issue view, api GET) against soorma-ai/soorma-core, soorma-ai/soorma-prd and soorma-ai/soorma-sdk. Nothing else.
+- Reads: the soorma-core, soorma-prd, soorma-sdk and soorma-aidlc working trees.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/ (U3's design artifacts, plans, questions and the records); /tmp/gen-69e9931b/.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1 and QA-Q2 A, which are the human's recorded departures. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS
+- Any change outside aidlc-docs/: code, tests, contract, configuration (the M1 comment is amended at Code Generation, not now).
+- QA enrichment or any later stage; commits and pushes.
+- Opening, merging, approving or editing any PR; any gh write; tags; settings.
+- Docker, the test database, image builds, the stack.
+- Edits to approved U1 or U2 artifacts, U3's approved Functional Design beyond an NFR pointer note, inception artifacts, the PRDs, the slice brief, soorma-sdk or soorma-aidlc; rebase, amend and force-push.
+"
+**AI Response**: "Block recorded verbatim (RV85 step 1). Next: step 2's sync check, then recording IC-NFR-Q1 to Q7."
+**Context**: CONSTRUCTION - U3 identity-control, NFR Requirements, answers received (RV85)
+
+---
+
+## NFR Requirements (U3 identity-control): answers recorded (RV85 steps 2, 3)
+**Timestamp**: 2026-12-22T20:23:11Z
+**User Input**: "(the RV85 block, recorded above at 2026-12-22T20:22:58Z)"
+**AI Response**: "Step 2: git fetch origin in soorma-core exit 0; origin/dev = 6ca61459a378161fbfc11e18d835f04cb4b1bfba, origin/main = 4e9801533857a9a02dd30ff6b85d48193e94b910, as the block states. Step 3, answers recorded by ID in construction/working/identity-control-nfr-requirements-plan.md, each Answered: IC-NFR-Q1 B (registerHuman's call to S1: one attempt, a 5-second deadline for this call only, M1's shared 8 S1-call permits with a 1-second wait, the 64 KiB answer cap; M1's reads keep 2 seconds); IC-NFR-Q2 A (the family check: 1 second for all of a grant's questions, asked one member at a time); IC-NFR-Q3 A (organization-level records kept, never pruned in M2); IC-NFR-Q4 A (S1's internal registerHuman body bound 4 KiB); IC-NFR-Q5 A (no replay store, by reasoning; M1's comment amended at Code Generation); IC-NFR-Q6 A (alert rules on human.registration_refused and grant.ceiling_refused, none on human.registered); IC-NFR-Q7 A (M1's Argon2id verifier for generated material)."
+**Context**: CONSTRUCTION - U3 identity-control, NFR Requirements, answers recorded
+
+---
+
+## NFR Requirements Part 2 - identity-control (RV85 step 4)
+**Timestamp**: 2026-12-22T20:24:42Z
+**User Input**: "(none; RV85 step 4)"
+**AI Response**: "Wrote construction/identity-control/nfr-requirements/: nfr-requirements.md (NFR-IC-01 to 07: ID §10's properties carried verbatim, consistency, durability, no latency target outside sign-in and issuance, auditability, abuse resistance, coverage checks, the organization level; NFR-IC-08 the registerHuman call to S1, one attempt, 5 seconds for this call only, M1's 8 shared permits with a 1-second wait, 64 KiB cap, M1's reads keep 2 seconds; NFR-IC-09 the family check, 1 second for all of a grant's questions, one at a time, at most 32 members; NFR-IC-10 organization-level records kept, never pruned in M2; NFR-IC-11 S1's internal body bound 4 KiB; NFR-IC-12 no replay store, with IC-NFR-Q5 A's reasoning and the amended M1 comment's text stated as written; NFR-IC-13 alert rules on human.registration_refused and grant.ceiling_refused; NFR-IC-14 M1's Argon2id verifier; NFR-IC-15 to 18 carried: DO-4's constants, E's store, security events, no capacity target; each with its verification; re-checks: L1 16/3/0 and invariants unchanged; security compliance per clause) and tech-stack-decisions.md (no new dependency). NFR pointer notes added to the approved business-rules.md at BR-IC-12, 25, 28 and 31. No specification gap, no contract-backed question, no question raised. Plan Part B ticked; aidlc-state.md updated. prettier --check exit 0. Nothing outside aidlc-docs/; nothing committed."
+**Context**: CONSTRUCTION - U3 identity-control, NFR Requirements Part 2
+
+---
+
+## NFR Requirements Completion Prompt - identity-control (RV85 step 5)
+**Timestamp**: 2026-12-22T20:24:42Z
+**User Input**: "(none; RV85 step 5)"
+**AI Response**: "Presented the NFR Requirements completion message: '# 📊 NFR Requirements Complete - identity-control', an AI summary, the extension compliance summary (security-baseline per rule; I1 to I11; qa-test-cases next; pr-checkpoint, tickets N/A at this stage), and the standardized two options: 🔧 Request Changes, or ✅ Continue to Next Stage, approve NFR requirements and proceed to QA enrichment (qa-test-cases §2.6; NFR Design and Infrastructure Design skipped under IC-Q10 A). Review path: aidlc-docs/platform/m2-self-learning-loop/construction/identity-control/nfr-requirements/. Awaiting the human's choice."
+**Context**: CONSTRUCTION - U3 identity-control, NFR Requirements, approval prompt
+
+---
+
+## User Response (RV86)
+**Timestamp**: 2026-12-22T20:29:26Z
+**User Input**: "soorma-core M2, RV86: approve U3's NFR Requirements; run QA enrichment and then the Construction Design PR gate, and stop with the design PR's checks green
+
+VERIFIED STATE (review, 2026-12-22)
+- origin/dev = 6ca61459a378161fbfc11e18d835f04cb4b1bfba; origin/main = 4e9801533857a9a02dd30ff6b85d48193e94b910. Uncommitted: aidlc-state.md, audit.md (entries through 20:24:42Z, none removed); untracked construction/identity-control/ (functional-design/ approved RV84; nfr-requirements/ with nfr-requirements.md NFR-IC-01 to 18 and tech-stack-decisions.md).
+- business-rules.md's only change since approval: pointer notes at BR-IC-12, 25, 28 and 31.
+- RV86-Q1, U3 NFR Requirements completion (nfr-requirements.md's 2-option form): A) Continue to Next Stage (QA enrichment, qa-test-cases §2.6); B) Request Changes, with the changes stated after B.
+
+HUMAN DECISION: RV86-Q1 A
+
+STEPS
+1. Before any other command: append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u, using cat >> and a quoted heredoc (<<'EOF'), writing $ and " as they are. Quote the HUMAN DECISION line in your reply. If your context is compacted later, re-read this block from that entry, never from a transcript.
+2. git fetch origin; confirm origin/dev = 6ca6145 and origin/main = 4e98015. If not, stop and report.
+3. If RV86-Q1 is B, record it, apply the changes described, present the completion message again, and stop. If A: record U3's NFR Requirements APPROVED in aidlc-state.md (with the audit timestamp), and NFR Design and Infrastructure Design SKIP under IC-Q10 A.
+4. QA enrichment for U3 as qa-test-cases.md §2.6 writes it: U3's TC IDs enriched against the approved Functional Design and NFR Requirements, never renumbered. If enrichment reaches a point that needs the human (a question, or an approval the extension requires), stop there with your recommendation.
+5. If nothing stops you, the Construction Design PR gate as pr-checkpoint.md writes it for U3:
+   - commit U3's design artifacts, the test cases and the records on dev ("for #63" only, message inline via a heredoc to git commit -F -, your Co-Authored-By trailer, checked for closing keywords); git-ignored files stay out;
+   - push, and watch the run for your commit with gh run watch <run-id> --repo soorma-ai/soorma-core --exit-status in the foreground with the Bash timeout 600000 (one more watch on a timeout; watching again is not a rerun of CI); a failed job is a stop;
+   - open the design PR dev → main with gh pr create --body-file; check the body and every commit message in origin/main..origin/dev for closing keywords first; end the body with "🤖 Generated with [Claude Code](https://claude.com/claude-code)"; show closingIssuesReferences is []; then gh pr checks <n> --repo soorma-ai/soorma-core --watch in the foreground (one more watch on a timeout); a failed check is a stop; if the body needs a correction after creation, stop rather than edit it;
+   - record the PR in aidlc-state.md and audit.md as your rules write it, and present the gate's prompt in the form pr-checkpoint.md defines; log it before you stop.
+6. Stop. Report:
+   - step 2's sync check;
+   - the approval recorded;
+   - QA enrichment's result: TC IDs, counts (happy path, negative), and any question;
+   - the commit SHA and its CI run with each job's conclusion;
+   - the PR number, URL, head SHA, base, the closing-keyword check and closingIssuesReferences, and each required check by name with its conclusion;
+   - the gate prompt as presented;
+   - git status --short;
+   - audit.md entries added, with timestamps;
+   - every network call, counted;
+   - whether your context was compacted, and where you resumed;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output; never rewrite earlier entries (spine, Prompts Logging Requirements). Append with cat >> and a quoted heredoc, never an editor tool. Every approval prompt is logged before it is asked.
+  - Resolving the next stage: after the last design stage, QA enrichment if qa-test-cases is enabled, then the Construction Design PR gate if pr-checkpoint is enabled (spine, Resolving [next-stage-name]).
+  - Session artifacts (working/, question files, enrichment-delta.md) stay git-ignored (spine, Artifact Durability).
+  - Write "for #N", never a closing keyword; show closingIssuesReferences is [] before any PR gate (spine, Closing Keywords).
+- The human's decisions and preferences:
+  - RV86-Q1, on the decision line; IC-Q1 to Q10, IC-FD-A1, A2, IC-NFR-Q1 to Q7 (RV83 to RV85); WP-Q2 A (dev → main).
+  - Every command in the foreground with the Bash timeout 600000; no background tasks.
+  - Every question to the human carries your recommendation, marked as yours.
+  - Dependabot PRs and dependency upgrades are the human's separate maintenance work; leave them alone.
+- The review's rules:
+  - The design PR is opened by you and never merged, approved or edited by you; the merge is the human's, run by the review on their confirmation.
+  - Where the design or a PRD is silent or contradictory, raise a question with a recommendation; never pick an answer.
+  - A refused or declined command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop.
+  - Never run a command that reads stdin with nothing piped to it.
+  - Never read ~/.claude or any session transcript.
+  - Every SHA, timestamp, run ID and PR number is copied from its command's output.
+  - Report anything decided without asking.
+- Network: git fetch origin in soorma-core, soorma-prd, soorma-sdk and soorma-aidlc; git push origin dev in soorma-core; read-only gh calls (pr view, pr checks, run list, run view, run watch, issue list, issue view, api GET) against soorma-ai/soorma-core, soorma-ai/soorma-prd and soorma-ai/soorma-sdk; one gh pr create against soorma-ai/soorma-core (dev → main). Nothing else.
+- Reads: the soorma-core, soorma-prd, soorma-sdk and soorma-aidlc working trees.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/ (U3's artifacts, test cases, plans and records); /tmp/gen-69e9931b/; the one PR.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1 and QA-Q2 A, which are the human's recorded departures. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS
+- Any change outside aidlc-docs/: code, tests, contract, configuration.
+- U3's Code Generation or any later stage.
+- Merging, approving, editing or closing any PR; any gh write other than the one pr create; tags; settings.
+- Docker, the test database, image builds, the stack.
+- Edits to approved U1 or U2 artifacts, inception artifacts beyond QA enrichment's own test-case files, the PRDs, the slice brief, soorma-sdk or soorma-aidlc; rebase, amend and force-push.
+"
+**AI Response**: "Block recorded verbatim (RV86 step 1). Next: step 2's sync check, then NFR Requirements approval, QA enrichment and the design PR gate."
+**Context**: CONSTRUCTION - U3 identity-control, NFR Requirements approval (RV86)
+
+---
+
+## NFR Requirements (U3 identity-control): APPROVED; QA enrichment (RV86 steps 2 to 4)
+**Timestamp**: 2026-12-22T20:32:23Z
+**User Input**: "(the RV86 block, recorded above at 2026-12-22T20:29:26Z)"
+**AI Response**: "Step 2: git fetch origin in soorma-core exit 0; origin/dev = 6ca61459a378161fbfc11e18d835f04cb4b1bfba, origin/main = 4e9801533857a9a02dd30ff6b85d48193e94b910, as the block states. Step 3: RV86-Q1 A; aidlc-state.md records U3 NFR Requirements APPROVED 2026-12-22T20:29:26Z, NFR Design and Infrastructure Design SKIP (IC-Q10 A). Step 4, QA enrichment (qa-test-cases §2.2 to 2.13; gates: Enabled, inception specs present, no enrichment-delta.md before): sources construction/identity-control/functional-design/ and nfr-requirements/ only. TC-IC-001 to 012 refined in place (codes, shapes and values from BR-IC-nn and NFR-IC-nn: 200 and no-store with the material's format, both records' fields, credential_refused, human_only_permission over both sets with pointers, unknown_permission on no and unavailable on no answer, the plane-not-built wiring, authentication_failed on reuse, malformed_request on a closed body, forbidden before any plane question); forward links of TC-IC-001 to 012 unchanged; TC-IC-013 to 020 added with forward links to construction/identity-control/code/ (second registration principal_exists; 0.1.0 refused on registerHuman, both versions on an M1 operation; malformed family member at step 6; grantProvenance order; attribution from records alone; granting a member not held; S1's checks on the internal write; a replayed internal write). 20 cases: 7 happy path, 13 negative. Timing, deadline and failure-injection checks not added as cases (outside happy-path-negative; they stay in the design artifacts' verification columns). enrichment-delta.md written (git-ignored). No question; no stop needed."
+**Context**: CONSTRUCTION - U3 identity-control, NFR Requirements approved; QA enrichment complete
+
+---
+
+## Construction Design PR Gate - identity-control (RV86 step 5, started)
+**Timestamp**: 2026-12-22T20:33:05Z
+**User Input**: "(none; RV86 step 5)"
+**AI Response**: "pr-checkpoint §1 trigger met: pr-checkpoint Enabled; Functional Design and NFR Requirements complete, NFR Design and Infrastructure Design skipped (IC-Q10 A); Code Generation not begun; no APPROVED entry for this unit. §2: git repository present. §3: branch dev (git branch --show-current), confirmed by the block (dev → main, WP-Q2 A); origin/main 4e98015 an ancestor of dev 6ca6145. §5.1: functional-design/ holds five .md files. §5.2: NFR Requirements present; NFR Design and Infrastructure Design N/A. §5.3 description written to /tmp/gen-69e9931b/pr-body-u3-design.md, checked with closing_keywords.py (exit 0). §5.5 instructions written to construction/working/identity-control-design-pr-checkpoint-instructions.md (git-ignored). §5.6 state entry PENDING in aidlc-state.md. Next: commit for #63, push, CI, PR (RV8-Q1 A)."
+**Context**: CONSTRUCTION - U3 identity-control, Construction Design PR gate
+
+---
+
