@@ -6286,3 +6286,103 @@ Completion message presented (logged before asking): '# 📊 NFR Requirements Co
 **Context**: CONSTRUCTION, U2 span-contract, NFR Requirements; SC-NFR-Q13 D and SC-NFR-Q14 B applied; completion message presented; awaiting approval
 
 ---
+
+## U2 span-contract NFR Requirements: approved; review block RV64 (human input)
+**Timestamp**: 2026-12-22T02:26:27Z
+**User Input**: "
+soorma-core M2, RV64: approve U2 NFR Requirements; run QA test case enrichment for U2; stop before the Construction Design PR gate
+
+VERIFIED STATE (review, 2026-12-22)
+- dev = origin/dev = 442cbda16013ffb082b6cae29b1d9f1955d43c60; origin/main 75cf1c887b9cce40045d991ed5720c0c04d0069a is in origin/dev. Message has "For #62" and the Co-Authored-By trailer; closing_keywords.py exit 0. CI run 50951886013 on 442cbda: success.
+- Diff from 3ac0b0b: audit.md 110 0; business-rules.md 52 7 and nfr-requirements.md 44 11, whose removed words are the replaced "open under SC-NFR-Q13" note, NFR-SC-07's extended clause and punctuation.
+- opentelemetry-specification @ 0600e6cfbf0b01174c853d478395bc1a099547fa, specification/common/README.md: "Empty Values" (152) is under "AnyValue representation for non-OTLP protocols" (102); the "MUST be stored and passed on" text is at 61-63.
+- On disk: inception/test-cases/span-contract/ holds test-specs-narrative.md and test-case-index.md (14 TC-SC rows) and no enrichment-delta.md. enrichment-delta.md is git-ignored (aidlc-docs/.gitignore:14).
+
+HUMAN DECISION: U2 NFR Requirements: Continue to Next Stage
+
+STEPS
+1. Append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u, using cat >> audit.md with a quoted heredoc (the timestamp put in with printf). Never open audit.md in an editor tool, never rewrite it, never change an existing entry. Quote the HUMAN DECISION line at the top of your reply. Record commit 442cbda and CI run 50951886013 (success).
+2. git fetch origin. Confirm dev equals origin/dev at 442cbda and git merge-base --is-ancestor origin/main origin/dev succeeds; if a ref moved, stop and report what moved it.
+3. Record the approval in aidlc-state.md as the rules say (NFR Requirements APPROVED with its timestamp; NFR Design and Infrastructure Design SKIP per SC-Q10 A as already recorded).
+4. Run QA test case enrichment for U2 span-contract under qa-test-cases.md Section 2, as the rules say: the activation and existence gates (2.2, 2.3), idempotency (2.4), the sources (2.5: functional-design/ and nfr-requirements/ only, never the excluded sources), in-place updates to both inception files (2.8), ID stability (2.9), new IDs continuing the TC-SC series with the convention forward link (2.10, 2.11), and enrichment-delta.md (2.12). Carry every NFR-SC verification target and every fixture the Functional Design and NFR artifacts name (the content top-level form fixtures, the content budget and depth fixtures, the floor check) into a test case or say which existing case covers it. Keep the initiative's scope (happy-path-negative).
+5. Run the L1 gate's verification-target check against the enriched specs, and the enabled extensions' checks this step requires, as the rules say.
+6. Update aidlc-state.md for the step. Append an audit.md entry, the same way as step 1, recording the enrichment and its counts.
+7. Commit the changed durable files on dev (enrichment-delta.md stays git-ignored). Put the message in the command (git commit -F - with a quoted heredoc), with "for #62" and the trailer Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>, and check it for closing keywords. git push origin dev. Run gh run watch on that commit's CI run in the foreground, with the Bash timeout 600000. If it times out before the run ends, run the same watch once more and report. Watching again is not a rerun of CI. A failing run is a stop.
+8. Stop when enrichment is complete, before the Construction Design PR gate (pr-checkpoint.md Section 5). Do not build its description, write its instructions file or open a PR. Report:
+   - the HUMAN DECISION line, quoted;
+   - step 2's output;
+   - the gates checked (2.2 to 2.4) and their outcome;
+   - each modified and each added TC, as enrichment-delta.md lists it, with counts by happy path and negative;
+   - a table from each NFR-SC row's verification target and each named fixture to its TC;
+   - the L1 and extension compliance summaries;
+   - the commit SHA and origin/dev after the push; the CI run ID and its conclusion;
+   - the audit.md entries added, with their timestamps, and git diff --numstat against 442cbda before the commit;
+   - git status --short;
+   - the stage that runs next, resolved as the rules say;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - QA enrichment follows qa-test-cases.md Section 2; it runs after the unit's design stages and before the pr-checkpoint Construction Design PR gate and Code Generation (2.6), as a distinct announced step.
+  - The L1 Domain Coverage Gate applies per unit; enabled extensions' applicable rules are blocking (spine, L1 gate; Extensions).
+  - A question the PRDs underdetermine is classified via prd-gap-classification.md before it is resolved.
+  - Session artifacts (enrichment-delta.md, working/) are git-ignored (artifact-durability.md).
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output; the file is never rewritten whole (spine, Prompts Logging Requirements).
+  - Plan checkboxes are marked in the same interaction as the work (spine, Plan-Level Checkbox Enforcement).
+- The human's decisions and preferences:
+  - The decision line above; SC-NFR-Q14 B, SC-NFR-Q13 D, RV62-Q1 A, RV61-Q1 A, SC-NFR-Q12 A, Q3 G, Q1 G, SC-NFR-Q2 and Q4 to Q11 A, RV59-Q1 A, RV58-Q1 A, RV56-Q1 A, SC-Q10 A, SC-FD-A17 to A21 A, SC-FD-A20 A's departure from SC-FD-A3 A item 6, RV8-Q1 A, QA-Q2 A and every earlier answer stand.
+  - Every command in the foreground with the Bash timeout 600000; no background tasks (2026-12-18). Never write a command that reads stdin with nothing piped to it.
+  - Commit messages go in the command; "for #N", never a closing keyword.
+  - Test-first, red then green, for every code change (later, at Code Generation).
+  - Dependabot PRs and dependency upgrades are the human's separate maintenance work.
+- The review's rules:
+  - Pacing: this round ends when enrichment is complete, before the Construction Design PR gate.
+  - Where a source is silent or contradictory, raise a question with options and your recommendation, marked as yours; never pick an answer.
+  - Seams for deferred scope: U4's count, ingest order, permits, memory and content-budget check (DO-9), TD-FD-R1 (DO-8), soorma-sdk's splitter, truncation and content shaping, and the GenAI pin's later move keep named seams; test cases owed by U4 or soorma-sdk are named as theirs, not written as U2's.
+  - A change to U1's or M1's code, tests or contract is a stop.
+  - A refused or declined command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Every SHA, run ID and timestamp is copied from the output of the command that produced it (hazard 27).
+  - Report anything decided without asking.
+  - Your scratch folder is /tmp/gen-69e9931b/.
+- Network:
+  - git fetch origin in soorma-core, soorma-prd, soorma-sdk and soorma-aidlc;
+  - git push origin dev in soorma-core;
+  - read-only gh calls (pr view, pr checks, run list, run view, run watch, issue list, issue view, api GET) against soorma-ai/soorma-core, soorma-ai/soorma-prd and soorma-ai/soorma-sdk;
+  - read-only gh api GET against open-telemetry/semantic-conventions, open-telemetry/semantic-conventions-genai, open-telemetry/opentelemetry-specification and open-telemetry/opentelemetry-proto, at a tag or commit;
+  - nothing else.
+- Reads: soorma-prd files at tags and commits through git show or git diff (read-only); soorma-core files; the OpenTelemetry files above, saved under your scratch folder.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/ in soorma-core; your scratch folder.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1 and QA-Q2 A, the human's recorded departures. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS:
+- the Construction Design PR gate and its PR; Code Generation and any other unit;
+- Functional Design or NFR artifact changes (a needed change is a question);
+- changing an answered question;
+- test case files for any unit but span-contract;
+- any gh write (no PRs, issue comments, edits or labels);
+- code, test, contract, workflow or dependency changes;
+- archiving or resetting artifacts;
+- installing packages;
+- edits to files in soorma-prd, soorma-sdk, soorma-aidlc or memory;
+- tags;
+- Docker, servers or containers;
+- ending any process;
+- Dependabot PRs and branches;
+- edits under aidlc-docs/tooling/;
+- settings and alerts;
+- rebase, amend and force-push;
+- pushing any branch but dev;
+- reading ~/.claude or any agent transcript.
+"
+**AI Response**: "Logged review block RV64. Answer: U2 NFR Requirements gate = Continue to Next Stage (approved). Recorded commit 442cbda16013ffb082b6cae29b1d9f1955d43c60 and CI run 50951886013 (success). Next: QA test case enrichment for U2 span-contract (qa-test-cases.md Section 2)."
+**Context**: CONSTRUCTION, U2 span-contract, NFR Requirements approval; QA enrichment to start
+
+---
+
+## U2 span-contract QA test case enrichment (RV64)
+**Timestamp**: 2026-12-22T02:35:20Z
+**User Input**: "(none in this step; continuing review block RV64, logged above)"
+**AI Response**: "Step 3: aidlc-state.md records U2 NFR Requirements APPROVED 2026-12-22T02:26:27Z (RV64, Continue to Next Stage; commit 442cbda, CI run 50951886013 success); NFR Design and Infrastructure Design stay SKIP (SC-Q10 A). Step 4: QA test case enrichment for U2 span-contract under qa-test-cases.md Section 2, announced as a distinct step. Gates: 2.2 qa-test-cases Enabled Yes, scope happy-path-negative; 2.3 test-specs-narrative.md and test-case-index.md exist; 2.4 no enrichment-delta.md existed, so enrichment ran. Sources (2.5): construction/span-contract/functional-design/ and construction/span-contract/nfr-requirements/ only; no nfr-design/ or infrastructure-design/ (SC-Q10 A); no excluded source read for enrichment. Result: TC-SC-001 to 014 refined in place (IDs and forward links kept, 2.9); TC-SC-015 to 030 added with forward link aidlc-docs/platform/m2-self-learning-loop/construction/span-contract/code/ (2.10, 2.11). Counts: 30 test cases, 17 happy path, 13 negative (was 14: 10 happy path, 4 negative); modified 14 (10 happy path, 4 negative); added 16 (7 happy path, 9 negative); removed 0. enrichment-delta.md written (session artifact, git-ignored, aidlc-docs/.gitignore:14). Test cases owed by U4 (TC-TD-005, 008, 013, 014, 016, 017; DO-9) or soorma-sdk (splitter, truncation, content shaping) are named as theirs, not written as U2's. NFR-SC-21 (ingest memory) is U4's; no U2 case. Step 5: L1 verification-target check against the enriched specs: covered 24, N/A 4 (rows 11b, 12, 24, 26), missing 0; rows 2, 6 and 15 verified by review or U4 as the matrix states. Extensions: qa-test-cases 2.2 to 2.13 compliant; security-baseline SECURITY-05 covered by the negative cases, SECURITY-15 fail-closed by TC-SC-029 and 030; soorma-platform-invariants I7 and I9 targets carried (TC-SC-029, 020, 027); pr-checkpoint: the next gate, not run; tickets N/A. No Functional Design or NFR artifact changed. Next: Construction Design PR gate for U2 (pr-checkpoint.md Section 5), not started (RV64 pacing)."
+**Context**: CONSTRUCTION - U2 span-contract, QA test case enrichment (qa-test-cases.md Section 2); stops before the Construction Design PR gate
+
+---
