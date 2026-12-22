@@ -854,6 +854,7 @@ and `ContentLeafValue` are shared. Both are listed in `requestSide` (F1, as writ
 | F1 | `contract/scripts/checks/sides.ts` (U1) | One `requestSide` entry per `$defs` entry of `span-item.schema.json` | SC-Q11 A; RV36 step 3 | Red: `checks.test.ts` "the unchanged contract passes every check" fails with the schema added and no entries |
 | F2 | `REUSE.toml` (repository root, M1) | One annotation: `path = "contract/span-contract/v1/fixtures/**"`, `SPDX-License-Identifier = "Apache-2.0"`, copyright `soorma.ai` | SC-Q11 A; RV36 step 3 | Red: `spdxFindingsOnDisk` reports the first fixture |
 | F3 | `contract/scripts/validator.ts:106` (U1) | Apply the existing `toDefsRefs` to each `*.schema.json` before `addSchema` | SC-Q12 B; RV36 step 3 | Red: a schema file referring to a component fails to compile; green after the one-line change |
+| F4 | `contract/test/checks.test.ts` `compileEveryDefinition` (U1); `contract/scripts/validator.ts` `toDefsRefs` (U1) | `compileEveryDefinition` adds the shared components document and applies `toDefsRefs` to each `*.schema.json`, as `validator.ts:104` to `110` does, with no assertion changed; `validator.ts` exports `toDefsRefs` (the `export` keyword only) | CG-SC-A10 A; RV74 step 3 | Red: `checks.test.ts` TC-WC-037 fails to resolve the span schema's `$ref` to the components; green after the change |
 
 No other U1 or M1 file's code or tests change. `contract/CHANGELOG.md` and `contract/conventions/README.md`
 are text edits U1's `0.2.0` text and SC-Q9 A provide for (BR-SC-26).

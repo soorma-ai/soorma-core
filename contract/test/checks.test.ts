@@ -30,6 +30,7 @@ import {
   contractFindings,
 } from '../scripts/checks/rules.ts';
 import { parseReuse, spdxFindings, spdxFindingsOnDisk } from '../scripts/checks/spdx.ts';
+import { COMPONENTS_ID, toDefsRefs } from '../scripts/validator.ts';
 import { contract } from './helpers.ts';
 
 type Defs = Record<string, Record<string, any>>;
@@ -45,10 +46,19 @@ function mutate(change: (envelope: Defs, components: Defs) => void): Contract {
   return c;
 }
 
-/** Adds every contract schema file to `ajv`, then compiles each file and each of its `$defs`. */
+/**
+ * Adds the shared components and every contract schema file to `ajv`, as `createValidator` does
+ * (F4), then compiles each file and each of its `$defs`.
+ */
 function compileEveryDefinition(ajv: Ajv2020, c: Contract): void {
   const files = c.documents.filter((d) => d.path.endsWith('.schema.json'));
-  for (const doc of files) ajv.addSchema(doc.data as object);
+  const components = (
+    documentAt(c, 'conventions/components.openapi.yaml').data as {
+      components: { schemas: unknown };
+    }
+  ).components.schemas;
+  ajv.addSchema({ $id: COMPONENTS_ID, $defs: toDefsRefs(components) });
+  for (const doc of files) ajv.addSchema(toDefsRefs(doc.data) as object);
   for (const doc of files) {
     const { $id, $defs } = doc.data as { $id: string; $defs: Record<string, unknown> };
     expect(ajv.getSchema($id)).toBeDefined();

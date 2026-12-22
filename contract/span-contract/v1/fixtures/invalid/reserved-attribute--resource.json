@@ -1,0 +1,35 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          { "key": "service.name", "value": { "stringValue": "checkout" } },
+          { "key": "soorma.instance", "value": { "stringValue": "i-1" } }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": { "name": "soorma-sdk", "version": "0.1.0" },
+          "spans": [
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "00f067aa0ba902b7",
+              "name": "compute totals",
+              "kind": 1,
+              "startTimeUnixNano": "1798000000000000000",
+              "endTimeUnixNano": "1798000000001000000"
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "e457b5a2e4d86bd1",
+              "name": "compute totals",
+              "kind": 1,
+              "startTimeUnixNano": "1798000000000000000",
+              "endTimeUnixNano": "1798000000001000000"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

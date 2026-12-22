@@ -79,7 +79,7 @@ function location(schema: ContractSchema): string {
 
 const SURFACE_PATHS: ReadonlySet<string> = new Set(SURFACES.map((s) => `${s}.openapi.yaml`));
 
-function toDefsRefs(value: unknown): unknown {
+export function toDefsRefs(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(toDefsRefs);
   if (!isObject(value)) return value;
   const out: Record<string, unknown> = {};
