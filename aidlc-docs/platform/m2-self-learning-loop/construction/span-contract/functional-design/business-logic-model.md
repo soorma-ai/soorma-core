@@ -10,6 +10,20 @@ this stage.
 
 An item is one span in its context: `(resource, scope, span)`. A submission is judged item by item.
 
+*(run 2)* Before any item is judged, the **item bound** is counted over every item in **submission order**,
+whatever its form (OBS v1.1 971, 975-980; BR-SC-18). Items from the one after the bound onward are
+rejected per item as ***beyond bound*** and are not judged below. *(RV55, SC-FD-A17 A)* U4 counts at
+ingest; U2 ships `fixtures/submission-order/`, the order as pointer lists, with no value. The wire value
+is `beyond_bound` (SC-FD-A20 A). Ingest's order of the whole-submission checks before the count is U4's.
+
+```text
+n = 0
+for each item in submission order (resourceSpans[r], scopeSpans[s], spans[i]; depth first)
+  n = n + 1
+  n > item bound  -> rejected: beyond bound (not judged for its form)        (run 2)
+  otherwise       -> judged as below
+```
+
 ```text
 for each resourceSpans[r]
   for each scopeSpans[s]
@@ -17,13 +31,17 @@ for each resourceSpans[r]
       1. base shape (BR-SC-01)                     -> malformed: missing member
       2. type (BR-SC-19)                           -> malformed: type
       3. identifiers (BR-SC-03)                    -> malformed: identifier
-      4. bounds inside the item (BR-SC-17)         -> malformed: over bound
+      4. bounds inside the item (BR-SC-17)         -> malformed: member over bound (run 2: renamed, SC-FD-A20 A)
       5. reserved keys on span, events, links,
          and on its resource and scope (BR-SC-10, 11)
                                                    -> rejected: reserved attribute
       6. a capped key repeated (BR-SC-11b)         -> malformed: attribute key repeated
       7. reserved event names (BR-SC-08)           -> malformed: reserved event name
       8. recognised kind? (BR-SC-02, 04)
+           continuation (run 2; SC-FD-A19 A: INTERNAL, name "continue ...")
+               -> parent present?                  -> malformed: missing member
+               -> no attributes; events only the
+                  three contract-named?            -> malformed: continuation member
            yes -> its required attribute present?  -> malformed: required attribute missing
            no  -> unrecognised, recorded as asserted
       9. otherwise well-formed                     -> accepted (U4 stamps, samples, records)
@@ -39,7 +57,12 @@ item, it uses this order; that is U4's to confirm.
 A reserved key on a resource or scope rejects every item under it, each listed with its own pointer.
 
 **Not judged per item**: the declared version (whole submission, BR-SC-24); the body's size and
-parse (U4, DO-6); submission-level counts (**held**, GAP-SC-001).
+parse (U4, DO-6); submission-level counts (**held**, GAP-SC-001). *(run 2)* Now: the declared version
+(BR-SC-24); the body bound (BR-SC-32), checked first, and the parse (refused whole; U4, M2-TECH-10;
+OBS v1.1 973, 1004-1005); the item bound, counted as above before items are judged (BR-SC-18). Each
+item's members are judged against their member bounds at step 4 (BR-SC-17; 972). A continuation is
+judged as any item, recognised by kind INTERNAL and the name prefix `continue ` (SC-FD-A19 A), and
+judged at step 8 below.
 
 ## 2. Version declaration and the window (OBS FR-007, §7b *Versioning*; SC-Q9 A)
 
@@ -51,7 +74,7 @@ header Soorma-Span-Contract-Version
   in the set                               -> judge each item under that version (section 1)
 ```
 
-When v2 ships, the set becomes `{1, 2}` for the window's length (set at NFR Requirements), then `{2}`.
+When v2 ships, the set becomes `{1, 2}` for the window's length (set at NFR Requirements; *(run 2; RV61-Q1 A)* settled there: NFR-SC-17, SC-NFR-Q5 A, the length published with v2), then `{2}`.
 Each item is judged under the version its submission declares.
 
 ## 3. The sampling rule (OBS FR-009, §7a §4; SC-Q3 D)
@@ -99,8 +122,9 @@ a change to contract/span-contract/
   conventions pin moved, renaming or removing a role's attribute?   -> breaking
   sampling mapping changed?                                          -> breaking (vectors change)
   a bound tightened?                                                 -> breaking (a valid fixture turns invalid)
+  what a continuation span carries changed?                          -> breaking (run 2; OBS v1.1 959)
   optional attribute, kind or event added; class values widened;
-  a bound loosened                                                   -> compatible
+  a bound loosened, the floor and one-of-each still held             -> compatible (run 2: the condition, 954, 1006-1010)
 breaking -> a new span contract version, the window, a changelog row
 ```
 
