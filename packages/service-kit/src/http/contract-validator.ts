@@ -10,6 +10,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { Ajv2020, type ErrorObject, type ValidateFunction } from 'ajv/dist/2020.js';
 import { parse as parseYaml } from 'yaml';
+import { operationVersions } from './operation-versions.ts';
 import type { FieldError } from './problems.ts';
 
 const BASE = 'https://soorma.ai/contract/';
@@ -71,12 +72,14 @@ function fieldErrors(errors: ErrorObject[]): FieldError[] {
 export class ContractValidator<Schema extends string> {
   private readonly ajv: Ajv2020;
   private readonly document: string;
+  private readonly parsed: unknown;
   private readonly validators: Map<Schema, ValidateFunction>;
 
   constructor(options: ContractValidatorOptions<Schema>) {
     const ajv = new Ajv2020({ strict: true, allErrors: true });
     this.ajv = ajv;
     this.document = options.document;
+    this.parsed = read(options.document);
     ajv.addSchema(read('envelope.schema.json') as object);
     ajv.addSchema(read('delivery.schema.json') as object);
     ajv.addSchema({
@@ -85,7 +88,7 @@ export class ContractValidator<Schema extends string> {
     });
     ajv.addSchema({
       $id: `${BASE}${options.document}`,
-      $defs: schemasOf(read(options.document)),
+      $defs: schemasOf(this.parsed),
     });
     this.validators = new Map();
     for (const name of options.schemas) {
@@ -107,6 +110,15 @@ export class ContractValidator<Schema extends string> {
     const fn = this.ajv.getSchema(id);
     if (!fn) throw new Error(`no definition ${document}#${name}`);
     return fn(value) === true; // the contract's schemas are synchronous
+  }
+
+  /**
+   * The contract versions `operationId` accepts, from its x-soorma-since in
+   * the service's document (M2 U3 BR-IC-32; DO-4). Throws for an operation
+   * the document lacks or leaves unmarked, so a service cannot start unchecked.
+   */
+  versionsFor(operationId: string): readonly string[] {
+    return operationVersions(this.parsed, operationId);
   }
 
   /** The field errors, or none. A detail never echoes the value. */

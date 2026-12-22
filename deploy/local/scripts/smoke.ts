@@ -849,7 +849,7 @@ async function eventIngests(): Promise<string[]> {
       anonymous.status === 401 &&
         anonymous.protocol === 'TLSv1.3' &&
         problem.code === 'credential_refused' &&
-        anonymous.headers['soorma-contract-version'] === '0.1.0' &&
+        anonymous.headers['soorma-contract-version'] === '0.2.0' &&
         typeof anonymous.headers['soorma-request-id'] === 'string' &&
         problem.instance === `urn:soorma:request:${String(anonymous.headers['soorma-request-id'])}`,
       `${anonymous.status} ${anonymous.protocol}`,

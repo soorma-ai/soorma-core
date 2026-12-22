@@ -65,7 +65,7 @@ function assertProblem(r: Response): void {
   expect(body.status).toBe(r.status);
   expect(typeof body.title).toBe('string');
   expect(body.instance).toBe(`urn:soorma:request:${String(r.headers['soorma-request-id'])}`);
-  expect(r.headers['soorma-contract-version']).toBe('0.1.0');
+  expect(r.headers['soorma-contract-version']).toBe('0.2.0');
   if (r.status === 401) expect(r.headers['www-authenticate']).toBe('Bearer');
   else expect(r.headers['www-authenticate']).toBeUndefined();
   expect(r.text).not.toMatch(/soorma_rs_|soorma_ac_|stack|at \w+ \(/);
@@ -511,7 +511,7 @@ describe('TC-AC-030, 018: any other path or method on S3 is a bare 404', () => {
     const r = await request(g.edge, path, { method });
     expect(r.status).toBe(404);
     expect(r.text).toBe('');
-    expect(r.headers['soorma-contract-version']).toBe('0.1.0');
+    expect(r.headers['soorma-contract-version']).toBe('0.2.0');
     expect(r.headers['soorma-request-id']).toBeDefined();
   });
 });
@@ -613,5 +613,20 @@ describe('TC-AC-043: the same credential from another address resolves the same'
         headers: { 'soorma-contract-version': '0.1.0' },
       });
     expect(inQuery.statusCode).toBe(401);
+  });
+});
+
+describe('TC-WC-002 (runtime half; M2 U3 DO-4): an M1 operation admits 0.1.0 and 0.2.0 clients', () => {
+  it('bootstrap accepts either declared version, and answers Soorma-Contract-Version: 0.2.0', async () => {
+    for (const version of ['0.1.0', '0.2.0']) {
+      const agent = agentId();
+      const secret = await registered(g, agent);
+      const r = await request(g.edge, BOOTSTRAP, {
+        body: { agent, secret: secret.value, instance: 'i-1' },
+        headers: { 'soorma-contract-version': version },
+      });
+      expect(r.status, version).toBe(200);
+      expect(r.headers['soorma-contract-version'], version).toBe('0.2.0');
+    }
   });
 });

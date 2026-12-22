@@ -5,6 +5,11 @@
 // module such as P1 loads no NestJS at run time.
 export { ContractValidator, type ContractValidatorOptions } from './contract-validator.ts';
 export {
+  checkOperationVersion,
+  loadOperationVersions,
+  operationVersions,
+} from './operation-versions.ts';
+export {
   BODY_LIMIT,
   createAdapter,
   type AdapterOptions,

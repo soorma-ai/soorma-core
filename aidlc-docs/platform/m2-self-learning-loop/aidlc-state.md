@@ -4,7 +4,7 @@
 - **Project**: soorma-core: M2 self-learning loop (server side)
 - **Project Type**: Brownfield
 - **Start Date**: 2026-12-18T04:54:22Z
-- **Current Stage**: CONSTRUCTION - U1 `wire-contract` **COMPLETE** (Code Generation APPROVED 2026-12-20T08:15:15Z, RV34-Q1 A; PR 72 merged as `6f591cc`); U2 `span-contract` **COMPLETE** (Code Generation APPROVED 2026-12-22T17:19:26Z, RV82-Q1 A; code PR 81 merged as `4e98015`); U3 `identity-control` Functional Design **APPROVED** 2026-12-22T20:17:34Z (IC-FD-A2 B, RV84); NFR Requirements **APPROVED** 2026-12-22T20:29:26Z (RV86-Q1 A); NFR Design and Infrastructure Design SKIP (IC-Q10 A); QA enrichment done (20 cases); Construction Design PR gate **APPROVED** 2026-12-22T21:04:04Z (RV87-Q1 A; PR 82 merged as `0404cee`); **Code Generation Part 1** (RV87). The U2 history this line carried is in the stage list below and in audit.md
+- **Current Stage**: CONSTRUCTION - U1 `wire-contract` **COMPLETE** (Code Generation APPROVED 2026-12-20T08:15:15Z, RV34-Q1 A; PR 72 merged as `6f591cc`); U2 `span-contract` **COMPLETE** (Code Generation APPROVED 2026-12-22T17:19:26Z, RV82-Q1 A; code PR 81 merged as `4e98015`); U3 `identity-control` Functional Design **APPROVED** 2026-12-22T20:17:34Z (IC-FD-A2 B, RV84); NFR Requirements **APPROVED** 2026-12-22T20:29:26Z (RV86-Q1 A); NFR Design and Infrastructure Design SKIP (IC-Q10 A); QA enrichment done (20 cases); Construction Design PR gate **APPROVED** 2026-12-22T21:04:04Z (RV87-Q1 A; PR 82 merged as `0404cee`); **Code Generation** plan APPROVED 2026-12-22T21:25:19Z (RV88-Q1 A); Part 2 G1 done (RV88); stopped for review before G2 (CG-IC-A1 A). The U2 history this line carried is in the stage list below and in audit.md
 - **Milestone**: M2, Self-learning loop (from the slice brief; matches `aiprd-docs/build-sequence.md` on soorma-prd `origin/main`)
 - **Slice brief**: soorma-prd/backlog/m2-self-learning-loop.md (`soorma-core` column of *Repositories and sessions*)
 
@@ -331,7 +331,7 @@ Written at opt-in under `local-only` (security-baseline.md, *Deployment Context 
   - [ ] Infrastructure Design: **SKIP** (IC-Q10 A; confirmed at NFR approval, RV86: U3 deploys nothing new)
   - [x] QA enrichment (RV86): TC-IC-001 to 012 refined in place, TC-IC-013 to 020 added (20 cases: 7 happy path, 13 negative); sources `construction/identity-control/functional-design/` and `nfr-requirements/` only; no ID renumbered; timing, deadline and failure-injection checks left in the design artifacts' verification columns (outside happy-path-negative); `enrichment-delta.md` git-ignored; no question
   - [x] Construction Design PR gate: **APPROVED** 2026-12-22T21:04:04Z (RV87-Q1 A; PR 82, merge `0404cee`)
-  - [ ] Code Generation: Part 1 (plan) started RV87
+  - [ ] Code Generation: Part 1 plan **APPROVED** 2026-12-22T21:25:19Z (RV88-Q1 A; CG-IC-A1 to A6 all A): `construction/working/identity-control-code-generation-plan.md` (git-ignored); groups G1 (DO-4, the version gate) to G5 (records, the code PR), 36 steps; E-1 to E-21 with the class 3 changes approved as worded (CG-IC-A3 A); cadence: stop after each group (CG-IC-A1 A). Part 2: **G1 done** (RV88; DO-4: server version `0.2.0`, accepted `{0.1.0, 0.2.0}`, the per-operation gate reading `x-soorma-since` in S1 to S4; E-1 to E-10 as worded; fix G1.5a for a lint error; gate steps 1 to 17 green except e2e TC-AR-059's timeout, recorded as environment); G2 next
 
 ### 🟡 OPERATIONS PHASE
 - [ ] Operations: placeholder

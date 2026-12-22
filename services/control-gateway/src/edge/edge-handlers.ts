@@ -49,7 +49,6 @@ import {
 } from '@soorma/credentials';
 import { newRecordId, withTransaction } from '@soorma/env-store';
 import {
-  CONTRACT_VERSION,
   presentedEnvironmentCredential,
   ProblemError,
   type FieldError,
@@ -66,7 +65,7 @@ import {
 } from '@soorma/registry';
 import { UnavailableError } from '@soorma/service-kit';
 import type { SignInStatus } from '@soorma/service-kit';
-import { rawBody } from '@soorma/service-kit/http';
+import { checkOperationVersion, rawBody } from '@soorma/service-kit/http';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 import type { Runtime } from '../runtime.ts';
 import { CREDENTIAL_LIFETIME_MS } from '../settings.ts';
@@ -99,11 +98,25 @@ interface Presented {
   record: CredentialRecord;
 }
 
+/** S2's edge operations, each gated by its own x-soorma-since (M2 U3 DO-4). */
+const OPERATIONS = [
+  'issueEnvironmentCredential',
+  'renewEnvironmentCredential',
+  'endEnvironmentCredential',
+  'grantToHuman',
+  'registerAgent',
+  'issueRegistrationSecret',
+] as const;
+type Operation = (typeof OPERATIONS)[number];
+
 export class EdgeHandlers {
   private readonly rt: Runtime;
+  /** Each operation's accepted versions, read once: an unmarked operation stops start-up. */
+  private readonly versions: ReadonlyMap<Operation, readonly string[]>;
 
   constructor(runtime: Runtime) {
     this.rt = runtime;
+    this.versions = new Map(OPERATIONS.map((o) => [o, runtime.validator.versionsFor(o)]));
   }
 
   // ---- issueEnvironmentCredential (BR-IS, BR-EC-01, 04) ------------------------
@@ -112,7 +125,7 @@ export class EdgeHandlers {
     const check = await this.rt.signIn.check(request.raw.rawHeaders);
     if (!check.accepted) this.refuse(request, check.code, 'sign_in_refused');
     const { claims, status } = check;
-    this.contractVersion(request);
+    this.contractVersion(request, 'issueEnvironmentCredential');
     this.noBody(request);
     const principal = claims.principal;
     if (
@@ -174,7 +187,7 @@ export class EdgeHandlers {
     const status = await this.rt.orgLevel.signInStatus(record.issuedFrom);
     if (status.status !== 'live')
       this.refuse(request, 'credential_refused', 'sign_in_ended', principal);
-    this.contractVersion(request);
+    this.contractVersion(request, 'renewEnvironmentCredential');
     this.noBody(request);
     const now = this.rt.clock.now();
     const expiresAt = this.cap(now, status);
@@ -232,7 +245,7 @@ export class EdgeHandlers {
   async end(request: FastifyRequest, reply: FastifyReply): Promise<void> {
     const { claims } = await this.presented(request);
     const principal = claims.principal;
-    this.contractVersion(request);
+    this.contractVersion(request, 'endEnvironmentCredential');
     this.noBody(request);
     const now = this.rt.clock.now();
     const ended = await withTransaction(this.rt.store, async (tx) => {
@@ -269,7 +282,7 @@ export class EdgeHandlers {
   async grant(request: FastifyRequest, reply: FastifyReply): Promise<void> {
     const { claims } = await this.presented(request);
     const actor = claims.principal;
-    this.contractVersion(request);
+    this.contractVersion(request, 'grantToHuman');
     // Step 6: the schema, then the accepted identifiers, before authority.
     const value = this.json_(request);
     const errors = this.rt.validator.validate('GrantRequest', value);
@@ -350,7 +363,7 @@ export class EdgeHandlers {
   async registerAgent(request: FastifyRequest, reply: FastifyReply): Promise<void> {
     const { claims } = await this.presented(request);
     const sponsor = claims.principal;
-    this.contractVersion(request);
+    this.contractVersion(request, 'registerAgent');
     // Step 6: the schema; then the request's own sets, before any state is read.
     const value = this.json_(request);
     const errors = this.rt.validator.validate('RegistrationRequest', value);
@@ -460,7 +473,7 @@ export class EdgeHandlers {
   async issueRegistrationSecret(request: FastifyRequest, reply: FastifyReply): Promise<void> {
     const { claims } = await this.presented(request);
     const issuer = claims.principal;
-    this.contractVersion(request);
+    this.contractVersion(request, 'issueRegistrationSecret');
     const value = this.json_(request);
     const errors = this.rt.validator.validate('RegistrationSecretRequest', value);
     if (errors.length > 0) throw new ProblemError('malformed_request', { errors });
@@ -598,9 +611,13 @@ export class EdgeHandlers {
     return toSeconds(Math.min(now.getTime() + CREDENTIAL_LIFETIME_MS, status.expiresAt.getTime()));
   }
 
-  private contractVersion(request: FastifyRequest): void {
-    if (request.headers['soorma-contract-version'] !== CONTRACT_VERSION)
-      throw new ProblemError('unsupported_contract_version');
+  /** Step 5: the declared version, one the operation accepts (BR-IC-32). */
+  private contractVersion(request: FastifyRequest, operation: Operation): void {
+    const declared = request.headers['soorma-contract-version'];
+    checkOperationVersion(
+      typeof declared === 'string' ? declared : undefined,
+      this.versions.get(operation)!,
+    );
   }
 
   /** The credential operations take no body (D-EHA-24). */

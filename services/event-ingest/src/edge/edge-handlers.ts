@@ -42,7 +42,7 @@ import { sponsorForRecord } from '@soorma/registry';
 import type { SecretText } from '@soorma/service-kit';
 import { rawBody } from '@soorma/service-kit/http';
 import type { FastifyReply, FastifyRequest } from 'fastify';
-import type { Runtime } from '../runtime.ts';
+import type { IngestOperation, Runtime } from '../runtime.ts';
 import { DELIVERY_PAYLOAD_BOUND, RETRY_AFTER_SECONDS } from '../settings.ts';
 import { deliveryFrame as sseDelivery, Stream } from '../stream/stream.ts';
 import { releasePermit } from '../throttle.ts';
@@ -96,11 +96,11 @@ interface Presented {
 
 export class EdgeHandlers {
   private readonly rt: Runtime;
-  private readonly admission: EnvelopeAdmission;
+  private readonly admissions: Readonly<Record<IngestOperation, EnvelopeAdmission>>;
 
   constructor(runtime: Runtime) {
     this.rt = runtime;
-    this.admission = runtime.admission;
+    this.admissions = runtime.admissions;
   }
 
   // ---- publish (BR-PB) -------------------------------------------------------------
@@ -109,7 +109,14 @@ export class EdgeHandlers {
     markReached(request);
     const { context } = await this.present(request);
     const body = this.parse(request, true);
-    const admitted = await this.admit(request, context, body, PUBLISH_FORM, 'event:publish');
+    const admitted = await this.admit(
+      request,
+      context,
+      body,
+      PUBLISH_FORM,
+      'event:publish',
+      'publish',
+    );
     // The frame first: a frame that cannot be built leaves no record behind a 500.
     const frame = deliveryFrame(admitted, (body as Record<string, unknown>).payload);
     // Then the record, in its own transaction; nothing is delivered without it (D-ET-09, 16).
@@ -134,7 +141,14 @@ export class EdgeHandlers {
     markReached(request);
     const { context, expiresAt } = await this.present(request);
     const body = this.parse(request, false);
-    const admitted = await this.admit(request, context, body, SUBSCRIBE_FORM, 'event:subscribe');
+    const admitted = await this.admit(
+      request,
+      context,
+      body,
+      SUBSCRIBE_FORM,
+      'event:subscribe',
+      'subscribe',
+    );
     // The open-stream cap (D-ET-25): a slot, held until the stream registers.
     const slot = this.rt.streams.reserve(context.cid);
     if (!slot) {
@@ -257,8 +271,9 @@ export class EdgeHandlers {
     body: unknown,
     bodyForm: BodyForm,
     required: string,
+    operation: IngestOperation,
   ): Promise<Admitted> {
-    const result = await this.admission.admit({
+    const result = await this.admissions[operation].admit({
       body,
       bodyForm,
       contractVersionHeader: rawHeaderValues(request.raw.rawHeaders, 'soorma-contract-version'),
@@ -272,6 +287,10 @@ export class EdgeHandlers {
       throw new ProblemError(code, {
         ...(errors ? { errors: errors.map((e) => ({ ...e })) } : {}),
         ...(retryAfterSeconds === undefined ? {} : { retryAfterSeconds }),
+        // The operation's own versions (M2 U3 BR-IC-32; DO-4).
+        ...(code === 'unsupported_contract_version'
+          ? { supportedVersions: this.rt.versions[operation] }
+          : {}),
       });
     }
     return result.admitted;

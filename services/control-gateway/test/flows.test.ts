@@ -468,7 +468,7 @@ describe('refusals, in the check order', () => {
       headers: { 'soorma-request-id': 'client-chosen' },
     });
     expect(r.headers['soorma-request-id']).not.toBe('client-chosen');
-    expect(r.headers['soorma-contract-version']).toBe('0.1.0');
+    expect(r.headers['soorma-contract-version']).toBe('0.2.0');
   });
 
   it('TC-EHA-049: a forged sign-in and a forged environment credential are refused', async () => {
@@ -504,5 +504,31 @@ describe('TC-EHA-021: a direct human operation is attributed to the human, with 
         null,
       ]);
     }
+  });
+});
+
+describe('TC-WC-002 (runtime half; M2 U3 DO-4): an M1 operation admits 0.1.0 and 0.2.0 clients', () => {
+  it('issuance accepts either declared version, and answers Soorma-Contract-Version: 0.2.0', async () => {
+    for (const version of ['0.1.0', '0.2.0']) {
+      const s = await g.stub.signIn(g.admin);
+      const r = await post(g.edge, '/environment-credentials', {
+        credential: s.token,
+        headers: { 'soorma-contract-version': version },
+      });
+      expect(r.status, version).toBe(200);
+      expect(r.headers['soorma-contract-version'], version).toBe('0.2.0');
+    }
+  });
+});
+
+describe('TC-WC-006 (M2 U3 DO-4): a client declaring an unaccepted version is refused', () => {
+  it('9.9.9 is unsupported_contract_version, listing the versions the operation accepts', async () => {
+    const s = await g.stub.signIn(g.admin);
+    const r = await post(g.edge, '/environment-credentials', {
+      credential: s.token,
+      headers: { 'soorma-contract-version': '9.9.9' },
+    });
+    expect(problem(r)).toEqual({ status: 400, code: 'unsupported_contract_version' });
+    expect(r.body.supportedVersions).toEqual(['0.1.0', '0.2.0']);
   });
 });

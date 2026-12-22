@@ -16,10 +16,10 @@
 import type { components } from '@soorma/contract/types/org-gateway';
 import type { PrincipalReference, SignInClaims } from '@soorma/service-kit';
 import type { IssuedSignIn, MaterialChangeResult, Refusal } from '@soorma/org-identity';
-import { CONTRACT_VERSION, presentedCredentialHeaders, ProblemError } from '@soorma/perimeter';
+import { presentedCredentialHeaders, ProblemError } from '@soorma/perimeter';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 import type { RequestSchema } from '../contract-validator.ts';
-import { rawBody } from '@soorma/service-kit/http';
+import { checkOperationVersion, rawBody } from '@soorma/service-kit/http';
 import type { Runtime } from '../runtime.ts';
 
 type Schemas = components['schemas'];
@@ -49,17 +49,31 @@ function wireChange(result: MaterialChangeResult): Schemas['ChangeMaterialRespon
   return { type: result.type, retired: [...result.retired], signInsEnded: result.signInsEnded };
 }
 
+/** S1's edge operations, each gated by its own x-soorma-since (M2 U3 DO-4). */
+const OPERATIONS = [
+  'firstAuthenticate',
+  'authenticate',
+  'renewSignIn',
+  'endSignIn',
+  'changeMaterial',
+] as const;
+type Operation = (typeof OPERATIONS)[number];
+
 export class EdgeHandlers {
   private readonly rt: Runtime;
+  /** Each operation's accepted versions, read once: an unmarked operation stops start-up. */
+  private readonly versions: ReadonlyMap<Operation, readonly string[]>;
 
   constructor(runtime: Runtime) {
     this.rt = runtime;
+    this.versions = new Map(OPERATIONS.map((o) => [o, runtime.validator.versionsFor(o)]));
   }
 
   async firstAuthenticate(request: FastifyRequest, reply: FastifyReply): Promise<void> {
     const body = this.unauthenticated<Schemas['FirstAuthenticateRequest']>(
       request,
       'FirstAuthenticateRequest',
+      'firstAuthenticate',
     );
     const result = await this.rt.identity.firstAuthenticate(
       body.principal,
@@ -86,6 +100,7 @@ export class EdgeHandlers {
     const body = this.unauthenticated<Schemas['AuthenticateRequest']>(
       request,
       'AuthenticateRequest',
+      'authenticate',
     );
     const result = await this.rt.identity.authenticate(
       body.principal,
@@ -100,7 +115,7 @@ export class EdgeHandlers {
   }
 
   async renewSignIn(request: FastifyRequest, reply: FastifyReply): Promise<void> {
-    const claims = await this.signInBearing(request);
+    const claims = await this.signInBearing(request, 'renewSignIn');
     const reference = { organization: this.rt.organization, principal: claims.principal };
     const result = await this.rt.identity.renewSignIn(claims);
     if (!result.ok) return this.refused(request, reference, result.refusal);
@@ -112,7 +127,7 @@ export class EdgeHandlers {
   }
 
   async endSignIn(request: FastifyRequest, reply: FastifyReply): Promise<void> {
-    const claims = await this.signInBearing(request);
+    const claims = await this.signInBearing(request, 'endSignIn');
     const reference = { organization: this.rt.organization, principal: claims.principal };
     const result = await this.rt.identity.endSignIn(claims);
     if (!result.ok) return this.refused(request, reference, result.refusal);
@@ -124,6 +139,7 @@ export class EdgeHandlers {
     const body = this.unauthenticated<Schemas['ChangeMaterialRequest']>(
       request,
       'ChangeMaterialRequest',
+      'changeMaterial',
     );
     const result = await this.rt.identity.changeMaterial(body.principal, body.current, body.change);
     if (!result.ok) return this.refused(request, body.principal, result.refusal);
@@ -139,7 +155,11 @@ export class EdgeHandlers {
   // ---- The check order -------------------------------------------------------
 
   /** Steps 2 to 4 for an operation naming no security scheme; returns the valid body. */
-  private unauthenticated<T>(request: FastifyRequest, schema: RequestSchema): T {
+  private unauthenticated<T>(
+    request: FastifyRequest,
+    schema: RequestSchema,
+    operation: Operation,
+  ): T {
     const presented = presentedCredentialHeaders(request.raw.rawHeaders);
     if (presented.length > 0)
       throw new ProblemError('malformed_request', {
@@ -148,7 +168,7 @@ export class EdgeHandlers {
           detail: 'This operation accepts no credential',
         })),
       });
-    this.contractVersion(request);
+    this.contractVersion(request, operation);
     const value = this.json_(request);
     const errors = this.rt.validator.validate(schema, value);
     if (errors.length > 0) throw new ProblemError('malformed_request', { errors });
@@ -156,10 +176,13 @@ export class EdgeHandlers {
   }
 
   /** Steps 2 to 5, then no body, for renewSignIn and endSignIn. */
-  private async signInBearing(request: FastifyRequest): Promise<SignInClaims> {
+  private async signInBearing(
+    request: FastifyRequest,
+    operation: Operation,
+  ): Promise<SignInClaims> {
     const check = await this.rt.perimeter.check(request.raw.rawHeaders);
     if (!check.accepted) throw new ProblemError(check.code);
-    this.contractVersion(request);
+    this.contractVersion(request, operation);
     if (rawBody(request).length > 0)
       throw new ProblemError('malformed_request', {
         errors: [{ pointer: '', detail: 'This operation takes no request body' }],
@@ -167,9 +190,13 @@ export class EdgeHandlers {
     return check.claims;
   }
 
-  private contractVersion(request: FastifyRequest): void {
-    if (request.headers['soorma-contract-version'] !== CONTRACT_VERSION)
-      throw new ProblemError('unsupported_contract_version');
+  /** Step 5: the declared version, one the operation accepts (BR-IC-32). */
+  private contractVersion(request: FastifyRequest, operation: Operation): void {
+    const declared = request.headers['soorma-contract-version'];
+    checkOperationVersion(
+      typeof declared === 'string' ? declared : undefined,
+      this.versions.get(operation)!,
+    );
   }
 
   private json_(request: FastifyRequest): unknown {

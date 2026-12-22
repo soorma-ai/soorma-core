@@ -32,11 +32,10 @@ import {
   type RevocationSource,
   type VerifyKeyRing,
 } from '@soorma/credentials';
-import { SUPPORTED_VERSIONS } from '@soorma/perimeter';
 import { createPolicyDecision } from '@soorma/policy-decision';
 import type { EnvironmentRef } from '@soorma/policy-decision-seam';
 import { agentFactsFromStore } from '@soorma/registry';
-import type { Clock, Semaphore, Store } from '@soorma/service-kit';
+import { loadOperationVersions, type Clock, type Semaphore, type Store } from '@soorma/service-kit';
 import { createInProcessChannel, type Channel, type OrderKey } from './channel/channel.ts';
 import type { Scheduler, Timer } from './scheduler.ts';
 import type { SecurityLog } from './security-log.ts';
@@ -70,6 +69,9 @@ export const DEFAULT_FACTORIES: CacheFactories = Object.freeze({
   createCachingAgentFacts,
 });
 
+/** S4's two operations, by operationId (event-ingest.openapi.yaml). */
+export type IngestOperation = 'publish' | 'subscribe';
+
 export interface Runtime {
   /** E's configured identity: S4 serves this environment only (O4). */
   readonly environment: EnvironmentRef;
@@ -79,8 +81,13 @@ export interface Runtime {
   readonly ring: VerifyKeyRing;
   /** P5's fail-closed cache, ttl PROPAGATION_BOUND_MS. */
   readonly revocation: RevocationSource;
-  /** U3's entry point, built once (BR-EP-01). */
-  readonly admission: EnvelopeAdmission;
+  /**
+   * U3's entry point, built once per operation (BR-EP-01), each with the
+   * contract versions its x-soorma-since admits (M2 U3 BR-IC-32; DO-4).
+   */
+  readonly admissions: Readonly<Record<IngestOperation, EnvelopeAdmission>>;
+  /** Each operation's accepted contract versions, for its refusal's supportedVersions. */
+  readonly versions: Readonly<Record<IngestOperation, readonly string[]>>;
   /** E's fan-out channel (NP-ET-08). */
   readonly channel: Channel;
   readonly streams: StreamRegistry;
@@ -132,15 +139,21 @@ export function assembleRuntime(parts: {
     ttl: PROPAGATION_BOUND_MS,
     clock: { now: () => clock.now().getTime() },
   });
-  const admission = createEnvelopeAdmission({
-    acceptedVersions: SUPPORTED_VERSIONS,
-    scope: environment,
-    keyRing: parts.sealKeys,
-    facts,
-    policyFactory: createPolicyDecision,
-    humanGrants,
-    securityLog: log,
-  });
+  // One admission per operation, each gated by its own marker: an unmarked
+  // operation in S4's document stops start-up (DO-4).
+  const versionsFor = loadOperationVersions('event-ingest.openapi.yaml');
+  const versions = { publish: versionsFor('publish'), subscribe: versionsFor('subscribe') };
+  const admissionFor = (operation: IngestOperation): EnvelopeAdmission =>
+    createEnvelopeAdmission({
+      acceptedVersions: versions[operation],
+      scope: environment,
+      keyRing: parts.sealKeys,
+      facts,
+      policyFactory: createPolicyDecision,
+      humanGrants,
+      securityLog: log,
+    });
+  const admissions = { publish: admissionFor('publish'), subscribe: admissionFor('subscribe') };
   const channel = parts.channel ?? createInProcessChannel();
   const streams = new StreamRegistry(channel);
   let sweep: Timer | undefined;
@@ -152,7 +165,8 @@ export function assembleRuntime(parts: {
     store: parts.store,
     ring: parts.ring,
     revocation,
-    admission,
+    admissions,
+    versions,
     channel,
     streams,
     clock,
