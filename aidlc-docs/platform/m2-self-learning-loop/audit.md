@@ -7838,3 +7838,93 @@ OUT OF BOUNDS
 **Context**: Code Generation Part 2, span-contract (U2), G5.1
 
 ---
+
+## Code Generation Part 2: span-contract code PR (RV81 step 5)
+**Timestamp**: 2026-12-22T16:38:05Z
+**User Input**: "(none; RV81 step 5)"
+**AI Response**: "Records commit 386ad0c0e69a164d7c9be226b61b47449ec08256 pushed; CI run 51109510302 success (Changed files: success; Build, check, and test: success; SBOM, Dependency review, Images: skipped). Closing-keyword checks: the PR body and the 7 commit messages in origin/main..origin/dev (386ad0c, 75ba3b2, 88aceb9, b2760b4, dcfd714, f36a8b8, c891d05), closing_keywords.py exit 0 each; each carries the Co-Authored-By trailer. Opened PR 81, https://github.com/soorma-ai/soorma-core/pull/81, dev to main, with gh pr create --body-file; created 2026-12-22T16:31:04Z; head 386ad0c0e69a164d7c9be226b61b47449ec08256; base main; closingIssuesReferences []. gh pr checks --watch exit 0: Build, check, and test pass; Changed files pass; Dependency review pass; Images, image secret scans, stack smoke test, and the S1-stopped demonstration pass; cla-assistant pass; SBOM for main's commit skipping; mergeStateStatus CLEAN. Not merged. Recorded under ### Code PR — span-contract (Status CHECKS_GREEN), uncommitted."
+**Context**: Code Generation Part 2, span-contract (U2), G5.2 done
+
+---
+
+## Code Generation: span-contract completion prompt (RV81 step 6)
+**Timestamp**: 2026-12-22T16:38:05Z
+**User Input**: "(none; RV81 step 6)"
+**AI Response**: "Presented the U2 Code Generation completion message in the standardized 2-option form: 🔧 Request Changes, or ✅ Continue to Next Stage, the next stage being the next unit, U3 identity-control (unit-of-work-dependency.md section 1; the code PR runs inside Code Generation and is not a stage). It lists every group with its commit and CI run, PR 81 with its checks and closingIssuesReferences [], the changes to earlier units' tests (F4, a helper with no assertion changed; F1 to F3 and the run.ts wiring as code), and the extension compliance summary: security-baseline compliant or N/A per clause, hosted clauses N/A for the milestone, carried; soorma-platform-invariants I2, I4, I7, I8, I9 Implemented, the rest N/A; pr-checkpoint compliant (section 5A); qa-test-cases compliant (TC-SC-001 to 030 traced, none renumbered); tickets N/A at this stage (no ticket action at Code Generation; for #62 used throughout). Awaiting the human's choice."
+**Context**: Code Generation completion message for span-contract, awaiting approval
+
+---
+
+## Code Generation: span-contract RV82 block (human input)
+**Timestamp**: 2026-12-22T17:19:26Z
+**User Input**: "soorma-core M2, RV82: U2 code PR 81 merged; sync dev, record U2 Code Generation's completion, then start U3 identity-control and stop at its first questions
+
+VERIFIED STATE (review, 2026-12-22)
+- PR soorma-ai/soorma-core#81 (dev → main) merged 2026-12-22T17:17:48Z by the review on the human's confirmation, as merge commit 4e9801533857a9a02dd30ff6b85d48193e94b910 (parents 080bb4993c032887aecae982001e66c9e0ea0621 and 386ad0c0e69a164d7c9be226b61b47449ec08256); origin/main = 4e98015; its tree 965671b equals 386ad0c's; closingIssuesReferences []; #62 open.
+- Before the merge: PR run 51110382136 (pull_request, head 386ad0c) success on all four required checks (cla-assistant; Build, check, and test; Images, image secret scans, stack smoke test, and the S1-stopped demonstration; Dependency review), SBOM skipped; mergeStateStatus CLEAN; the body and all 7 commit messages in main..dev free of closing keywords, each with the trailer.
+- origin/dev = 386ad0c. Uncommitted in soorma-core: aidlc-state.md and audit.md (the code PR record and the completion prompt, through 16:38:05Z).
+- RV82-Q1, U2 Code Generation completion (code-generation.md's 2-option form): A) Continue to Next Stage; B) Request Changes, with the changes stated after B.
+
+HUMAN DECISION: RV82-Q1 A
+
+STEPS
+1. Before any other command: append this whole block, exactly as sent, to the bottom of audit.md as the human's input, with a timestamp from date -u, using cat >> and a quoted heredoc (<<'EOF'), writing $ and " as they are. Quote the HUMAN DECISION line in your reply. If your context is compacted later, re-read this block from that entry, never from a transcript.
+2. git fetch origin; confirm origin/main = 4e98015 and origin/dev = 386ad0c. Fast-forward dev to origin/main (git merge --ff-only origin/main); if it is not a fast-forward, stop. Confirm the working tree still holds only the aidlc-state.md and audit.md changes.
+3. If the decision line is RV82-Q1 B, record it, apply nothing, and stop with your plan for the changes and your recommendations. If it is RV82-Q1 A: record in aidlc-state.md and audit.md U2's Code Generation APPROVED (RV82-Q1 A, with the audit timestamp), the code PR merged as 4e9801533857a9a02dd30ff6b85d48193e94b910, and U2 complete; update the "### Code PR — span-contract" entry to merged.
+4. Commit the records on dev ("for #62" only, message inline via a heredoc to git commit -F -, your Co-Authored-By trailer, checked for closing keywords) and push to origin dev. Watch the run for your commit with gh run watch <run-id> --repo soorma-ai/soorma-core --exit-status in the foreground with the Bash timeout 600000 (one more watch on a timeout; watching again is not a rerun of CI). A failed job is a stop.
+5. Start U3 identity-control as your workflow orders it: Unit Initialization (load the enabled extensions' rule files and log it), the L1 Domain Coverage Gate (PRD sections at their recorded tags), then the next design stage your stage list and the extensions name, through its Part 1 only: the plan and its questions, each with your recommendation, reasoning and sources. Stop at the first point that needs the human's answer. Write nothing outside aidlc-docs/.
+6. Stop. Report:
+   - step 2's sync, with the SHAs;
+   - the records commit SHA and its CI run ID with each job's conclusion;
+   - U3's Unit Initialization and L1 gate results;
+   - the stage you started, its plan, and every question in full with your recommendation, plus a short table of them;
+   - git status --short;
+   - audit.md entries added, with timestamps;
+   - every network call, counted;
+   - whether your context was compacted, and where you resumed;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The workflow's rules:
+  - audit.md entries are appended at the bottom, verbatim, with timestamps from date -u output; never rewrite earlier entries (spine, Prompts Logging Requirements). Append with cat >> and a quoted heredoc, never an editor tool.
+  - Unit Initialization loads every enabled extension's rules at the start of each unit and logs it; the L1 gate runs before any design or code (spine, Per-Unit Loop).
+  - Question files follow question-format-guide.md; every answer is logged by question ID; Deferred questions are registered in aidlc-state.md (spine).
+  - A build-time question the PRDs or a consumed contract leave open is classified by prd-gap-classification.md before it is resolved (spine).
+  - Write "for #N", never a closing keyword (spine, Closing Keywords).
+- The human's decisions and preferences:
+  - RV82-Q1, on the decision line; WP-Q2 A (dev → main); RV66-Q1 A's cadence for U2 only unless a U3 question sets U3's.
+  - Every command in the foreground with the Bash timeout 600000; no background tasks.
+  - Test-first, red then green, for every code change (none this round).
+  - Deferred scope keeps its interface or seam now.
+  - Every question to the human carries your recommendation, marked as yours.
+  - Dependabot PRs and dependency upgrades are the human's separate maintenance work; leave them alone.
+- The review's rules:
+  - Where the design or a PRD is silent or contradictory, raise a question with a recommendation; never pick an answer.
+  - A refused or declined command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop.
+  - Never run a command that reads stdin with nothing piped to it.
+  - Never read ~/.claude or any session transcript.
+  - Every SHA, timestamp and run ID is copied from its command's output.
+  - Report anything decided without asking.
+- Network: git fetch origin in soorma-core, soorma-prd, soorma-sdk and soorma-aidlc; git push origin dev in soorma-core; read-only gh calls (pr view, pr checks, run list, run view, run watch, issue list, issue view, api GET) against soorma-ai/soorma-core, soorma-ai/soorma-prd and soorma-ai/soorma-sdk; read-only gh api GET against the OpenTelemetry repositories at a tag or commit. Nothing else.
+- Reads: the soorma-core, soorma-prd, soorma-sdk and soorma-aidlc working trees; the sources above.
+- Allowed writes: files under aidlc-docs/platform/m2-self-learning-loop/ (the records, and U3's plan and question files); /tmp/gen-69e9931b/.
+- Precedence: where this block conflicts with your rules, the rules win, except for RV8-Q1 and QA-Q2 A, which are the human's recorded departures. Stop and report any other conflict rather than silently following either.
+
+OUT OF BOUNDS
+- Any change outside aidlc-docs/: code, tests, contract, configuration, REUSE.toml.
+- U3's Part 2 (design artifacts) or any stage past the first point needing the human's answer; any later unit; Build and Test.
+- Opening, merging, approving or editing any PR; any gh write; tags; settings.
+- Docker, the test database, image builds, the stack.
+- Edits to approved U1 or U2 artifacts, the PRDs, the slice brief, soorma-sdk or soorma-aidlc; rebase, amend and force-push."
+**AI Response**: "Recorded verbatim before any other command (RV82 step 1). Proceeding to step 2 (sync check)."
+**Context**: Code Generation completion, span-contract (U2); HUMAN DECISION: RV82-Q1 A
+
+---
+
+## Code Generation: span-contract APPROVED; U2 complete (RV82 steps 2, 3)
+**Timestamp**: 2026-12-22T17:19:58Z
+**User Input**: "HUMAN DECISION: RV82-Q1 A"
+**AI Response**: "RV82-Q1: A (Continue to Next Stage). U2 span-contract Code Generation APPROVED (RV82-Q1 A, audit 2026-12-22T17:19:26Z). Code PR 81 merged as 4e9801533857a9a02dd30ff6b85d48193e94b910 at 2026-12-22T17:17:48Z (by the review on the human's confirmation). Step 2 sync: git fetch origin exit 0; origin/main = 4e9801533857a9a02dd30ff6b85d48193e94b910; origin/dev = 386ad0c0e69a164d7c9be226b61b47449ec08256; git merge --ff-only origin/main fast-forwarded dev 386ad0c..4e98015; working tree: aidlc-state.md and audit.md only. Recorded in aidlc-state.md: Code Generation APPROVED, U2 complete, ### Code PR — span-contract Status MERGED. Next: commit, push, CI; then U3 identity-control."
+**Context**: Code Generation approval, span-contract (U2); U2 complete
+
+---
