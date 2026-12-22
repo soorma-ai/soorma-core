@@ -1,0 +1,124 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [{ "key": "service.name", "value": { "stringValue": "checkout" } }]
+      },
+      "scopeSpans": [
+        {
+          "scope": { "name": "soorma-sdk", "version": "0.1.0" },
+          "spans": [
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "0000000000000001",
+              "name": "compute totals",
+              "kind": 1,
+              "startTimeUnixNano": "1798000000000000000",
+              "endTimeUnixNano": "1798000000001000000",
+              "attributes": [{ "key": "v", "value": { "doubleValue": "1.5" } }]
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "0000000000000002",
+              "name": "compute totals",
+              "kind": 1,
+              "startTimeUnixNano": "1798000000000000000",
+              "endTimeUnixNano": "1798000000001000000",
+              "attributes": [
+                { "key": "v", "value": { "arrayValue": { "values": [{ "doubleValue": "1.5" }] } } }
+              ]
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "0000000000000003",
+              "name": "compute totals",
+              "kind": 1,
+              "startTimeUnixNano": "1798000000000000000",
+              "endTimeUnixNano": "1798000000001000000",
+              "attributes": [
+                {
+                  "key": "v",
+                  "value": {
+                    "kvlistValue": { "values": [{ "key": "k", "value": { "doubleValue": "1.5" } }] }
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "0000000000000004",
+              "name": "compute totals",
+              "kind": 1,
+              "startTimeUnixNano": "1798000000000000000",
+              "endTimeUnixNano": "1798000000001000000",
+              "attributes": [{ "key": "v", "value": { "doubleValue": "1e2" } }]
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "0000000000000005",
+              "name": "compute totals",
+              "kind": 1,
+              "startTimeUnixNano": "1798000000000000000",
+              "endTimeUnixNano": "1798000000001000000",
+              "attributes": [
+                { "key": "v", "value": { "arrayValue": { "values": [{ "doubleValue": "1e2" }] } } }
+              ]
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "0000000000000006",
+              "name": "compute totals",
+              "kind": 1,
+              "startTimeUnixNano": "1798000000000000000",
+              "endTimeUnixNano": "1798000000001000000",
+              "attributes": [
+                {
+                  "key": "v",
+                  "value": {
+                    "kvlistValue": { "values": [{ "key": "k", "value": { "doubleValue": "1e2" } }] }
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "0000000000000007",
+              "name": "compute totals",
+              "kind": 1,
+              "startTimeUnixNano": "1798000000000000000",
+              "endTimeUnixNano": "1798000000001000000",
+              "attributes": [{ "key": "v", "value": { "doubleValue": "" } }]
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "0000000000000008",
+              "name": "compute totals",
+              "kind": 1,
+              "startTimeUnixNano": "1798000000000000000",
+              "endTimeUnixNano": "1798000000001000000",
+              "attributes": [
+                { "key": "v", "value": { "arrayValue": { "values": [{ "doubleValue": "" }] } } }
+              ]
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "0000000000000009",
+              "name": "compute totals",
+              "kind": 1,
+              "startTimeUnixNano": "1798000000000000000",
+              "endTimeUnixNano": "1798000000001000000",
+              "attributes": [
+                {
+                  "key": "v",
+                  "value": {
+                    "kvlistValue": { "values": [{ "key": "k", "value": { "doubleValue": "" } }] }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

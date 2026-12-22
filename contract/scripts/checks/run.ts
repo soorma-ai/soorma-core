@@ -7,6 +7,7 @@ import { diffReport, type DiffReport } from './diff.ts';
 import { loadContract, type Finding } from './model.ts';
 import { metaFindingsOnDisk } from './meta.ts';
 import { contractFindings } from './rules.ts';
+import { spanContractFindings } from './span-contract.ts';
 import { spdxFindingsOnDisk } from './spdx.ts';
 import { createValidator } from '../validator.ts';
 
@@ -18,6 +19,7 @@ export function allContractFindings(diff: DiffReport = diffReport()): Finding[] 
     ...spdxFindingsOnDisk(),
     ...metaFindingsOnDisk(contract),
     ...compatFindings(loadFixtures(), validate, parseClassifications(readChangelog())),
+    ...spanContractFindings(),
     ...diff.findings,
   ];
 }

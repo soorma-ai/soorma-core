@@ -1,0 +1,59 @@
+{
+  "description": "An empty scope group, a resource group with no scope groups, and a scope group with no spans member: none holds an item (BR-SC-18).",
+  "request": {
+    "resourceSpans": [
+      {
+        "resource": {},
+        "scopeSpans": [
+          {
+            "scope": {},
+            "spans": []
+          },
+          {
+            "scope": {},
+            "spans": [
+              {
+                "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                "spanId": "00f067aa0ba90001",
+                "name": "order 1",
+                "kind": 1,
+                "startTimeUnixNano": "1798000000000000000",
+                "endTimeUnixNano": "1798000000000001000"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "resource": {},
+        "scopeSpans": []
+      },
+      {
+        "resource": {},
+        "scopeSpans": [
+          {
+            "scope": {}
+          },
+          {
+            "scope": {},
+            "spans": [
+              {
+                "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                "spanId": "00f067aa0ba90002",
+                "name": "order 2",
+                "kind": 1,
+                "startTimeUnixNano": "1798000000000000000",
+                "endTimeUnixNano": "1798000000000001000"
+              }
+            ]
+          },
+          {
+            "scope": {},
+            "spans": []
+          }
+        ]
+      }
+    ]
+  },
+  "itemPointers": ["/resourceSpans/0/scopeSpans/1/spans/0", "/resourceSpans/2/scopeSpans/1/spans/0"]
+}

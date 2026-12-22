@@ -260,7 +260,7 @@ the working tree, not the local stack.
 4. Measure each fixture's body size against the published body bound
 5. *(construction pass)* Run `check:contract` and read the floor check's result: the computed maximum-size item and the assertions it makes
 
-**Expected outcome**: Each fixture validates as well-formed, and each body is within the body bound. *(construction pass)* The floor check passes on the shipped values: the maximum-size item (nine content keys at Bc, the other span attributes and every other member at their bounds) is 16,273,706 bytes, within 16,777,216, headroom 503,510 bytes; each group `maxItems` is at least the body bound ÷ 2; the content ceilings never bind before the budget (NFR-SC-09, 12). U4 proves the floor at ingest (TC-TD-017).
+**Expected outcome**: Each fixture validates as well-formed, and each body is within the body bound. *(construction pass)* The floor check passes on the shipped values: the maximum-size item (nine content keys at Bc, the other span attributes and every other member at their bounds) is 16,273,652 bytes, within 16,777,216, headroom 503,564 bytes *(CG-SC-A15 A, RV78: was 16,273,706 and 503,510, a floor span given the continuation name bound 1097 while carrying attributes; under BR-SC-33 its name is at most 1088)*; each group `maxItems` is at least the body bound ÷ 2; the content ceilings never bind before the budget (NFR-SC-09, 12). U4 proves the floor at ingest (TC-TD-017).
 
 **Scope**: happy-path · **Priority**: High
 
@@ -348,7 +348,7 @@ the working tree, not the local stack.
 
 ### TC-SC-013 — Span contract v1 states how its bounds may change *(run 2)*
 
-**Context**: An SDK splitting under an old value must stay within a new one. Raising a published bound's value is compatible while the floor holds; lowering one is breaking, a new span contract version; changing what a continuation carries is breaking. Covers M2-FR-02; M2-NFR-09. *(construction pass)* §Compatibility carries nine rows (OBS §7b's seven plus raising and lowering a bound). Within 16 MiB, Bc can rise to 154,249 with nine keys; beyond, the body bound rises with it (NFR-SC-19). The floor check runs on every change.
+**Context**: An SDK splitting under an old value must stay within a new one. Raising a published bound's value is compatible while the floor holds; lowering one is breaking, a new span contract version; changing what a continuation carries is breaking. Covers M2-FR-02; M2-NFR-09. *(construction pass)* §Compatibility carries nine rows (OBS §7b's seven plus raising and lowering a bound). Within 16 MiB, Bc can rise to 154,255 *(CG-SC-A18 A, RV79: was 154,249)* with nine keys; beyond, the body bound rises with it (NFR-SC-19). The floor check runs on every change.
 
 **Scenario**: A reviewer reads the span contract's compatibility statement for its bounds and continuation spans.
 

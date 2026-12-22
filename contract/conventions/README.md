@@ -20,16 +20,17 @@ at this version.** See [pre-release.md](pre-release.md) for every pre-release st
 
 ## Contents
 
-| Document                                         | Covers                                                                                                                               |
-| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
-| [envelope.md](envelope.md)                       | The envelope, the draft, forwarded context, the seal, envelope-bearing operations, the envelope bound, and the rules checked in code |
-| [errors.md](errors.md)                           | Problem Details, the error codes, what each discloses, and the check order                                                           |
-| [credentials.md](credentials.md)                 | Credential presentation, typed prefixes, and the security schemes                                                                    |
-| [identifiers.md](identifiers.md)                 | Identifier syntax per kind, exact comparison, and times                                                                              |
-| [versioning.md](versioning.md)                   | Contract versions, the client contract version, and change classification                                                            |
-| [pre-release.md](pre-release.md)                 | The pre-release statements                                                                                                           |
-| [spans.md](spans.md)                             | The reserved span attribute namespace, and span submission's format, header and response                                             |
-| [adding-an-operation.md](adding-an-operation.md) | How a surface document adds an operation                                                                                             |
+| Document                                                 | Covers                                                                                                                               |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| [envelope.md](envelope.md)                               | The envelope, the draft, forwarded context, the seal, envelope-bearing operations, the envelope bound, and the rules checked in code |
+| [errors.md](errors.md)                                   | Problem Details, the error codes, what each discloses, and the check order                                                           |
+| [credentials.md](credentials.md)                         | Credential presentation, typed prefixes, and the security schemes                                                                    |
+| [identifiers.md](identifiers.md)                         | Identifier syntax per kind, exact comparison, and times                                                                              |
+| [versioning.md](versioning.md)                           | Contract versions, the client contract version, and change classification                                                            |
+| [pre-release.md](pre-release.md)                         | The pre-release statements                                                                                                           |
+| [spans.md](spans.md)                                     | The reserved span attribute namespace, and span submission's format, header and response                                             |
+| [span-contract.md](../span-contract/v1/span-contract.md) | Span contract v1: the spans an agent emits, what each means, how an item is judged, and the bounds, with its own version             |
+| [adding-an-operation.md](adding-an-operation.md)         | How a surface document adds an operation                                                                                             |
 
 The valid fixtures in [`../fixtures/`](../fixtures/) double as examples of every schema.
 

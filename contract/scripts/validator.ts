@@ -79,7 +79,7 @@ function location(schema: ContractSchema): string {
 
 const SURFACE_PATHS: ReadonlySet<string> = new Set(SURFACES.map((s) => `${s}.openapi.yaml`));
 
-function toDefsRefs(value: unknown): unknown {
+export function toDefsRefs(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(toDefsRefs);
   if (!isObject(value)) return value;
   const out: Record<string, unknown> = {};
@@ -103,7 +103,7 @@ export function createValidator(contract: Contract = loadContract()): ContractVa
   const ajv = new Ajv2020({ strict: true, allErrors: true });
   for (const doc of contract.documents) {
     if (doc.path.endsWith('.schema.json')) {
-      ajv.addSchema(doc.data as object);
+      ajv.addSchema(toDefsRefs(doc.data) as object);
     } else if (doc.path === 'conventions/components.openapi.yaml' && isObject(doc.data)) {
       const components = isObject(doc.data.components) ? doc.data.components : {};
       ajv.addSchema({ $id: COMPONENTS_ID, $defs: toDefsRefs(components.schemas) });

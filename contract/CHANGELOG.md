@@ -109,6 +109,12 @@ The OpenAPI diff against `contract-v0.1.0+core.2`: no difference is breaking.
 - diff `org-gateway.openapi.yaml` `/paths/~1material-changes/post/x-soorma-since`: compatible (versioning.md, The version each operation was added in)
 - diff `plane-gateway.openapi.yaml` `/`: compatible (versioning.md row 1, Add an optional field, a new operation, a new error code, or a new credential kind)
 
+### Added by M2 U2 `span-contract` (for #62)
+
+| Change                                                                                                                                                                                                                                                                                                                          | Classification                                                                                             |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| New span contract v1 in `span-contract/v1/`, its version `1` declared in `Soorma-Span-Contract-Version`: the normative text `span-contract.md`, the item schema `span-item.schema.json`, the bounds `bounds.json`, the structure list `structure.json`, and its fixtures (per item, the sampling vectors, the submission order) | Compatible: a new document with its own version; no `*.openapi.yaml` and no file under `fixtures/` changes |
+
 ## 0.1.0 (tagged `contract-v0.1.0` on `c1e3d7f`)
 
 The baseline. Every element is new, so each is classified **compatible (initial)**. The fixtures
