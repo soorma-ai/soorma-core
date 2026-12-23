@@ -221,12 +221,12 @@ describe.skipIf(!E2E)('M2 U3 identity-control on the local stack', () => {
     });
     expect(reused.status, 'the material is single use (as the smoke test)').toBe(403);
 
-    // No grant in E yet: no environment credential. R grants event:subscribe; then S holds one.
+    // No grant in E yet: no environment credential. R grants trace:read (TC-IC-002 step 3); then S holds one.
     expect((await environmentCredential(s.signIn)).status).toBe(403);
     const granted = await call('/grants', {
       token: rCredential,
       port: E,
-      body: { target: { organization: 'o1', principal: S }, permissions: ['event:subscribe'] },
+      body: { target: { organization: 'o1', principal: S }, permissions: ['trace:read'] },
     });
     expect(granted.status, 'R grants S').toBe(200);
     const sc = await environmentCredential(s.signIn);

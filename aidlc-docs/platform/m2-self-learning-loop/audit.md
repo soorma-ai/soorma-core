@@ -8922,3 +8922,245 @@ OUT OF BOUNDS:
 **Context**: CONSTRUCTION - U3 identity-control, Code Generation Part 2, G4 (RV92-Q1 A)
 
 ---
+
+## Code Generation Part 2 - U3 identity-control G4 done; stopped for review (CG-IC-A1 A)
+**Timestamp**: 2026-12-23T01:57:01Z
+**User Input**: "(none)"
+**AI Response**: "G4 committed as 339d9b524709a756a42abd9679b476b91fc91885 (for #63; closing-keyword check clean as written and joined), pushed to dev; CI run 51222293370 success (Build, check, and test; Images, image secret scans, stack smoke test, and the S1-stopped demonstration). G4.1 to G4.11 ticked. Stopped before G5 for review, per RV92 step 6. Choices the plan did not settle reported with recommendations."
+**Context**: CONSTRUCTION - U3 identity-control, Code Generation Part 2, G4 stop
+
+---
+
+## Code Generation Part 2 - U3 identity-control: human input RV93
+**Timestamp**: 2026-12-23T02:22:04Z
+**User Input**: "soorma-core M2, RV93: G4 verified with two fixes; apply them as G4.12 and G4.13 and stop after CI
+
+STEP 1, BEFORE ANY OTHER COMMAND: record this whole block, as sent, in audit.md as the human's input. Take the timestamp from `date -u +"%Y-%m-%dT%H:%M:%SZ"` FIRST, then append with `cat >>` and a quoted heredoc that contains that literal value. After any compaction, re-read THIS BLOCK from audit.md before any other step (not the plan, never a transcript). Quote the HUMAN DECISION line in your reply.
+
+VERIFIED STATE (checked by the review)
+- origin/dev = 339d9b524709a756a42abd9679b476b91fc91885 (G4, for #63), parent e205d2c. 36 files.
+- CI run 51222293370: success on 339d9b5, including the image job.
+- The working tree holds only the uncommitted RV92 stop entry in audit.md (+8/-0). The stash list is empty.
+- UnmetCondition, as it stands:
+  - It is `type: string` at contract/conventions/components.openapi.yaml:150-158, and its description now reads "A plain open string: each value is named here".
+  - CG-WC-A1 A (U1, answered 2026-12-19; wire-contract-code-generation-plan.md, Question CG-WC-A1) says it "takes NFR-WC-06's shape when the first face unit adds a value". principal_exists, added in G4, is that first value.
+  - contract/test/primitives.test.ts:15-34 pins `type: string`. Its title is "Ajv strict refuses an empty enum, so UnmetCondition is a plain open string".
+- RegisteredHuman.state already uses NFR-WC-06's shape: anyOf [{enum: [pending]}, {type: string}].
+- TC-IC-002 step 3 says "H grants S a permission in E (`trace:read`)". The e2e grants event:subscribe, on the premise that trace:read is a family permission. That premise is false: packages/registry/src/accepted.ts:23 lists trace:read as flat, and the only families are memory:approve: and eval:reference: (:47-49).
+- RV93-Q1 (the review's question): UnmetCondition's shape now that it has a value.
+  - A: take NFR-WC-06's shape as CG-WC-A1 A says.
+    - anyOf [{enum: [principal_exists]}, {type: string}], with a description in U1's form naming the value.
+    - primitives.test.ts's second case asserts that shape (a class 3 change, approved by this answer). Its first case, Ajv refusing an empty enum, is unchanged.
+    - A CHANGELOG line; regenerate.
+  - B: keep the plain string, as a recorded departure from CG-WC-A1 A, with marked pointer notes at BR-WC2-18 and in U1's code summary.
+
+HUMAN DECISION: RV93-Q1 A
+
+STEPS
+1. Record this block (above).
+2. git fetch. Confirm origin/dev = 339d9b5 and the stash list is empty. On any difference, stop and report.
+3. Record RV93-Q1 in audit.md and in the plan, keyed by its ID. Add G4.12 and G4.13 to the plan, and add E-24 (primitives.test.ts, class 3, approved by RV93-Q1 A) to §3, before you edit anything.
+4. G4.12, under RV93-Q1 A, test-first:
+   - Change primitives.test.ts's second case to expect anyOf [{enum: ['principal_exists']}, {type: 'string'}] with a description, and keep its Problem validity checks (no_citation, a_future_condition, 3).
+   - Show it red, then edit UnmetCondition. Restore U1's description sentence about the open-enumeration shape, now naming principal_exists for registerHuman.
+   - Update the describe title only as far as it must, to stay true.
+   - Add the CHANGELOG line under U3's heading. Regenerate; run check:generated and check:contract.
+   - If check:contract reports the change breaking, or reports it unclassified with no versioning.md row that fits, stop and report the output with your recommendation.
+5. G4.13: in e2e/human-registration.test.ts, grant S `trace:read`, as TC-IC-002 step 3 says, in place of event:subscribe. If the stack refuses it, stop and report the run's output; don't substitute another permission.
+6. Prettier, then gate steps 1-17 (plan §4) under the Docker conditions below, building the S1 and S2 images. Commit "for #63", together with the RV92 stop entry. Push to dev and watch CI in the foreground.
+7. Stop after CI. Report:
+   - the commit SHA, the CI run ID and its conclusion;
+   - the files in the commit;
+   - red and green for G4.12 and G4.13;
+   - check:contract's lines for UnmetCondition;
+   - every gate step's exit code;
+   - the closing-keyword check.
+   Do not start G5.
+
+RULES AND WHERE THEY COME FROM
+- workflow (CLAUDE.md, code-generation.md):
+  - Mark plan checkboxes in the same interaction as the work.
+  - audit.md is append-only, with real timestamps, and never rewritten whole.
+  - A class 3 change stops for the user before it is made, except as already answered (E-24 is answered by RV93-Q1 A).
+  - On every question you raise, give your own recommendation with reasoning and sources.
+- workflow (content-validation.md): write "for #N", never a closing keyword. Check the commit message, as written and with line breaks joined, before you push.
+- human:
+  - CG-WC-A1 A (U1) governs UnmetCondition.
+  - Every command runs in the foreground with Bash timeout 600000. No background tasks.
+  - On a CI watch timeout, run the same watch once more and report. Watching again is not a rerun of CI.
+  - Test-first, red then green.
+  - Seams for deferred scope.
+  - Commit messages go inline (heredoc to `git commit -F -`) and end with "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>".
+  - The S1 image is built whenever a group reaches S1's dependencies.
+  - Dependabot and dependency upgrades are the human's separate work.
+- review:
+  - Never run a command that reads stdin with nothing piped to it.
+  - A refused command is a stop. A network timeout gets one logged retry, then a stop.
+  - Never end a process by PID or signal.
+  - Never use git stash, reset, checkout of files, or any command that sets aside uncommitted work.
+  - Never read ~/.claude (memory files included) or any transcript.
+  - Create each scratch folder (mkdir -p) before any command redirects into it.
+  - Before you build on an earlier unit's contract item, read that unit's answered questions about it.
+- review (Docker, gate):
+  - Start Docker Desktop only if `docker info` fails, and stop it only if you started it.
+  - Run db:test through the wrapper; TEST_DATABASE_URL is never written to disk. Run db:test:stop whatever the result.
+  - Build only the named images, and run only the Docker commands the plan's gate steps name. Use only the local stack's own containers and volumes, and run `compose down -v` whatever the result. Prune nothing.
+  - A test:e2e failure that is only TC-AR-059's timeout is recorded as environment (Docker Desktop for Mac).
+
+Network: git fetch/push to origin; gh run list/view/watch for soorma-ai/soorma-core; the npm registry for the frozen install and the audit; the image registries the gate's builds pull from.
+Reads: soorma-core; soorma-prd at the tags recorded in aidlc-state.md.
+Allowed writes:
+- contract/conventions/components.openapi.yaml (UnmetCondition only);
+- contract/test/primitives.test.ts (E-24);
+- contract/CHANGELOG.md; contract/generated/*.ts (regenerated only);
+- e2e/human-registration.test.ts;
+- the plan; audit.md; aidlc-state.md;
+- scratch under /tmp/gen-69e9931b/.
+
+Precedence: on any conflict, the workflow rules win, except for RV8-Q1 and QA-Q2 A.
+
+OUT OF BOUNDS:
+- any other contract change;
+- a breaking change in the OpenAPI diff;
+- G5 (records, the code PR);
+- merges, tags and PRs;
+- settings;
+- rewording approved design or test text;
+- ~/.claude and transcripts."
+**AI Response**: "Recorded RV93 as sent; proceeding with step 2."
+**Context**: CONSTRUCTION - U3 identity-control, Code Generation Part 2, G4 fixes (RV93)
+
+---
+
+## Code Generation Part 2 - U3 identity-control: RV93-Q1 answer recorded
+**Timestamp**: 2026-12-23T02:23:10Z
+**User Input**: "HUMAN DECISION: RV93-Q1 A"
+**AI Response**: "RV93-Q1 (UnmetCondition's shape now that it has its first value, principal_exists): A, take NFR-WC-06's shape as CG-WC-A1 A says: anyOf [{enum: [principal_exists]}, {type: string}], with a description in U1's form naming the value; primitives.test.ts's second case asserts that shape (E-24, class 3, approved by this answer); its first case unchanged; a CHANGELOG line; regenerate. Recorded in the plan as §6 decision 11, E-24 in §3, and steps G4.12 (this change) and G4.13 (the e2e grants trace:read, as TC-IC-002 step 3 says), before any edit. git fetch: origin/dev = 339d9b524709a756a42abd9679b476b91fc91885; the stash list is empty."
+**Context**: CONSTRUCTION - U3 identity-control, Code Generation Part 2, G4 fixes (RV93)
+
+---
+
+## Code Generation Part 2 - U3 identity-control G4.12: stopped (a write outside RV93's scope)
+**Timestamp**: 2026-12-23T02:25:59Z
+**User Input**: "(none)"
+**AI Response**: "G4.12 under RV93-Q1 A: primitives.test.ts's second case (E-24) changed to expect anyOf [{enum: ['principal_exists']}, {type: 'string'}] with a description, its Problem validity checks kept, the first case unchanged, the describe title changed only to stay true; red (1 failed of 22: Received type string), then UnmetCondition edited (U1's sentence restored, naming principal_exists for registerHuman; NFR-WC-06's shape); green 22 of 22. pnpm run generate (five generated files); check:generated 0; check:contract 0 (37 differences, 0 findings; UnmetCondition's only difference is /components/schemas/UnmetCondition added since 0.1.0, unclassified by the rules and recorded by U1's CHANGELOG diff line, versioning.md row 1). CHANGELOG: G4's row saying UnmetCondition stays a plain open string rewritten as the shape change (versioning.md row 2, widen a value set), the Conflict text as its own row. The contract suite then has 1 failed of 562: contract/test/control-gateway-human.test.ts:70 (G4's own test) asserts UnmetCondition.type is 'string', the plain-string shape RV93-Q1 A reverses. That file is not in RV93's allowed writes, so stopped before editing it; recommendation reported. G4.13's edit made (the e2e grants trace:read), not run: it runs only in the gate. Nothing committed; no gate run."
+**Context**: CONSTRUCTION - U3 identity-control, Code Generation Part 2, G4.12 stop (RV93)
+
+---
+
+## Code Generation Part 2 - U3 identity-control: human input RV94
+**Timestamp**: 2026-12-23T06:49:52Z
+**User Input**: "soorma-core M2, RV94: RV93-Q2 answered; finish G4.12 and G4.13, run the gate, commit and stop after CI
+
+STEP 1, BEFORE ANY OTHER COMMAND: record this whole block, as sent, in audit.md as the human's input. Take the timestamp from `date -u +"%Y-%m-%dT%H:%M:%SZ"` FIRST, then append with `cat >>` and a quoted heredoc that contains that literal value. After any compaction, re-read THIS BLOCK from audit.md before any other step (not the plan, never a transcript). Quote the HUMAN DECISION line in your reply.
+
+VERIFIED STATE (checked by the review)
+- origin/dev = 339d9b524709a756a42abd9679b476b91fc91885 (G4). The stash list is empty. Nothing is committed since.
+- Uncommitted:
+  - audit.md (+125/-0: the RV92 stop entry and RV93's entries);
+  - contract/CHANGELOG.md, contract/conventions/components.openapi.yaml (UnmetCondition only), the five contract/generated/*.ts;
+  - contract/test/primitives.test.ts;
+  - e2e/human-registration.test.ts.
+- What those changes hold:
+  - UnmetCondition is anyOf [{enum: [principal_exists]}, {type: string}], with U1's sentence about the open-enumeration shape restored.
+  - primitives.test.ts asserts that shape (E-24).
+  - The CHANGELOG row cites CG-WC-A1 A and RV93-Q1 A.
+  - The e2e grants trace:read (TC-IC-002 step 3).
+- check:contract exited 0 on these changes.
+- contract/test/control-gateway-human.test.ts:70 asserts UnmetCondition's `type` is 'string'. It is the one failure in the contract suite (1 of 562).
+  - The other tests that name UnmetCondition don't pin its type: rules-m2.test.ts:104, conventions-m2.test.ts:89, errors-m2.test.ts:60.
+  - RV93's allowed writes omitted this file. That was the review's omission.
+- RV93-Q2 (the generator's question): what to do with line 70.
+  - A: replace it with an assertion that UnmetCondition's anyOf[0].enum contains 'principal_exists'.
+  - B: delete it.
+
+HUMAN DECISION: RV93-Q2 A
+
+STEPS
+1. Record this block (above).
+2. git fetch. Confirm origin/dev = 339d9b5, the stash list is empty, and the uncommitted files are exactly the ten listed above. On any difference, stop and report.
+3. Record RV93-Q2 A in audit.md and in the plan (§6), keyed by its ID.
+4. Under RV93-Q2 A, change only control-gateway-human.test.ts:70, to `expect(component('schemas', 'UnmetCondition').anyOf[0].enum).toContain('principal_exists')` or its type-correct equivalent. Leave lines 68-69 unchanged.
+   - This line has its red already: the current failure at :70 against the new shape. Show the contract suite green afterwards: 562 of 562, or its new count, with the reason for any change in the count.
+   - Any other failing test is a stop. Report it with your recommendation; don't edit it.
+5. Prettier, then gate steps 1-17 (plan §4) under the Docker conditions below, building the S1 and S2 images.
+   - test:e2e is G4.13's run. Report human-registration.test.ts's result by name.
+   - If the stack refuses the trace:read grant, stop and report the output; don't substitute another permission.
+6. Tick G4.12 and G4.13. Commit "for #63", including the RV92 and RV93 audit entries. Push to dev and watch CI in the foreground.
+7. Stop after CI. Report:
+   - the commit SHA, the CI run ID and its conclusion;
+   - the files in the commit;
+   - the contract suite's count;
+   - the e2e result by file;
+   - every gate step's exit code;
+   - the closing-keyword check.
+   Do not start G5.
+
+RULES AND WHERE THEY COME FROM
+- workflow (CLAUDE.md, code-generation.md):
+  - Mark plan checkboxes in the same interaction as the work.
+  - audit.md is append-only, with real timestamps, and never rewritten whole.
+  - A class 3 change stops for the user before it is made, except as already answered.
+  - On every question you raise, give your own recommendation with reasoning and sources.
+- workflow (content-validation.md): write "for #N", never a closing keyword. Check the commit message, as written and with line breaks joined, before you push.
+- human:
+  - CG-WC-A1 A, RV93-Q1 A and RV93-Q2 A govern UnmetCondition.
+  - Every command runs in the foreground with Bash timeout 600000. No background tasks.
+  - On a CI watch timeout, run the same watch once more and report. Watching again is not a rerun of CI.
+  - Test-first, red then green.
+  - Seams for deferred scope.
+  - Commit messages go inline (heredoc to `git commit -F -`) and end with "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>".
+  - The S1 image is built whenever a group reaches S1's dependencies.
+  - Dependabot and dependency upgrades are the human's separate work.
+- review:
+  - Never run a command that reads stdin with nothing piped to it.
+  - A refused command is a stop. A network timeout gets one logged retry, then a stop.
+  - Never end a process by PID or signal.
+  - Never use git stash, reset, checkout of files, or any command that sets aside uncommitted work.
+  - Never read ~/.claude (memory files included) or any transcript.
+  - Create each scratch folder (mkdir -p) before any command redirects into it.
+- review (Docker, gate):
+  - Start Docker Desktop only if `docker info` fails, and stop it only if you started it.
+  - Run db:test through the wrapper; TEST_DATABASE_URL is never written to disk. Run db:test:stop whatever the result.
+  - Build only the named images, and run only the Docker commands the plan's gate steps name. Use only the local stack's own containers and volumes, and run `compose down -v` whatever the result. Prune nothing.
+  - A test:e2e failure that is only TC-AR-059's timeout is recorded as environment (Docker Desktop for Mac).
+
+Network: git fetch/push to origin; gh run list/view/watch for soorma-ai/soorma-core; the npm registry for the frozen install and the audit; the image registries the gate's builds pull from.
+Reads: soorma-core; soorma-prd at the tags recorded in aidlc-state.md.
+Allowed writes:
+- contract/test/control-gateway-human.test.ts (line 70 only);
+- the ten files already modified, as RV93 allowed them;
+- prettier's formatting of those files;
+- the plan; audit.md; aidlc-state.md;
+- scratch under /tmp/gen-69e9931b/.
+
+Precedence: on any conflict, the workflow rules win, except for RV8-Q1 and QA-Q2 A.
+
+OUT OF BOUNDS:
+- any other contract or test change;
+- a breaking change in the OpenAPI diff;
+- G5 (records, the code PR);
+- merges, tags and PRs;
+- settings;
+- rewording approved design or test text;
+- ~/.claude and transcripts."
+**AI Response**: "Recorded RV94 as sent; proceeding with step 2."
+**Context**: CONSTRUCTION - U3 identity-control, Code Generation Part 2, G4.12 and G4.13 (RV94)
+
+---
+
+## Code Generation Part 2 - U3 identity-control: RV93-Q2 answer recorded
+**Timestamp**: 2026-12-23T06:50:21Z
+**User Input**: "HUMAN DECISION: RV93-Q2 A"
+**AI Response**: "RV93-Q2 (G4's own contract/test/control-gateway-human.test.ts:70, which asserts UnmetCondition's type is 'string'): A, replace it with an assertion that UnmetCondition's anyOf[0].enum contains 'principal_exists'; lines 68 and 69 unchanged. Recorded in plan §6 decision 11. git fetch: origin/dev = 339d9b524709a756a42abd9679b476b91fc91885; the stash list is empty; the uncommitted files are exactly the ten RV94 lists."
+**Context**: CONSTRUCTION - U3 identity-control, Code Generation Part 2, G4.12 (RV94)
+
+---
+
+## Code Generation Part 2 - U3 identity-control G4.12, G4.13 (RV94): gate, commit
+**Timestamp**: 2026-12-23T07:02:37Z
+**User Input**: "(none; RV94 recorded at 2026-12-23T06:49:52Z)"
+**AI Response**: "RV93-Q2 A applied: control-gateway-human.test.ts:70 asserts UnmetCondition's anyOf[0].enum contains principal_exists (a type-correct cast; lines 68 and 69 unchanged); its red was the RV93 failure against the new shape; contract suite 562 of 562 (count unchanged: one assertion replaced in an existing test). Prettier clean. Gate steps 1 to 17 exit 0: pnpm test 2112 passed, 33 skipped (db:test:stop 0); audit clean; S1 and S2 images built, image-packages passed; smoke passed; test:e2e (run with --reporter=verbose to name results by file) 28 passed, 1 skipped: agent-credentials, agent-registration, event-transport and human-registration passed, perf/stack-latency skipped; the stack accepted the trace:read grant; logs hold no material and no identifier; down -v. G4.12 and G4.13 ticked; aidlc-state.md updated. Commit for #63 next, with the RV92, RV93 and RV94 audit entries."
+**Context**: CONSTRUCTION - U3 identity-control, Code Generation Part 2, G4.12 and G4.13 (RV94)
+
+---

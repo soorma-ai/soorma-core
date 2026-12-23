@@ -67,7 +67,9 @@ describe('BR-IC-17 to 19: registerHuman is POST /humans on S2, since 0.2.0', () 
   it("the 409 names condition_not_met for registerHuman's principal_exists (BR-IC-24)", () => {
     expect(response(operation(), '409').description).toContain('condition_not_met');
     expect(component('schemas', 'UnmetCondition').description).toContain('principal_exists');
-    expect(component('schemas', 'UnmetCondition').type).toBe('string');
+    expect(
+      (component('schemas', 'UnmetCondition').anyOf as { enum: unknown[] }[])[0]?.enum,
+    ).toContain('principal_exists');
   });
 });
 
