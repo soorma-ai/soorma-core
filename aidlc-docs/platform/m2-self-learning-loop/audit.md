@@ -8800,3 +8800,125 @@ OUT OF BOUNDS:
 **Context**: CONSTRUCTION - identity-control Code Generation Part 2, G3
 
 ---
+
+## Code Generation Part 2 — identity-control G3 committed; stop for review (RV91)
+**Timestamp**: 2026-12-23T00:52:51Z
+**User Input**: "(none since RV91)"
+**AI Response**: "G3 committed for #63 as e205d2cb8181ad4212f7b0b0d9dcc6ad9f9af66c (parent ca9f7fa; 14 files; the RV90 stop entry included; the message's closing-keyword check exit 0, as written and with line breaks joined); pushed to dev (ca9f7fa..e205d2c); CI run 51211453339 conclusion success: Build, check, and test success; Images, image secret scans, stack smoke test, and the S1-stopped demonstration success. Plan G3.1 to G3.7 ticked. Stopped after G3's CI, as RV91 step 6 and CG-IC-A1 A require; G4 not started. This entry is uncommitted."
+**Context**: CONSTRUCTION - identity-control Code Generation Part 2, G3 stop
+
+---
+
+## Human input — RV92 (review block)
+**Timestamp**: 2026-12-23T01:16:57Z
+**User Input**: "soorma-core M2, RV92: G3 verified; run U3's G4 (S2 registerHuman, contract additions) and stop after its CI
+
+STEP 1, BEFORE ANY OTHER COMMAND: record this whole block, as sent, in audit.md as the human's input. Take the timestamp from `date -u +\"%Y-%m-%dT%H:%M:%SZ\"` FIRST, then append with `cat >>` and a quoted heredoc that contains that literal value. After any compaction, re-read THIS BLOCK from audit.md before any other step (not the plan, never a transcript). Quote the HUMAN DECISION line in your reply.
+
+VERIFIED STATE (checked by the review)
+- origin/dev = e205d2cb8181ad4212f7b0b0d9dcc6ad9f9af66c (G3, for #63), parent ca9f7fa. 14 files; no contract/ file and no G4 file.
+- CI run 51211453339: success on e205d2c, including the image job.
+- The working tree holds only the uncommitted RV91 stop entry in audit.md (+8/-0). The stash list is empty. No container from soorma/org-gateway:local remains.
+- BR-IC-28 (business-rules.md:66) records S2's request identifier. BR-IC-22 (:60) fixes the body as { principal, registrar: { principal, credential } }.
+- G3 sends the identifier as POST /humans?requestId=<uuid>.
+  - The signed target covers the query (packages/service-kit/src/crypto/internal-request.ts:8, :43, :85).
+  - S1 requires the query to hold exactly a UUID requestId (services/org-gateway/src/internal/internal.module.ts:58-60).
+  - M1's internal reads already use the query.
+- E-21 (versions.test.ts:75, class 3) was approved under CG-IC-A3 A (RV88).
+- RV92-Q1 (the review's question): how S2's request identifier reaches S1.
+  - A: keep ?requestId in the signed target, and add a pointer note at BR-IC-22 marked \"(RV92-Q1 A)\".
+  - B: keep it; record it in the code summary only.
+  - C: a third body member, rewording BR-IC-22.
+
+HUMAN DECISION: RV92-Q1 A
+
+STEPS
+1. Record this block (above).
+2. git fetch. Confirm origin/dev = e205d2c and the stash list is empty. On any difference, stop and report.
+3. Record RV92-Q1 A in audit.md and in the plan (§6 item 9), keyed by its ID. Under A:
+   - Add one pointer note at BR-IC-22, below its existing text, rewording none of it, and keep the table valid: \"(Pointer note, RV92-Q1 A: S2's request identifier, which BR-IC-28 records, travels as the query `requestId` (a UUID) in the signed target, not in the body)\".
+   - Show the diff.
+   - The RV91 stop entry and this note go in with G4's commit.
+4. Run G4.1 to G4.10 as the plan words them, each test-first, showing red before green:
+   - G4.1: the OpenAPI diff must report no breaking change, as the plan says. Make E-21 as §3 words it.
+   - G4.2: S2's org-level client sends requestId as RV92-Q1 A describes.
+   - A class 3 change the plan does not foresee is a stop.
+   - A red result must show the behaviour missing, not a mistake in your own expected values.
+   - To show a red result, write the test first, or show the failing run before the edit. Never stash, reset or check out files.
+5. G4.11: prettier, then gate steps 1-17 (plan §4) under the Docker conditions below, building the S1 and S2 images. Commit \"for #63\", push to dev, and watch CI in the foreground.
+6. Stop after G4's CI. Report:
+   - the commit SHA, the CI run ID and its conclusion;
+   - the commit's files against the plan's G4 table;
+   - red and green for each step, with the test cases;
+   - the OpenAPI diff check's result;
+   - every gate step's exit code;
+   - the closing-keyword check;
+   - each choice the plan did not settle, with your recommendation.
+
+RULES AND WHERE THEY COME FROM
+- workflow (CLAUDE.md, code-generation.md):
+  - Mark plan checkboxes in the same interaction as the work.
+  - audit.md is append-only, with real timestamps, and never rewritten whole.
+  - A class 3 change stops for the user before it is made, except as already answered.
+  - On every question you raise, give your own recommendation with reasoning and sources.
+  - L1 traceability for each BR/TC that G4 covers.
+- workflow (content-validation.md): write \"for #N\", never a closing keyword. Check the commit message, as written and with line breaks joined, before you push.
+- human:
+  - Every command runs in the foreground with Bash timeout 600000. No background tasks.
+  - On a CI watch timeout, run the same watch once more and report. Watching again is not a rerun of CI.
+  - Test-first, red then green.
+  - Seams for deferred scope.
+  - Commit messages go inline (heredoc to `git commit -F -`) and end with \"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\".
+  - The S1 image is built whenever a group reaches S1's dependencies.
+  - Dependabot and dependency upgrades are the human's separate work.
+- review:
+  - Never run a command that reads stdin with nothing piped to it.
+  - A refused command is a stop. A network timeout gets one logged retry, then a stop.
+  - Never end a process by PID or signal.
+  - Never use git stash, reset, checkout of files, or any command that sets aside uncommitted work.
+  - Never read ~/.claude (memory files included) or any transcript.
+  - Create each scratch folder (mkdir -p) before any command redirects into it.
+- review (Docker, gate):
+  - Start Docker Desktop only if `docker info` fails, and stop it only if you started it.
+  - Run db:test through the wrapper; TEST_DATABASE_URL is never written to disk. Run db:test:stop whatever the result.
+  - Build only the named images. Run only the Docker commands the plan's gate steps name: no ad hoc `docker run` on images. Use only the local stack's own containers and volumes, and run `compose down -v` whatever the result. Prune nothing.
+  - A test:e2e failure that is only TC-AR-059's timeout is recorded as environment (Docker Desktop for Mac).
+
+Network: git fetch/push to origin; gh run list/view/watch for soorma-ai/soorma-core; the npm registry for the frozen install and the audit; the image registries the gate's builds pull from.
+Reads: soorma-core; soorma-prd at the tags recorded in aidlc-state.md.
+Allowed writes:
+- G4's files as the plan's G4 table and steps list them: the contract documents, components, sides.ts, generated types, CHANGELOG and fixtures as G4.1 decides; S2's src and tests; monitoring files; e2e/human-registration.test.ts; E-21's versions.test.ts;
+- the BR-IC-22 pointer note;
+- the plan; audit.md; aidlc-state.md;
+- scratch under /tmp/gen-69e9931b/.
+
+Precedence: on any conflict, the workflow rules win, except for RV8-Q1 and QA-Q2 A.
+
+OUT OF BOUNDS:
+- any contract change the G4 table does not list;
+- a breaking change in the OpenAPI diff;
+- G5 and later;
+- merges, tags and PRs;
+- settings;
+- rewording approved design or test text beyond the marked note;
+- ~/.claude and transcripts."
+**AI Response**: "Recorded before any other step. Next: git fetch and the state check (step 2)."
+**Context**: CONSTRUCTION - identity-control Code Generation Part 2, G4 start (RV92)
+
+---
+
+## Answer — RV92-Q1
+**Timestamp**: 2026-12-23T01:17:24Z
+**User Input**: "HUMAN DECISION: RV92-Q1 A"
+**AI Response**: "RV92-Q1 A: S2's request identifier stays as the query requestId (a UUID) in the signed target; a pointer note marked (RV92-Q1 A) is added at BR-IC-22, rewording none of its text; plan §6 item 9 records the answer. State checked: origin/dev = e205d2cb8181ad4212f7b0b0d9dcc6ad9f9af66c, stash list empty, working tree only audit.md. The RV91 stop entry and the note go in with G4's commit."
+**Context**: CONSTRUCTION - identity-control Code Generation Part 2, G4 (RV92)
+
+---
+
+## Code Generation Part 2 - U3 identity-control G4 (RV92): steps run, gate, commit
+**Timestamp**: 2026-12-23T01:50:09Z
+**User Input**: "(none; RV92 recorded at 2026-12-23T01:16:57Z)"
+**AI Response**: "G4.1 to G4.11 run test-first. G4.1: control-gateway-human.test.ts red 10 of 10, then the contract additions (registerHuman at POST /humans, since 0.2.0; RegisterHumanRequest; RegisteredHuman; the components EnrollmentMaterial with org-gateway's as a $ref, CG-IC-A6 A; Conflict and UnmetCondition descriptions; sides.ts; fixtures; generated types; CHANGELOG with versioning.md-cited diff lines); check:contract exit 0 (37 differences, none breaking); E-21 as worded; E-22 (control-gateway.test.ts's exact operation list, class 1) added to plan §3 first; contract tests 562 of 562. G4.2: org-level.test.ts red 17 of 30, green 30 of 30 (requestId as the query, RV92-Q1 A; 5 s deadline, NFR-IC-08). G4.3 to G4.8: registration-human.test.ts red 18 of 19 (404), green; logs.test.ts (E-16) and monitoring.test.ts red then green; E-23 (isolation.test.ts's exact path list, class 1) added to plan §3 first; S2 suite 186 passed, 1 skipped. G4.9: e2e/human-registration.test.ts seeds its own Admin (U6's precedent) and sends registerHuman declaring 0.2.0; green in the gate's test:e2e. G4.10: no new limiter. G4.11 gate: steps 1 to 17 exit 0 (build first failed on e2e typecheck, decorators via org-identity's index; fixed by importing the hasher modules directly, steps 2 to 11 rerun green); pnpm test 2112 passed, 33 skipped; S1 and S2 images built, image-packages checks passed; smoke passed; test:e2e 28 passed, 1 skipped (perf); logs hold no material and no identifier; down -v. Commit for #63 next."
+**Context**: CONSTRUCTION - U3 identity-control, Code Generation Part 2, G4 (RV92-Q1 A)
+
+---

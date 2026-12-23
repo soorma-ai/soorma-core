@@ -72,6 +72,17 @@ panels:
     events: [grant.ceiling_refused]
     groupBy: environment
     windowMinutes: 60
+  # M2 U3's registerHuman (BR-IC-33; NFR-IC-13).
+  - id: humans-registered
+    title: Humans registered, by environment
+    events: [human.registered]
+    groupBy: environment
+    windowMinutes: 60
+  - id: human-registrations-refused
+    title: Human registrations refused, by environment
+    events: [human.registration_refused]
+    groupBy: environment
+    windowMinutes: 60
   # U5's registration operations (NFR-AR-18, 19).
   - id: registrations
     title: Registrations and refusals, by environment

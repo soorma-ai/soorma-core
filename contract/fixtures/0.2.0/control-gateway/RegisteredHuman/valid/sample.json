@@ -1,0 +1,6 @@
+{
+  "principal": { "organization": "o1", "principal": "new-human@example.com" },
+  "state": "pending",
+  "registeredAt": "2026-12-23T12:00:00Z",
+  "enrollmentMaterial": "soorma_em_AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8"
+}

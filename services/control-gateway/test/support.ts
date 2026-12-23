@@ -22,7 +22,12 @@ import type { TestEnvDatabase } from '../../../packages/env-store/test/harness/d
 import { createEdgeApp } from '../src/apps.ts';
 import { ContractValidator } from '../src/contract-validator.ts';
 import { applyConfiguredFirstGrant } from '../src/first-grant.ts';
-import { OrgLevelUnavailableError, type OrgLevel } from '../src/org-level.ts';
+import {
+  OrgLevelUnavailableError,
+  type OrgHumanRegistered,
+  type OrgHumanRegistration,
+  type OrgLevel,
+} from '../src/org-level.ts';
 import type { FamilyWiring } from '@soorma/registry';
 import { assembleRuntime, wiringUntilPlanes, type Runtime } from '../src/runtime.ts';
 import { SecurityLog, type LogSink } from '../src/security-log.ts';
@@ -138,6 +143,31 @@ export class StubOrgLevel implements OrgLevel {
     if (this.down) throw new OrgLevelUnavailableError('principalExists', 'stub_down');
     if (this.hold) await this.hold;
     return reference.organization === 'o1' && this.principals.has(reference.principal);
+  }
+
+  /** M2 U3 (E-20): what registerHuman was sent, and the material each creation answered. */
+  readonly registrations: OrgHumanRegistration[] = [];
+  readonly materials = new Map<string, string>();
+
+  /**
+   * M2 U3 (E-20, an addition): stateful, as S1: created once per principal (it
+   * then exists), principalExists after. `down` and `hold` apply, as above.
+   */
+  async registerHuman(registration: OrgHumanRegistration): Promise<OrgHumanRegistered> {
+    this.calls.push('registerHuman');
+    if (this.down) throw new OrgLevelUnavailableError('registerHuman', 'stub_down');
+    if (this.hold) await this.hold;
+    this.registrations.push(registration);
+    if (this.principals.has(registration.principal)) return { outcome: 'principalExists' };
+    this.principals.add(registration.principal);
+    const material = `soorma_em_${randomBytes(32).toString('base64url')}`;
+    this.materials.set(registration.principal, material);
+    return {
+      outcome: 'created',
+      principal: { organization: 'o1', principal: registration.principal },
+      registeredAt: this.clock.now(),
+      enrollmentMaterial: material,
+    };
   }
 
   verifyKeys(): Promise<Map<string, KeyObject>> {

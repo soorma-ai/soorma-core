@@ -25,6 +25,16 @@
 //   write registration + record                   the cap under its lock; secret +
 //         (registration_exists at the key)        record; the value returned once
 //
+// M2 U3 identity-control adds registerHuman (business-rules BR-IC-20):
+//
+//   step  registerHuman
+//   2-5   as grantToHuman; the version is the operation's own (since 0.2.0)
+//   6     schema (RegisterHumanRequest, closed)
+//   9     human:manage in E (evaluateHuman), else forbidden naming no environment
+//   11    S1 once (registerHuman): created, or principalExists (condition_not_met)
+//   write E's attribution record, in its own transaction after S1 committed
+//         (BR-IC-27: if it fails, unavailable, and the material is lost: DL-1)
+//
 // Refusals: specific for validation, generic for trust (BR-RF-01); every
 // refusal is a security event with its internal reason, never in a response
 // (BR-RF-03); a human is named only by E's log pseudonym. Each write and its
@@ -107,6 +117,7 @@ const OPERATIONS = [
   'grantToHuman',
   'registerAgent',
   'issueRegistrationSecret',
+  'registerHuman',
 ] as const;
 type Operation = (typeof OPERATIONS)[number];
 
@@ -569,6 +580,81 @@ export class EdgeHandlers {
     };
     void reply.header('Cache-Control', 'no-store');
     this.json(reply, 200, response);
+  }
+
+  // ---- registerHuman (M2 U3 BR-IC-17 to 27) --------------------------------------
+
+  async registerHuman(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+    const { claims } = await this.presented(request);
+    const registrar = claims.principal;
+    this.contractVersion(request, 'registerHuman');
+    const value = this.json_(request);
+    const errors = this.rt.validator.validate('RegisterHumanRequest', value);
+    if (errors.length > 0) throw new ProblemError('malformed_request', { errors });
+    const body = value as Schemas['RegisterHumanRequest'];
+    // Step 9: human:manage in E, the presenting environment (BR-IC-21). An unreadable
+    // held set is unavailable (P3 throws), never a pass. The denial names no environment.
+    const allowed = await evaluateHuman({
+      policy: this.rt.policy,
+      environment: this.rt.environment,
+      principal: registrar,
+      required: ['human:manage'],
+    });
+    if (!allowed.allowed) this.refuseHuman(request, 'forbidden', 'authority_denied', registrar);
+    // Step 11: S1 once (BR-IC-22, 25). Any failure is OrgLevelUnavailableError: 503.
+    const answer = await this.rt.orgLevel.registerHuman({
+      principal: body.principal,
+      registrar: { principal: registrar, credential: claims.cid },
+      requestId: request.id,
+    });
+    if (answer.outcome === 'principalExists')
+      this.refuseHuman(request, 'condition_not_met', 'principal_exists', registrar, [
+        { pointer: '/principal', reason: 'principal_exists' },
+      ]);
+    // E's record, in its own transaction after S1 committed (BR-IC-26, 27; NFR-IC-16).
+    const now = this.rt.clock.now();
+    await withTransaction(this.rt.store, (tx) =>
+      recordAttribution(tx, {
+        id: newRecordId(),
+        recordedAt: now,
+        requestId: request.id,
+        environment: this.rt.environment,
+        operation: 'registerHuman',
+        actor: {
+          kind: 'human',
+          principal: registrar,
+          credential: { kind: 'environmentCredential', id: claims.cid },
+        },
+        target: { kind: 'humanPrincipal', id: body.principal },
+      }),
+    );
+    this.rt.log.event('human.registered', request.id, {
+      pseudonym: this.rt.pseudonym(registrar),
+    });
+    // The material exists only here and in S1's answer: never stored, logged, or recorded.
+    const response: Schemas['RegisteredHuman'] = {
+      principal: { ...answer.principal },
+      state: 'pending',
+      registeredAt: answer.registeredAt.toISOString(),
+      enrollmentMaterial: answer.enrollmentMaterial,
+    };
+    void reply.header('Cache-Control', 'no-store');
+    this.json(reply, 200, response);
+  }
+
+  /** A registerHuman refusal: its event with the internal reason, and the Problem. */
+  private refuseHuman(
+    request: FastifyRequest,
+    code: ProblemCode,
+    reason: string,
+    principal: string,
+    errors?: FieldError[],
+  ): never {
+    this.rt.log.event('human.registration_refused', request.id, {
+      code: reason,
+      pseudonym: this.rt.pseudonym(principal),
+    });
+    throw new ProblemError(code, errors ? { errors } : {});
   }
 
   /** P3's one read of a human's held set; an unreadable set is unavailable (D-AR-13). */

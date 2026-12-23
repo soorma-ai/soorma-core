@@ -151,8 +151,10 @@ components:
       description: >-
         The precondition an operation found unmet, on condition_not_met. An open
         set, defined by each operation that can refuse with it: tolerate
-        conditions you do not know. A plain string until the first operation adds
-        a value; it then takes the open-enumeration shape (a compatible change).
+        conditions you do not know. The values defined so far: principal_exists
+        (registerHuman, M2 U3: the principal already exists in the organization).
+        A plain open string: each value is named here, so a value added later
+        changes no schema (a compatible change).
       type: string
 
     # Identifier definitions, for request inputs only (BR-ID-01 to 06). Wherever
@@ -218,6 +220,11 @@ components:
           type: string
         principal:
           type: string
+    EnrollmentMaterial:
+      description: Single-use enrollment material. Material, not a credential.
+      type: string
+      maxLength: 256
+      pattern: '^soorma_em_[A-Za-z0-9_-]+$'
     PermissionIdentifier:
       description: A permission identifier. The accepted set may widen in a compatible version.
       type: string

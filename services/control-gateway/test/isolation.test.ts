@@ -68,11 +68,13 @@ describe('TC-EHA-022: E holds only verify material for the organization sign-in'
     );
     const paths = [...contract.matchAll(/^ {2}(\/[^:\s]*):\s*$/gm)].map((m) => m[1]);
     expect(paths.sort()).toEqual(
-      // U5's two (D-CG-AR-16): registerAgent and issueRegistrationSecret
-      [...OPERATIONS, '/registration-secrets', '/registrations'].sort(),
+      // U5's two (D-CG-AR-16): registerAgent and issueRegistrationSecret; M2 U3's
+      // registerHuman (E-23)
+      [...OPERATIONS, '/registration-secrets', '/registrations', '/humans'].sort(),
     );
     const fastify = g.edge.getHttpAdapter().getInstance();
     for (const url of OPERATIONS) expect(fastify.hasRoute({ method: 'POST', url }), url).toBe(true);
+    expect(fastify.hasRoute({ method: 'POST', url: '/humans' })).toBe(true);
     for (const url of ['/sign-ins', '/first-authentication', '/sign-ins/current/renewal'])
       expect(fastify.hasRoute({ method: 'POST', url }), url).toBe(false);
   });

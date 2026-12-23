@@ -16,6 +16,8 @@ export const S1_CALL_PERMITS = 8;
 export const PERMIT_WAIT_MS = 1000;
 /** One attempt per call to S1, within this deadline (NFR-EHA-07). */
 export const S1_DEADLINE_MS = 2000;
+/** M2 U3: registerHuman's one attempt at S1, a write with one hash (NFR-IC-08). */
+export const S1_REGISTER_DEADLINE_MS = 5000;
 /** The largest answer S2 reads from S1 (NP-EHA-04). */
 export const S1_RESPONSE_CAP_BYTES = 64 * 1024;
 /** The verify keys' scheduled refresh, and the on-demand fetch limit (NFR-EHA-08). */

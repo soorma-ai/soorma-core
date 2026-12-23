@@ -1,8 +1,11 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 //
 // The S1 caller (NP-EHA-04; D-EHA-23, 27; U2 F-3): every call S2 makes to the
-// organization level's internal listener, for three operations only
-// (BR-OL-01): signInStatus (A7), principalExists, and the verify keys.
+// organization level's internal listener: signInStatus (A7), principalExists,
+// the verify keys (BR-OL-01), and since M2 U3 identity-control the one write,
+// registerHuman (BR-IC-22, 25): a signed POST with its body, S2's request
+// identifier in the signed target (RV92-Q1 A), one attempt within 5 seconds
+// on the same S1-call permits (NFR-IC-08).
 //
 // - Two node:https keep-alive pools: the S1-call pool, 8 sockets, for
 //   signInStatus and principalExists, each call holding an S1-call permit
@@ -11,7 +14,7 @@
 // - TLS 1.3, with the local CA as the only trust root, and the server name
 //   org-gateway.soorma.internal checked; no client certificate
 // - Every call signed with E's caller key (U2 P-06): htm, the exact target
-//   with its query, and the empty body's hash
+//   with its query, and the body's hash (empty on the reads)
 // - One attempt, no retry, a 2-second deadline over connect, TLS, send, and
 //   read; a 64 KiB cap on the answer; the answer checked to exactly its shape
 // - Any failure is OrgLevelUnavailableError: unavailable (503, Retry-After 5),
@@ -30,9 +33,33 @@ import {
   type SignInStatus,
   type Timers,
 } from '@soorma/service-kit';
-import { RETRY_AFTER_SECONDS, S1_DEADLINE_MS, S1_RESPONSE_CAP_BYTES } from './settings.ts';
+import {
+  RETRY_AFTER_SECONDS,
+  S1_DEADLINE_MS,
+  S1_REGISTER_DEADLINE_MS,
+  S1_RESPONSE_CAP_BYTES,
+} from './settings.ts';
 
-export type OrgLevelOperation = 'signInStatus' | 'principalExists' | 'verifyKeys';
+export type OrgLevelOperation = 'signInStatus' | 'principalExists' | 'verifyKeys' | 'registerHuman';
+
+/** M2 U3 (BR-IC-22): what S2 sends S1 to register a human. */
+export interface OrgHumanRegistration {
+  principal: string;
+  /** The registrar, and the identifier of the environment credential it presented. */
+  registrar: { principal: string; credential: string };
+  /** S2's request identifier, for the organization-level record (BR-IC-28; RV92-Q1 A). */
+  requestId: string;
+}
+
+/** S1's answer: `created` with the material, once; or `principalExists`, nothing written. */
+export type OrgHumanRegistered =
+  | {
+      outcome: 'created';
+      principal: PrincipalReference;
+      registeredAt: Date;
+      enrollmentMaterial: string;
+    }
+  | { outcome: 'principalExists' };
 
 /** The organization level could not answer: unavailable, never a pass (D-EHA-27). */
 export class OrgLevelUnavailableError extends UnavailableError {
@@ -53,6 +80,8 @@ export interface OrgLevel {
   signInStatus(sid: string): Promise<SignInStatus>;
   principalExists(reference: PrincipalReference): Promise<boolean>;
   verifyKeys(): Promise<Map<string, KeyObject>>;
+  /** M2 U3: one write; any failure, a refusal included, is OrgLevelUnavailableError (BR-IC-25). */
+  registerHuman(registration: OrgHumanRegistration): Promise<OrgHumanRegistered>;
 }
 
 export interface OrgLevelOptions {
@@ -99,6 +128,43 @@ export function parseExists(body: unknown): boolean | undefined {
   if (!isPlainObject(body) || !exactKeys(body, ['exists']) || typeof body.exists !== 'boolean')
     return undefined;
   return body.exists;
+}
+
+const ENROLLMENT_MATERIAL = /^soorma_em_[A-Za-z0-9_-]{1,246}$/;
+
+/**
+ * registerHuman's answer, exactly (BR-IC-22, 25): created for the principal
+ * asked, in this organization, with parseable registeredAt and material in
+ * EnrollmentMaterial's form; or principalExists alone. Nothing else.
+ */
+export function parseRegistered(
+  body: unknown,
+  expected: PrincipalReference,
+): OrgHumanRegistered | undefined {
+  if (!isPlainObject(body)) return undefined;
+  if (body.outcome === 'principalExists' && exactKeys(body, ['outcome']))
+    return { outcome: 'principalExists' };
+  if (body.outcome !== 'created') return undefined;
+  if (!exactKeys(body, ['outcome', 'principal', 'registeredAt', 'enrollmentMaterial']))
+    return undefined;
+  const { principal, registeredAt, enrollmentMaterial } = body;
+  if (!isPlainObject(principal) || !exactKeys(principal, ['organization', 'principal']))
+    return undefined;
+  if (
+    principal.organization !== expected.organization ||
+    principal.principal !== expected.principal
+  )
+    return undefined;
+  if (typeof registeredAt !== 'string' || !Number.isFinite(Date.parse(registeredAt)))
+    return undefined;
+  if (typeof enrollmentMaterial !== 'string' || !ENROLLMENT_MATERIAL.test(enrollmentMaterial))
+    return undefined;
+  return {
+    outcome: 'created',
+    principal: { ...expected },
+    registeredAt: new Date(registeredAt),
+    enrollmentMaterial,
+  };
 }
 
 /** A JWKS of Ed25519 public keys, each kid its RFC 7638 thumbprint, at least one. */
@@ -161,22 +227,52 @@ export class OrgLevelClient implements OrgLevel {
     return keys;
   }
 
+  async registerHuman(registration: OrgHumanRegistration): Promise<OrgHumanRegistered> {
+    const { principal, registrar, requestId } = registration;
+    // The identifier is a value: encoded in the signed target's query (RV92-Q1 A).
+    const target = `/humans?${new URLSearchParams({ requestId }).toString()}`;
+    const payload = JSON.stringify({ principal, registrar });
+    const body = await this.options.calls.run(() =>
+      this.send('registerHuman', 'POST', target, this.callPool, payload, S1_REGISTER_DEADLINE_MS),
+    );
+    const answer = parseRegistered(body, { organization: this.options.organization, principal });
+    if (!answer) throw new OrgLevelUnavailableError('registerHuman', 'shape');
+    return answer;
+  }
+
   close(): void {
     this.callPool.destroy();
     this.keyPool.destroy();
   }
 
   /** One signed GET: the answer's JSON, or OrgLevelUnavailableError. */
-  private async get(operation: OrgLevelOperation, target: string, agent: Agent): Promise<unknown> {
+  private get(operation: OrgLevelOperation, target: string, agent: Agent): Promise<unknown> {
+    return this.send(operation, 'GET', target, agent, undefined, S1_DEADLINE_MS);
+  }
+
+  /** One signed call, one attempt within `deadlineMs`: the answer's JSON, or OrgLevelUnavailableError. */
+  private async send(
+    operation: OrgLevelOperation,
+    method: 'GET' | 'POST',
+    target: string,
+    agent: Agent,
+    payload: string | undefined,
+    deadlineMs: number,
+  ): Promise<unknown> {
     const o = this.options;
     const token = await signInternalRequest(
-      { environment: o.environment, method: 'GET', target },
+      {
+        environment: o.environment,
+        method,
+        target,
+        ...(payload === undefined ? {} : { body: payload }),
+      },
       o.callerKey,
       o.organization,
       o.clock.now(),
     );
     const controller = new AbortController();
-    const timer = this.timers.set(() => controller.abort(), S1_DEADLINE_MS);
+    const timer = this.timers.set(() => controller.abort(), deadlineMs);
     try {
       return await new Promise<unknown>((resolve, reject) => {
         const fail = (cause: string): void =>
@@ -186,12 +282,21 @@ export class OrgLevelClient implements OrgLevel {
             host: o.host,
             port: o.port,
             path: target,
-            method: 'GET',
+            method,
             agent,
             ca: o.ca,
             servername: o.serverName ?? o.host,
             minVersion: 'TLSv1.3',
-            headers: { authorization: `Bearer ${token}`, accept: 'application/json' },
+            headers: {
+              authorization: `Bearer ${token}`,
+              accept: 'application/json',
+              ...(payload === undefined
+                ? {}
+                : {
+                    'content-type': 'application/json',
+                    'content-length': String(Buffer.byteLength(payload)),
+                  }),
+            },
             signal: controller.signal,
           },
           (res) => {
@@ -220,7 +325,7 @@ export class OrgLevelClient implements OrgLevel {
         req.on('error', (error: Error & { code?: string }) =>
           fail(controller.signal.aborted ? 'deadline' : (error.code ?? 'connect')),
         );
-        req.end();
+        req.end(payload);
       });
     } finally {
       this.timers.clear(timer);

@@ -123,6 +123,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/humans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Register a human principal in this environment's organization
+         * @description Requires human:manage in this environment. The principal is created pending in the environment's organization, holding no grant, with single-use enrollment material returned once and never again: the human presents it at first authentication (org-gateway). A principal that already exists is condition_not_met with the reason principal_exists, and no material is issued. An agent credential is refused.
+         */
+        post: operations["registerHuman"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -143,6 +163,10 @@ export interface components {
         };
         RegistrationSecretRequest: {
             registration: components["schemas"]["LogicalAgentIdentifier"];
+        };
+        /** @description The human principal to register. The organization is the environment's own; no member names it. */
+        RegisterHumanRequest: {
+            principal: components["schemas"]["HumanPrincipalIdentifier"];
         };
         /** @description The environment credential. credential is opaque: present it as Authorization: Bearer, in this environment only. */
         EnvironmentCredentialResponse: {
@@ -196,13 +220,24 @@ export interface components {
         } & {
             [key: string]: unknown;
         };
+        /** @description A registered human principal, pending, and its enrollment material, returned once. enrollmentMaterial is material, not a credential: it goes in the first-authentication request body, never in Authorization. */
+        RegisteredHuman: {
+            principal: components["schemas"]["HumanPrincipalReference"];
+            /** @description pending at registration. An open set. */
+            state: "pending" | (string & {});
+            /** @description RFC 3339. */
+            registeredAt: string;
+            enrollmentMaterial: components["schemas"]["EnrollmentMaterial"];
+        } & {
+            [key: string]: unknown;
+        };
         /** @description A contract version: SemVer major.minor.patch, with major version 0 while the contract is pre-release. The first published version is 0.1.0. */
         ContractVersion: string;
         /** @description A stable, machine-readable error code. An open set: tolerate codes you do not know, and problems with none. */
         ProblemCode: "malformed_request" | "unknown_field" | "stamped_field_set" | "invalid_inbound_context" | "chain_too_deep" | "envelope_too_large" | "unsupported_contract_version" | "credential_refused" | "credential_expired" | "forbidden" | "payload_too_large" | "too_many_attempts" | "unavailable" | "internal_error" | "authentication_failed" | "second_factor_enrollment_required" | "second_factor_not_confirmed" | "secret_rejected" | "unknown_permission" | "unknown_principal" | "human_only_permission" | "declaration_outside_standing" | "exceeds_sponsor_ceiling" | "registration_exists" | "unknown_registration" | "secret_limit_reached" | "citation_refused" | "record_rule_violated" | "condition_not_met" | "name_taken" | "not_settled" | (string & {});
         /** @description Why a new secret (K) was rejected, on secret_rejected. An open set: tolerate reasons you do not know. */
         SecretRejectedReason: "too_short" | "too_long" | "disallowed_character" | "breached" | "reused" | "context_word" | (string & {});
-        /** @description The precondition an operation found unmet, on condition_not_met. An open set, defined by each operation that can refuse with it: tolerate conditions you do not know. A plain string until the first operation adds a value; it then takes the open-enumeration shape (a compatible change). */
+        /** @description The precondition an operation found unmet, on condition_not_met. An open set, defined by each operation that can refuse with it: tolerate conditions you do not know. The values defined so far: principal_exists (registerHuman, M2 U3: the principal already exists in the organization). A plain open string: each value is named here, so a value added later changes no schema (a compatible change). */
         UnmetCondition: string;
         ProblemFieldError: {
             /** @description A JSON Pointer into the request body. */
@@ -255,6 +290,8 @@ export interface components {
         };
         /** @description A logical agent identifier. */
         LogicalAgentIdentifier: string;
+        /** @description Single-use enrollment material. Material, not a credential. */
+        EnrollmentMaterial: string;
     };
     responses: {
         /** @description malformed_request (a body on an operation that takes none included), unsupported_contract_version, unknown_permission, unknown_principal, human_only_permission, declaration_outside_standing, or unknown_registration. */
@@ -291,7 +328,7 @@ export interface components {
                 "application/problem+json": components["schemas"]["Problem"];
             };
         };
-        /** @description registration_exists, or secret_limit_reached. */
+        /** @description registration_exists, or secret_limit_reached; on registerHuman, condition_not_met with the reason principal_exists. */
         Conflict: {
             headers: {
                 "Soorma-Contract-Version": components["headers"]["Soorma-Contract-Version"];
@@ -544,6 +581,43 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RegistrationSecret"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["CredentialRefused"];
+            403: components["responses"]["Forbidden"];
+            409: components["responses"]["Conflict"];
+            413: components["responses"]["PayloadTooLarge"];
+            500: components["responses"]["InternalError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    registerHuman: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description The client contract version, required on every call without a draft. On a call with a draft it may be sent, and must then equal the draft's clientContractVersion. */
+                "Soorma-Contract-Version": components["parameters"]["SoormaContractVersion"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RegisterHumanRequest"];
+            };
+        };
+        responses: {
+            /** @description The registered principal and its enrollment material, returned once. Not cacheable. */
+            200: {
+                headers: {
+                    "Soorma-Contract-Version": components["headers"]["Soorma-Contract-Version"];
+                    "Soorma-Request-Id": components["headers"]["Soorma-Request-Id"];
+                    "Cache-Control": components["headers"]["Cache-Control"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RegisteredHuman"];
                 };
             };
             400: components["responses"]["BadRequest"];

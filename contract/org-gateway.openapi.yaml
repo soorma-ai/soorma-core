@@ -333,11 +333,10 @@ components:
       type: string
       minLength: 1
       maxLength: 1024
+    # M2 U3 (CG-IC-A6 A): defined in the components, which S2's registerHuman
+    # answer shares; the name stays here for its use above.
     EnrollmentMaterial:
-      description: Single-use enrollment material. Material, not a credential.
-      type: string
-      maxLength: 256
-      pattern: '^soorma_em_[A-Za-z0-9_-]+$'
+      $ref: 'conventions/components.openapi.yaml#/components/schemas/EnrollmentMaterial'
 
     # Received side: open, identifiers plain strings, enumerations open.
     SignIn:
