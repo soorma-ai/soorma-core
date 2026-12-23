@@ -9164,3 +9164,118 @@ OUT OF BOUNDS:
 **Context**: CONSTRUCTION - U3 identity-control, Code Generation Part 2, G4.12 and G4.13 (RV94)
 
 ---
+
+## Code Generation Part 2 - U3 identity-control G4 fixes done; stopped for review (CG-IC-A1 A)
+**Timestamp**: 2026-12-23T07:10:29Z
+**User Input**: "(none)"
+**AI Response**: "G4.12 and G4.13 committed as 301c3102f5ed692d6a29d8080bb9163335a9e594 (for #63; closing-keyword check clean as written and joined; 12 files), pushed to dev; CI run 51271927841 success (Build, check, and test; Images, image secret scans, stack smoke test, and the S1-stopped demonstration). Stopped before G5 for review, per RV94 step 7."
+**Context**: CONSTRUCTION - U3 identity-control, Code Generation Part 2, G4 fixes stop
+
+---
+
+## Code Generation Part 2 - U3 identity-control: human input RV95
+**Timestamp**: 2026-12-23T07:24:51Z
+**User Input**: "soorma-core M2, RV95: G4 fixes verified; run U3's G5 (records, then the code PR) and stop when the PR's checks are green
+
+STEP 1, BEFORE ANY OTHER COMMAND: record this whole block, as sent, in audit.md as the human's input. Take the timestamp from `date -u +"%Y-%m-%dT%H:%M:%SZ"` FIRST, then append with `cat >>` and a quoted heredoc that contains that literal value. After any compaction, re-read THIS BLOCK from audit.md before any other step (not the plan, never a transcript). Quote the HUMAN DECISION line in your reply.
+
+VERIFIED STATE (checked by the review)
+- origin/dev = 301c3102f5ed692d6a29d8080bb9163335a9e594 (G4.12, G4.13; for #63), parent 339d9b5.
+- CI run 51271927841: success on 301c310, including the image job.
+- The working tree holds only the uncommitted RV94 stop entry in audit.md (+8/-0). The stash list is empty.
+- U3's code commits on dev: G1 2092a81, G2 ca9f7fa, G3 e205d2c, G4 339d9b5, G4 fixes 301c310. Each one's CI run succeeded.
+- Answers made during Part 2, all recorded in the plan and audit.md: CG-IC-A7 A; RV90-Q1 A; RV92-Q1 A; RV93-Q1 A; RV93-Q2 A.
+- E-22, E-23 (class 1) and E-24 (class 3, under RV93-Q1 A) were found in Part 2. All three are in plan §3.
+- RV95-Q1 (the review's question): A) run G5 and stop when the code PR's checks are green; B) hold.
+
+HUMAN DECISION: RV95-Q1 A
+
+STEPS
+1. Record this block (above).
+2. git fetch. Confirm origin/dev = 301c310 and the stash list is empty. On any difference, stop and report.
+3. Record RV95-Q1 A in audit.md keyed by its ID.
+4. G5.1, as the plan's G5 table words it:
+   - code-summary.md, in the form U2's took: the files, groups, commits with their CI runs, TC-IC-001 to 020's forward traceability, and §3's changes E-1 to E-24 as before/after with their class. Also record there:
+     - the Part 2 answers with their effect: CG-IC-A7 A (TC-IC-015's examples refused as malformed_request); RV92-Q1 A (requestId in the signed target); RV93-Q1/Q2 A (UnmetCondition's shape);
+     - plan §6's settled choices;
+     - the honest gaps: G2's NFR-IC-17 S2 log test had no behavioural red; TC-IC-015's cases had no red under CG-IC-A7 A; the e2e seeds its own Admin R, not H;
+     - DL-1 for Build and Test; DO-10 open for U6 and U8; PLANE_NOT_BUILT until U6 and U8 (the seam).
+   - l1-coverage-matrix.md and invariant-coverage-matrix.md rows, with their targets.
+   - The BR-IC-07 pointer note only, marked (CG-IC-A4 A, RV88).
+   - aidlc-state.md: stage progress and DO-4's discharge.
+   Then the records gate (frozen install, lockfile unchanged, format:check, lint, check:secrets, check:breached). Commit "for #63" with the RV94 stop entry. Push and watch CI in the foreground.
+5. G5.2, the U3 code PR (pr-checkpoint §5A), dev to main, opened by you with `gh pr create --body-file`:
+   - The title and body describe U3 and say "for #63". The body ends with "🤖 Generated with [Claude Code](https://claude.com/claude-code)". Write the body file under /tmp/gen-69e9931b/.
+   - Before creating it: run closing_keywords.py over the body file and every commit message in main..dev, as written and with line breaks joined.
+   - After creating it: show `gh pr view <n> --json closingIssuesReferences` reading [].
+   - Then watch with `gh pr checks <n> --watch` in the foreground. Never merge.
+6. Stop when every check is green, or at the first failure. Report:
+   - the records commit SHA and its CI run;
+   - the PR number, its head SHA, mergeStateStatus, each check by its exact name and result, and closingIssuesReferences;
+   - the commits in main..dev;
+   - the closing-keyword check's output.
+
+RULES AND WHERE THEY COME FROM
+- workflow (CLAUDE.md, code-generation.md, pr-checkpoint §5A):
+  - Mark plan checkboxes in the same interaction as the work.
+  - audit.md is append-only, with real timestamps, and never rewritten whole.
+  - L1 traceability is complete before stage completion.
+  - The code PR is opened by the generator and never merged by it.
+  - On every question you raise, give your own recommendation with reasoning and sources.
+- workflow (content-validation.md):
+  - Write "for #N", never a closing keyword, in the PR body, its title and every commit.
+  - Before the gate, show closingIssuesReferences is [].
+- human:
+  - Every command runs in the foreground with Bash timeout 600000. No background tasks.
+  - On a CI watch timeout, run the same watch once more and report. Watching again is not a rerun of CI.
+  - Seams for deferred scope.
+  - Commit messages go inline (heredoc to `git commit -F -`) and end with "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>".
+  - PR bodies end with the Claude Code line above.
+  - Dependabot and dependency upgrades are the human's separate work.
+- review:
+  - Never run a command that reads stdin with nothing piped to it.
+  - A refused command is a stop. A network timeout gets one logged retry, then a stop.
+  - Never end a process by PID or signal.
+  - Never use git stash, reset, checkout of files, or any command that sets aside uncommitted work.
+  - Never read ~/.claude (memory files included) or any transcript.
+  - Create each scratch folder (mkdir -p) before any command redirects into it.
+  - The reviewer merges only on the human's confirmation.
+
+Network: git fetch/push to origin; gh run, gh pr create/view/checks for soorma-ai/soorma-core; the npm registry for the frozen install.
+Reads: soorma-core; soorma-prd at the tags recorded in aidlc-state.md.
+Allowed writes:
+- construction/identity-control/code/code-summary.md; l1-coverage-matrix.md; invariant-coverage-matrix.md;
+- the BR-IC-07 pointer note;
+- aidlc-state.md; audit.md; the plan;
+- the PR body file and other scratch under /tmp/gen-69e9931b/;
+- one PR, dev to main.
+
+Precedence: on any conflict, the workflow rules win, except for RV8-Q1 and QA-Q2 A.
+
+OUT OF BOUNDS:
+- any code, contract or test change;
+- merging, tagging, or editing branch protection;
+- settings;
+- rewording approved design or test text beyond the marked note;
+- U4 and later units;
+- ~/.claude and transcripts."
+**AI Response**: "Recorded RV95 as sent; proceeding with step 2."
+**Context**: CONSTRUCTION - U3 identity-control, Code Generation Part 2, G5 (RV95)
+
+---
+
+## Code Generation Part 2 - U3 identity-control: RV95-Q1 answer recorded
+**Timestamp**: 2026-12-23T07:25:21Z
+**User Input**: "HUMAN DECISION: RV95-Q1 A"
+**AI Response**: "RV95-Q1 (run G5 or hold): A, run G5 (records, then the code PR) and stop when the code PR's checks are green. git fetch: origin/dev = 301c3102f5ed692d6a29d8080bb9163335a9e594; the stash list is empty; the working tree holds only the RV94 stop entry in audit.md."
+**Context**: CONSTRUCTION - U3 identity-control, Code Generation Part 2, G5 (RV95)
+
+---
+
+## Code Generation Part 2 - U3 identity-control G5.1 (RV95): records, records gate, commit
+**Timestamp**: 2026-12-23T07:32:30Z
+**User Input**: "(none; RV95 recorded at 2026-12-23T07:24:51Z)"
+**AI Response**: "G5.1 records written: construction/identity-control/code/code-summary.md (groups and commits with CI runs; files; E-1 to E-24 before and after with class; the Part 2 answers CG-IC-A7 A, RV90-Q1 A, RV92-Q1 A, RV93-Q1 A, RV93-Q2 A with their effect; plan §6's settled choices; the honest gaps; TC-IC-001 to 020 forward traceability; DO-4 discharged, DL-1 for Build and Test, DO-10 open for U6 and U8, the PLANE_NOT_BUILT seam; the I8 packaging table confirmed, the I9 grep, the I10 statement; security and invariant compliance). l1-coverage-matrix.md: Verified 14 (rows 1, 3 to 9, 12, 14, 16 to 19), Implemented 2 (10, 13), N/A 3, Missing 0. invariant-coverage-matrix.md: I1 to I10 Implemented with their targets, I11 N/A. business-rules.md: the BR-IC-07 pointer note only, marked (CG-IC-A4 A, RV88). aidlc-state.md: stage progress; DO-4 discharged (effective at Code Generation approval); a Code PR record, pending. Records gate: frozen install 0, lockfile unchanged 0, format:check 0, lint 0, check:secrets 0, check:breached 0. Commit for #63 next, with the RV94 stop entry."
+**Context**: CONSTRUCTION - U3 identity-control, Code Generation Part 2, G5.1 (RV95)
+
+---
