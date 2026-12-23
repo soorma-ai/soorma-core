@@ -8689,3 +8689,114 @@ OUT OF BOUNDS:
 **Context**: CONSTRUCTION - identity-control Code Generation Part 2, G2
 
 ---
+
+## Code Generation Part 2 — identity-control G2 committed; stop for review (RV90)
+**Timestamp**: 2026-12-22T23:00:25Z
+**User Input**: "(none since RV90)"
+**AI Response**: "G2 committed for #63 as ca9f7fa0d61c27fb7909f9bdf3f8976086cc66c2 (33 files; the message's closing-keyword check exit 0); pushed to dev (2092a81..ca9f7fa); CI run 51191281364 conclusion success: Build, check, and test success; Images, image secret scans, stack smoke test, and the S1-stopped demonstration success. Plan G2.7 to G2.10 ticked. Stopped after G2's CI, as RV90 step 7 and CG-IC-A1 A require; G3 not started. This entry is uncommitted."
+**Context**: CONSTRUCTION - identity-control Code Generation Part 2, G2 stop
+
+---
+
+## Human input — RV91 (review block)
+**Timestamp**: 2026-12-23T00:23:17Z
+**User Input**: "soorma-core M2, RV91: G2 verified; run U3's G3 (S1 org store, internal write) and stop after its CI
+
+STEP 1, BEFORE ANY OTHER COMMAND: record this whole block, as sent, in audit.md as the human's input. Take the timestamp from `date -u +"%Y-%m-%dT%H:%M:%SZ"` FIRST, then append with `cat >>` and a quoted heredoc that contains that literal value. After any compaction, re-read THIS BLOCK from audit.md before any other step (not the plan, never a transcript). Quote the HUMAN DECISION line in your reply.
+
+VERIFIED STATE (checked by the review)
+- origin/dev = ca9f7fa0d61c27fb7909f9bdf3f8976086cc66c2 (G2, for #63), parent 2092a81. 33 files; no contract/ schema file and no G3 file in it.
+- CI run 51191281364: success on ca9f7fa, including \"Images, image secret scans, stack smoke test, and the S1-stopped demonstration\".
+- The commit message passes the closing-keyword check (exit 0).
+- The RV90-Q1 pointer notes are in at BR-IC-03, business-rules.md:92 and after TC-IC-015. In audit.md, the commit adds 194 lines and removes 0.
+- The working tree holds only the uncommitted RV90 stop entry in audit.md (+8/-0). The stash list is empty.
+- The ceiling deadline of 1000 ms (packages/registry/src/ceiling.ts:37) is NFR-IC-09's.
+- RV90's slips, recorded by the review:
+  - the stop entry's placeholder was replaced by a whole-file rewrite of audit.md;
+  - after the compaction, work resumed from the plan, not from the block in audit.md;
+  - the NFR-IC-17 log test had no red run showing the behaviour missing.
+- RV91-Q1 (the review's question): A) run G3 and stop after its CI; B) hold.
+
+HUMAN DECISION: RV91-Q1 A
+
+STEPS
+1. Record this block (above).
+2. git fetch. Confirm origin/dev = ca9f7fa and the stash list is empty. On any difference, stop and report.
+3. Record RV91-Q1 A in audit.md keyed by its ID. Commit the RV90 stop entry with G3's commit; don't make a separate commit for it.
+4. Run G3.1 to G3.6 as the plan words them, each test-first, showing red before green:
+   - E-17 is class 1, E-18 is class 2, E-19 is an addition. A class 3 change the plan does not foresee is a stop.
+   - G3.5 (S1's logs): show a red result in which the behaviour is missing, not one caused by a mistake in your own expected values.
+   - To show a red result, write the test first, or show the failing run before the edit. Never stash, reset or check out files.
+5. G3.7: prettier, then gate steps 1-17 (plan §4) under the Docker conditions below. Build S1, whose dependencies G3 reaches, plus whatever images the stack needs as the plan names them. Commit \"for #63\", push to dev, and watch CI in the foreground.
+6. Stop after G3's CI. Report:
+   - the commit SHA, the CI run ID and its conclusion;
+   - the commit's files against the plan's G3 table;
+   - red and green for each step, with the test cases;
+   - every gate step's exit code;
+   - the closing-keyword check;
+   - each choice the plan did not settle, with your recommendation.
+
+RULES AND WHERE THEY COME FROM
+- workflow (CLAUDE.md, code-generation.md):
+  - Mark plan checkboxes in the same interaction as the work.
+  - audit.md is append-only, with real timestamps, and never rewritten whole.
+  - A class 3 change stops for the user before it is made.
+  - On every question you raise, give your own recommendation with reasoning and sources.
+  - L1 traceability for each BR/TC that G3 covers.
+- workflow (content-validation.md): write \"for #N\", never a closing keyword. Check the commit message, as written and with line breaks joined, before you push.
+- human:
+  - Every command runs in the foreground with Bash timeout 600000. No background tasks.
+  - On a CI watch timeout, run the same watch once more and report. Watching again is not a rerun of CI.
+  - Test-first, red then green.
+  - Seams for deferred scope.
+  - Commit messages go inline (heredoc to `git commit -F -`) and end with \"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\".
+  - The S1 image is built whenever a group reaches S1's dependencies.
+  - Dependabot and dependency upgrades are the human's separate work.
+- review:
+  - Never run a command that reads stdin with nothing piped to it.
+  - A refused command is a stop. A network timeout gets one logged retry, then a stop.
+  - Never end a process by PID or signal.
+  - Never use git stash, reset, checkout of files, or any command that sets aside uncommitted work.
+  - Never read ~/.claude (memory files included) or any transcript.
+- review (Docker, gate):
+  - Start Docker Desktop only if `docker info` fails, and stop it only if you started it.
+  - Run db:test through the wrapper; TEST_DATABASE_URL is never written to disk. Run db:test:stop whatever the result.
+  - Build only the named images. Use only the local stack's own containers and volumes, and run `compose down -v` whatever the result. Prune nothing.
+  - A test:e2e failure that is only TC-AR-059's timeout is recorded as environment (Docker Desktop for Mac).
+
+Network: git fetch/push to origin; gh run list/view/watch for soorma-ai/soorma-core; the npm registry for the frozen install and the audit; the image registries the gate's builds pull from.
+Reads: soorma-core; soorma-prd at the tags recorded in aidlc-state.md.
+Allowed writes:
+- G3's files as the plan's G3 table and steps list them (packages/org-identity migrations, src and tests; services/org-gateway src and tests; S1's support.ts under E-19);
+- the plan; audit.md; aidlc-state.md;
+- scratch under /tmp/gen-69e9931b/.
+
+Precedence: on any conflict, the workflow rules win, except for RV8-Q1 and QA-Q2 A.
+
+OUT OF BOUNDS:
+- any contract/ change;
+- G4 and later groups;
+- merges, tags and PRs;
+- settings;
+- rewording approved design or test text;
+- ~/.claude and transcripts."
+**AI Response**: "Recorded before any other step. Next: git fetch and the state check (step 2)."
+**Context**: CONSTRUCTION - identity-control Code Generation Part 2, G3 start (RV91)
+
+---
+
+## Answer — RV91-Q1
+**Timestamp**: 2026-12-23T00:23:46Z
+**User Input**: "HUMAN DECISION: RV91-Q1 A"
+**AI Response**: "RV91-Q1 A: run G3 and stop after its CI. State checked: origin/dev = ca9f7fa0d61c27fb7909f9bdf3f8976086cc66c2, stash list empty, working tree only audit.md (the RV90 stop entry and RV91's entries), to be committed with G3."
+**Context**: CONSTRUCTION - identity-control Code Generation Part 2, G3 (RV91)
+
+---
+
+## Code Generation Part 2 — identity-control G3 (RV91)
+**Timestamp**: 2026-12-23T00:44:44Z
+**User Input**: "(none since RV91, recorded 2026-12-23T00:23:17Z)"
+**AI Response**: "G3.1: red 6 of 14 store tests (no org_attributions table; no registrar columns), E-18's two additions (class 2) among them; 0002_human_registration.sql written; green but for TC-OI-051's list. G3.2: E-17 (class 1) as worded; 14 of 14. G3.3: red 11 of 11 (registerHuman is not a function); SQL, ports types, OrgIdentity.registerHuman, exports; 11 of 11 (TC-IC-001 S1 half, 002 domain half, 010, 013 S1 half, 017, 020 domain half; registrar unknown or pending; NFR-IC-02 after insert 1 and 2; NFR-IC-14). G3.4: E-19 internalPost (addition); red 9 of 9 (404, no route); S1 POST /humans built; green (TC-IC-019, NFR-IC-11, TC-IC-020). G3.5: the log test written before the route, red on the missing route (404 where 200 expected), the control case green; green after the route. G3.6: the internal-request.ts header comment as nfr-requirements.md §3 words it. Choices recorded in plan §6 as 9 and 10: S2's request identifier travels in the signed target (POST /humans?requestId=<uuid>), since BR-IC-22's body has no member for it; S1's refusals (over 4 KiB and a registrar not active: M1's 401 credential_refused; outside the closed shape: 400 malformed_request; each without detail, logged internal.call_refused). apps.ts unchanged (Fastify's 16 KiB default lets 4,097 bytes reach the handler). One slip: the first G3.1 run wrote to a scratch directory not yet created, so the wrapper's db:test:stop could not run and the test database stayed up until the next wrapper run stopped it; nothing reached disk. G3.7: prettier (one file reformatted); gate steps 1 to 13 exit 0 (pnpm test 2064 passed, 32 skipped, through the wrapper; db:test 0, db:test:stop 0); step 14 the S1 image built, its check passed; steps 15 to 17 exit 0 (org-migrate applied 2 migrations; smoke passed; e2e 27 passed 1 skipped; logs captured; down -v). aidlc-state.md marks G3 done. Committing for #63, with the RV90 stop entry."
+**Context**: CONSTRUCTION - identity-control Code Generation Part 2, G3
+
+---

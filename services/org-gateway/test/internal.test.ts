@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 // The internal listener and the health listener: TC-OI-045, 046, 047; P-06,
-// P-07; BR-INT-01 to 07.
+// P-07; BR-INT-01 to 07. M2 U3 identity-control's write, registerHuman:
+// TC-IC-019, 020; BR-IC-22, 31; NFR-IC-11, 12.
 import { request as httpRequest } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { HEALTH_HOST, listenHealth, signInternalRequest } from '@soorma/service-kit';
@@ -9,7 +10,19 @@ import {
   testDatabase,
   type TestDatabase,
 } from '../../../packages/org-identity/test/harness/database.ts';
-import { active, gateway, get, internalGet, post, K, type Gateway } from './support.ts';
+import { randomUUID } from 'node:crypto';
+import {
+  active,
+  gateway,
+  get,
+  internalGet,
+  internalPost,
+  post,
+  registered,
+  unique,
+  K,
+  type Gateway,
+} from './support.ts';
 
 let db: TestDatabase;
 let g: Gateway;
@@ -207,5 +220,181 @@ describe('TC-OI-047: the listeners are separate', () => {
     } finally {
       server.close();
     }
+  });
+});
+
+describe('M2 U3 registerHuman on the internal listener (BR-IC-22, 31)', () => {
+  let registrar: string;
+  beforeAll(async () => {
+    registrar = (await active(g)).principal.principal;
+  });
+
+  const url = (requestId: string = randomUUID()) => `/humans?requestId=${requestId}`;
+  const body = (principal: string, by = registrar) => ({
+    principal,
+    registrar: { principal: by, credential: 'ec-credential-1' },
+  });
+
+  async function rows(sql: string, params: unknown[]): Promise<Record<string, unknown>[]> {
+    const su = await db.superuser();
+    try {
+      return (await su.query<Record<string, unknown>>(sql, params)).rows;
+    } finally {
+      await su.end();
+    }
+  }
+  async function written(principal: string): Promise<number[]> {
+    const counts: number[] = [];
+    for (const sql of [
+      'SELECT count(*)::int AS n FROM principals WHERE principal = $1',
+      'SELECT count(*)::int AS n FROM materials WHERE principal = $1',
+      'SELECT count(*)::int AS n FROM org_attributions WHERE target_principal = $1',
+    ])
+      counts.push((await rows(sql, [principal]))[0]!.n as number);
+    return counts;
+  }
+  function refusedAndLogged(r: { status: number; body: any; headers: Record<string, unknown> }) {
+    refused(r);
+    expect(g.log.events().at(-1)!.event).toBe('internal.call_refused');
+  }
+
+  it('a signed, accepted call writes the three rows and answers created, the material once', async () => {
+    const principal = unique();
+    const requestId = randomUUID();
+    const r = await internalPost(g, url(requestId), body(principal));
+    expect(r.status).toBe(200);
+    expect(r.headers['cache-control']).toBe('no-store');
+    expect(r.body).toEqual({
+      outcome: 'created',
+      principal: { organization: 'o1', principal },
+      registeredAt: g.clock.now().toISOString(),
+      enrollmentMaterial: expect.stringMatching(/^soorma_em_[A-Za-z0-9_-]{43}$/),
+    });
+    expect(await written(principal)).toEqual([1, 1, 1]);
+    const [a] = await rows('SELECT * FROM org_attributions WHERE target_principal = $1', [
+      principal,
+    ]);
+    expect(a).toMatchObject({
+      actor_environment: 'e',
+      actor_principal: registrar,
+      actor_credential: 'ec-credential-1',
+      environments_checked: ['e'],
+      request_id: requestId,
+    });
+  });
+
+  it('TC-IC-020 (NFR-IC-12): a delivered call replayed within its lifetime is principalExists, nothing written', async () => {
+    const principal = unique();
+    const target = url();
+    const payload = JSON.stringify(body(principal));
+    const { signInternalRequest: sign } = await import('@soorma/service-kit');
+    const token = await sign(
+      { environment: 'e', method: 'POST', target, body: payload },
+      g.callerKey,
+      'o1',
+      g.clock.now(),
+    );
+    const send = () =>
+      g.internal
+        .getHttpAdapter()
+        .getInstance()
+        .inject({
+          method: 'POST',
+          url: target,
+          headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
+          payload,
+        });
+    const first = await send();
+    expect(JSON.parse(first.body).outcome).toBe('created');
+    g.clock.advance(30);
+    const replay = await send();
+    expect(replay.statusCode).toBe(200);
+    expect(JSON.parse(replay.body)).toEqual({ outcome: 'principalExists' });
+    expect(await written(principal)).toEqual([1, 1, 1]);
+  });
+
+  describe('TC-IC-019: each refusal writes nothing, has no detail, and is logged internal.call_refused', () => {
+    it('unsigned', async () => {
+      const principal = unique();
+      refusedAndLogged(await internalPost(g, url(), body(principal), { unsigned: true }));
+      expect(await written(principal)).toEqual([0, 0, 0]);
+    });
+
+    it('a key no environment is configured with', async () => {
+      const { generateKeyPairSync } = await import('node:crypto');
+      const principal = unique();
+      refusedAndLogged(
+        await internalPost(g, url(), body(principal), {
+          key: generateKeyPairSync('ed25519').privateKey,
+        }),
+      );
+      expect(await written(principal)).toEqual([0, 0, 0]);
+    });
+
+    it("another environment's key under this environment's iss", async () => {
+      const principal = unique();
+      refusedAndLogged(
+        await internalPost(g, url(), body(principal), { key: g.otherCallerKey, environment: 'e' }),
+      );
+      expect(await written(principal)).toEqual([0, 0, 0]);
+    });
+
+    it('a foreign environment: a token for another organization', async () => {
+      const principal = unique();
+      refusedAndLogged(await internalPost(g, url(), body(principal), { organization: 'o2' }));
+      expect(await written(principal)).toEqual([0, 0, 0]);
+    });
+
+    it('a body altered after signing, and a target altered after signing', async () => {
+      const principal = unique();
+      refusedAndLogged(
+        await internalPost(g, url(), body(principal), {
+          signedBody: JSON.stringify(body(unique())),
+        }),
+      );
+      refusedAndLogged(await internalPost(g, url(), body(principal), { target: url() }));
+      expect(await written(principal)).toEqual([0, 0, 0]);
+    });
+
+    it('NFR-IC-11: 4,097 bytes refused, nothing written; 4,096 bytes parsed', async () => {
+      const principal = unique();
+      const json = JSON.stringify(body(principal));
+      const sized = (n: number) => json + ' '.repeat(n - Buffer.byteLength(json));
+      refusedAndLogged(await internalPost(g, url(), sized(4097)));
+      expect(await written(principal)).toEqual([0, 0, 0]);
+      const r = await internalPost(g, url(), sized(4096));
+      expect(r.status).toBe(200);
+      expect(r.body.outcome).toBe('created');
+      expect(await written(principal)).toEqual([1, 1, 1]);
+    });
+
+    it('the registrar unknown, or pending', async () => {
+      const principal = unique();
+      refusedAndLogged(await internalPost(g, url(), body(principal, unique())));
+      const pending = (await registered(g)).principal.principal;
+      refusedAndLogged(await internalPost(g, url(), body(principal, pending)));
+      expect(await written(principal)).toEqual([0, 0, 0]);
+    });
+
+    it('a body or query outside the closed shape: malformed_request, no detail', async () => {
+      const principal = unique();
+      for (const [target, payload] of [
+        [url(), { ...body(principal), extra: 1 }],
+        [url(), { principal }],
+        [url(), { principal, registrar: { principal: registrar } }],
+        [url(), { principal: 'not an identifier', registrar: body(principal).registrar }],
+        [url(), 'not json'],
+        ['/humans', body(principal)],
+        ['/humans?requestId=x', body(principal)],
+        [`${url()}&other=1`, body(principal)],
+      ] as [string, unknown][]) {
+        const r = await internalPost(g, target, payload);
+        expect(r.status, target).toBe(400);
+        expect(r.body.code).toBe('malformed_request');
+        expect(r.body).not.toHaveProperty('errors');
+        expect(g.log.events().at(-1)!.event).toBe('internal.call_refused');
+      }
+      expect(await written(principal)).toEqual([0, 0, 0]);
+    });
   });
 });

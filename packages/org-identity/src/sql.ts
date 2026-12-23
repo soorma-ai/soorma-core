@@ -22,6 +22,22 @@ export const SQL = {
      ON CONFLICT (organization, principal) DO NOTHING
      RETURNING principal`,
   ),
+  /**
+   * M2 U3 (BR-IC-22, 29): a human registered by a registrar, unless present.
+   * $1 org, $2 principal, $3 at, $4 environment, $5 registrar, $6 its credential.
+   */
+  registerHumanPrincipal: sql(
+    `INSERT INTO principals (organization, principal, state, registered_at, registered_by_environment,
+                             registered_by_principal, registered_by_credential)
+     VALUES ($1, $2, 'pending', $3, $4, $5, $6)
+     ON CONFLICT (organization, principal) DO NOTHING
+     RETURNING principal`,
+  ),
+  /** M2 U3 (BR-IC-22): the registrar is a principal of the organization, `active`. $1 org, $2 principal. */
+  registrarIsActive: sql(
+    `SELECT principal FROM principals
+      WHERE organization = $1 AND principal = $2 AND state = 'active'`,
+  ),
   /** $1 org, $2 principal, $3 at. */
   activatePrincipal: sql(
     `UPDATE principals SET state = 'active', activated_at = $3
@@ -34,6 +50,15 @@ export const SQL = {
   insertEnrollment: sql(
     `INSERT INTO materials (id, organization, principal, class, state, verifier, enrolled_at, enrolled_by)
      VALUES ($1, $2, $3, 'K', 'enrollment', $4, $5, 'configuration')`,
+  ),
+  /**
+   * M2 U3 (BR-IC-22, 29): enrollment material enrolled by a registrar.
+   * $1 id, $2 org, $3 principal, $4 verifier, $5 at, $6 the registrar's environment, $7 the registrar.
+   */
+  insertRegistrarEnrollment: sql(
+    `INSERT INTO materials (id, organization, principal, class, state, verifier, enrolled_at, enrolled_by,
+                            enrolled_by_environment, enrolled_by_principal)
+     VALUES ($1, $2, $3, 'K', 'enrollment', $4, $5, 'registrar', $6, $7)`,
   ),
   /** Single use (D-OI-04): only an enrollment record becomes active. $1 id, $2 verifier, $3 at, $4 org, $5 principal. */
   establishFromEnrollment: sql(
@@ -71,6 +96,18 @@ export const SQL = {
     `UPDATE materials SET last_step = $2
       WHERE id = $1 AND class = 'P' AND state = 'active' AND (last_step IS NULL OR last_step < $2)
       RETURNING id`,
+  ),
+
+  // The organization-level attribution record (M2 U3 BR-IC-28): written once, never changed.
+  /**
+   * $1 id, $2 org, $3 recorded at, $4 operation, $5 actor environment, $6 actor principal,
+   * $7 credential kind, $8 credential, $9 target principal, $10 environments checked, $11 request id.
+   */
+  insertOrgAttribution: sql(
+    `INSERT INTO org_attributions (id, organization, recorded_at, operation, actor_environment,
+                                   actor_principal, actor_credential_kind, actor_credential,
+                                   target_principal, environments_checked, request_id)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)`,
   ),
 
   // Pending second-factor enrollments.

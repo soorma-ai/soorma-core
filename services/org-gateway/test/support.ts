@@ -175,6 +175,52 @@ export async function internalGet(
   return get(g.internal, url, { authorization: `Bearer ${token}` });
 }
 
+/**
+ * M2 U3 (E-19): a signed internal POST with a body, as environment e (or as
+ * configured). `signedBody` signs other bytes than those sent; `unsigned`
+ * sends no Authorization header.
+ */
+export async function internalPost(
+  g: Gateway,
+  url: string,
+  body: unknown,
+  options: {
+    key?: KeyObject;
+    environment?: string;
+    organization?: string;
+    target?: string;
+    now?: Date;
+    signedBody?: string;
+    unsigned?: boolean;
+  } = {},
+): Promise<Response> {
+  const payload = typeof body === 'string' ? body : JSON.stringify(body);
+  const token = await signInternalRequest(
+    {
+      environment: options.environment ?? 'e',
+      method: 'POST',
+      target: options.target ?? url,
+      body: options.signedBody ?? payload,
+    },
+    options.key ?? g.callerKey,
+    options.organization ?? 'o1',
+    options.now ?? g.clock.now(),
+  );
+  const r = await g.internal
+    .getHttpAdapter()
+    .getInstance()
+    .inject({
+      method: 'POST',
+      url,
+      headers: {
+        'content-type': 'application/json',
+        ...(options.unsigned ? {} : { authorization: `Bearer ${token}` }),
+      },
+      payload,
+    });
+  return wrap(r);
+}
+
 /** A fresh first Admin; returns its reference and enrollment material. */
 export async function registered(
   g: Gateway,

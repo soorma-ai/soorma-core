@@ -39,7 +39,13 @@ import { base32, matchStep, newSeed, otpauthUri } from '../crypto/totp.ts';
 import type { Lifetimes } from '../lifetimes.ts';
 import type { SecretPolicy, SecretRejection } from '../policy/secret-policy.ts';
 import { SQL } from '../sql.ts';
-import type { AttemptBound, FailureRecorder, Surface } from './ports.ts';
+import type {
+  AttemptBound,
+  FailureRecorder,
+  HumanRegistration,
+  HumanRegistrationOutcome,
+  Surface,
+} from './ports.ts';
 
 export type Refusal =
   | { code: 'too_many_attempts'; retryAfterSeconds: number }
@@ -119,6 +125,10 @@ export interface OrgIdentityDependencies {
 const refuse = <T>(refusal: Refusal): Result<T> => ({ ok: false, refusal });
 const ok = <T>(value: T): Result<T> => ({ ok: true, value });
 const newId = (): string => randomBytes(16).toString('hex');
+
+/** M2 U3 BR-IC-23: `soorma_em_` and 32 random bytes, unpadded base64url (53 characters). */
+const newEnrollmentMaterial = (): SecretText =>
+  asSecretText(`soorma_em_${randomBytes(32).toString('base64url')}`);
 
 interface PendingRow {
   id: string;
@@ -487,6 +497,72 @@ export class OrgIdentity {
       retired: outcome.retired,
       signInsEnded: outcome.ended,
     });
+  }
+
+  // ---- Human registration by a registrar (M2 U3 BR-IC-22 to 24, 28, 29) -----
+
+  /**
+   * Registers a human `pending`, with generated enrollment material, for an
+   * environment whose signature the internal listener verified. The registrar
+   * must be an active principal of the organization. One hash under M1's
+   * hashing permit (NFR-IC-14), then one transaction for the principal, its
+   * enrollment record and the organization-level record (NFR-IC-02). A
+   * principal already present answers `principalExists`: nothing is written
+   * and the hash is discarded, so no material is ever re-issued (BR-IC-24).
+   */
+  async registerHuman(registration: HumanRegistration): Promise<HumanRegistrationOutcome> {
+    const { organization } = this.d;
+    const { environment, principal, registrar, requestId } = registration;
+    const active = await this.d.store.query(SQL.registrarIsActive, [
+      organization,
+      registrar.principal,
+    ]);
+    if (active.length !== 1) return { outcome: 'refused' };
+
+    const material = newEnrollmentMaterial();
+    const verifier = await this.d.hasher.hash(material);
+    const now = this.d.clock.now();
+    const created = await this.d.store.transaction(async (tx) => {
+      const inserted = await tx.query(SQL.registerHumanPrincipal, [
+        organization,
+        principal,
+        now,
+        environment,
+        registrar.principal,
+        registrar.credential,
+      ]);
+      if (inserted.length === 0) return false;
+      await tx.query(SQL.insertRegistrarEnrollment, [
+        newId(),
+        organization,
+        principal,
+        verifier,
+        now,
+        environment,
+        registrar.principal,
+      ]);
+      await tx.query(SQL.insertOrgAttribution, [
+        newId(),
+        organization,
+        now,
+        'registerHuman',
+        environment,
+        registrar.principal,
+        'environmentCredential',
+        registrar.credential,
+        principal,
+        [environment],
+        requestId,
+      ]);
+      return true;
+    });
+    if (!created) return { outcome: 'principalExists' };
+    return {
+      outcome: 'created',
+      principal: { organization, principal },
+      registeredAt: now,
+      enrollmentMaterial: material,
+    };
   }
 
   // ---- The internal interface (§2.7; BR-INT-03 to 06): read-only -------------

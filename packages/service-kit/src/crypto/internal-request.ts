@@ -10,8 +10,12 @@
 //
 // The organization level checks every one of these against the request it
 // actually received, with 30 seconds' leeway on the times (two clocks). A
-// captured token is therefore good only for the identical call; every
-// internal operation is read-only, so an identical replay gains nothing.
+// captured token is therefore good only for the identical call. The read-only
+// operations gain nothing from a replay. The one write, registerHuman, binds
+// its body, so a replay names the principal the first call created and is
+// refused (principalExists), writing nothing; a token taken before delivery
+// would be a first use, which only the transport prevents (TLS 1.3, the local
+// CA as the only trust root). No replay store is kept (U3 NFR-IC-12).
 // Network location is never the check.
 import { createHash, createPublicKey, randomUUID, type KeyObject } from 'node:crypto';
 import { errors, jwtVerify, SignJWT, type JWTPayload } from 'jose';
