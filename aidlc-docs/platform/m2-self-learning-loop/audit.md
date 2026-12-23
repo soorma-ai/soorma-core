@@ -9279,3 +9279,106 @@ OUT OF BOUNDS:
 **Context**: CONSTRUCTION - U3 identity-control, Code Generation Part 2, G5.1 (RV95)
 
 ---
+
+## Code Generation Part 2 - U3 identity-control G5.2: the code PR, checks green; stopped (RV95)
+**Timestamp**: 2026-12-23T07:45:00Z
+**User Input**: "(none)"
+**AI Response**: "Records commit 616708bf0455d300475df4cc0e479d83f42b8ae3 (for #63), push CI 51277009961 success. origin/main 0404cee an ancestor of dev. The title, the PR body and the 7 commit messages in origin/main..origin/dev checked with closing_keywords.py, as written and joined: exit 0 each. PR 83 opened dev to main with gh pr create --body-file at 2026-12-23T07:37:00Z; closingIssuesReferences []; head 616708b. gh pr checks --watch: every check green (PR CI 51277711816: Build, check, and test; Changed files; Dependency review; Images, image secret scans, stack smoke test, and the S1-stopped demonstration: pass; SBOM for main's commit: skipping; cla-assistant 51277711839 pass); mergeStateStatus CLEAN. G5.2 ticked; aidlc-state.md's Code PR record updated (uncommitted, so the PR head stays 616708b). Not merged: the human approves and the review merges on the human's confirmation. Stopped, per RV95 step 6."
+**Context**: CONSTRUCTION - U3 identity-control, Code Generation Part 2, G5.2 stop
+
+---
+
+## Code Generation - U3 identity-control: human input RV96
+**Timestamp**: 2026-12-23T07:53:49Z
+**User Input**: "soorma-core M2, RV96: U3 code PR 83 merged; sync dev, record U3 Code Generation's completion, then start U4 trace-data and stop at its first questions
+
+STEP 1, BEFORE ANY OTHER COMMAND: record this whole block, as sent, in audit.md as the human's input. Take the timestamp from `date -u +"%Y-%m-%dT%H:%M:%SZ"` FIRST, then append with `cat >>` and a quoted heredoc that contains that literal value. After any compaction, re-read THIS BLOCK from audit.md before any other step (not the plan, never a transcript). Quote the HUMAN DECISION line in your reply.
+
+VERIFIED STATE (checked by the review)
+- PR 83 (dev to main) is MERGED, at 2026-12-23T07:49:02Z, as 6157d190421835137bbad83e9a49fbb6946c45d7.
+  - Its parents are 0404cee and 616708b.
+  - Its tree, 7bc175d, equals that of 616708b, the head CI tested.
+  - It is origin/main's head.
+  - closingIssuesReferences is []. #63 is still OPEN.
+- Before the merge, the review ran the checklist (7 of 7). The four required checks passed on PR run 51277711816 for 616708b: cla-assistant; Build, check, and test; Images, image secret scans, stack smoke test, and the S1-stopped demonstration; Dependency review.
+- origin/dev = 616708b. Uncommitted: aidlc-state.md (the code PR record) and audit.md (the G5.2 stop entry).
+- RV96-Q1 (U3 Code Generation completion, code-generation.md's 2-option form): A) Continue to Next Stage; B) Request Changes, with the changes stated after B.
+
+HUMAN DECISION: RV96-Q1 A
+
+STEPS
+1. Record this block (above).
+2. Sync:
+   - git fetch;
+   - on dev, `git merge --ff-only origin/main`. It must fast-forward to 6157d19, changing no file; any other result is a stop;
+   - confirm `git merge-base --is-ancestor origin/main dev` exits 0, and that the stash list is empty.
+3. Record:
+   - RV96-Q1 A in audit.md, keyed by its ID;
+   - in aidlc-state.md: U3 Code Generation APPROVED with this timestamp; PR 83 merged as 6157d19; DO-4 Discharged; U3 complete; the next unit U4 trace-data (soorma-core#64).
+   Commit these post-merge records with the uncommitted G5.2 stop entry, message inline, "for #63". Push dev and watch CI in the foreground.
+4. Start U4 trace-data, as CLAUDE.md's Per-Unit Loop says:
+   - Unit Initialization: load every enabled extension's rules and log it.
+   - Keep prd-gap-classification.md active; log it.
+   - The L1 Domain Coverage Gate.
+   - Functional Design Part 1: the plan and its questions, following construction/functional-design.md.
+   - Bring in what aidlc-state.md assigns to U4: GAP-INT-003, GAP-INT-007, GAP-INT-009, GAP-AE-001, GAP-SC-001, DO-5 to DO-9 as they apply (DO-8, TD-FD-R1, is raised at U4's Functional Design). Classify each build-time question before resolving it.
+5. Stop at Functional Design's first questions. Report:
+   - the sync result;
+   - the records commit and its CI run;
+   - the U4 plan's location;
+   - each question with its options, your recommendation, reasoning and sources;
+   - which registered gaps and DOs each question touches.
+
+RULES AND WHERE THEY COME FROM
+- workflow (CLAUDE.md, functional-design.md, prd-gap-classification.md, question-format-guide.md):
+  - Unit Initialization and the L1 gate come before Functional Design.
+  - A specification gap is raised, not decided.
+  - Every answer is logged in audit.md by question ID.
+  - audit.md is append-only, with real timestamps, and never rewritten whole.
+  - On every question, give your own recommendation with reasoning and sources.
+- workflow (content-validation.md): write "for #N", never a closing keyword. Check each commit message, as written and with line breaks joined, before you push.
+- human:
+  - Every command runs in the foreground with Bash timeout 600000. No background tasks.
+  - On a CI watch timeout, run the same watch once more and report. Watching again is not a rerun of CI.
+  - Seams for deferred scope.
+  - Test-first, red then green, when code starts.
+  - Commit messages go inline (heredoc to `git commit -F -`) and end with "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>".
+  - Dependabot and dependency upgrades are the human's separate work.
+- review:
+  - Never run a command that reads stdin with nothing piped to it.
+  - A refused command is a stop. A network timeout gets one logged retry, then a stop.
+  - Never end a process by PID or signal.
+  - Never use git stash, reset, checkout of files, or any command that sets aside uncommitted work.
+  - Never read ~/.claude (memory files included) or any transcript.
+  - Create each scratch folder (mkdir -p) before any command redirects into it.
+  - Before you build on an earlier unit's contract item, read that unit's answered questions about it.
+
+Network: git fetch/push to origin; gh run list/view/watch and gh issue view for soorma-ai/soorma-core; reads of soorma-prd at its recorded tags.
+Reads: soorma-core; soorma-prd at the tags recorded in aidlc-state.md, with the PR discussion for those tags.
+Allowed writes:
+- aidlc-state.md; audit.md;
+- U4's Functional Design plan and question file under construction/working/ (git-ignored);
+- scratch under /tmp/gen-69e9931b/.
+
+Precedence: on any conflict, the workflow rules win, except for RV8-Q1 and QA-Q2 A.
+
+OUT OF BOUNDS:
+- any code, contract or test change;
+- answering U4's questions yourself;
+- merges, tags and PRs;
+- settings;
+- editing the slice brief or any PRD;
+- closing or editing issues;
+- ~/.claude and transcripts."
+**AI Response**: "Recorded RV96 as sent; proceeding with step 2."
+**Context**: CONSTRUCTION - U3 identity-control Code Generation completion; U4 trace-data start (RV96)
+
+---
+
+## Code Generation - U3 identity-control: RV96-Q1 answer recorded; U3 complete
+**Timestamp**: 2026-12-23T07:54:50Z
+**User Input**: "HUMAN DECISION: RV96-Q1 A"
+**AI Response**: "RV96-Q1 (U3 Code Generation completion, code-generation.md's 2-option form): A, Continue to Next Stage. U3 identity-control Code Generation APPROVED (2026-12-23T07:53:49Z, RV96); code PR 83 merged as 6157d190421835137bbad83e9a49fbb6946c45d7 (2026-12-23T07:49:02Z, parents 0404cee and 616708b, tree 7bc175d equal to 616708b's). Sync: git fetch; on dev, git merge --ff-only origin/main fast-forwarded 616708b to 6157d19, no file changed; git merge-base --is-ancestor origin/main dev exit 0; the stash list is empty. aidlc-state.md: U3 complete; Code Generation [x] APPROVED; the code PR record MERGED; DO-4 Discharged, effective at this approval; U4 trace-data (soorma-core#64) next. Post-merge records commit for #63 next, with the G5.2 stop entry."
+**Context**: CONSTRUCTION - U3 identity-control Code Generation APPROVED (RV96-Q1 A)
+
+---
