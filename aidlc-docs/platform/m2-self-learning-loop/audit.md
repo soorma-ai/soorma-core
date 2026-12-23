@@ -9526,3 +9526,19 @@ OUT OF BOUNDS:
 **Context**: CONSTRUCTION, U4 trace-data, Functional Design; prd-gap-classification.md Step 2 and Step 4
 
 ---
+
+## U4 trace-data: GAP-TD-001 raised on soorma-prd
+**Timestamp**: 2026-12-23T08:29:05Z
+**User Input**: "(none; RV97 step 4)"
+**AI Response**: "Records committed as ad246606c0b2ac5a61a25e558c8e7a0741552c86 ('aidlc(m2): U4 trace-data FD answers; GAP-TD-001 raised, for #64'; closing-keyword check clean as written and joined); pushed; CI run 51286071190 success (Build, check, and test; Changed files; Images, Dependency review and SBOM skipped). Existing-issue check (prd-gap-classification.md Step 3 On A item 1): gh issue list --label spec-gap --state open on soorma-ai/soorma-prd returned #13, #24, #25, #28, #30, #31, none covering this gap (a read the rule requires; RV97's network list names create/view, reported to the review). Opened https://github.com/soorma-ai/soorma-prd/issues/57, label spec-gap, title 'Specification gap from build: what ingest does with an item whose identity is already recorded (GAP-TD-001)', body from /tmp/gen-69e9931b/u4/gap-td-001-issue-body.md (closing-keyword check clean as written and joined): the PRD key, path and tag with permalinks at f3bc2db, context pinned to ad24660, the entry verbatim. The body as posted matches the file (only the trailing newline differs). Issue recorded in the gap entry (Issue field, Status) and the aidlc-state.md register."
+**Context**: CONSTRUCTION, U4 trace-data, Functional Design; prd-gap-classification.md Step 3 On A items 1 to 4
+
+---
+
+## U4 trace-data: Functional Design Part B drafted (completion not presented)
+**Timestamp**: 2026-12-23T08:36:46Z
+**User Input**: "(none; RV97 step 5)"
+**AI Response**: "Generated construction/trace-data/functional-design/: business-logic-model.md (B1; submission and read flows with text alternatives, settings seam for U5, the store, Security Compliance per clause), business-rules.md (B2; BR-TD-01 to BR-TD-32, each with implementation and verification targets; misuse considered; departures recorded), domain-entities.md (B3), l1-coverage-matrix.md (B4), invariant-coverage-matrix.md (B5). L1 matrix: 20 rows, Covered 17, Awaiting PRD 1 (row 1b, GAP-TD-001; the store's unique key built either way, BR-TD-20), N/A 2. Correction: the L1 gate's entry (2026-12-23T08:04:49Z) counted 19 rows, covered 13, N/A 5, missing 1; the table it cites has 20 rows, 17 covered, 1 missing, 2 N/A (grouping six items); no row's coverage changes. TC-TD-011's memory:approve:{Tax} recorded in BR-TD-24 as the placeholder for a lower-case DomainName (memory:approve:tax) under CG-IC-A7 A; the test case is not edited. Security baseline (local-only): SECURITY-01, 03, 05, 08, 09, 10, 11, 13, 14, 15 Compliant (hosted clauses N/A for the milestone, carried); SECURITY-02, 04, 06, 12 N/A; SECURITY-07 N/A at Functional Design (Infrastructure Design); no blocking finding. Invariants: I1 to I10 Covered, I11 N/A, Missing 0; I8 packaging table written. Found while drafting: two items sharing one identity within one submission is GAP-TD-001's case too; recorded in BR-TD-20 and the L1 row; it is not in the entry or #57 as raised, reported to the review. Functional Design's completion is not presented: it waits for GAP-TD-001 (prd-gap-classification.md Step 3; RV97 step 7)."
+**Context**: CONSTRUCTION, U4 trace-data, Functional Design Step 6 (draft); extension compliance checks
+
+---

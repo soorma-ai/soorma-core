@@ -12,7 +12,7 @@ Gaps found while building U4, classified under `prd-gap-classification.md`. A Te
 **PRD section**: OBS FR-001; OBS FR-008; OBS FR-024; OBS §7a *Record: Trace Item* (its attributes and *State transitions*); OBS §9 *Failure Modes*. No section addresses this
 **Owner**: Observability (OBS)
 **Unit**: U4 `trace-data`
-**Issue**: — *(recorded once raised)*
+**Issue**: https://github.com/soorma-ai/soorma-prd/issues/57 (raised 2026-12-23, RV97, linking this entry at `ad24660`)
 **Resolved by**: —
 
 ### What the build needs
@@ -89,10 +89,18 @@ The reading I would choose is option 1. It is an option here, not the answer.
   or rejected with which reason), the business rule that states it, its wire reason in TD-Q2's set,
   and its tests. L1 row 1b reads *Awaiting PRD: GAP-TD-001*.
 
+### Noted after raising (RV97, Part B)
+
+**Two items sharing one identity within one submission** are the same question: the second meets an
+identity the first records in the same transaction. Each option above applies to it unchanged (under
+option 1, an identical repeat from the one instance is accepted once). Found while drafting
+`business-rules.md` BR-TD-20; it is not in soorma-prd#57 as raised. Whether to add it to the issue as
+a comment is the review's.
+
 ### Blocked
 
 - U4 Functional Design: its completion (Step 7) waits for this answer. Parts B1 to B5 are drafted with
   row 1b *Awaiting PRD: GAP-TD-001*.
 - U4 Code Generation: the duplicate outcome in `ingest` and its tests.
 
-**Status**: Open
+**Status**: Open (route A, TD-Q3 A, RV97; raised as soorma-prd#57)
