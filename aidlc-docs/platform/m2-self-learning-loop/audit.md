@@ -9542,3 +9542,113 @@ OUT OF BOUNDS:
 **Context**: CONSTRUCTION, U4 trace-data, Functional Design Step 6 (draft); extension compliance checks
 
 ---
+
+## U4 trace-data: RV97 stop and report
+**Timestamp**: 2026-12-23T08:41:25Z
+**User Input**: "(none; RV97 steps 6 and 7)"
+**AI Response**: "Part B committed as 2414c2e9316e044ca9218fd655d5a037bb32b44f ('aidlc(m2): U4 trace-data Functional Design drafted; GAP-TD-001 as soorma-prd#57, for #64'; closing-keyword check clean as written and joined); pushed; CI run 51288455740 success (Build, check, and test; Changed files; Images, Dependency review and SBOM skipped). Stopped per RV97 step 7: Functional Design's completion message not presented, it waits for GAP-TD-001 (soorma-prd#57). Reported: the commits and CI runs; the issue; the artifacts; the L1 counts and the gate's miscount; the compliance summaries; the register status Open, not Awaiting PRD; the gh issue list read; the within-submission case as a new question (GAP-TD-001-adjacent, specification; recommended adding it to #57 as a comment). This entry is uncommitted."
+**Context**: CONSTRUCTION, U4 trace-data, Functional Design; RV97 stop
+
+---
+
+## Human input: RV98 (block as sent)
+**Timestamp**: 2026-12-23T08:45:01Z
+**User Input**: "soorma-core M2, RV98: GAP-TD-001 raised as soorma-prd#57; add the in-submission case to it, commit the stop entry, and wait for the PRD's answer
+
+STEP 1, BEFORE ANY OTHER COMMAND: record this whole block, as sent, in audit.md as the human's input. Take the timestamp from `date -u +\"%Y-%m-%dT%H:%M:%SZ\"` FIRST, then append with `cat >>` and a quoted heredoc that contains that literal value.
+COMPACTION RULE: if your context is compacted at any point, your FIRST command afterwards is to read this block back from audit.md (grep -n for its first line, then sed -n over the entry). Only then continue.
+Quote the HUMAN DECISION line in your reply.
+
+VERIFIED STATE (checked by the review)
+- origin/dev = 2414c2e9316e044ca9218fd655d5a037bb32b44f, parent ad24660, parent 393e294.
+- CI runs 51286071190 (ad24660) and 51288455740 (2414c2e): success.
+- The working tree holds only the uncommitted RV97 stop entry in audit.md. The stash list is empty.
+- soorma-ai/soorma-prd#57 is OPEN, label spec-gap, titled \"Specification gap from build: what ingest does with an item whose identity is already recorded (GAP-TD-001)\".
+  - Its PRD links are pinned to f3bc2db (= prd-observability-v1.1); its soorma-core links to ad24660.
+  - Its body passes closing_keywords.py.
+- Your register status `Open` for GAP-TD-001 is right: prd-gap-classification.md:219 reserves `Awaiting PRD: {plane}` for a plane with no approved PRD. RV97's wording was the review's error.
+- The L1 matrix has 20 rows: 17 covered, 1 Open (row 1b, GAP-TD-001), 2 N/A.
+- Functional Design's completion has not been presented. The plan's B7 is unticked.
+- RV98-Q1 (the review's question): the in-submission duplicate case. A) add it to #57 as one comment; B) open a second issue.
+- RV98-Q2 (the review's question): while #57 is open.
+  - A) U4 waits; the human answers #57 through a soorma-prd session, and the build re-runs intake at the new OBS tag.
+  - B) work around it under option D now, and complete Functional Design.
+
+HUMAN DECISION: RV98-Q1 A; RV98-Q2 A
+
+STEPS
+1. Record this block (above).
+2. git fetch. Confirm origin/dev = 2414c2e and the stash list is empty. On any difference, stop and report.
+3. Record RV98-Q1 A and RV98-Q2 A in audit.md, keyed by ID.
+4. Under RV98-Q1 A, add one comment to soorma-ai/soorma-prd#57 holding the \"Noted after raising\" text from the gap entry: two items sharing an identity in one submission, and how each option in the entry treats it.
+   - Write it to a file under /tmp/gen-69e9931b/, run closing_keywords.py on it, and post it with `gh issue comment 57 --repo soorma-ai/soorma-prd --body-file <file>`.
+   - Record the comment's URL in the gap entry and in audit.md.
+5. Under RV98-Q2 A, record in aidlc-state.md that U4 waits on #57's answer, and that re-intake (prd-intake.md Step 9) runs at the new OBS tag.
+6. Commit the RV97 stop entry, step 4's and step 5's records (\"for #64\"). Push and watch CI in the foreground.
+7. Stop. Report:
+   - the comment's URL;
+   - the commit SHA and its CI run;
+   - what U4 needs from the new tag to complete Functional Design.
+   Then wait: no further U4 work until a block brings the PRD's answer.
+
+RULES AND WHERE THEY COME FROM
+- workflow (prd-gap-classification.md, prd-intake.md Step 9, content-validation.md):
+  - A specification gap is raised, not decided. It is resolved by a new tag and re-intake.
+  - Write \"for #N\", never a closing keyword, in commits and comments.
+  - audit.md is append-only, with real timestamps, and never rewritten whole.
+  - On every question, give your own recommendation with reasoning and sources.
+- human:
+  - Every command runs in the foreground with Bash timeout 600000. No background tasks.
+  - On a CI watch timeout, run the same watch once more and report. Watching again is not a rerun of CI.
+  - Commit messages go inline (heredoc to `git commit -F -`) and end with \"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\".
+  - Dependabot and dependency upgrades are the human's separate work.
+- review:
+  - Never run a command that reads stdin with nothing piped to it.
+  - A refused command is a stop. A network timeout gets one logged retry, then a stop.
+  - Never end a process by PID or signal.
+  - Never use git stash, reset, checkout of files, or any command that sets aside uncommitted work.
+  - Never read ~/.claude (memory files included) or any transcript.
+  - Create each scratch folder (mkdir -p) before any command redirects into it.
+
+Network: git fetch/push to origin (soorma-core); gh run list/view/watch for soorma-ai/soorma-core; gh issue view, list and comment (one comment, on #57 only) for soorma-ai/soorma-prd.
+Reads: soorma-core; soorma-prd at the tags recorded in aidlc-state.md.
+Allowed writes:
+- construction/trace-data/prd-gaps/specification-gaps.md;
+- aidlc-state.md; audit.md; the U4 plan;
+- scratch under /tmp/gen-69e9931b/;
+- one comment on soorma-ai/soorma-prd#57.
+
+Precedence: on any conflict, the workflow rules win, except for RV8-Q1 and QA-Q2 A.
+
+OUT OF BOUNDS:
+- any code, contract or test change;
+- deciding GAP-TD-001;
+- presenting Functional Design's completion, or starting NFR Requirements;
+- any write to soorma-prd's files, the slice brief or any PRD;
+- editing or closing issues;
+- merges, tags and PRs;
+- settings;
+- ~/.claude and transcripts."
+**AI Response**: "Block recorded before any other command (RV98 step 1)."
+**Context**: CONSTRUCTION, U4 trace-data, Functional Design (waiting on GAP-TD-001); RV98 received
+
+---
+
+## U4 trace-data: RV98 answers
+**Timestamp**: 2026-12-23T08:45:31Z
+**User Input**: "HUMAN DECISION: RV98-Q1 A; RV98-Q2 A"
+**AI Response**: "Recorded by question ID:
+- RV98-Q1: A (the in-submission duplicate case is added to soorma-prd#57 as one comment, not a second issue)
+- RV98-Q2: A (U4 waits while #57 is open; the human answers #57 through a soorma-prd session; the build re-runs intake, prd-intake.md Step 9, at the new OBS tag. No option D work-around; Functional Design's completion not presented)
+Sync confirmed: origin/dev = HEAD = 2414c2e9316e044ca9218fd655d5a037bb32b44f; stash list empty; only audit.md modified."
+**Context**: CONSTRUCTION, U4 trace-data, Functional Design (waiting on GAP-TD-001); RV98 steps 2 and 3
+
+---
+
+## U4 trace-data: in-submission case added to soorma-prd#57; U4 waits
+**Timestamp**: 2026-12-23T08:46:42Z
+**User Input**: "(none; RV98 steps 4 and 5)"
+**AI Response**: "RV98-Q1 A: one comment posted on soorma-ai/soorma-prd#57, https://github.com/soorma-ai/soorma-prd/issues/57#issuecomment-7986011064, body from /tmp/gen-69e9931b/u4/gap-td-001-comment.md (closing-keyword check clean as written and joined): two items sharing one identity within one submission; how options 1 and 2 treat it; that option 3 does not separate them, since one submission carries one instance's items (OBS @ prd-observability-v1.1 FR-007 prd.md:345; §7a Span Semantics §5 prd.md:888); option 1 still the reading proposed, not the answer. Verified: #57 OPEN, 1 comment. URL recorded in the gap entry (Issue field, Noted after raising, Status) and the aidlc-state.md register. RV98-Q2 A: aidlc-state.md records that U4 waits on #57's answer with no work-around, and that re-intake (prd-intake.md Step 9: 9.3, 9.4, 9.6, 9.7) runs at the new OBS tag before U4's Functional Design resumes."
+**Context**: CONSTRUCTION, U4 trace-data, Functional Design (waiting on GAP-TD-001); prd-gap-classification.md Step 3 On A
+
+---

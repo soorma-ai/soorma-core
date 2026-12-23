@@ -12,7 +12,7 @@ Gaps found while building U4, classified under `prd-gap-classification.md`. A Te
 **PRD section**: OBS FR-001; OBS FR-008; OBS FR-024; OBS §7a *Record: Trace Item* (its attributes and *State transitions*); OBS §9 *Failure Modes*. No section addresses this
 **Owner**: Observability (OBS)
 **Unit**: U4 `trace-data`
-**Issue**: https://github.com/soorma-ai/soorma-prd/issues/57 (raised 2026-12-23, RV97, linking this entry at `ad24660`)
+**Issue**: https://github.com/soorma-ai/soorma-prd/issues/57 (raised 2026-12-23, RV97, linking this entry at `ad24660`); the in-submission case added as a comment, https://github.com/soorma-ai/soorma-prd/issues/57#issuecomment-7986011064 (RV98-Q1 A)
 **Resolved by**: —
 
 ### What the build needs
@@ -94,8 +94,9 @@ The reading I would choose is option 1. It is an option here, not the answer.
 **Two items sharing one identity within one submission** are the same question: the second meets an
 identity the first records in the same transaction. Each option above applies to it unchanged (under
 option 1, an identical repeat from the one instance is accepted once). Found while drafting
-`business-rules.md` BR-TD-20; it is not in soorma-prd#57 as raised. Whether to add it to the issue as
-a comment is the review's.
+`business-rules.md` BR-TD-20; it is not in soorma-prd#57 as raised. **Added to the issue as one comment** (RV98-Q1 A), with how each
+option treats it, including that option 3 does not separate the two items, since one submission carries
+one instance's items (OBS FR-007, `prd.md`:345; §7a *Span Semantics* §5, `prd.md`:888): https://github.com/soorma-ai/soorma-prd/issues/57#issuecomment-7986011064
 
 ### Blocked
 
@@ -103,4 +104,4 @@ a comment is the review's.
   row 1b *Awaiting PRD: GAP-TD-001*.
 - U4 Code Generation: the duplicate outcome in `ingest` and its tests.
 
-**Status**: Open (route A, TD-Q3 A, RV97; raised as soorma-prd#57)
+**Status**: Open (route A, TD-Q3 A, RV97; raised as soorma-prd#57). U4 waits for the answer, no work-around (RV98-Q2 A); it is resolved by a new OBS tag and re-intake (`prd-intake.md` Step 9)
