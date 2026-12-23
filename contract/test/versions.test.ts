@@ -24,6 +24,25 @@ const ALL_DOCUMENTS = [
 ];
 const METHODS = ['get', 'put', 'post', 'delete', 'patch', 'head', 'options', 'trace'];
 
+/** The fifteen operations of contract 0.1.0, by operationId (E-21: a fixed list of M1's). */
+const M1_OPERATION_IDS = [
+  'firstAuthenticate',
+  'authenticate',
+  'renewSignIn',
+  'endSignIn',
+  'changeMaterial',
+  'issueEnvironmentCredential',
+  'renewEnvironmentCredential',
+  'endEnvironmentCredential',
+  'grantToHuman',
+  'registerAgent',
+  'issueRegistrationSecret',
+  'exchangeBootstrap',
+  'renewAgentCredential',
+  'publish',
+  'subscribe',
+];
+
 /** Every operation of a surface document, as `{path} {method}` and the operation. */
 function operations(doc: Json): [string, Json][] {
   const out: [string, Json][] = [];
@@ -73,12 +92,25 @@ describe('TC-WC-001: the contract declares 0.2.0 and accepts 0.1.0 and 0.2.0', (
 
 describe('TC-WC-002 (contract half): M1 operations still admit a 0.1.0 client', () => {
   it('marks every M1 operation x-soorma-since 0.1.0', () => {
+    // E-21 (M2 U3, class 3 narrowed): every operation whose operationId was in
+    // 0.1.0 is 0.1.0; registerHuman, the first M2 operation, is 0.2.0.
+    const found: string[] = [];
     for (const surface of M1_SURFACES) {
       const doc = parse(contractFile(`${surface}.openapi.yaml`)) as Json;
       const ops = operations(doc);
       expect(ops.length, surface).toBeGreaterThan(0);
-      for (const [at, op] of ops) expect(op['x-soorma-since'], `${surface} ${at}`).toBe('0.1.0');
+      for (const [at, op] of ops) {
+        if (!M1_OPERATION_IDS.includes(op.operationId as string)) continue;
+        found.push(op.operationId as string);
+        expect(op['x-soorma-since'], `${surface} ${at}`).toBe('0.1.0');
+      }
     }
+    expect(found.sort()).toEqual([...M1_OPERATION_IDS].sort());
+    const control = parse(contractFile('control-gateway.openapi.yaml')) as Json;
+    expect(control.paths['/humans'].post).toMatchObject({
+      operationId: 'registerHuman',
+      'x-soorma-since': '0.2.0',
+    });
   });
 
   it('still validates every 0.1.0 fixture as it did, with no classification needed', () => {

@@ -151,8 +151,8 @@ export interface components {
         ProblemCode: "malformed_request" | "unknown_field" | "stamped_field_set" | "invalid_inbound_context" | "chain_too_deep" | "envelope_too_large" | "unsupported_contract_version" | "credential_refused" | "credential_expired" | "forbidden" | "payload_too_large" | "too_many_attempts" | "unavailable" | "internal_error" | "authentication_failed" | "second_factor_enrollment_required" | "second_factor_not_confirmed" | "secret_rejected" | "unknown_permission" | "unknown_principal" | "human_only_permission" | "declaration_outside_standing" | "exceeds_sponsor_ceiling" | "registration_exists" | "unknown_registration" | "secret_limit_reached" | "citation_refused" | "record_rule_violated" | "condition_not_met" | "name_taken" | "not_settled" | (string & {});
         /** @description Why a new secret (K) was rejected, on secret_rejected. An open set: tolerate reasons you do not know. */
         SecretRejectedReason: "too_short" | "too_long" | "disallowed_character" | "breached" | "reused" | "context_word" | (string & {});
-        /** @description The precondition an operation found unmet, on condition_not_met. An open set, defined by each operation that can refuse with it: tolerate conditions you do not know. A plain string until the first operation adds a value; it then takes the open-enumeration shape (a compatible change). */
-        UnmetCondition: string;
+        /** @description The precondition an operation found unmet, on condition_not_met. An open set, defined by each operation that can refuse with it: tolerate conditions you do not know. A plain string until the first operation added a value, principal_exists (registerHuman, M2 U3: the principal already exists in the organization); it then took the open-enumeration shape (a compatible change). */
+        UnmetCondition: "principal_exists" | (string & {});
         ProblemFieldError: {
             /** @description A JSON Pointer into the request body. */
             pointer?: string;

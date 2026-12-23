@@ -259,6 +259,56 @@ paths:
           $ref: '#/components/responses/InternalError'
         '503':
           $ref: '#/components/responses/Unavailable'
+  /humans:
+    post:
+      operationId: registerHuman
+      x-soorma-since: 0.2.0
+      summary: Register a human principal in this environment's organization
+      description: >-
+        Requires human:manage in this environment. The principal is created
+        pending in the environment's organization, holding no grant, with
+        single-use enrollment material returned once and never again: the human
+        presents it at first authentication (org-gateway). A principal that
+        already exists is condition_not_met with the reason principal_exists,
+        and no material is issued. An agent credential is refused.
+      security:
+        - environmentCredential: []
+      parameters:
+        - $ref: 'conventions/components.openapi.yaml#/components/parameters/SoormaContractVersion'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterHumanRequest'
+      responses:
+        '200':
+          description: The registered principal and its enrollment material, returned once. Not cacheable.
+          headers:
+            Soorma-Contract-Version:
+              $ref: '#/components/headers/Soorma-Contract-Version'
+            Soorma-Request-Id:
+              $ref: '#/components/headers/Soorma-Request-Id'
+            Cache-Control:
+              $ref: '#/components/headers/Cache-Control'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegisteredHuman'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/CredentialRefused'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/Unavailable'
 components:
   schemas:
     # Request side: closed, every string and array bounded.
@@ -317,6 +367,17 @@ components:
           $ref: 'conventions/components.openapi.yaml#/components/schemas/LogicalAgentIdentifier'
 
     # Received side: open, identifiers as plain strings.
+    RegisterHumanRequest:
+      description: >-
+        The human principal to register. The organization is the environment's
+        own; no member names it.
+      type: object
+      additionalProperties: false
+      required:
+        - principal
+      properties:
+        principal:
+          $ref: 'conventions/components.openapi.yaml#/components/schemas/HumanPrincipalIdentifier'
     EnvironmentCredentialResponse:
       description: >-
         The environment credential. credential is opaque: present it as
@@ -433,6 +494,33 @@ components:
           description: RFC 3339.
           type: string
 
+    RegisteredHuman:
+      description: >-
+        A registered human principal, pending, and its enrollment material,
+        returned once. enrollmentMaterial is material, not a credential: it goes
+        in the first-authentication request body, never in Authorization.
+      type: object
+      additionalProperties: true
+      required:
+        - principal
+        - state
+        - registeredAt
+        - enrollmentMaterial
+      properties:
+        principal:
+          $ref: 'conventions/components.openapi.yaml#/components/schemas/HumanPrincipalReference'
+        state:
+          description: pending at registration. An open set.
+          anyOf:
+            - enum:
+                - pending
+            - type: string
+        registeredAt:
+          description: RFC 3339.
+          type: string
+        enrollmentMaterial:
+          $ref: 'conventions/components.openapi.yaml#/components/schemas/EnrollmentMaterial'
+
   headers:
     Soorma-Contract-Version:
       $ref: 'conventions/components.openapi.yaml#/components/headers/Soorma-Contract-Version'
@@ -494,7 +582,9 @@ components:
           schema:
             $ref: 'conventions/components.openapi.yaml#/components/schemas/Problem'
     Conflict:
-      description: registration_exists, or secret_limit_reached.
+      description: >-
+        registration_exists, or secret_limit_reached; on registerHuman,
+        condition_not_met with the reason principal_exists.
       headers:
         Soorma-Contract-Version:
           $ref: '#/components/headers/Soorma-Contract-Version'

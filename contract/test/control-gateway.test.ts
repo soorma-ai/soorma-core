@@ -61,6 +61,8 @@ describe('TC-EHA-024: S2 operations are defined in the contract and validated ag
         // U5's two (D-CG-AR-15), checked in control-gateway-registration.test.ts
         'issueRegistrationSecret /registration-secrets',
         'registerAgent /registrations',
+        // M2 U3's one (E-22), checked in control-gateway-human.test.ts
+        'registerHuman /humans',
       ].sort(),
     );
   });

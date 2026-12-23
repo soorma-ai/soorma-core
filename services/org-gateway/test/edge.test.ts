@@ -56,7 +56,7 @@ describe('TC-OI-002, 003, 005, 006, 023: the operations, valid against the contr
       newSecret: K,
     });
     expect(first.status).toBe(200);
-    expect(first.headers['soorma-contract-version']).toBe('0.1.0');
+    expect(first.headers['soorma-contract-version']).toBe('0.2.0');
     expect(first.headers['content-type']).toBe('application/json; charset=utf-8');
     expect(validator.conforms('org-gateway', 'FirstAuthenticateResponse', first.body)).toBe(true);
     expect(first.body).toMatchObject({
@@ -146,7 +146,7 @@ describe('the check order for operations naming no scheme (business-logic-model 
 
   it('refuses a missing or unaccepted contract version, listing the supported versions', async () => {
     const { principal } = await active(g);
-    for (const version of ['0.2.0', '']) {
+    for (const version of ['9.9.9', '']) {
       const r = await post(
         g.edge,
         '/sign-ins',
@@ -154,7 +154,7 @@ describe('the check order for operations naming no scheme (business-logic-model 
         { 'soorma-contract-version': version },
       );
       expectProblem(r, 400, 'unsupported_contract_version');
-      expect(r.body.supportedVersions).toEqual(['0.1.0']);
+      expect(r.body.supportedVersions).toEqual(['0.1.0', '0.2.0']);
     }
   });
 
@@ -176,7 +176,7 @@ describe('the check order for operations naming no scheme (business-logic-model 
       text: r.body,
     };
     expectProblem(response, 400, 'unsupported_contract_version');
-    expect(response.body.supportedVersions).toEqual(['0.1.0']);
+    expect(response.body.supportedVersions).toEqual(['0.1.0', '0.2.0']);
   });
 
   it('refuses a body that is not JSON, or fails the schema, naming the field', async () => {
@@ -420,3 +420,19 @@ function base32Decode(text: string): Buffer {
   }
   return Buffer.from(out);
 }
+
+describe('TC-WC-002 (runtime half; M2 U3 DO-4): an M1 operation admits 0.1.0 and 0.2.0 clients', () => {
+  it('sign-in accepts either declared version, and answers Soorma-Contract-Version: 0.2.0', async () => {
+    const { principal } = await active(g);
+    for (const version of ['0.1.0', '0.2.0']) {
+      const r = await post(
+        g.edge,
+        '/sign-ins',
+        { principal, secret: K },
+        { 'soorma-contract-version': version },
+      );
+      expect(r.status, version).toBe(200);
+      expect(r.headers['soorma-contract-version'], version).toBe('0.2.0');
+    }
+  });
+});

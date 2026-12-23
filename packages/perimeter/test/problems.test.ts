@@ -51,8 +51,8 @@ describe('BR-PE-01: P1 holds the one table, equal to the convention', () => {
   });
 
   it('defines the contract version and the accepted set once (D-AE-25)', () => {
-    expect(CONTRACT_VERSION).toBe('0.1.0');
-    expect(SUPPORTED_VERSIONS).toEqual(['0.1.0']);
+    expect(CONTRACT_VERSION).toBe('0.2.0');
+    expect(SUPPORTED_VERSIONS).toEqual(['0.1.0', '0.2.0']);
     expect(Object.isFrozen(SUPPORTED_VERSIONS)).toBe(true);
   });
 });

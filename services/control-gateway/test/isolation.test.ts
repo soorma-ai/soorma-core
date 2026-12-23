@@ -15,6 +15,7 @@
 // Compose-model test.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { grantProvenance } from '@soorma/registry';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {
   testEnvDatabase,
@@ -23,6 +24,7 @@ import {
 import {
   adminCredential,
   credentialFor,
+  E,
   E2,
   environmentRing,
   gateway,
@@ -66,11 +68,13 @@ describe('TC-EHA-022: E holds only verify material for the organization sign-in'
     );
     const paths = [...contract.matchAll(/^ {2}(\/[^:\s]*):\s*$/gm)].map((m) => m[1]);
     expect(paths.sort()).toEqual(
-      // U5's two (D-CG-AR-16): registerAgent and issueRegistrationSecret
-      [...OPERATIONS, '/registration-secrets', '/registrations'].sort(),
+      // U5's two (D-CG-AR-16): registerAgent and issueRegistrationSecret; M2 U3's
+      // registerHuman (E-23)
+      [...OPERATIONS, '/registration-secrets', '/registrations', '/humans'].sort(),
     );
     const fastify = g.edge.getHttpAdapter().getInstance();
     for (const url of OPERATIONS) expect(fastify.hasRoute({ method: 'POST', url }), url).toBe(true);
+    expect(fastify.hasRoute({ method: 'POST', url: '/humans' })).toBe(true);
     for (const url of ['/sign-ins', '/first-authentication', '/sign-ins/current/renewal'])
       expect(fastify.hasRoute({ method: 'POST', url }), url).toBe(false);
   });
@@ -204,6 +208,27 @@ describe("TC-EHA-051: nothing of E2's is reachable from E", () => {
       expect(atE).toMatch(/^hp_/);
       expect(atE2Log).toMatch(/^hp_/);
       expect(atE).not.toBe(atE2Log);
+    } finally {
+      await e2.close();
+    }
+  });
+});
+
+describe('M2 U3 I1: grant provenance in E never reaches a grant in E2', () => {
+  it('TC-IC-016 (I1): a grant made in E2 is not returned for E, and is returned for E2', async () => {
+    const e2 = await gateway(db, {
+      environment: E2,
+      ring: environmentRing(),
+      stub: g.stub,
+      clock: g.clock,
+    });
+    try {
+      const target = unique();
+      g.stub.principals.add(target);
+      const { credential: e2Admin } = await adminCredential(e2);
+      expect((await grant(e2, e2Admin, target, ['trace:read'])).status).toBe(200);
+      expect(await grantProvenance(db.store, E, target, 'trace:read')).toEqual([]);
+      expect(await grantProvenance(db.store, E2, target, 'trace:read')).toHaveLength(1);
     } finally {
       await e2.close();
     }

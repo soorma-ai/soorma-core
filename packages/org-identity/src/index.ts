@@ -82,7 +82,14 @@ export {
   type Result,
   type SecondFactorProof,
 } from './domain/org-identity.ts';
-export type { AttemptBound, BoundAdmission, FailureRecorder, Surface } from './domain/ports.ts';
+export type {
+  AttemptBound,
+  BoundAdmission,
+  FailureRecorder,
+  HumanRegistration,
+  HumanRegistrationOutcome,
+  Surface,
+} from './domain/ports.ts';
 export {
   PRUNE_INTERVAL_MS,
   PRUNE_LOCK_KEY,

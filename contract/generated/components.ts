@@ -86,8 +86,8 @@ export interface components {
         };
         /** @description Why a new secret (K) was rejected, on secret_rejected. An open set: tolerate reasons you do not know. */
         SecretRejectedReason: "too_short" | "too_long" | "disallowed_character" | "breached" | "reused" | "context_word" | (string & {});
-        /** @description The precondition an operation found unmet, on condition_not_met. An open set, defined by each operation that can refuse with it: tolerate conditions you do not know. A plain string until the first operation adds a value; it then takes the open-enumeration shape (a compatible change). */
-        UnmetCondition: string;
+        /** @description The precondition an operation found unmet, on condition_not_met. An open set, defined by each operation that can refuse with it: tolerate conditions you do not know. A plain string until the first operation added a value, principal_exists (registerHuman, M2 U3: the principal already exists in the organization); it then took the open-enumeration shape (a compatible change). */
+        UnmetCondition: "principal_exists" | (string & {});
         /** @description An organization, project, or environment identifier. */
         ConfiguredIdentifier: string;
         /** @description A logical agent identifier. */
@@ -110,6 +110,8 @@ export interface components {
         } & {
             [key: string]: unknown;
         };
+        /** @description Single-use enrollment material. Material, not a credential. */
+        EnrollmentMaterial: string;
         /** @description A permission identifier. The accepted set may widen in a compatible version. */
         PermissionIdentifier: string;
         /** @description A knowledge domain name, unique within the environment. It has a permission segment's syntax, so memory:approve:{name} and eval:reference:{name} are valid permission identifiers. */

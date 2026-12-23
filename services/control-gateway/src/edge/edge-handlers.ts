@@ -25,6 +25,16 @@
 //   write registration + record                   the cap under its lock; secret +
 //         (registration_exists at the key)        record; the value returned once
 //
+// M2 U3 identity-control adds registerHuman (business-rules BR-IC-20):
+//
+//   step  registerHuman
+//   2-5   as grantToHuman; the version is the operation's own (since 0.2.0)
+//   6     schema (RegisterHumanRequest, closed)
+//   9     human:manage in E (evaluateHuman), else forbidden naming no environment
+//   11    S1 once (registerHuman): created, or principalExists (condition_not_met)
+//   write E's attribution record, in its own transaction after S1 committed
+//         (BR-IC-27: if it fails, unavailable, and the material is lost: DL-1)
+//
 // Refusals: specific for validation, generic for trust (BR-RF-01); every
 // refusal is a security event with its internal reason, never in a response
 // (BR-RF-03); a human is named only by E's log pseudonym. Each write and its
@@ -49,27 +59,27 @@ import {
 } from '@soorma/credentials';
 import { newRecordId, withTransaction } from '@soorma/env-store';
 import {
-  CONTRACT_VERSION,
   presentedEnvironmentCredential,
   ProblemError,
   type FieldError,
   type ProblemCode,
 } from '@soorma/perimeter';
 import {
+  checkGrantCeiling,
   createGrant,
   findRegistration,
   generateRegistrationSecret,
   insertRegistration,
   insertSecretUnderCap,
-  isAcceptedIdentifier,
+  accept,
   unacceptedPositions,
 } from '@soorma/registry';
 import { UnavailableError } from '@soorma/service-kit';
 import type { SignInStatus } from '@soorma/service-kit';
-import { rawBody } from '@soorma/service-kit/http';
+import { checkOperationVersion, rawBody } from '@soorma/service-kit/http';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 import type { Runtime } from '../runtime.ts';
-import { CREDENTIAL_LIFETIME_MS } from '../settings.ts';
+import { CREDENTIAL_LIFETIME_MS, RETRY_AFTER_SECONDS } from '../settings.ts';
 
 type Schemas = components['schemas'];
 
@@ -99,11 +109,26 @@ interface Presented {
   record: CredentialRecord;
 }
 
+/** S2's edge operations, each gated by its own x-soorma-since (M2 U3 DO-4). */
+const OPERATIONS = [
+  'issueEnvironmentCredential',
+  'renewEnvironmentCredential',
+  'endEnvironmentCredential',
+  'grantToHuman',
+  'registerAgent',
+  'issueRegistrationSecret',
+  'registerHuman',
+] as const;
+type Operation = (typeof OPERATIONS)[number];
+
 export class EdgeHandlers {
   private readonly rt: Runtime;
+  /** Each operation's accepted versions, read once: an unmarked operation stops start-up. */
+  private readonly versions: ReadonlyMap<Operation, readonly string[]>;
 
   constructor(runtime: Runtime) {
     this.rt = runtime;
+    this.versions = new Map(OPERATIONS.map((o) => [o, runtime.validator.versionsFor(o)]));
   }
 
   // ---- issueEnvironmentCredential (BR-IS, BR-EC-01, 04) ------------------------
@@ -112,7 +137,7 @@ export class EdgeHandlers {
     const check = await this.rt.signIn.check(request.raw.rawHeaders);
     if (!check.accepted) this.refuse(request, check.code, 'sign_in_refused');
     const { claims, status } = check;
-    this.contractVersion(request);
+    this.contractVersion(request, 'issueEnvironmentCredential');
     this.noBody(request);
     const principal = claims.principal;
     if (
@@ -174,7 +199,7 @@ export class EdgeHandlers {
     const status = await this.rt.orgLevel.signInStatus(record.issuedFrom);
     if (status.status !== 'live')
       this.refuse(request, 'credential_refused', 'sign_in_ended', principal);
-    this.contractVersion(request);
+    this.contractVersion(request, 'renewEnvironmentCredential');
     this.noBody(request);
     const now = this.rt.clock.now();
     const expiresAt = this.cap(now, status);
@@ -232,7 +257,7 @@ export class EdgeHandlers {
   async end(request: FastifyRequest, reply: FastifyReply): Promise<void> {
     const { claims } = await this.presented(request);
     const principal = claims.principal;
-    this.contractVersion(request);
+    this.contractVersion(request, 'endEnvironmentCredential');
     this.noBody(request);
     const now = this.rt.clock.now();
     const ended = await withTransaction(this.rt.store, async (tx) => {
@@ -269,8 +294,9 @@ export class EdgeHandlers {
   async grant(request: FastifyRequest, reply: FastifyReply): Promise<void> {
     const { claims } = await this.presented(request);
     const actor = claims.principal;
-    this.contractVersion(request);
-    // Step 6: the schema, then the accepted identifiers, before authority.
+    this.contractVersion(request, 'grantToHuman');
+    // Step 6: the schema, then the accepted identifiers (flat, or a well-formed family
+    // member: M2 U3 BR-IC-09), before authority. No plane is asked here.
     const value = this.json_(request);
     const errors = this.rt.validator.validate('GrantRequest', value);
     if (errors.length > 0) throw new ProblemError('malformed_request', { errors });
@@ -308,6 +334,28 @@ export class EdgeHandlers {
       throw new ProblemError('unknown_principal', {
         errors: [{ pointer: '/target', detail: 'No such principal in this organization' }],
       });
+    // Step 11: the ceiling, before the write (M2 U3 BR-IC-11 to 13). A family member's
+    // declaring plane is asked, with no principal; no is unknown_permission, no answer
+    // is unavailable, never a pass. The event names no parameter (BR-IC-33; NFR-IC-17).
+    const ceiling = await checkGrantCeiling(
+      this.rt.environment,
+      body.permissions,
+      this.rt.familyValidity,
+    );
+    if (ceiling.kind !== 'ok') {
+      this.rt.log.event('grant.ceiling_refused', request.id, {
+        pseudonym: this.rt.pseudonym(actor),
+        code: ceiling.kind === 'no' ? 'no' : 'no_answer',
+      });
+      if (ceiling.kind === 'no')
+        throw new ProblemError('unknown_permission', {
+          errors: ceiling.positions.map((i) => ({
+            pointer: `/permissions/${i}`,
+            detail: 'Not a valid permission in this environment',
+          })),
+        });
+      throw new ProblemError('unavailable', { retryAfterSeconds: RETRY_AFTER_SECONDS });
+    }
     const now = this.rt.clock.now();
     const grant = await withTransaction(this.rt.store, async (tx) => {
       const g = await createGrant(tx, {
@@ -350,7 +398,7 @@ export class EdgeHandlers {
   async registerAgent(request: FastifyRequest, reply: FastifyReply): Promise<void> {
     const { claims } = await this.presented(request);
     const sponsor = claims.principal;
-    this.contractVersion(request);
+    this.contractVersion(request, 'registerAgent');
     // Step 6: the schema; then the request's own sets, before any state is read.
     const value = this.json_(request);
     const errors = this.rt.validator.validate('RegistrationRequest', value);
@@ -359,7 +407,26 @@ export class EdgeHandlers {
     const standing = body.standingPermissions;
     const declared = body.reBroadeningDeclaration ?? [];
     const autonomyDeclared = body.autonomyDeclared ?? false;
-    const notAccepted = (p: string): boolean => !isAcceptedIdentifier(p);
+    const check = checkRegistrationRequest({ policy: this.rt.policy, standing, declared });
+    // M2 U3 BR-IC-07: the human-only class first, over both sets, before acceptance, so a
+    // family member never reaches acceptance on this path. Pointers as sorted pointer
+    // strings, as unknown_permission's below (CG-IC-A4 A).
+    if (check.humanOnly.length > 0 || check.humanOnlyDeclared.length > 0)
+      this.refuseRegistration(
+        request,
+        'human_only_permission',
+        check.humanOnly.length > 0 ? 'human_only_in_standing' : 'human_only_in_declaration',
+        sponsor,
+        [
+          ...check.humanOnly.map((i) => `/standingPermissions/${i}`),
+          ...check.humanOnlyDeclared.map((i) => `/reBroadeningDeclaration/${i}`),
+        ]
+          .sort()
+          .slice(0, MAX_POINTERS)
+          .map((pointer) => ({ pointer, detail: 'A human-only permission' })),
+      );
+    // Then acceptance: an agent's permission must be flat (BR-IC-07).
+    const notAccepted = (p: string): boolean => accept(p).kind !== 'flat';
     const unaccepted = [
       ...indexesOf(standing, notAccepted).map((i) => `/standingPermissions/${i}`),
       ...indexesOf(declared, notAccepted).map((i) => `/reBroadeningDeclaration/${i}`),
@@ -374,15 +441,6 @@ export class EdgeHandlers {
         'unknown_permission',
         sponsor,
         unaccepted,
-      );
-    const check = checkRegistrationRequest({ policy: this.rt.policy, standing, declared });
-    if (check.humanOnly.length > 0)
-      this.refuseRegistration(
-        request,
-        'human_only_permission',
-        'human_only_in_standing',
-        sponsor,
-        pointersAt('standingPermissions', check.humanOnly, 'A human-only permission'),
       );
     if (check.outsideStanding.length > 0)
       this.refuseRegistration(
@@ -460,7 +518,7 @@ export class EdgeHandlers {
   async issueRegistrationSecret(request: FastifyRequest, reply: FastifyReply): Promise<void> {
     const { claims } = await this.presented(request);
     const issuer = claims.principal;
-    this.contractVersion(request);
+    this.contractVersion(request, 'issueRegistrationSecret');
     const value = this.json_(request);
     const errors = this.rt.validator.validate('RegistrationSecretRequest', value);
     if (errors.length > 0) throw new ProblemError('malformed_request', { errors });
@@ -522,6 +580,81 @@ export class EdgeHandlers {
     };
     void reply.header('Cache-Control', 'no-store');
     this.json(reply, 200, response);
+  }
+
+  // ---- registerHuman (M2 U3 BR-IC-17 to 27) --------------------------------------
+
+  async registerHuman(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+    const { claims } = await this.presented(request);
+    const registrar = claims.principal;
+    this.contractVersion(request, 'registerHuman');
+    const value = this.json_(request);
+    const errors = this.rt.validator.validate('RegisterHumanRequest', value);
+    if (errors.length > 0) throw new ProblemError('malformed_request', { errors });
+    const body = value as Schemas['RegisterHumanRequest'];
+    // Step 9: human:manage in E, the presenting environment (BR-IC-21). An unreadable
+    // held set is unavailable (P3 throws), never a pass. The denial names no environment.
+    const allowed = await evaluateHuman({
+      policy: this.rt.policy,
+      environment: this.rt.environment,
+      principal: registrar,
+      required: ['human:manage'],
+    });
+    if (!allowed.allowed) this.refuseHuman(request, 'forbidden', 'authority_denied', registrar);
+    // Step 11: S1 once (BR-IC-22, 25). Any failure is OrgLevelUnavailableError: 503.
+    const answer = await this.rt.orgLevel.registerHuman({
+      principal: body.principal,
+      registrar: { principal: registrar, credential: claims.cid },
+      requestId: request.id,
+    });
+    if (answer.outcome === 'principalExists')
+      this.refuseHuman(request, 'condition_not_met', 'principal_exists', registrar, [
+        { pointer: '/principal', reason: 'principal_exists' },
+      ]);
+    // E's record, in its own transaction after S1 committed (BR-IC-26, 27; NFR-IC-16).
+    const now = this.rt.clock.now();
+    await withTransaction(this.rt.store, (tx) =>
+      recordAttribution(tx, {
+        id: newRecordId(),
+        recordedAt: now,
+        requestId: request.id,
+        environment: this.rt.environment,
+        operation: 'registerHuman',
+        actor: {
+          kind: 'human',
+          principal: registrar,
+          credential: { kind: 'environmentCredential', id: claims.cid },
+        },
+        target: { kind: 'humanPrincipal', id: body.principal },
+      }),
+    );
+    this.rt.log.event('human.registered', request.id, {
+      pseudonym: this.rt.pseudonym(registrar),
+    });
+    // The material exists only here and in S1's answer: never stored, logged, or recorded.
+    const response: Schemas['RegisteredHuman'] = {
+      principal: { ...answer.principal },
+      state: 'pending',
+      registeredAt: answer.registeredAt.toISOString(),
+      enrollmentMaterial: answer.enrollmentMaterial,
+    };
+    void reply.header('Cache-Control', 'no-store');
+    this.json(reply, 200, response);
+  }
+
+  /** A registerHuman refusal: its event with the internal reason, and the Problem. */
+  private refuseHuman(
+    request: FastifyRequest,
+    code: ProblemCode,
+    reason: string,
+    principal: string,
+    errors?: FieldError[],
+  ): never {
+    this.rt.log.event('human.registration_refused', request.id, {
+      code: reason,
+      pseudonym: this.rt.pseudonym(principal),
+    });
+    throw new ProblemError(code, errors ? { errors } : {});
   }
 
   /** P3's one read of a human's held set; an unreadable set is unavailable (D-AR-13). */
@@ -598,9 +731,13 @@ export class EdgeHandlers {
     return toSeconds(Math.min(now.getTime() + CREDENTIAL_LIFETIME_MS, status.expiresAt.getTime()));
   }
 
-  private contractVersion(request: FastifyRequest): void {
-    if (request.headers['soorma-contract-version'] !== CONTRACT_VERSION)
-      throw new ProblemError('unsupported_contract_version');
+  /** Step 5: the declared version, one the operation accepts (BR-IC-32). */
+  private contractVersion(request: FastifyRequest, operation: Operation): void {
+    const declared = request.headers['soorma-contract-version'];
+    checkOperationVersion(
+      typeof declared === 'string' ? declared : undefined,
+      this.versions.get(operation)!,
+    );
   }
 
   /** The credential operations take no body (D-EHA-24). */

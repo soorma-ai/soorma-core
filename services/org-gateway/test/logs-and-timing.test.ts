@@ -2,7 +2,7 @@
 // TC-OI-049 (logs carry no secret and no human identifier), TC-OI-029 (the
 // structure that keeps refusal timing independent of existence), TC-OI-025
 // over HTTP, TC-OI-048 at start-up, and TC-OI-061 (no tenant identifier in
-// platform code).
+// platform code). M2 U3: NFR-IC-17 at S1, for registerHuman's flows.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { ConfigurationError } from '@soorma/config';
@@ -21,7 +21,18 @@ import {
 } from '../../../packages/org-identity/test/harness/domain.ts';
 import { productionHasher, start } from '../src/main.ts';
 import { SECURITY_EVENTS, SecurityLog } from '../src/security-log.ts';
-import { active, gateway, K, K2, post, registered, type Gateway } from './support.ts';
+import {
+  active,
+  CapturedLog,
+  gateway,
+  internalPost,
+  K,
+  K2,
+  post,
+  registered,
+  unique,
+  type Gateway,
+} from './support.ts';
 
 let db: TestDatabase;
 beforeAll(async () => {
@@ -159,6 +170,59 @@ describe('TC-OI-049: logs carry no secret and no human identifier', () => {
       level: 'log',
       message: { event: 'auth.failed', requestId: 'req-1', code: 'authentication_failed' },
     });
+  });
+});
+
+/** The values of `secrets` that appear anywhere in `lines`. */
+function found(lines: readonly string[], secrets: readonly string[]): string[] {
+  const output = lines.join('\n');
+  return secrets.filter((secret) => output.includes(secret));
+}
+
+describe('M2 U3 NFR-IC-17 (S1): registerHuman logs neither the material nor the new principal', () => {
+  let g: Gateway;
+  afterAll(async () => {
+    await g?.close();
+  });
+
+  it("runs G3.4's flows and finds neither in any S1 log line", async () => {
+    g = await gateway(db);
+    const registrar = (await active(g)).principal.principal;
+    const pending = (await registered(g)).principal.principal;
+    const principal = unique();
+    const refusedPrincipal = unique();
+    const body = (who: string, by = registrar) => ({
+      principal: who,
+      registrar: { principal: by, credential: 'ec-credential-1' },
+    });
+    const url = '/humans?requestId=0b6e3c1e-6f5f-4f3e-9a51-3d0e1d6f2a10';
+    const created = await internalPost(g, url, body(principal));
+    expect(created.status).toBe(200);
+    const material = created.body.enrollmentMaterial as string;
+    expect(material).toMatch(/^soorma_em_/);
+    expect((await internalPost(g, url, body(principal))).body).toEqual({
+      outcome: 'principalExists',
+    });
+    const json = JSON.stringify(body(refusedPrincipal));
+    for (const r of [
+      await internalPost(g, url, body(refusedPrincipal), { unsigned: true }),
+      await internalPost(g, url, json + ' '.repeat(4097 - json.length)),
+      await internalPost(g, url, body(refusedPrincipal, pending)),
+      await internalPost(g, url, { ...body(refusedPrincipal), extra: 1 }),
+    ])
+      expect(r.status).toBeGreaterThanOrEqual(400);
+    const refusals = g.log.events().filter((e) => e.event === 'internal.call_refused');
+    expect(refusals.length).toBeGreaterThanOrEqual(4);
+    expect(
+      found(g.log.lines, [material, material.slice(10), principal, refusedPrincipal, registrar]),
+    ).toEqual([]);
+  });
+
+  it('control: the same scan finds the material when a test sink writes it', () => {
+    const sink = new CapturedLog();
+    const material = `soorma_em_${'A'.repeat(43)}`;
+    new SecurityLog(sink).event('internal.call_refused', 'req-1', { code: material });
+    expect(found(sink.lines, [material, 'h@example.com'])).toEqual([material]);
   });
 });
 

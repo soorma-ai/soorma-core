@@ -41,6 +41,9 @@ class ManualTimers implements Timers {
   }
 }
 
+/** The family member's parameter the ceiling flow asks about (NFR-IC-17). */
+const CEILING_PARAMETER = 'ceiling-probe-domain';
+
 async function everyFlow(g: Gateway, timers: ManualTimers): Promise<string[]> {
   const secrets: string[] = [g.admin];
   const admin = await credentialFor(g, g.admin);
@@ -52,6 +55,30 @@ async function everyFlow(g: Gateway, timers: ManualTimers): Promise<string[]> {
   const jc = await credentialFor(g, j); // credential.issued
   secrets.push(jc.credential, jc.sid);
   await grant(g, jc.credential, g.admin, ['agent:register']); // grant.denied
+  // M2 U3 (E-16): grant.ceiling_refused, no answer until the planes are built.
+  await grant(g, admin.credential, j, [`memory:approve:${CEILING_PARAMETER}`]);
+  // M2 U3 (E-16, G4): human.registered, then human.registration_refused twice
+  // (the principal exists; J has no human:manage). The new principal and its
+  // material are secrets: no line may contain them (NFR-IC-17).
+  const human = `registered-${unique()}`;
+  secrets.push(human);
+  const registeredHuman = await post(g.edge, '/humans', {
+    credential: admin.credential,
+    body: { principal: human },
+    headers: { 'soorma-contract-version': '0.2.0' },
+  });
+  if (registeredHuman.status !== 200) throw new Error(`registerHuman: ${registeredHuman.status}`);
+  secrets.push(registeredHuman.body.enrollmentMaterial as string);
+  await post(g.edge, '/humans', {
+    credential: admin.credential,
+    body: { principal: human },
+    headers: { 'soorma-contract-version': '0.2.0' },
+  });
+  await post(g.edge, '/humans', {
+    credential: jc.credential,
+    body: { principal: `refused-${unique()}` },
+    headers: { 'soorma-contract-version': '0.2.0' },
+  });
   await post(g.edge, '/environment-credentials/current/renewal', { credential: jc.credential }); // renewed
   await post(g.edge, '/environment-credentials/current/end', { credential: jc.credential }); // ended
   await post(g.edge, '/environment-credentials/current/end', { credential: jc.credential }); // refused
@@ -131,12 +158,41 @@ describe('TC-EHA-053, 054: logs carry no secret, and every event is emitted', ()
     const emitted = new Set(g.log.events().map((e) => e.event));
     for (const event of SECURITY_EVENTS) expect(emitted, event).toContain(event);
   });
+
+  it('NFR-IC-17: registerHuman’s events name the actor only by pseudonym, and no material', () => {
+    const human = g.log.events().filter((e) => String(e.event).startsWith('human.'));
+    expect(human.map((e) => e.event)).toEqual([
+      'human.registered',
+      'human.registration_refused',
+      'human.registration_refused',
+    ]);
+    expect(human.map((e) => e.code)).toEqual([undefined, 'principal_exists', 'authority_denied']);
+    for (const e of human) {
+      expect(
+        Object.keys(e).every((k) => ['event', 'requestId', 'pseudonym', 'code'].includes(k)),
+      ).toBe(true);
+      expect(e.pseudonym).toMatch(/^hp_/);
+    }
+    expect(g.log.lines.join('\n')).not.toMatch(/soorma_em_/);
+  });
+
+  it('NFR-IC-17: grant.ceiling_refused names no parameter and no plane answer', () => {
+    const refused = g.log.events().filter((e) => e.event === 'grant.ceiling_refused');
+    expect(refused).toHaveLength(1);
+    expect(Object.keys(refused[0]!).sort()).toEqual(['code', 'event', 'pseudonym', 'requestId']);
+    expect(refused[0]).toMatchObject({ code: 'no_answer' });
+    expect(g.log.lines.join('\n')).not.toContain(CEILING_PARAMETER);
+  });
 });
 
 describe("NFR-EHA-19: S2's source emits exactly its ten events, and U5's four", () => {
   it('each listed event is named in the source, and the list is the ten and the four', () => {
     expect([...SECURITY_EVENTS].sort()).toEqual(
       [
+        // M2 U3's three (BR-IC-33; E-16)
+        'grant.ceiling_refused',
+        'human.registered',
+        'human.registration_refused',
         // U5's four (D-CG-AR-17; NFR-AR-18)
         'registration.created',
         'registration.refused',

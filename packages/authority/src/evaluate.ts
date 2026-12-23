@@ -34,7 +34,7 @@ import type {
   PermissionSet,
   PolicyDecision,
 } from '@soorma/policy-decision-seam';
-import { HUMAN_ONLY_PERMISSIONS } from './human-only.ts';
+import { isHumanOnly } from './human-only.ts';
 
 export interface EvaluationInput {
   readonly policy: PolicyDecision;
@@ -79,7 +79,7 @@ export async function evaluateAgent(input: EvaluationInput): Promise<Evaluation>
   const { policy, environment, required } = input;
 
   // The human-only class, before containment is asked (BR-AU-03).
-  if (HUMAN_ONLY_PERMISSIONS.some((p) => required.has(p))) return denied('human_only_permission');
+  if ([...required].some(isHumanOnly)) return denied('human_only_permission');
 
   // Each distinct agent's granted set, read once (D-AE-21).
   const granted = new Map<string, PermissionSet>();

@@ -50,6 +50,11 @@ export {
   type VerifyResult,
 } from './crypto/sign-in-verify.ts';
 export { createHealthServer, HEALTH_HOST, listenHealth } from './http/health.ts';
+export {
+  checkOperationVersion,
+  loadOperationVersions,
+  operationVersions,
+} from './http/operation-versions.ts';
 export { runHealthcheck } from './http/healthcheck.ts';
 export {
   CONTRACT_VERSION,

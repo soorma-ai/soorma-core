@@ -48,7 +48,6 @@ import {
 import { newRecordId, withTransaction } from '@soorma/env-store';
 import {
   checkAgentRequest,
-  CONTRACT_VERSION,
   presentedCredentialHeaders,
   ProblemError,
   type AgentVerification,
@@ -57,7 +56,7 @@ import {
 import type { EnvironmentRef } from '@soorma/policy-decision-seam';
 import { registrationForBootstrap } from '@soorma/registry';
 import { UnavailableError, type SecretText } from '@soorma/service-kit';
-import { rawBody } from '@soorma/service-kit/http';
+import { checkOperationVersion, rawBody } from '@soorma/service-kit/http';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 import type { Runtime } from '../runtime.ts';
 
@@ -77,11 +76,18 @@ type RenewalRefusal =
   | 'agent_revoked'
   | 'registration_not_registered';
 
+/** S3's edge operations, each gated by its own x-soorma-since (M2 U3 DO-4). */
+const OPERATIONS = ['exchangeBootstrap', 'renewAgentCredential'] as const;
+type Operation = (typeof OPERATIONS)[number];
+
 export class EdgeHandlers {
   private readonly rt: Runtime;
+  /** Each operation's accepted versions, read once: an unmarked operation stops start-up. */
+  private readonly versions: ReadonlyMap<Operation, readonly string[]>;
 
   constructor(runtime: Runtime) {
     this.rt = runtime;
+    this.versions = new Map(OPERATIONS.map((o) => [o, runtime.validator.versionsFor(o)]));
   }
 
   // ---- exchangeBootstrap (BR-PR-AC-02; BR-BQ; BR-AB-AC; BR-BS; D-AC-34) ---------
@@ -98,7 +104,7 @@ export class EdgeHandlers {
         })),
       });
     // Steps 5 and 6: the contract version, then the closed body. Not counted (BR-BQ-02).
-    this.contractVersion(request);
+    this.contractVersion(request, 'exchangeBootstrap');
     const value = this.json_(request);
     const errors = this.rt.validator.validate('BootstrapRequest', value);
     if (errors.length > 0) throw new ProblemError('malformed_request', { errors });
@@ -210,7 +216,7 @@ export class EdgeHandlers {
     if (!record) return this.refuseRenewal(request, check.context, 'no_record');
     if (record.agent !== agent || record.instance !== instance)
       return this.refuseRenewal(request, check.context, 'record_mismatch');
-    this.contractVersion(request);
+    this.contractVersion(request, 'renewAgentCredential');
     this.noBody(request);
 
     // The new expiry: now + L, never past the lineage end (BR-RN-06; D-AC-02).
@@ -381,9 +387,13 @@ export class EdgeHandlers {
     this.json(reply, 200, body);
   }
 
-  private contractVersion(request: FastifyRequest): void {
-    if (request.headers['soorma-contract-version'] !== CONTRACT_VERSION)
-      throw new ProblemError('unsupported_contract_version');
+  /** Step 5: the declared version, one the operation accepts (BR-IC-32). */
+  private contractVersion(request: FastifyRequest, operation: Operation): void {
+    const declared = request.headers['soorma-contract-version'];
+    checkOperationVersion(
+      typeof declared === 'string' ? declared : undefined,
+      this.versions.get(operation)!,
+    );
   }
 
   /** Renewal takes no body (D-AC-24). */

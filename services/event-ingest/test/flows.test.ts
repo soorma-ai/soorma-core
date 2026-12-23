@@ -48,7 +48,7 @@ describe('TC-ET-079: a stream’s headers, and its deliveries in order', () => {
     expect(stream.status).toBe(200);
     expect(stream.headers['content-type']).toBe('text/event-stream; charset=utf-8');
     expect(stream.headers['cache-control']).toBe('no-store');
-    expect(stream.headers['soorma-contract-version']).toBe('0.1.0');
+    expect(stream.headers['soorma-contract-version']).toBe('0.2.0');
     expect(stream.headers['soorma-request-id']).toMatch(/^[0-9a-f-]{36}$/);
     for (const n of [1, 2, 3]) expect((await publish(g, a, { n })).status).toBe(202);
     await flush(g);

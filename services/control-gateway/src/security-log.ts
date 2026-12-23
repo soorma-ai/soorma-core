@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 //
 // S2's log helper (NP-EHA-12; NFR-EHA-18, 19): @soorma/service-kit's, typed by
-// S2's security events: U4's ten and U5's four (NFR-AR-18). It has no parameter for a token, a key, or a
+// S2's security events: U4's ten, U5's four (NFR-AR-18), and M2 U3's three (BR-IC-33). It has no parameter for a token, a key, or a
 // principal identifier, so none can reach a log by mistake; a human is named
 // only by E's own log pseudonym (`hp_`).
 import { ConsoleLogger } from '@nestjs/common';
@@ -25,6 +25,10 @@ export const SECURITY_EVENTS = [
   'registration.refused',
   'secret.issued',
   'secret.refused',
+  // M2 U3 identity-control (BR-IC-33; CG-IC-A5 A)
+  'grant.ceiling_refused',
+  'human.registered',
+  'human.registration_refused',
 ] as const;
 
 export type SecurityEvent = (typeof SECURITY_EVENTS)[number];

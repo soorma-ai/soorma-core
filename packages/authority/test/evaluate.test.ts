@@ -316,7 +316,16 @@ describe('Effective authority (BR-AU): the one place it is computed', () => {
   });
 
   it('TC-AE-026 step 2: the class is exactly the three plane-declared identifiers, frozen (I9)', () => {
-    expect(HUMAN_ONLY_PERMISSIONS).toEqual(['grant:human', 'human:manage', 'agent:delegate']);
+    expect(HUMAN_ONLY_PERMISSIONS).toEqual([
+      'grant:human',
+      'human:manage',
+      'agent:delegate',
+      'trace:configure',
+      'memory:domain-manage',
+      'eval:domain-manage',
+      'eval:define',
+      'memory:inspect',
+    ]);
     expect(Object.isFrozen(HUMAN_ONLY_PERMISSIONS)).toBe(true);
   });
 
@@ -343,5 +352,21 @@ describe('Effective authority (BR-AU): the one place it is computed', () => {
       { kind: 'agent', agent: 'a' },
     ]);
     expect(contains).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('M2 U3 BR-IC-04: evaluation refuses a family member to an agent, through isHumanOnly', () => {
+  it('TC-IC-007 (evaluation): memory:approve:tax is human_only_permission, whatever the standing set holds', async () => {
+    const policy = policyOf({ a: ['memory:approve:tax'] });
+    expect(
+      await evaluateAgent({
+        policy,
+        environment: E,
+        presenter: 'a',
+        declaration: set('memory:approve:tax'),
+        upstream: [],
+        required: set('memory:approve:tax'),
+      }),
+    ).toEqual({ allowed: false, loadBearing: false, reason: 'human_only_permission' });
   });
 });

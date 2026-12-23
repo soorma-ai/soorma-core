@@ -14,10 +14,12 @@
 // - Validation errors name the field or header; trust failures name nothing
 //   beyond their code (BR-ERR-01)
 // - The server's contract version and the accepted set are defined here, once
-//   (D-AE-25)
+//   (D-AE-25). M2 U3 (DO-4; CG-WC-A4 A): the server is 0.2.0 and accepts
+//   0.1.0 and 0.2.0; each operation accepts the members from its own
+//   x-soorma-since on (operation-versions.ts), listed in supportedVersions
 
-export const CONTRACT_VERSION = '0.1.0';
-export const SUPPORTED_VERSIONS: readonly string[] = Object.freeze([CONTRACT_VERSION]);
+export const CONTRACT_VERSION = '0.2.0';
+export const SUPPORTED_VERSIONS: readonly string[] = Object.freeze(['0.1.0', CONTRACT_VERSION]);
 
 export type ProblemCode =
   | 'malformed_request'
@@ -108,6 +110,8 @@ export interface Refusal {
   readonly code: ProblemCode;
   readonly errors?: readonly FieldError[] | undefined;
   readonly retryAfterSeconds?: number | undefined;
+  /** On unsupported_contract_version: the versions the operation accepts (BR-WC2-03). */
+  readonly supportedVersions?: readonly string[] | undefined;
 }
 
 /** A refusal thrown by a surface's handler, emitted by its error handler. */
@@ -115,16 +119,22 @@ export class ProblemError extends Error implements Refusal {
   readonly code: ProblemCode;
   readonly errors: FieldError[] | undefined;
   readonly retryAfterSeconds: number | undefined;
+  readonly supportedVersions: readonly string[] | undefined;
 
   constructor(
     code: ProblemCode,
-    options: { errors?: FieldError[]; retryAfterSeconds?: number } = {},
+    options: {
+      errors?: FieldError[];
+      retryAfterSeconds?: number;
+      supportedVersions?: readonly string[];
+    } = {},
   ) {
     super(code);
     this.name = 'ProblemError';
     this.code = code;
     this.errors = options.errors;
     this.retryAfterSeconds = options.retryAfterSeconds;
+    this.supportedVersions = options.supportedVersions;
   }
 
   get status(): number {
@@ -149,7 +159,7 @@ export function problemBody(refusal: Refusal, requestId: string): Record<string,
     instance: `urn:soorma:request:${requestId}`,
     ...(refusal.errors ? { errors: refusal.errors.map((e) => ({ ...e })) } : {}),
     ...(refusal.code === 'unsupported_contract_version'
-      ? { supportedVersions: [...SUPPORTED_VERSIONS] }
+      ? { supportedVersions: [...(refusal.supportedVersions ?? SUPPORTED_VERSIONS)] }
       : {}),
   };
 }

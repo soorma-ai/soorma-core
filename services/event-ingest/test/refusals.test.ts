@@ -154,7 +154,7 @@ describe('step 5: the body form and the version (TC-ET-025)', () => {
     ]) {
       const p = await publish(g, a, {}, { draft: d });
       await refusedWith(p, 400, 'unsupported_contract_version');
-      expect(p.body.supportedVersions).toEqual(['0.1.0']);
+      expect(p.body.supportedVersions).toEqual(['0.1.0', '0.2.0']);
       await refusedWith(
         await subscribeRefused(g, b, { draft: d }),
         400,
@@ -490,3 +490,19 @@ function maxTracestate(): string {
 function escapeNonAscii(text: string): string {
   return text.replace(/[\u0080-￿]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
 }
+
+describe('TC-WC-002 (runtime half; M2 U3 DO-4): an M1 operation admits 0.1.0 and 0.2.0 clients', () => {
+  it('publish accepts a draft declaring either version, and answers Soorma-Contract-Version: 0.2.0', async () => {
+    const a = await agentWith(g, PUBLISHER);
+    for (const version of ['0.1.0', '0.2.0']) {
+      const r = await publish(
+        g,
+        a,
+        { version },
+        { draft: draft({ clientContractVersion: version }) },
+      );
+      expect(r.status, version).toBe(202);
+      expect(r.headers['soorma-contract-version'], version).toBe('0.2.0');
+    }
+  });
+});

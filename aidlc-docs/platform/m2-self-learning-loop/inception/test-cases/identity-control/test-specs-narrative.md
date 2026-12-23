@@ -374,6 +374,8 @@ Every S2 request declares `Soorma-Contract-Version: 0.2.0` unless a case says ot
 
 **Expected outcome**: Each is **400 `unknown_permission`**, pointing at the identifier. TV received no question. Nothing is granted.
 
+*Pointer note (CG-IC-A7 A, RV90)*: at the wire, U1's `PermissionIdentifier` refuses these three as **400 `malformed_request`** at `/permissions/1`, before acceptance. `unknown_permission` applies to schema-valid malformed members (e.g. `memory:approve:tax:x`). No plane is asked in either case.
+
 **Scope**: negative · **Priority**: Medium
 
 **Source**: identity-control / M2-FR-05; M2-FR-10  
