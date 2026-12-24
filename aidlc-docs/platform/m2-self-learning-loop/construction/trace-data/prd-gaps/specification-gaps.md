@@ -13,7 +13,7 @@ Gaps found while building U4, classified under `prd-gap-classification.md`. A Te
 **Owner**: Observability (OBS)
 **Unit**: U4 `trace-data`
 **Issue**: https://github.com/soorma-ai/soorma-prd/issues/57 (raised 2026-12-23, RV97, linking this entry at `ad24660`); the in-submission case added as a comment, https://github.com/soorma-ai/soorma-prd/issues/57#issuecomment-7986011064 (RV98-Q1 A)
-**Resolved by**: —
+**Resolved by**: OBS @ `prd-observability-v1.2` (annotated tag on `fbf7be3dd7936c62da9bd43a499807bdd5908607`, PR #58's merge commit) §23 (GAP-TD-001-Q1 to Q7); §7a *Item Identity*; FR-001; FR-008; FR-011; FR-012; FR-014; FR-015; FR-024; §9 *Failure Modes*; §17 *Item Identity (v1.2)*; §19 R-11 (re-intake run 3, RV99)
 
 ### What the build needs
 
@@ -104,4 +104,54 @@ one instance's items (OBS FR-007, `prd.md`:345; §7a *Span Semantics* §5, `prd.
   row 1b *Awaiting PRD: GAP-TD-001*.
 - U4 Code Generation: the duplicate outcome in `ingest` and its tests.
 
-**Status**: Open (route A, TD-Q3 A, RV97; raised as soorma-prd#57). U4 waits for the answer, no work-around (RV98-Q2 A); it is resolved by a new OBS tag and re-intake (`prd-intake.md` Step 9)
+**Status**: **Resolved — PRD amended** (PRD re-intake run 3, 2026-12-24, RV99). Open from 2026-12-23
+(route A, TD-Q3 A, RV97; raised as soorma-prd#57), with no work-around (RV98-Q2 A); #57 closed
+2026-12-24T21:22:56Z (COMPLETED, by PR #58).
+
+### Resolution (re-intake run 3, Step 9.4)
+
+Read in full at `prd-observability-v1.2`, the tag the slice now draws on (`prd.md` lines below). The
+closed issue is not the evidence; the sections are. *What the build needs*, answered:
+
+- **What is ingest's rule?** One item per identity, *(environment, trace, span)*, and **the first
+  recorded wins**: a later item under a recorded identity is never written, and no recorded item is
+  rewritten. *First* means first recorded, not first to arrive and not the span's own start (FR-001,
+  :314; §7a *Item Identity*, :661 to :704; §23 *The identity*, :2473).
+- **The same instance resubmitting (a retry)**: a **repeat** when the recorded item is **asserted**
+  and the **logical agent** stamped on it submits the later item, from **any of its instances**, with
+  **agent-asserted structure that matches** the recorded item's (the structure set less the reserved
+  namespace: identifiers, parent, links, name, kind, start, end, status, the conventions' structure
+  attributes, each event's name and time). Stamps and content are never compared. A repeat is counted
+  ***already recorded***: nothing written, never rejected (FR-001, :314; FR-008, :377; §7a, :667 to
+  :674; §9 *Failure Modes*, :1424).
+- **Another instance submitting under that identity**: a repeat if it is the same logical agent with
+  matching structure (a retry after a renewal or re-bootstrap); otherwise, and for another logical
+  agent, rejected per item ***duplicate***, which discloses only that the identity is recorded or
+  spent in E, never by whom, when or what (FR-008, :377; §7a, :675 to :678; §9, :1425). The
+  pre-emption residual is an accepted risk, R-11 (:2279); a collision record is held out of core.
+- **Two items sharing one identity in one submission** (the comment on #57): the same rule in
+  submission order; a later item matching an earlier one the submission records is already recorded,
+  one that differs is *duplicate*; a malformed earlier item is never recorded, so a well-formed later
+  item under its identity is recorded (§7a, :679 to :682; §17 *Item Identity (v1.2)*, :2139 to :2161).
+- **Which items meet the rule**: only an item that would otherwise be recorded; malformed,
+  reserved-attribute, beyond-bound and sampled-out items are treated as before and spend no identity
+  (FR-008, :377, "an item that the sampling rule keeps"; §7a, :683 to :685).
+- **How it is reported**: *already recorded* is its own count in the response, beside accepted,
+  rejected and dropped by the rule (FR-011, :404; §9 *Operations*, *Submit spans*); *duplicate* is a
+  rejection reason, and rejection reasons are an **open set** every reader tolerates (§7b
+  *Compatibility Policy*, :1041; §23 *Corrections found at review*, :2539).
+- **Does the identity stay (environment, trace, span)?** Yes. The issue's option 3 (widen by instance)
+  is rejected (§23, :2473 table). An identity **removed whole or expired stays spent**; a reference that
+  outlives its item resolves to nothing (FR-001, :314; FR-014, :431; FR-015, :440; §7a, :688 to :693). A
+  derived item's span identifier is platform-assigned (FR-012, :413; §7a, :694 to :698); a derived item is never matched (§7a, :686).
+- **The SDK's retry**: already recorded is done; *duplicate*, an unrecognised reason, malformed and a
+  reserved attribute are final; *beyond bound* may be submitted again (FR-024, :521).
+
+**Against the reading this entry proposed** (option 1): the answer keeps first-recorded-wins and the
+*duplicate* reason, and differs in three ways: a repeat is the same **logical agent**, not the same
+instance (Q7; §23 *Q7's check*); it matches **agent-asserted structure**, not the item as submitted
+(Q2); and it is counted ***already recorded***, not as accepted (Q3).
+
+**What it leaves to technical design** (I11; §15 I11 at the tag): how an identity is kept spent, and how
+a derived item's span identifier is assigned (OBS §7a *Item Identity*; §23 *Unchanged*: "The build's own
+uniqueness of the identity (U4, BR-TD-20) is technology"). Both are U4's, at its Functional Design.
