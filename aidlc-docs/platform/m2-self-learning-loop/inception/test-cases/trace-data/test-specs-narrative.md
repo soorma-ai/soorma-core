@@ -6,7 +6,8 @@
 **Derived from**: `aidlc-docs/platform/m2-self-learning-loop/inception/application-design/unit-of-work.md` and `aidlc-docs/platform/m2-self-learning-loop/inception/requirements/requirements.md` only  
 **Generated**: inception pass, 2026-12-19. IDs are permanent  
 **Revised**: 2026-12-21, run 2 (re-opened by PRD re-intake run 2 at OBS @ `prd-observability-v1.1`; RV48, RV52), scoped to what the re-run `requirements.md` changes (M2-FR-04, 12, 13, 17; prd-intake.md Step 9.6). TC-TD-005 to 008 and 012 revised, TC-TD-013 to 018 added, each changed line marked *(run 2)*; every other case unchanged. Cases are still derived from the two artifacts above only (qa-test-cases 1.4); each run-2 case's technical references also point at the OBS v1.1 lines requirements.md cites and at the stories that state the same behaviour, as cross-references, not sources. No bound value is stated: each case reads the values span contract v1 publishes  
-**Cases**: 18 (6 happy path, 12 negative) *(run 2; was 12: 4 happy path, 8 negative)*
+**Revised**: 2026-12-24, run 3 (re-opened by PRD re-intake run 3 at OBS @ `prd-observability-v1.2`; RV99, RV101), scoped to what the re-run `requirements.md` changes (the identity rule: M2-FR-11, 12, 13, 17; prd-intake.md Step 9.6). TC-TD-002 and 013 revised, TC-TD-019 to 023 added, each changed line marked *(run 3)*; every other case re-checked and unchanged. Cases are still derived from the two artifacts above only (qa-test-cases 1.4); the OBS v1.2 lines requirements.md cites and the stories stating the same behaviour are cross-references, not sources. No wire name is stated for the new reason or count: each case names them as requirements.md does (*duplicate*, *already recorded*)  
+**Cases**: 23 (8 happy path, 15 negative) *(run 3; run 2: 18, 6 happy path, 12 negative; inception: 12, 4 happy path, 8 negative)*
 
 ## Common Fixtures
 
@@ -56,7 +57,7 @@ unit's construction pass fixes them.
 
 ### TC-TD-002 — An accepted submission returns the current settings and its results
 
-**Context**: Every accepted submission's response carries the current settings, the rejected items and the count dropped. U4 runs at the defaults; U5 proves non-default settings. Covers M2-FR-13.
+**Context**: Every accepted submission's response carries the current settings, the rejected items, the count dropped and the count already recorded *(run 3)*. U4 runs at the defaults; U5 proves non-default settings. Covers M2-FR-13.
 
 **Scenario**: A's instance submits a valid batch with the settings at their defaults.
 
@@ -67,13 +68,13 @@ unit's construction pass fixes them.
 1. Submit a valid batch
 2. Read the response
 
-**Expected outcome**: The response shows sampling of every trace and capture `keep content as submitted`, no rejected items, and zero dropped.
+**Expected outcome**: The response shows sampling of every trace and capture `keep content as submitted`, no rejected items, zero dropped, and zero already recorded *(run 3)*.
 
 **Scope**: happy-path · **Priority**: High
 
 **Source**: trace-data / M2-FR-13  
 **Construction artifacts**: `aidlc-docs/platform/m2-self-learning-loop/construction/trace-data/`  
-**Technical references**: `inception/application-design/unit-of-work.md` (U4); `inception/requirements/requirements.md` §3
+**Technical references**: `inception/application-design/unit-of-work.md` (U4); `inception/requirements/requirements.md` §3; OBS @ `prd-observability-v1.2`, `aiprd-docs/observability/requirements/prd.md`:404 (FR-011) *(run 3)*
 
 ---
 
@@ -328,13 +329,13 @@ unit's construction pass fixes them.
 3. Read the response, the recorded items and the attribution records
 4. Submit the well-formed item from after the bound alone, as a raw call
 
-**Expected outcome**: The submission is accepted, with one attribution record and the settings. The well-formed items within the bound are recorded; the malformed one within it is listed as malformed. Both items after the bound are listed as *beyond bound*, the reserved-attribute one included, and neither is recorded. The count dropped is zero: no item beyond the bound is counted as dropped. At step 4 the resubmitted item is accepted and recorded.
+**Expected outcome**: The submission is accepted, with one attribution record and the settings. The well-formed items within the bound are recorded; the malformed one within it is listed as malformed. Both items after the bound are listed as *beyond bound*, the reserved-attribute one included, and neither is recorded. The count dropped is zero: no item beyond the bound is counted as dropped. At step 4 the resubmitted item is accepted and recorded, neither counted already recorded nor rejected *duplicate*: an item beyond the bound spends no identity *(run 3)*.
 
 **Scope**: negative · **Priority**: High
 
 **Source**: trace-data / M2-FR-12; M2-FR-17  
 **Construction artifacts**: `aidlc-docs/platform/m2-self-learning-loop/construction/trace-data/`  
-**Technical references**: `inception/application-design/unit-of-work.md` (U4); `inception/requirements/requirements.md` §3; OBS @ `prd-observability-v1.1`, `aiprd-docs/observability/requirements/prd.md`:971 (*Item bound*), 975-980 (submission order), 1336; story cross-references US-06, US-07, US-28 (not sources); US-07's non-default sampling within the bound is U5's
+**Technical references**: `inception/application-design/unit-of-work.md` (U4); `inception/requirements/requirements.md` §3; OBS @ `prd-observability-v1.1`, `aiprd-docs/observability/requirements/prd.md`:971 (*Item bound*), 975-980 (submission order), 1336; OBS @ `prd-observability-v1.2`, `aiprd-docs/observability/requirements/prd.md`:377 (FR-008), 683-685 (§7a *Item Identity*, which items meet the rule) *(run 3)*; story cross-references US-06, US-07, US-28 (not sources); US-07's non-default sampling within the bound is U5's
 
 ---
 
@@ -464,5 +465,135 @@ unit's construction pass fixes them.
 **Source**: trace-data / M2-FR-17; M2-FR-12; M2-FR-13  
 **Construction artifacts**: `aidlc-docs/platform/m2-self-learning-loop/construction/trace-data/`  
 **Technical references**: `inception/application-design/unit-of-work.md` (U4); `inception/requirements/requirements.md` §3; OBS @ `prd-observability-v1.1`, `aiprd-docs/observability/requirements/prd.md`:354 (FR-008), 1332; story cross-reference US-25 (not a source)
+
+---
+
+### TC-TD-019 — A retry of a recorded item by the same logical agent, from either of its instances, is counted already recorded and writes nothing *(run 3)*
+
+**Context**: One item per identity, and the first recorded wins. A later item under a recorded identity is a repeat when the recorded item is asserted, the logical agent stamped on it submits the later item from any of its instances, and the agent-asserted structure matches; stamps and content are never compared. A repeat is counted *already recorded*: nothing is written, it is never rejected, and the first submitter's instance stamp is kept. A submission whose items are all repeats is accepted, with its one attribution record. This is what makes a retry after a lost answer safe. Covers M2-FR-11; M2-FR-12; M2-FR-13; M2-NFR-01.
+
+**Scenario**: A's first instance submits a batch of two items and has it recorded; it resubmits the same batch; then A's second instance submits the same two items with the same structure and different content.
+
+**Preconditions**:
+- As TD-001
+- A has a second instance in E holding a valid agent credential
+- Sampling and capture at their defaults
+
+**Steps**:
+1. A's first instance submits a batch of two valid items, X and Y, and reads the response
+2. The first instance submits the same batch again, and reads the response
+3. A's second instance submits X and Y with every agent-asserted structure member unchanged and a different value in each content attribute, and reads the response
+4. Read X and Y, and the attribution records of the three submissions
+
+**Expected outcome**: At step 1 both items are recorded. At steps 2 and 3 each submission is accepted with the settings, no item rejected, and both items counted already recorded. X and Y are each recorded once, unchanged from step 1: the first instance's instance stamp, the step-1 content and the step-1 recorded-at time. Each of the three submissions has exactly one attribution record, naming the instance that submitted it.
+
+**Scope**: happy-path · **Priority**: High
+
+**Source**: trace-data / M2-FR-11; M2-FR-12; M2-FR-13; M2-NFR-01  
+**Construction artifacts**: `aidlc-docs/platform/m2-self-learning-loop/construction/trace-data/`  
+**Technical references**: `inception/application-design/unit-of-work.md` (U4); `inception/requirements/requirements.md` §3; OBS @ `prd-observability-v1.2`, `aiprd-docs/observability/requirements/prd.md`:314 (FR-001), 377 (FR-008), 404 (FR-011), 661-674 and 702 (§7a *Item Identity*), 1424 (§9 *Failure Modes*), 1500 (durability); story cross-reference US-06 (not a source)
+
+---
+
+### TC-TD-020 — An item under a recorded identity from another logical agent, or with different structure, is rejected duplicate and the record is unchanged *(run 3)*
+
+**Context**: Every later item under a recorded identity that is not a repeat is rejected per item with the reason *duplicate*, distinct from malformed and beyond bound. The reason discloses only that the identity is recorded in E, never by whom, when or what, and no recorded item is rewritten. The rest of the submission is recorded. Covers M2-FR-11; M2-FR-12.
+
+**Scenario**: After A records item X, agent B submits an item under X's identity; then A submits under X's identity an item whose structure differs.
+
+**Preconditions**:
+- As TD-001, with A's item X recorded in E
+- B is registered in E and its instance holds a valid agent credential
+
+**Steps**:
+1. B's instance submits a batch of a valid item of its own, Z, and an item with X's trace and span identifiers and X's structure
+2. Read the response
+3. A's instance submits a batch with an item under X's identity whose name differs from X's
+4. Read the response, X, Z, and the attribution records of both submissions
+
+**Expected outcome**: Both submissions are accepted, each with one attribution record and the settings. In each response the item under X's identity is listed as rejected with the reason *duplicate*, a reason distinct from malformed and beyond bound, and nothing in the response names X's submitter, recorded-at time or content. Z is recorded. X is unchanged: A's stamps, its name and its content as first recorded. No item is counted already recorded.
+
+**Scope**: negative · **Priority**: High
+
+**Source**: trace-data / M2-FR-11; M2-FR-12  
+**Construction artifacts**: `aidlc-docs/platform/m2-self-learning-loop/construction/trace-data/`  
+**Technical references**: `inception/application-design/unit-of-work.md` (U4); `inception/requirements/requirements.md` §3; OBS @ `prd-observability-v1.2`, `aiprd-docs/observability/requirements/prd.md`:377 (FR-008), 667-678 (§7a *Item Identity*), 1425 (§9 *Failure Modes*); story cross-reference US-06 (not a source)
+
+---
+
+### TC-TD-021 — Within one submission the identity rule applies in submission order, and a rejected earlier item spends no identity *(run 3)*
+
+**Context**: The identity rule applies within one submission, in submission order: a later item matching an earlier one the submission records is already recorded, and one that differs is *duplicate*. A malformed or reserved-attribute item is never recorded and spends no identity, so a well-formed later item under its identity is recorded. Covers M2-FR-11; M2-FR-12; M2-FR-13.
+
+**Scenario**: A's instance submits one batch holding, in submission order: P; P again unchanged; an item under P's identity with a different name; a malformed item under identity Q (a required attribute missing); a well-formed item under Q; an item under identity R setting a reserved attribute; a well-formed item under R.
+
+**Preconditions**:
+- As TD-001; no item under P, Q or R is recorded in E
+- Sampling and capture at their defaults
+
+**Steps**:
+1. Submit the batch in the order the scenario gives
+2. Read the response, the items under P, Q and R, and the submission's attribution record
+
+**Expected outcome**: The submission is accepted with one attribution record and the settings. The first P is recorded; the second P is counted already recorded; the differing item under P's identity is rejected *duplicate*. The malformed Q item is rejected malformed, and the well-formed Q item is recorded. The R item setting a reserved attribute is rejected for it, and the well-formed R item is recorded. The response counts one already recorded and lists three rejected items. One item is recorded under each of P, Q and R, each the one the expected outcome names.
+
+**Scope**: negative · **Priority**: High
+
+**Source**: trace-data / M2-FR-11; M2-FR-12; M2-FR-13  
+**Construction artifacts**: `aidlc-docs/platform/m2-self-learning-loop/construction/trace-data/`  
+**Technical references**: `inception/application-design/unit-of-work.md` (U4); `inception/requirements/requirements.md` §3; OBS @ `prd-observability-v1.2`, `aiprd-docs/observability/requirements/prd.md`:377 (FR-008), 679-685 (§7a *Item Identity*); story cross-reference US-06 (not a source)
+
+---
+
+### TC-TD-022 — An item the sampling rule drops spends no identity *(run 3)*
+
+**Context**: The identity rule applies only to items the sampling rule keeps. A dropped item is counted as dropped, is not recorded, and spends no identity, so the same item in a later submission that the rule keeps is recorded, not already recorded and not *duplicate*. Sampling is applied at ingest whatever the flag, and a setting is effective from its stated time, never retroactively. Covers M2-FR-12; M2-FR-13.
+
+**Scenario**: E's sampling setting drops trace T; A's instance submits an item in T; the setting then changes to keep every trace, and the instance submits the same item again.
+
+**Preconditions**:
+- As TD-001
+- E's sampling setting drops T, effective from before step 1 (at U4, seeded in E's settings store; U5 sets it through its operation)
+- A second setting, keeping every trace, effective from a stated time after step 2
+
+**Steps**:
+1. A's instance submits a batch of one valid item in T
+2. Read the response and the items in T
+3. After the second setting's effective time, submit the same batch again
+4. Read the response and the items in T
+
+**Expected outcome**: At step 2 the submission is accepted, the count dropped is one, no item is rejected or counted already recorded, and no item in T is recorded. At step 4 the item is recorded, the count dropped is zero, and it is neither counted already recorded nor rejected *duplicate*.
+
+**Scope**: negative · **Priority**: Medium
+
+**Source**: trace-data / M2-FR-12; M2-FR-13  
+**Construction artifacts**: `aidlc-docs/platform/m2-self-learning-loop/construction/trace-data/`  
+**Technical references**: `inception/application-design/unit-of-work.md` (U4); `inception/requirements/requirements.md` §3; OBS @ `prd-observability-v1.2`, `aiprd-docs/observability/requirements/prd.md`:377 (FR-008, "an item that the sampling rule keeps"), 683-685 (§7a *Item Identity*); story cross-reference US-07 (not a source); setting non-default sampling through an operation is U5's
+
+---
+
+### TC-TD-023 — The same trace and span identifiers in another environment are another identity *(run 3)*
+
+**Context**: The identity rule is checked within one environment, never across: an item is identified by (environment, trace, span), and the same identifiers in another environment are another identity. Neither item is a repeat or a duplicate of the other, and neither environment's read shows the other's. Covers M2-FR-17; M2-FR-11; M2-FR-12.
+
+**Scenario**: A's item X is recorded in E; an agent registered in E2 submits, to E2's span ingest, an item with X's trace and span identifiers and different structure.
+
+**Preconditions**:
+- As TD-001, with A's item X recorded in E
+- An agent registered in E2 whose instance holds a valid E2 credential
+- An agent of E holding `trace:read`, as TD-003, and an agent of E2 holding `trace:read` in E2
+
+**Steps**:
+1. The E2 instance submits to E2's span ingest a batch of one valid item with X's trace and span identifiers and a different name
+2. Read the response
+3. E's reader reads X's trace in E; E2's reader reads the same trace identifier in E2
+
+**Expected outcome**: The E2 submission is accepted; the item is recorded in E2, neither counted already recorded nor rejected *duplicate*. E's reader sees only X, unchanged; E2's reader sees only E2's item. One trace identifier names two traces, one in each environment.
+
+**Scope**: happy-path · **Priority**: High
+
+**Source**: trace-data / M2-FR-17; M2-FR-11; M2-FR-12  
+**Construction artifacts**: `aidlc-docs/platform/m2-self-learning-loop/construction/trace-data/`  
+**Technical references**: `inception/application-design/unit-of-work.md` (U4); `inception/requirements/requirements.md` §3; OBS @ `prd-observability-v1.2`, `aiprd-docs/observability/requirements/prd.md`:314 (FR-001), 512 (FR-023), 703 (§7a *Item Identity*); story cross-reference US-25 (not a source)
 
 ---
