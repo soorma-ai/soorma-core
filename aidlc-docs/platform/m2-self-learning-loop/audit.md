@@ -9772,3 +9772,153 @@ Questions (each with the generator's recommendation): RI3-Q1 the MEM and EVAL OB
 **Context**: INCEPTION - PRD Intake, re-intake run 3, Step 9.7 approval prompt
 
 ---
+
+## Human input: RV100 (block as sent)
+**Timestamp**: 2026-12-24T22:58:50Z
+**User Input**: "soorma-core M2, RV100: re-intake run 3 approved; correct RI3-Q1's reason, then re-run Requirements and User Stories for v1.2 and stop at their approval
+
+STEP 1, BEFORE ANY OTHER COMMAND: record this whole block, as sent, in audit.md as the human's input. Take the timestamp from `date -u +\"%Y-%m-%dT%H:%M:%SZ\"` FIRST, then append with `cat >>` and a quoted heredoc that contains that literal value.
+COMPACTION RULE: if your context is compacted at any point, your FIRST command afterwards is to read this block back from audit.md (grep -n for its first line, then sed -n over the entry). Only then continue.
+Quote the HUMAN DECISION line in your reply.
+
+VERIFIED STATE (checked by the review)
+- origin/dev = 44b41cc77f23a7711acfc5945db07dc5876f8fff (re-intake run 3), parent 8137af9. CI run 51676113292: success. The tree is clean; the stash list is empty.
+- The human approved re-intake run 3 through the review's question, choosing \"Approve re-intake run 3 (Recommended)\". That is RI3-Q3 B (Continue to Next Stage), with RI3-Q1 A (reason corrected) and RI3-Q2 A (DO-11).
+- RI3-Q1's recorded reason is wrong. \"Every OBS FR they cite is byte-identical between v1.1 and v1.2\" compared only FR-003, 005, 013, 016, 017, 022 and 025.
+  - The review diffed every OBS FR block between the tags. v1.2 changes FR-001, 004, 008, 011, 012, 014, 015, 023 and 024.
+  - MEM v1.1 cites OBS FR-014 (prd.md:153, pins persist past the window), FR-015 (:514) and FR-023 (:128, isolation).
+  - EVAL v1.0 cites OBS FR-015 (:754, :941).
+  - Each of the three changed only by an added sentence about identities:
+    - FR-014: an expired item's identity stays spent;
+    - FR-015: a whole-removed identity stays bound to its removal record;
+    - FR-023: spent identities are keyed on environment.
+  - No sentence they rely on changed: pinned items persist; content removal keeps structure; environment isolation. So A stands.
+- Run 2's precedent for re-opened stages: RV50 re-ran Requirements Analysis and User Stories, and widened the story re-check to every story tracing a revised requirement (RV50-Q1 A). RV51 re-ran Application Design. Each had its own approval.
+
+HUMAN DECISION: RI3-Q3 B; RI3-Q1 A; RI3-Q2 A
+
+STEPS
+1. Record this block (above).
+2. git fetch. Confirm origin/dev = 44b41cc, a clean tree and an empty stash list. On any difference, stop and report.
+3. Record RI3-Q1 A, RI3-Q2 A and RI3-Q3 B in audit.md, keyed by ID, with the run-3 approval.
+4. Correct RI3-Q1's reason wherever run 3's records state it: the coverage map's Re-Intake Run 3 section, aidlc-state.md's upstream-check rows and run-3 line, and the git-ignored questions file.
+   - Use the facts in VERIFIED STATE, with the line citations, verified by your own diff of every OBS FR block between the two tags.
+   - Make the correction in place, marked \"(corrected RV100)\". In audit.md, append a correction entry; don't edit the earlier one.
+5. Mark PRD Intake run 3 APPROVED in aidlc-state.md. Register DO-11 under RI3-Q2 A: U1's spans.md:30-32 and U2's span-contract §Obligations text, carried to U4's Code Generation.
+6. Re-run Requirements Analysis for what run 3 re-opened, in run 2's form (RV50), each revision marked \"(run 3)\":
+   - M2-FR-11, M2-FR-12, M2-FR-13; re-check M2-FR-17;
+   - any other requirement your diff shows v1.2 reaches.
+   Cite each revision at prd-observability-v1.2 with its line.
+7. Re-check User Stories: every story tracing a requirement revised in step 6 (RV50-Q1 A's scope), US-06 included. Change each only where a revision reaches it.
+8. Commit (\"for #64\"). Push, and watch CI in the foreground.
+9. Stop at the two stages' approval, in their rule files' forms. Report:
+   - the commit SHA and its CI run;
+   - the RI3-Q1 correction's diff;
+   - each requirement and story changed, with its v1.2 source line;
+   - any new question, classified, with your recommendation.
+   Do not start Application Design, the QA specs or U4's Functional Design.
+
+RULES AND WHERE THEY COME FROM
+- workflow (CLAUDE.md; prd-intake.md Step 9.6; requirements-analysis.md; user-stories.md; prd-gap-classification.md; content-validation.md):
+  - Re-opened stages re-run only where the change reaches. Each re-run waits for approval.
+  - Build against the tag. Qualify every PRD-scoped ID by its key.
+  - audit.md is append-only, with real timestamps, and never rewritten whole.
+  - Write \"for #N\", never a closing keyword.
+  - On every question, give your own recommendation with reasoning and sources.
+- human:
+  - Every command runs in the foreground with Bash timeout 600000. No background tasks.
+  - On a CI watch timeout, run the same watch once more and report. Watching again is not a rerun of CI.
+  - Seams for deferred scope.
+  - Commit messages go inline (heredoc to `git commit -F -`) and end with \"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\".
+  - Dependabot and dependency upgrades are the human's separate work.
+- review:
+  - Before claiming that an amended PRD's change leaves a dependent PRD unaffected, list every citation the dependent makes, by grep, and diff each cited block.
+  - Never run a command that reads stdin with nothing piped to it.
+  - A refused command is a stop. A network timeout gets one logged retry, then a stop.
+  - Never use git stash, reset, checkout of files, or any command that sets aside uncommitted work.
+  - Never read ~/.claude (memory files included) or any transcript.
+  - Create each scratch folder (mkdir -p) before any command redirects into it.
+
+Network: git fetch/push to origin (soorma-core); git fetch --tags (soorma-prd); gh run list/view/watch for soorma-ai/soorma-core.
+Reads: soorma-core; soorma-prd at its recorded tags, OBS at prd-observability-v1.1 and v1.2, and the brief at 34fbc16.
+Allowed writes:
+- aidlc-state.md; audit.md;
+- inception/prd-intake/prd-coverage-map.md and the run-3 questions file;
+- inception/requirements/requirements.md; inception/user-stories/stories.md;
+- scratch under /tmp/gen-69e9931b/.
+
+Precedence: on any conflict, the workflow rules win, except for RV8-Q1 and QA-Q2 A.
+
+OUT OF BOUNDS:
+- Application Design, the QA specs, U4's Functional Design;
+- code, contract or test changes;
+- any write to soorma-prd, the brief or any PRD;
+- issues, merges, tags and PRs;
+- settings;
+- ~/.claude and transcripts."
+**AI Response**: "Block recorded before any other command (RV100 step 1)."
+**Context**: INCEPTION - PRD Intake run 3 approved; Requirements Analysis and User Stories re-run requested
+
+---
+
+## PRD Intake: Re-Intake Run 3, Answers Recorded
+**Timestamp**: 2026-12-24T23:00:35Z
+**User Input**: "HUMAN DECISION: RI3-Q3 B; RI3-Q1 A; RI3-Q2 A"
+**AI Response**: "Recorded by question ID (the human chose 'Approve re-intake run 3 (Recommended)' through the review's question, RV100):
+- RI3-Q1: A (accept: proceed against the brief's tags; MEM v1.1 and EVAL v1.0 declaring OBS v1.0 is recorded). Its recorded reason is corrected (entry below).
+- RI3-Q2: A (DO-11: v1.2's text for U1's contract/conventions/spans.md:30 to :32 and U2's span-contract.md §Obligations is carried to U4; U4's Functional Design states it and its Code Generation makes the change; U1 and U2 not re-opened).
+- RI3-Q3: B (Continue to Next Stage): **PRD Intake re-intake run 3 APPROVED** 2026-12-24T23:00:35Z. The re-opened stages re-run, each with its own approval: Requirements Analysis and User Stories now (RV100); Application Design, the QA specs and U4's Functional Design later.
+Sync confirmed: origin/dev = HEAD = 44b41cc77f23a7711acfc5945db07dc5876f8fff; stash empty; only audit.md modified."
+**Context**: INCEPTION - PRD Intake, re-intake run 3, Step 9.7 approval (RV100 step 3)
+
+---
+
+## PRD Intake: Re-Intake Run 3, RI3-Q1 Reason Corrected (RV100)
+**Timestamp**: 2026-12-24T23:01:52Z
+**User Input**: "(none; RV100 step 4)"
+**AI Response**: "Correction, appended; the run 3 entry (2026-12-24T22:10:39Z) is not edited. Run 3 said every OBS FR MEM v1.1 and EVAL v1.0 cite is byte-identical between prd-observability-v1.1 and v1.2; it compared only FR-003, 005, 013, 016, 017, 022 and 025. My own diff of all 27 OBS FR blocks between the tags (script /tmp/gen-69e9931b/rv100/frdiff.py) finds nine changed: FR-001, 004, 008, 011, 012, 014, 015, 023, 024, agreeing with the review. Every MEM and EVAL citation of those nine, listed by script (cites.py, word-bounded): MEM v1.1 cites FR-014 (prd.md:153, pins kept past the window; :393, an unproposed record's spans follow the window), FR-015 (:788, structure kept after content removal) and FR-023 (:128, isolation); EVAL v1.0 cites FR-015 (:211, :514, :754, :941). The review's block placed MEM's FR-015 at :514 (MEM :514 is blank; :514 is EVAL's) and listed EVAL at :754 and :941 only; MEM FR-014 also at :393. Each of the three changed only by an inserted sentence, plus its traceability line: FR-014 (v1.2 prd.md:431) 'An expired item's identity stays spent (FR-001): the window bounds the items kept, their structure and content, not the identities spent (v1.2).'; FR-015 (:440) 'A whole-removed item's identity stays spent, bound to its removal record (FR-001), so no later item, a retry included, undoes the removal (v1.2).'; FR-023 (:512) ', spent identity (v1.2)' inserted in its list. No sentence MEM or EVAL relies on changed, so RI3-Q1 A stands. Corrected in place, marked '(corrected RV100)': aidlc-state.md (MEM and EVAL upstream-check rows; the run 3 stage line), the coverage map (Cross-PRD Checks, MEM and EVAL rows), and the questions file (RI3-Q1's first reason, struck through). Also recorded: run 3 APPROVED in aidlc-state.md and the coverage map; DO-11 registered under RI3-Q2 A."
+**Context**: INCEPTION - PRD Intake, re-intake run 3, correction (RV100 steps 4 and 5)
+
+---
+
+## Requirements Analysis: Run 3 (re-opened by PRD re-intake run 3)
+**Timestamp**: 2026-12-24T23:04:19Z
+**User Input**: "(none; RV100 step 6)"
+**AI Response**: "Re-ran Requirements Analysis, scoped to what OBS @ prd-observability-v1.2 changes (the nine FR blocks my diff shows changed, FR-001, 004, 008, 011, 012, 014, 015, 023, 024, with §7a Item Identity, §7b and §9), in run 2's form; every revised line marked (run 3) with its prd.md line at the tag. inception/requirements/requirements.md:
+- header: run 3 revision note; brief @ 34fbc16; OBS @ prd-observability-v1.2.
+- M2-FR-02: one span per identifier, the emitter obligation (FR-004 :341; §7b :986), text in span contract v1 §Obligations by U4 (DO-11); the SDK's handling of each per-item outcome (FR-024 :521; §17 :2139 to :2161), text in spans.md by U4 (DO-11).
+- M2-FR-11: one item per identity, the first recorded wins, the repeat test (same logical agent, any instance, matching agent-asserted structure; the first submitter's stamp kept) (FR-001 :314; §7a :661 to :704); spent identities (FR-001, FR-014 :431, FR-015 :440; §7a :688 to :693), Out in M2, with the seam that the store keeps the identity apart from the item's content; a derived item's span identifier platform-assigned (FR-012 :413), Out.
+- M2-FR-12: the identity rule per item, of kept items only (repeat counted already recorded; else duplicate; in submission order; a submission of repeats is accepted and attributed once) (FR-008 :377; §9 :1424, :1425; §7a :675 to :685); rejection reasons an open set (§7b :1041).
+- M2-FR-13: the accepted response carries the count already recorded (FR-011 :404).
+- M2-FR-17 (re-checked, revised): the identity rule and spent identities within one environment (FR-023 :512; §7a :703); FR-024's safe retry, the server's part reporting each outcome (:521).
+- M2-NFR-01: an acknowledged item, accepted or already recorded, recorded durably (§9 NFR Profile :1500).
+- Section 3 Absent from M2: OBS FR-012, FR-014 and FR-015 rows (derived span identifier; expired and whole-removed identities stay spent; kept open by keeping the identity apart from content).
+- Section 7: GAP-TD-001 raised and resolved by v1.2; this run raised none.
+- Section 8: OBS FR-001 to 003, FR-004 to 006, FR-007 to 008 and FR-022 to 025 rows note v1.2.
+- Section 9: OBS v1.2 §15 (:2042 to :2052) amends I1, I4, I7, I9, I11 evidence, all Addressed; invariant rows I1, I4, I7, I9; SECURITY-13 (no recorded trace item rewritten). Security findings: none blocking. Invariant findings: none blocking.
+Requirements not reached: M2-FR-01, 03 to 10, 14 to 16, 18 to 39; M2-NFR-02 to 14; M2-TECH-01 to 10 (the identity's uniqueness and the spent-identity seam are technology, U4's). No new question; no specification gap."
+**Context**: INCEPTION - Requirements Analysis, run 3 re-run (re-opened by PRD re-intake run 3; RV100)
+
+---
+
+## User Stories: Run 3 Re-run (re-opened by PRD re-intake run 3; RV50-Q1 A's scope)
+**Timestamp**: 2026-12-24T23:04:19Z
+**User Input**: "(none; RV100 step 7)"
+**AI Response**: "Re-checked every story tracing a requirement revised in run 3 (M2-FR-02, 11, 12, 13, 17; M2-NFR-01 traces no story): US-04, US-06, US-07, US-17, US-25, US-28. inception/user-stories/stories.md, each criterion marked (run 3):
+- US-06: the accepted response's already-recorded count (FR-011 :404); a retry, from the same or another of the agent's instances, counted already recorded and attributed once (FR-001 :314; FR-008 :377; §9 :1424); a non-repeat under a recorded identity rejected duplicate, the first submitter's stamp kept (§7a :675 to :678; §9 :1425); two items sharing one identity in one submission (§7a :679 to :682).
+- US-07: a dropped item meets no identity rule and spends no identity (FR-008 :377; §7a :683 to :685); a repeat under drop content writes no content (§7a :672 to :674); US-07's trace row gains M2-FR-11, and M2-FR-11's row gains US-07.
+- US-25: the same identifiers in F and E are separate identities (FR-023 :512; §7a :703).
+- US-28: a raw client tolerates an unknown rejection reason; duplicate, malformed and reserved-attribute final, beyond bound resubmittable (§7b :1041; FR-024 :521).
+- US-04 and US-17: re-checked, unchanged (the revisions to M2-FR-13 and M2-FR-17 do not reach configuring settings or reading source spans).
+Personas unchanged. No new story; no new question."
+**Context**: INCEPTION - User Stories, run 3 re-run (RV100)
+
+---
+
+## Requirements Analysis and User Stories: Run 3 Approval Prompts
+**Timestamp**: 2026-12-24T23:04:19Z
+**User Input**: "(none; RV100 step 9)"
+**AI Response**: "Presenting both completion messages in their rule files' forms (Requirements Analysis Complete: Request Changes or Approve & Continue to User Stories; User Stories Complete: Request Changes or Approve & Continue, the next stage being Application Design's run 3 re-run, since Workflow Planning was re-checked and not re-opened). Waiting for explicit approval of each. Application Design, the QA specs and U4's Functional Design not started."
+**Context**: INCEPTION - Requirements Analysis and User Stories, run 3 approval prompts
+
+---

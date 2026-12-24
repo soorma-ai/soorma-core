@@ -9,6 +9,11 @@ tags: OBS, MEM and EVAL §1 Trace 1 for the journey
 scoped by RV50-Q1 A to the stories tracing a requirement Requirements Analysis run 2 revised
 (M2-FR-02, 03, 04, 12, 13, 17; M2-NFR-09, 12), each changed only where a revision reaches it
 (prd-intake.md Step 9.6). Every revised criterion is marked *(run 2)*
+**Revised**: 2026-12-24 (run 3, re-opened by PRD re-intake run 3; OBS @ `prd-observability-v1.2`):
+scoped, as RV50-Q1 A scoped run 2, to the stories tracing a requirement Requirements Analysis run 3
+revised (M2-FR-02, 11, 12, 13, 17; M2-NFR-01, which no story traces): US-04, 06, 07, 17, 25 and 28.
+US-06, 07, 25 and 28 change where a revision reaches them; US-04 and US-17 are re-checked and
+unchanged. Every revised criterion is marked *(run 3)*
 
 **How the stories are shaped** (the human's answers):
 - **Organized by user journey along the loop**, groups G1 to G7, each story tagged with its
@@ -156,7 +161,22 @@ record the platform keeps.*
   continuation is recorded as any child item is, and no decision or feedback is lost at the
   bound (M2-FR-02; OBS @ v1.1 §7a §1, FR-006) *(run 2)*
 - **Given** the submission is accepted, **then** its response carries the environment's current
-  sampling and capture settings, the rejected items and the count dropped (M2-FR-13; OBS FR-011)
+  sampling and capture settings, the rejected items, the count dropped and the count *already
+  recorded* (M2-FR-13; OBS FR-011; OBS @ v1.2 FR-011, `prd.md`:404) *(run 3)*
+- **Given** the agent's SDK retries a submission whose earlier attempt was recorded, from the same
+  or another of the agent's instances (a renewal included), **then** each item matching the
+  recorded one in its agent-asserted structure is counted *already recorded*: nothing is written,
+  the recorded item is unchanged, and it is not rejected; the retried submission is accepted and
+  attributed once (M2-FR-11, 12; OBS @ v1.2 FR-001, `prd.md`:314; FR-008, :377; §9, :1424) *(run 3)*
+- **Given** an item whose identity (E, trace, span) is already recorded and that is not a repeat
+  (another logical agent's, or a different item under the same identifier), **then** it is not
+  written, and is listed as rejected, *duplicate*, disclosing only that the identity is recorded in
+  E; the recorded item keeps its first submitter's stamp (M2-FR-11, 12; OBS @ v1.2 FR-008, :377;
+  §7a *Item Identity*, :675 to :678; §9, :1425) *(run 3)*
+- **Given** two items sharing one identity in one submission, **then** the first in submission
+  order is recorded and the second is *already recorded* if it matches, *duplicate* if it differs;
+  a malformed first item is not recorded, so a well-formed second one is (M2-FR-12; OBS @ v1.2 §7a,
+  :679 to :682) *(run 3)*
 - **Given** one item in the batch is malformed under the declared span contract version (a
   required attribute of its kind missing, an identifier not well-formed, or a member beyond its
   bound), **then** that item is rejected and listed with its reason, and the rest are recorded
@@ -191,10 +211,15 @@ dropped whole and content is kept only as a human decided.*
   within the item bound, whatever their sampled flag, **then** ingest drops them all, and reports
   the count dropped; an item beyond the item bound is rejected as *beyond bound* (US-06), not
   counted dropped (M2-FR-12, 13; OBS FR-009, FR-011; OBS @ v1.1 §7b *Submission Bounds*)
-  *(run 2)*
+  *(run 2)*; a dropped item meets no identity rule and spends no identity (M2-FR-12; OBS @ v1.2
+  FR-008, `prd.md`:377; §7a, :683 to :685) *(run 3)*
 - **Given** the capture setting `drop content` (US-04), **when** spans arrive, **then** their
   structure is recorded and their content is not, content state `not captured`, by namespace
   and role, never by inspecting a value (M2-FR-13; OBS FR-010)
+- **Given** an item was recorded under `drop content`, **when** a repeat of it arrives carrying
+  content, **then** it is *already recorded* and writes nothing: a repeat compares structure only,
+  so it never writes content the setting dropped (M2-FR-11, 13; OBS @ v1.2 §7a *Item Identity*,
+  `prd.md`:672 to :674) *(run 3)*
 
 ### US-08: Read a run
 **Persona**: Developer · **Plane**: Observability · **Done when**: 1, 4
@@ -556,6 +581,10 @@ environment, so that environments stay hard-isolated.*
   **then** the request is refused (M2-FR-04, 17; OBS FR-023)
 - **Given** settings, pins and every internal path, **then** each keys on its environment, and
   F's sampling or capture setting never applies to E's ingest (M2-FR-17; OBS FR-023)
+- **Given** an item recorded in F, **when** an item with the same trace and span identifiers is
+  submitted in E, **then** it is judged as a new identity in E, never *already recorded* or
+  *duplicate* because of F's (M2-FR-17; OBS @ v1.2 FR-023, `prd.md`:512; §7a *Item Identity*, :703)
+  *(run 3)*
 
 ### US-26: Memory holds the environment boundary
 **Persona**: Admin · **Plane**: Memory · **Done when**: 8, 9
@@ -608,6 +637,11 @@ enforcement and compatibility never depend on the SDK.*
   well-formed item alone, even one at every member bound, **then** its body is within the body
   bound and the item is judged as any item is: the floor (M2-FR-02; M2-NFR-09; OBS @ v1.1 §7b
   *Submission Bounds*) *(run 2)*
+- **Given** a raw client reading the span submission response, **when** a rejected item carries a
+  reason the client does not know, **then** the response is still well-formed and the client can
+  treat the item as finally rejected: the rejection reasons are an open set, and *duplicate*,
+  malformed and a reserved attribute are final while *beyond bound* may be submitted again
+  (M2-FR-02, 12; OBS @ v1.2 §7b *Compatibility Policy*, `prd.md`:1041; FR-024, :521) *(run 3)*
 - **Given** a client declaring contract version `0.1.0`, **when** it calls M1's operations,
   **then** they behave as at `0.1.0`: the accepted set is `{0.1.0, 0.2.0}` (M2-FR-01;
   `contract/conventions/versioning.md`; I7)
@@ -644,7 +678,7 @@ Generated from the stories above: each story's *Done when* line and every M2-FR 
 | US-04 Configure capture and sampling | G1 | Admin | Observability | precondition of 1 | M2-FR-05, M2-FR-13, M2-FR-14 |
 | US-05 Register the tenant's agents with M2's permissions | G1 | Developer | Platform Foundations | precondition of 1 to 5 | M2-FR-05 |
 | US-06 The working agent's run is recorded | G2 | Working agent | Observability | 1 | M2-FR-02, M2-FR-03, M2-FR-04, M2-FR-11, M2-FR-12, M2-FR-13 |
-| US-07 Sampling and capture apply at ingest | G2 | Working agent | Observability | 1 | M2-FR-12, M2-FR-13 |
+| US-07 Sampling and capture apply at ingest | G2 | Working agent | Observability | 1 | M2-FR-11 *(run 3)*, M2-FR-12, M2-FR-13 |
 | US-08 Read a run | G2 | Developer | Observability | 1, 4 | M2-FR-04, M2-FR-15 |
 | US-09 Read a run out of the request path | G3 | Reflecting agent | Observability | 2 | M2-FR-04, M2-FR-15 |
 | US-10 Write an episodic record citing the run's spans | G3 | Reflecting agent | Memory | 2 | M2-FR-18, M2-FR-19 |
@@ -695,7 +729,7 @@ Generated from the stories above: each story's *Done when* line and every M2-FR 
 | M2-FR-08 | US-01 |
 | M2-FR-09 | US-01 |
 | M2-FR-10 | US-03 |
-| M2-FR-11 | US-06 |
+| M2-FR-11 | US-06, US-07 *(run 3)* |
 | M2-FR-12 | US-06, US-07, US-25, US-28 |
 | M2-FR-13 | US-04, US-06, US-07 |
 | M2-FR-14 | US-04 |

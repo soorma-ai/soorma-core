@@ -2,9 +2,9 @@
 
 **Initiative**: `aidlc-docs/platform/m2-self-learning-loop/`
 **Depth**: Comprehensive
-**Written**: 2026-12-18T07:55:56Z (Requirements Analysis, run 1). **Revised**: 2026-12-21 (run 2, re-opened by PRD re-intake run 2, RV49): scoped to what OBS @ `prd-observability-v1.1` changes (prd-intake.md Step 9.6); every revised line is marked *(run 2)*
-**Entry point**: slice brief `soorma-prd/backlog/m2-self-learning-loop.md` @ `64b1065` (run 2; run 1 @ `57b1cf6`), `soorma-core`'s column
-**Built against**: PF @ `prd-platform-foundations-v1.4`, ID @ `prd-identity-v1.1`, OBS @ `prd-observability-v1.1` (run 2; run 1 @ `prd-observability-v1.0`), MEM @ `prd-memory-v1.1`, EVAL @ `prd-eval-v1.0`
+**Written**: 2026-12-18T07:55:56Z (Requirements Analysis, run 1). **Revised**: 2026-12-21 (run 2, re-opened by PRD re-intake run 2, RV49): scoped to what OBS @ `prd-observability-v1.1` changes (prd-intake.md Step 9.6); every revised line is marked *(run 2)*. **Revised**: 2026-12-24 (run 3, re-opened by PRD re-intake run 3, RV100): scoped to what OBS @ `prd-observability-v1.2` changes (the nine FR blocks it changes, FR-001, 004, 008, 011, 012, 014, 015, 023, 024, and §7a *Item Identity*, §7b, §9); every revised line is marked *(run 3)*, citing `prd.md` lines at the tag
+**Entry point**: slice brief `soorma-prd/backlog/m2-self-learning-loop.md` @ `64b1065` (run 2; run 1 @ `57b1cf6`), `soorma-core`'s column; run 3 @ `34fbc16`
+**Built against**: PF @ `prd-platform-foundations-v1.4`, ID @ `prd-identity-v1.1`, OBS @ `prd-observability-v1.2` (run 3; run 2 @ `prd-observability-v1.1`; run 1 @ `prd-observability-v1.0`), MEM @ `prd-memory-v1.1`, EVAL @ `prd-eval-v1.0`
 **As-built context**: `inception/reverse-engineering/baseline.md` @ `f6a433d` (Baseline and delta, RE-Q1 A); `inception/prd-intake/divergence-assessment.md`
 
 > These requirements state **delivery**: what this repository builds of the PRDs, and how. The
@@ -101,6 +101,15 @@ maps each to the requirements below.
   unnamed events beyond a count (never a structure member or a contract-named event), puts
   contract-named events and links beyond a bound on continuation spans, and splits each
   export under the item and body bounds *(run 2)*
+- **One span per identifier** *(run 3; OBS @ v1.2 FR-004, `prd.md`:341; §7b obligation row, :986)*: the
+  contract states the emitter's obligation that each span identifier it emits names one span,
+  never reused within its trace. Ingest enforces the identity rule whatever the emitter does
+  (M2-FR-11). The text lands in span contract v1 §Obligations, added by U4 (DO-11, RI3-Q2 A)
+- **What the SDK does with each per-item outcome** is stated for `soorma-sdk` *(run 3; OBS @ v1.2
+  FR-024, :521; §17 *Item Identity (v1.2)*, :2139 to :2161)*: *already recorded* is done;
+  *duplicate*, a reason it does not recognise, malformed and a reserved attribute are final, never
+  retried as sent; *beyond bound* may be submitted again. The text lands in the wire contract's
+  span submission convention, `contract/conventions/spans.md`, added by U4 (DO-11)
 - It **pins a version** of the OpenTelemetry GenAI and messaging conventions, chosen at the span
   contract's unit (intake N-2, RA-Q8 A), under OBS FR-026 (M1's names kept unless the pinned
   conventions rename them; each rename listed as breaking) and OBS §7b's compatibility policy
@@ -212,6 +221,19 @@ maps each to the requirements below.
   tolerated; environment, logical agent, instance, class, content state, recorded-at time and
   contract version stamped at ingest in a reserved namespace; an item setting a reserved
   attribute is rejected
+- **One item per identity, and the first recorded wins** *(run 3; OBS @ v1.2 FR-001, `prd.md`:314; §7a
+  *Item Identity*, :661 to :704; GAP-TD-001)*: a later item under an identity recorded in its
+  environment is never written, and no recorded item is rewritten. It is a **repeat** when the
+  recorded item is asserted and the logical agent stamped on it submits the later item, from any
+  of its instances, with agent-asserted structure that matches (the structure set less the
+  reserved namespace; stamps and content never compared; :667 to :674); a repeat keeps the first
+  submitter's instance stamp (:702). Any other later item is *duplicate* (M2-FR-12)
+- **Spent identities** *(run 3; FR-001, :314; FR-014, :431; FR-015, :440; §7a, :688 to :693)*: an
+  identity stays spent after its item is removed whole or expires. Both are *Out* in M2 (Section
+  3, *Absent from M2*), so in M2 every recorded identity stays recorded; the store keeps the
+  identity apart from the item's other content, so expiry and removal can be added without freeing
+  one (a seam, decided at U4). A derived item's span identifier is platform-assigned (FR-012,
+  :413): derivation is *Out* in M2
 
 **M2-FR-12: Span submission and validation at ingest** (OBS FR-007, FR-008; OBS @ v1.1 §7b *Submission Bounds*, §9 *Failure Modes*)
 - As stated: one submission carries one instance's items in one environment, within the span
@@ -221,6 +243,17 @@ maps each to the requirements below.
   listed with its reason; **items beyond the item bound**, in submission order, are rejected and
   listed with the reason ***beyond bound***, whatever their form; the rest are recorded
   *(run 2)*
+- **The identity rule, per item** *(run 3; OBS @ v1.2 FR-008, `prd.md`:377; §9 *Failure Modes*, :1424,
+  :1425; §7a *Item Identity*, :675 to :685)*: of the items the sampling rule keeps, one whose
+  identity is already recorded or spent in E is a **repeat**, counted ***already recorded***,
+  nothing written and never rejected, or else is rejected and listed with the reason
+  ***duplicate***, which discloses only that the identity is recorded or spent in E. Within one
+  submission the rule applies in submission order; a malformed, reserved-attribute, beyond-bound
+  or sampled-out item is treated as before and spends no identity. A submission whose items are
+  all repeats is accepted, and produces its one attribution record (FR-008)
+- **Rejection reasons are an open set** that every reader of the response tolerates *(run 3;
+  OBS @ v1.2 §7b *Compatibility Policy*, :1041)*: *duplicate* joins them as *beyond bound* did at
+  v1.1
 - A submission is refused only for its credential, declared version, environment, a delegation
   credential, **a body over the body bound, or a body that cannot be parsed**; a refused
   submission records nothing, the attribution record included *(run 2)*
@@ -243,6 +276,8 @@ maps each to the requirements below.
   (`removed` is FR-015's, *Out*). Every **accepted** submission's response carries the current
   settings, the rejected items and the count dropped; a refused one, on any ground M2-FR-12
   lists, carries none, and neither does an availability failure (OBS @ v1.1 FR-011) *(run 2)*
+- The accepted response also carries the count **already recorded** (M2-FR-12) *(run 3; OBS @ v1.2
+  FR-011, `prd.md`:404; §9 *Operations*, *Submit spans*)*
 
 **M2-FR-14: Configuring sampling and capture, human-only** (OBS FR-018, for capture and sampling)
 - Only a human holding `trace:configure` sets them, per environment, effective from a stated time,
@@ -264,12 +299,17 @@ maps each to the requirements below.
 - Memory and Eval accept a citation only under a trace read reaching each cited span, and show a
   span only to a reader whose effective authority includes such a read (OBS FR-022)
 - Every item, pin, setting, reference and internal path keys on environment; no read, index or
-  citation crosses an environment; another environment's credential is refused (OBS FR-023)
+  citation crosses an environment; another environment's credential is refused (OBS FR-023).
+  The identity rule and spent identities are checked within one environment, never across: the
+  same identifiers in another environment are another identity *(run 3; OBS @ v1.2 FR-023,
+  `prd.md`:512; §7a *Item Identity*, :703)*
 - Eval reads the trace record internally, with no principal, per environment (OBS FR-025)
 - The server never puts ingest in an agent's request path: acknowledgement within the SDK's export
   cycle (OBS §9; OBS FR-024 is the SDK's). OBS @ v1.1 FR-024 adds that the SDK splits each
   export under the item and body bounds and never retries an over-size body as it was; the
-  server's part is publishing the bounds (M2-FR-02) and enforcing them (M2-FR-12) *(run 2)*
+  server's part is publishing the bounds (M2-FR-02) and enforcing them (M2-FR-12) *(run 2)*.
+  OBS @ v1.2 FR-024 adds that a retry within the SDK's bound is safe, by each per-item outcome; the
+  server's part is reporting each outcome (M2-FR-12, 13) *(run 3; `prd.md`:521)*
 
 ### Memory
 
@@ -464,9 +504,9 @@ set are "Compatible"), and the design keeps it open.
 | ID FR-003, FR-005, FR-012, FR-017 | Lifecycle, settings, acting on others' credentials (incl. reset), the directory: new control operations | M1's principal and material records |
 | ID FR-019 to FR-021, FR-028 (delegation) | Delegation credentials beside the agent credential (pre-release statement 6); delegated origin in M2's operations | O12 and origin evaluated as in M1 (M2-FR-04); MEM FR-012 and OBS FR-017 state the delegated case, to be built then |
 | ID FR-024 to FR-027 (external types), FR-029 | The identity-resolution seam's other material types | `seams/identity-resolution` |
-| OBS FR-012 derived traces | Derived items with class `observed`, from Event's exposure (OB-21) | Class `observed` defined; readers tolerate unknown values (M2-FR-11) |
-| OBS FR-014, FR-018 for the window | A per-environment window and expiry of unpinned items | Pins stored before any expiry exists (M2-FR-16); `recorded at` stamped |
-| OBS FR-015 removal | Removal of asserted items, a removal record, content state `removed` | Content state field present (M2-FR-13) |
+| OBS FR-012 derived traces | Derived items with class `observed`, from Event's exposure (OB-21); each derived item's span identifier platform-assigned, never one recorded or spent, its parent the observed span *(run 3; OBS @ v1.2 FR-012, `prd.md`:413)* | Class `observed` defined; readers tolerate unknown values (M2-FR-11) |
+| OBS FR-014, FR-018 for the window | A per-environment window and expiry of unpinned items; an expired item's identity stays spent *(run 3; OBS @ v1.2 FR-014, `prd.md`:431)* | Pins stored before any expiry exists (M2-FR-16); `recorded at` stamped; the identity kept apart from the item's content (M2-FR-11) *(run 3)* |
+| OBS FR-015 removal | Removal of asserted items, a removal record, content state `removed`; a whole-removed identity stays spent, bound to its removal record *(run 3; OBS @ v1.2 FR-015, `prd.md`:440)* | Content state field present (M2-FR-13); the identity kept apart from the item's content (M2-FR-11) *(run 3)* |
 | `trace:read-sponsored` | Declared and accepted later, widening the accepted set (pre-release statement 4) | The citation check is over "a trace read reaching" the span (M2-FR-17) |
 | OBS FR-020 actors | Configured-source actors and first-hop delegation shown | Actors shown through attribution references |
 | OBS FR-021 derived health; FR-027 commercial | A derived read under `credential-health:read`; commercial surfaces through core's APIs | Attribution records written (M2-FR-04) |
@@ -488,7 +528,7 @@ set are "Compatible"), and the design keeps it open.
 
 | ID | Requirement | Source |
 |---|---|---|
-| M2-NFR-01 | **Observability data face** (span ingest, the agent's read): not in any request path; acknowledgement within the SDK's export cycle; the agent's read throughput-shaped, per reflection run | OBS §9 *NFR Profile* |
+| M2-NFR-01 | **Observability data face** (span ingest, the agent's read): not in any request path; acknowledgement within the SDK's export cycle; an item once acknowledged, accepted or *already recorded*, is recorded durably *(run 3)*; the agent's read throughput-shaped, per reflection run | OBS §9 *NFR Profile* (durability: OBS @ v1.2 `prd.md`:1500) |
 | M2-NFR-02 | **Observability control face** (settings, the human's read, pins): read-your-writes for the acting human on settings; ingest picks up a settings change within a bounded interval; pins strongly ordered before expiry; the human's read interactive | OBS §10 *NFR Profile* |
 | M2-NFR-03 | **Memory data face** (writes, recall, propose): recall in the request path with an interactive budget per call, the platform's share budgeted apart from ranking; the write's budget below recall's; read-your-writes for the writing instance; others see a write within a bounded interval | MEM §9 *NFR Profile* |
 | M2-NFR-04 | **Memory control face** (domains, review, approve, reject): approval atomic; proposal atomic with its pins; read-your-writes for the acting human; approval and rejection reach recall within a bounded interval; review interactive; no expiry on a candidate | MEM §10 *NFR Profile* |
@@ -547,7 +587,11 @@ Placement*:
 Construction: **GAP-SC-001** (U2's Functional Design; soorma-prd #54), may span contract v1 bound
 a submission. **Resolved — PRD amended** by OBS @ `prd-observability-v1.1` (re-intake run 2);
 its work-around came out and M2-FR-02, 03, 04, 12, 13 and 17 now state v1.1 *(run 2)*.
-Run 2 of this stage raised none.
+Run 2 of this stage raised none. A second in Construction: **GAP-TD-001** (U4's Functional
+Design; soorma-prd #57), what ingest does with an item whose identity is already recorded.
+**Resolved — PRD amended** by OBS @ `prd-observability-v1.2` (re-intake run 3); it had no
+work-around, and M2-FR-02, 11, 12, 13 and 17 now state v1.2 *(run 3)*. Run 3 of this stage
+raised none.
 
 **Carried from M1** (`aidlc-state.md`, *PRD Specification Gaps*), each worked around as M2-FR-04
 and M2-FR-05 state: GAP-INT-003 (#13, Awaiting PRD: Event), GAP-INT-006 (#24), GAP-INT-007 (#25),
@@ -565,13 +609,13 @@ GAP-INT-009 (#28), GAP-AE-001 (#30), GAP-ET-001 (#31): all soorma-prd issues, op
 | PF FR-016, FR-018 | M2-FR-05 |
 | ID FR-002; FR-007; FR-014, FR-018 as they reach registration | M2-FR-06 to 09 |
 | ID FR-015 as amended | M2-FR-05, 10 |
-| OBS FR-001 to FR-003 | M2-FR-11 |
-| OBS FR-004 to FR-006, FR-026 (with the bounds and continuation spans, v1.1) | M2-FR-02 |
-| OBS FR-007, FR-008 (under the item, member and body bounds, v1.1) | M2-FR-03, 04, 12 |
+| OBS FR-001 to FR-003 (with the identity rule, v1.2 *(run 3)*) | M2-FR-11 |
+| OBS FR-004 to FR-006, FR-026 (with the bounds and continuation spans, v1.1; one span per identifier, v1.2 *(run 3)*) | M2-FR-02 |
+| OBS FR-007, FR-008 (under the item, member and body bounds, v1.1; and the identity rule, v1.2 *(run 3)*) | M2-FR-03, 04, 12 |
 | OBS FR-009 to FR-011; FR-018 for capture and sampling | M2-FR-13, 14 |
 | OBS FR-013 | M2-FR-16 |
 | OBS FR-016, FR-017 under `trace:read` | M2-FR-15 |
-| OBS FR-022, FR-023, FR-025; FR-024 | M2-FR-17 |
+| OBS FR-022, FR-023, FR-025; FR-024 (retries by each per-item outcome, v1.2 *(run 3)*) | M2-FR-02, 17 |
 | MEM FR-001 to FR-003, FR-005, FR-024, FR-032 | M2-FR-18 |
 | MEM FR-006, FR-010, FR-011 | M2-FR-19 |
 | MEM FR-008 | M2-FR-20 |
@@ -623,7 +667,7 @@ Inception (tickets, then QA's inception specs, then the Inception PR gate) and i
 | SECURITY-10 | Compliant; SBOM for production deployments N/A for the milestone, carried | M2-TECH-01; the lockfile, audit, pinned images (921feae cleared the audit) |
 | SECURITY-11 | Compliant | Security-critical logic in dedicated packages (P1, P3, P7; the seam); rate limiting on new public entry points designed at NFR Design, as M1's `throttle.ts`; misuse cases are *done when* 6 to 9 |
 | SECURITY-12 | Compliant | The second human authenticates through M1's ID FR-006 to FR-011 build (K + P, breached list, adaptive hashing, sign-in abuse bounds) (M2-FR-07); no new credential type |
-| SECURITY-13 | Compliant | Approval records immutable with captured provenance (M2-FR-27); every operation attributed (M2-FR-04); no deserialization of untrusted input outside schema validation |
+| SECURITY-13 | Compliant | Approval records immutable with captured provenance (M2-FR-27); every operation attributed (M2-FR-04); no recorded trace item rewritten, the first recorded winning (M2-FR-11) *(run 3)*; no deserialization of untrusted input outside schema validation |
 | SECURITY-14 | Monitoring dashboards: Compliant as a requirement (M1's monitoring configuration extended to M2's components, NFR Design). Alerting, log integrity, retention: N/A for the milestone, carried | — |
 | SECURITY-15 | Compliant | Fail closed at every new path (M2-NFR-12) |
 
@@ -633,20 +677,21 @@ Inception (tickets, then QA's inception specs, then the Inception PR gate) and i
 
 Scope is inherited from PF, ID, OBS, MEM and EVAL §15 at their tags: I1 to I11 Addressed in
 each, none N/A. The invariant text is identical at all five tags, and at `prd-observability-v1.0`
-(run 2 read six). OBS @ v1.1 §15 amends I4, I7, I8 and I11's evidence; all stay Addressed *(run 2)*.
+(run 2 read six). OBS @ v1.1 §15 amends I4, I7, I8 and I11's evidence; all stay Addressed *(run 2)*. OBS @ v1.2 §15
+(`prd.md`:2042 to :2052) amends I1, I4, I7, I9 and I11's evidence; all stay Addressed, none N/A *(run 3)*.
 At Requirements Analysis the obligation is to record scope, which is done.
 
 | Code | Where it lands in these requirements |
 |---|---|
-| I1 Isolation | M2-FR-04, 17, 29, 38; M2-TECH-05 (environment-keyed tables in each environment's store) |
+| I1 Isolation | M2-FR-04, 17 (the identity rule within one environment *(run 3)*), 29, 38; M2-TECH-05 (environment-keyed tables in each environment's store) |
 | I2 Perimeter enforcement | M2-FR-04, 12 (per-item validation at ingest; the bounds enforced at the Gateway, OBS @ v1.1 §13, OB-22 *(run 2)*), 39 (raw calls, no SDK) |
 | I3 Portable credential | M2-FR-03 (span submission on the credential alone), 06, 07 |
-| I4 Attribution recoverable | M2-FR-04, 09, 12 (one record per accepted submission, none for a refusal *(run 2)*), 27 |
+| I4 Attribution recoverable | M2-FR-04, 09, 11 (the first recorder's stamp kept; no recorded item rewritten *(run 3)*), 12 (one record per accepted submission, none for a refusal *(run 2)*), 27 |
 | I5 Monotonic authority | M2-FR-04, 05 (human-only class, families asked of the declaring plane), 26 |
 | I6 Two faces | M2-NFR-08; PI-Q3 B |
-| I7 Contract compatibility | M2-FR-01, 02 (bounds: raising compatible while the floor holds, lowering breaking *(run 2)*); M2-NFR-09 |
+| I7 Contract compatibility | M2-FR-01, 02 (bounds: raising compatible while the floor holds, lowering breaking *(run 2)*), 12 (rejection reasons an open set *(run 3)*); M2-NFR-09 |
 | I8 Packaging rule | Section 3, *Absent from M2*; the bounds are not caps (OBS @ v1.1 §12 *Enforcement Position*) *(run 2)*; M2-FR-25 (the seam's default only; MEM §12's containment in core); no commercial capability built |
-| I9 Mechanism, not instance | M2-FR-18 (content opaque; processed only to rank, MEM FR-032), 38 (the platform judges nothing) |
+| I9 Mechanism, not instance | M2-FR-11 (a repeat compares structure only *(run 3)*), 18 (content opaque; processed only to rank, MEM FR-032), 38 (the platform judges nothing) |
 | I10 Runtime-later | M2-FR-33 (trial binding by platform-stamped identifiers, never the binder's claim); nothing depends on a managed runtime |
 | I11 No technology selection | N/A in Construction by design. Section 5 is where technology is selected |
 
