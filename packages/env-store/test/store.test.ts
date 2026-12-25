@@ -120,6 +120,8 @@ describe('TC-EHA-068: environment migrations are locked, checksummed, and run as
           '0004_attribution_envelope_free',
           '0005_attribution_envelope_bearing',
           '0006_event_ingest_role',
+          '0007_trace_data',
+          '0008_attribution_submit_spans',
         ]);
       } finally {
         await a.end();

@@ -11411,3 +11411,275 @@ OUT OF BOUNDS: any code, test or contract change; any services/*/Dockerfile; pac
 **Context**: Construction, U4 trace-data, G1.7 complete. RV114-Q1 A.
 
 ---
+
+## Construction — G2 (RV115, reviewer block received)
+**Timestamp**: 2026-12-25T19:24:08Z
+**User Input**: "soorma-core M2, RV115: U4 G2, the store (migrations 0007 and 0008, soorma_env_plane, P7's submitSpans), through its CI, then stop
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first and copy its output; then append at the bottom with cat >> and a quoted heredoc (<<'EOF').
+COMPACTION RULE: if your context is compacted during this turn, your first command afterwards reads this block back from audit.md, not from the plan or a transcript.
+
+VERIFIED STATE (review, 2026-12-25; each fact checked at its source)
+- origin/dev = HEAD = 928b1fbbe6f4d78d9d99503c40397952f1737253. The tree is clean.
+- G1 is 91fa8ee1b1ff3874ce6b8bcc79d61f0f07276611 (23 paths). CI run 51832521232 success: Build, check, and test; Changed files; and the images job, with e2e and TC-AR-059 passing.
+- Records commit 928b1fb (aidlc-state.md, audit.md): CI run 51833503098 success, with the images job skipped.
+- Both commit messages carry the trailer. closing_keywords.py finds no hit in either.
+- On disk, the plan has G1.1 to G1.7 [x]. §4 (line 429) holds the per-group gate-folder rule.
+- Infra §5 (construction/trace-data/infrastructure-design/infrastructure-design.md:132-169) asks of the privilege test more than plan step G2.1 lists:
+  - no UPDATE or DELETE on any table;
+  - nothing on grants, agent_credentials, registration_secrets or schema_migrations;
+  - no column of registrations beyond 0006's eight;
+  - CONNECT on the database and USAGE on public, with no CREATE;
+  - no other role getting anything on the trace tables at U4.
+- Tests that pin the migration list: packages/env-store/test/ingest-role.test.ts, store.test.ts and agent-credentials.test.ts. These are §3's E-6 to E-8; no other test pins it. smoke.ts has no exact-secrets check on the environment database.
+- Your open points from turn 114 are accepted:
+  - log the records commit's CI result as this round's first audit entry;
+  - leave gate2/ as it is.
+- Pacing is the human's earlier decision CG-TD-A1 A: stop after each group, once its gate, commit, push and green CI are done.
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Append the audit entry for 928b1fb's CI run 51833503098 (success), copying the run ID from gh run view output.
+3. Read the whole of G2 before writing any code:
+   - the plan's G2, §3 (E-6 to E-11, E-9 named for the user) and §4;
+   - Infra §5;
+   - BR-TD-17, 18 and 34, and the functional design's Departures 1;
+   - TC-TD-030 and the store halves of TC-TD-001 and 031;
+   - L1 rows 1a, 1e, 7 and 11, and I4;
+   - M1 U7's role precedent (ingest-role.test.ts, harness/roles.ts, harness/database.ts).
+   Collect every open point and, if there are any, stop once before code, most critical first, each with your recommendation.
+4. The review's check for G2.1 (TC-TD-030), run before any code:
+   - Hold the privilege test to Infra §5's test list, not only to G2.1's bullets.
+   - Write its expected set from §5's table, citing §5's line for each grant. Never derive it from 0007's text or the catalogue (review-checks 13).
+   - Make it exact: compare every table privilege type (SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER) on every table in public, plus column SELECT on registrations, so an extra grant fails.
+   - If you read G2.1 as deliberately narrower than §5, or §5 and a BR row disagree, stop and ask.
+5. Build G2.1 to G2.6 test-first, in the plan's order. Show each red run's failing assertion, then green. Tick each box on disk as its step is done.
+   - E-6 to E-11 are made only as §3 words them. Any other earlier test or assertion that changes is a stop.
+   - G2.6: re-run the refusal sweep for 0008 and report each test's single cause.
+6. G2.7, the gate (§4), into a new folder /tmp/gen-69e9931b/g2/gate-1/ (mkdir -p first):
+   - Steps 1 to 13 as §4 gives them, each a command of its own, with its exit code reported.
+   - Step 14: build S2, S3 and S4 with CI's image checks, and S1 for the stack.
+   - Step 15: pnpm stack:init, pnpm stack:up, pnpm stack:smoke.
+   - Step 16 as G1.7's note records it, in CI's order (ci.yml): docker compose -f deploy/local/compose.yaml down -v, pnpm stack:up, pnpm run build, pnpm test:e2e.
+   - Step 17: down -v, whatever the result.
+   - A failure of only TC-AR-059's timeout is environment: record it and go on. Any other red step: fix it, never rerun it until it passes. If the fix is not in the plan, add it as a step first, and stop if it changes an earlier unit's file beyond §3.
+7. Commit G2 on dev. The message goes inline (heredoc to git commit -F -), says "for #64", and ends with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+   - Run your closing-keyword check on the message first, as written and with line breaks joined.
+   - Push. After a fetch, confirm origin/dev equals the commit and git status --short is empty.
+   - Watch the CI run for that SHA in the foreground (gh run watch <id> --repo soorma-ai/soorma-core --exit-status). On a watch timeout, run the same watch once more.
+   - Any red result other than TC-AR-059's timeout is a stop.
+8. Once CI is green, write the records:
+   - tick G2.7 [x] in the plan on disk, with the commit and run;
+   - update aidlc-state.md;
+   - append the result to audit.md;
+   - commit and push the records, and watch that run.
+9. Stop and report. Do not start G3.
+
+THE REPORT AT THIS STOP
+- Files changed, one line each.
+- How each G2 design row was implemented (§5's grants and refusals, BR-TD-17, 18 and 34, Departures 1), with any departure.
+- The tests mapped to their TC IDs. Each changed earlier assertion with its E number and class, shown before and after.
+- Each red run's failing assertion.
+- Each gate step's exit code and the e2e pass and fail counts.
+- Commit SHAs; origin/dev after a fetch; every CI run ID with each job's conclusion.
+- Lock-file status. git status --short.
+- G2's plan checkboxes as they are on disk.
+- The audit entries added, each with its timestamp.
+- Anything you decided without asking. Every open point, most critical first, each with your own recommendation, reasoning and sources, marked as yours.
+
+RULES AND WHERE THEY COME FROM
+- Workflow (CLAUDE.md, Plan-Level Checkbox Enforcement): tick checkboxes in the same step as the work.
+- Workflow (CLAUDE.md, Prompts Logging): audit.md is appended to only, at the bottom, with timestamps copied from date -u.
+- Workflow (CLAUDE.md, L1 Domain Coverage Gate): G2's L1 rows need explicit implementation and verification targets before completion.
+- Workflow (code-generation.md, via plan §3): a change to an earlier unit's tests beyond §3 is a stop.
+- Workflow (content-validation.md, Closing Keywords): write "for #N", never a closing keyword.
+- Workflow and plan (Standing rules): any build-time question is classified under prd-gap-classification.md before it is resolved. A specification gap or a contract-backed question is a stop.
+- Human (plan approval, CG-TD-A2 A): Docker, images, the stack and e2e run in this gate under §4's conditions. Only the images G2 names, the test database and the stack's own containers and volumes; nothing pruned; never end a process by PID or signal.
+- Human (plan approval, CG-TD-A5 A, NFR-TD-16): add, remove or upgrade no package. pnpm-lock.yaml shows no diff in G2.
+- Human: test-first, red then green. Every command runs in the foreground with Bash timeout 600000; no background tasks. Commit messages go inline, never in a /tmp message file. Any command that reads stdin with nothing piped to it gets < /dev/null.
+- Review: if the design is silent or contradictory on a case, stop and ask with a recommendation; never pick an answer. A wrong step in the approved plan is a stop, not an edit.
+- Review: never shape code or tests to avoid a check. A red check is fixed, never rerun until it passes.
+- Review: a refused command is a stop, never retried in another form, even where the refusal invites another way (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+- Review: every timestamp, SHA and run ID is copied from the output of the command that produced it (hazard 27).
+- Review: no git stash, reset, checkout of files, rebase, amend or force-push. No removal inside a chain or a variable.
+- Review: before building on an earlier unit's contract or store item, read that unit's answered questions about it.
+- Review: Dependabot and dependency upgrades are the human's separate work.
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict; don't silently follow either side.
+
+Network (log each call before it runs; a scratch log copied into audit.md is fine):
+- git fetch and git push to origin (soorma-ai/soorma-core);
+- gh run list, gh run view and gh run watch for soorma-ai/soorma-core;
+- the npm registry, for pnpm install --frozen-lockfile and pnpm audit;
+- the image registries docker build pulls from.
+Reads: the soorma-core working tree, and PRDs only by git show <tag>:<path> at their recorded tags; /tmp/gen-69e9931b/ (your scratch folder; the reviewer's is separate). Never ~/.claude, memory files included, and never any transcript.
+Allowed writes:
+- G2's files as the plan's G2 table and §3 (E-6 to E-11) list them;
+- the plan;
+- aidlc-docs/platform/m2-self-learning-loop/audit.md and aidlc-state.md;
+- /tmp/gen-69e9931b/;
+- git-ignored files stack:init writes (if one would be tracked, stop).
+
+OUT OF BOUNDS: G3 and later (packages/trace, services/plane-gateway, P9, compose.yaml, ci.yml); earlier units' files or assertions beyond §3's G2 rows; contract changes; any services/*/Dockerfile; loosening a lint or type rule; package changes; rerunning a red check; opening a PR, merging, tagging; repository settings, rulesets and alerts; CI workflow changes; rewriting record entries; editing the slice brief, any PRD, or any other repository."
+**AI Response**: "Block recorded as received (step 1). Next: the audit entry for 928b1fb's CI run, then read all of G2 before any code."
+**Context**: Construction, U4 trace-data, G2 (the store). Reviewer block RV115 received.
+
+---
+
+## Construction — G1 records commit CI result (RV115 step 2)
+**Timestamp**: 2026-12-25T19:24:43Z
+**User Input**: "(none; RV115 step 2)"
+**AI Response**: "Records commit 928b1fbbe6f4d78d9d99503c40397952f1737253: dev CI run 51833503098 success (gh run view, 2026-12-25T19:24:43Z). Jobs: Build, check, and test: success; Changed files (does the image job run?): success; SBOM for main's commit: skipped; Dependency review: skipped; Images, image secret scans, stack smoke test, and the S1-stopped demonstration: skipped (no deployable file changed). Network: gh run view 51833503098 (logged in /tmp/gen-69e9931b/g2/network.log before it ran)."
+**Context**: Construction, U4 trace-data, G1 records closed out.
+
+---
+
+## Construction — G2 read-through: stop before code (RV115 step 3)
+**Timestamp**: 2026-12-25T19:27:48Z
+**User Input**: "(none; RV115 step 3: read all of G2, collect every open point, stop once before code)"
+**AI Response**: "G2 read in full: plan G2, section 3 (E-6 to E-11), section 4; Infra section 5 (:132 to :169); BR-TD-17, 18, 34 and Departures 1; TC-TD-030, the store halves of TC-TD-001 and 031; L1 rows 1a, 1e, 7, 11; I4; M1 U7's ingest-role.test.ts, harness roles.ts, database.ts, global-setup.ts; migrations 0001 to 0006; P7's record.ts and envelope-free.test.ts; env-roles.sql, the init script, env-pg_hba.conf, env.sh, stack-init.ts, compose-model.test.ts. Each question classified under prd-gap-classification.md: all three technology, none a specification gap or contract-backed. Stopped before code with three questions, written to the plan's section 7: CG-TD-B2 (blocking: the plane password's compose.yaml wiring, which env.sh and E-11's G2 half need and G2 neither lists nor allows; recommended A, four compose.yaml lines in G2); CG-TD-B3 (trace_items' columns: plan row vs business-logic-model.md section 6; recommended A, the design's list); CG-TD-B4 (S5's real trace statements are G3's; recommended A, stand-ins in G2.1 plus a G3 step running sql.ts as soorma_env_plane). No code, test or deploy file changed."
+**Context**: Construction, U4 trace-data, G2 before G2.1. Awaiting the human's answers to CG-TD-B2, B3, B4.
+
+---
+
+## Construction — G2 (RV116, reviewer block received)
+**Timestamp**: 2026-12-25T19:35:54Z
+**User Input**: "soorma-core M2, RV116: U4 G2 with CG-TD-B2 to B4 answered; build G2 through its CI, then stop
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first and copy its output; then append at the bottom with cat >> and a quoted heredoc (<<'EOF'). Quote the decision line in your reply.
+COMPACTION RULE: if your context is compacted during this turn, your first command afterwards reads this block back from audit.md, then RV115's block above it, not the plan or a transcript.
+
+VERIFIED STATE (review, 2026-12-25; each fact checked at its source)
+- HEAD = origin/dev = 928b1fbbe6f4d78d9d99503c40397952f1737253. Only audit.md is modified.
+- CG-TD-B2 holds:
+  - env.sh:12 runs under set -eu.
+  - compose.yaml:302-320 and :520-532 are the e- and e2-secrets-init secret lists; :750-785 are the top-level declarations.
+  - compose-model.test.ts:185-186 requires every secret env.sh copies to be listed in {env}-secrets-init.
+  - RV115's allowed writes left compose.yaml out. That was the review's miss.
+- CG-TD-B3 holds: business-logic-model.md §6 lists trace_items' parent, name, kind, times, status, the recognised kind and the stamps as columns, and leaves indexes to Code Generation.
+- CG-TD-B4 holds:
+  - plan G3.1 to G3.7 have no privilege step;
+  - packages/registry/src/registrations.ts:153 (sponsorForRecord) and :240 (agentFactsFromStore) exist.
+- Your expected privilege set for G2.1 matches Infra §5 (:136, :145-152, :158). attribution_records.id is a text primary key, so no sequence privilege is needed (as for S4 in 0006).
+- RV116-Q1 is the review's question about your trace_settings primary key (organization, project, environment, effective from), a refusal no design states:
+  A) keep it; "the row with the latest effective from" (business-logic-model.md §3) is then unique;
+  B) no uniqueness, and ask for a tie-break rule.
+
+HUMAN DECISION: CG-TD-B2 A; CG-TD-B3 A; CG-TD-B4 A; RV116-Q1 A
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Record each answer by its ID in the plan's §7 and in audit.md. Then amend the plan as the answers on the decision line direct, before any code, and list each amendment in your report. With the prefilled answers:
+   - CG-TD-B2 A: the G2 table gains compose.yaml: {env}-db-plane-password in both {env}-secrets-init lists and both top-level declarations, four entries in all. S5's service stays in G5.
+   - CG-TD-B3 A: the G2 0007 row follows business-logic-model.md §6's columns, plus the item as recorded as JSON text, plus one index for the read by recorded-at time.
+   - CG-TD-B4 A: G2.1 runs the shared real statements (registry agentFactsFromStore and sponsorForRecord, the revocation read, P7's insert for a submitSpans record with no chain), plus stand-in statements on the three trace tables, each marked as a stand-in in the test. G3 gains a step, before G3.7, that runs packages/trace's real statements as soorma_env_plane.
+   - RV116-Q1 A: trace_settings' primary key as you proposed, recorded in §6 as a decision.
+   If the line as sent differs from the prefilled answers, amend the plan to match it. Stop if that needs a judgment the answer doesn't give.
+3. G2.1's privilege test uses your expected set from turn 115, with one change from the review: the "other roles hold nothing on the trace tables" check loops over every role in pg_roles, skipping only the table owner, superusers and soorma_env_plane, instead of naming four roles.
+4. Build G2.1 to G2.6 test-first, in the plan's order, as RV115 steps 5 and 6 say:
+   - show each red run's failing assertion, then green;
+   - tick each box on disk as its step is done;
+   - make E-6 to E-11 only as §3 words them; any other earlier test or assertion that changes is a stop;
+   - your turn-115 choices stand: plane-role.test.ts holds G2.2 and G2.3, P7's test is a new it in envelope-free.test.ts, and global-setup.ts gains the plane password.
+5. G2.7, the gate, into a new folder /tmp/gen-69e9931b/g2/gate-1/ (mkdir -p first), exactly as RV115 step 6 gives it:
+   - §4 steps 1 to 13;
+   - step 14: S2, S3, S4 and S1;
+   - step 15: stack:init, stack:up, stack:smoke;
+   - step 16 in CI's order: down -v, stack:up, build, test:e2e;
+   - step 17: down -v.
+   TC-AR-059's timeout alone is environment. Any other red step is fixed, never rerun until it passes.
+6. Commit, push and watch CI as RV115 steps 7 and 8 say, then write the records and commit them.
+7. Stop and report, with RV115's report list. Do not start G3.
+
+RULES AND WHERE THEY COME FROM
+- RV115's rules, network list and reads hold unchanged for this round. RV115's block is in audit.md; read it there.
+- Workflow (code-generation.md, via plan §3): a change to an earlier unit's file or assertion beyond §3 and this block is a stop.
+- Workflow (CLAUDE.md, Plan-Level Checkbox Enforcement; Prompts Logging): tick checkboxes in the same step as the work; audit.md is appended to only, with timestamps copied from date -u.
+- Human (CG-TD-A2 A, A5 A): Docker, images, the stack and e2e under §4's conditions. pnpm-lock.yaml shows no diff in G2.
+- Human: test-first, red then green. Every command runs in the foreground with Bash timeout 600000. Commit messages go inline, say "for #64", never a closing keyword, and end with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Review: if the design is silent or contradictory on a case, stop and ask with a recommendation. A wrong step in the approved plan is a stop, not an edit. The amendments in step 2 are the human's.
+- Review: never shape code or tests to avoid a check. A refused command is a stop, never retried in another form (hazard 4). Every timestamp, SHA and run ID is copied from the command that produced it (hazard 27).
+- Review: no git stash, reset, checkout of files, rebase, amend or force-push.
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict.
+
+Allowed writes: RV115's list, plus deploy/local/compose.yaml for exactly the four {env}-db-plane-password entries in step 2.
+
+OUT OF BOUNDS: any other compose.yaml change (S5's service, ports, networks: G5); G3 and later code; earlier units' files or assertions beyond §3's G2 rows and this block; contract changes; any services/*/Dockerfile; package changes; loosening a lint or type rule; rerunning a red check; opening a PR, merging, tagging; settings, rulesets, alerts; CI workflow changes; rewriting record entries; editing the slice brief, any PRD, or any other repository."
+**AI Response**: "Block recorded as received (step 1). Decision line: HUMAN DECISION: CG-TD-B2 A; CG-TD-B3 A; CG-TD-B4 A; RV116-Q1 A. Next: record each answer in the plan's section 7 and here, amend the plan, then build G2.1 test-first."
+**Context**: Construction, U4 trace-data, G2. Reviewer block RV116 received.
+
+---
+
+## Construction — G2, CG-TD-B2 to B4 and RV116-Q1 answers recorded; plan amended
+**Timestamp**: 2026-12-25T19:36:55Z
+**User Input**: "HUMAN DECISION: CG-TD-B2 A; CG-TD-B3 A; CG-TD-B4 A; RV116-Q1 A"
+**AI Response**: "Answers recorded by ID in the plan's section 7: CG-TD-B2 A, CG-TD-B3 A, CG-TD-B4 A, RV116-Q1 A (a new entry). Plan amended, the human's amendments as RV116 step 2 gives them, before any code: (1) G2's table gains deploy/local/compose.yaml, {env}-db-plane-password in both {env}-secrets-init lists and both top-level declarations, four entries, S5's service stays in G5 (B2 A); section 3's code list gains them. (2) G2's 0007 row: trace_items takes business-logic-model.md section 6's columns (parent span, name, kind, start, end, status code, recognised kind, the six stamp columns), the item as recorded as JSON text, and one index (organization, project, environment, recorded at, trace, span) (B3 A); trace_settings' primary key (organization, project, environment, effective from) (RV116-Q1 A). (3) G2.1 gains two sub-bullets: the shared real statements plus marked stand-ins (B4 A), and the expected set from Infra section 5 with the pg_roles loop (RV116 step 3). (4) G3 gains G3.6a before G3.7: packages/trace's sql.ts statements run as soorma_env_plane (B4 A). (5) Section 6 gains decision 8 (RV116-Q1 A). The decision line matches the prefilled answers, so no judgment beyond them was needed."
+**Context**: Construction, U4 trace-data, G2, before G2.1.
+
+---
+
+## Construction — G2.1 to G2.6 built; stop before the gate on CG-TD-B5 (RV116)
+**Timestamp**: 2026-12-25T19:47:26Z
+**User Input**: "(none since RV116)"
+**AI Response**: "Built test-first in the plan's order. G2.1 red: the role absent (42704, runs/g2.1-red.txt), then with the role in env-roles.sql 7 failed, 3 passed (runs/g2.1-red2.txt). G2.2 red: 6 failed, 0007's tables absent (runs/g2.2-red.txt). G2.3 red: 7 failed, 5 passed (runs/g2.3-red.txt): submitSpans with no chain refused by attribution_envelope_bearing_operations; chained and human rows accepted; P7 throws; the controls pass. G2.4: E-6 to E-8 red (3 failed, the lists), then 0007, 0008, record.ts: 94 passed, 1 failed. G2.5: red 5 failed (E-11's two lists; the init script, pg_hba and env.sh wiring tests in plane-role.test.ts); green with the init script, env-pg_hba.conf, env.sh, stack-init.ts and compose.yaml's four entries: 217 passed, 1 failed (runs/g2.5-green2.txt). G2.6: the refusal sweep finds no earlier test using submitSpans; each keeps one cause. The one red is the 'no other role' check as RV116 step 3 words it: PostgreSQL 18.6's predefined pg_read_all_data (SELECT) and pg_write_all_data (INSERT, UPDATE, DELETE) hold rights on the three trace tables by definition, not by grant; nothing in the repository grants them. A red check is fixed, not rerun, and the fix needs a judgment the design and RV116 do not give, so I stopped before the gate (G2.7) and asked CG-TD-B5 in the plan's section 7 (recommended A: skip the predefined roles in the loop and require that no role is a member of either). Plan: G2.1, G2.2, G2.3, G2.5, G2.6 ticked; G2.4 and G2.7 not. Nothing committed; no gate run; no stack or image command run. Network: none this step."
+**Context**: Construction, U4 trace-data, G2, before G2.7. Awaiting CG-TD-B5.
+
+---
+
+## Construction — G2 (RV117, reviewer block received)
+**Timestamp**: 2026-12-25T19:51:07Z
+**User Input**: "soorma-core M2, RV117: CG-TD-B5 answered; finish G2 (G2.4 green, gate, commit, CI), then stop
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first and copy its output; then append at the bottom with cat >> and a quoted heredoc (<<'EOF'). Quote the decision line in your reply.
+COMPACTION RULE: if your context is compacted during this turn, your first command afterwards reads this block back from audit.md, then RV116's and RV115's blocks above it, not the plan or a transcript.
+
+VERIFIED STATE (review, 2026-12-25; each fact checked at its source)
+- HEAD = origin/dev = 928b1fbbe6f4d78d9d99503c40397952f1737253.
+- Uncommitted: 17 modified files, plus 0007_trace_data.sql, 0008_attribution_submit_spans.sql and plane-role.test.ts, which are new. pnpm-lock.yaml has no diff.
+- The compose.yaml diff is exactly the four {env}-db-plane-password entries.
+- 0007's grants match Infra §5's table. 0008's two constraints are 0004's and 0005's checks with submitSpans added, and 0008 grants nothing.
+- CG-TD-B5 holds. Your probe on soorma-db-test (PostgreSQL 18.6) shows pg_read_all_data holding SELECT and pg_write_all_data holding INSERT, UPDATE and DELETE on a table with every grant revoked. That gives the 12 rows of the red test, which comes from the wording of RV116 step 3 (the review's error).
+- Your trace_settings.set_by foreign key to attribution_records is accepted. It enforces business-logic-model.md §3's "set-by reference pointing to its attribution record".
+
+HUMAN DECISION: CG-TD-B5 A
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Record CG-TD-B5's answer, as the decision line gives it, in the plan's §7 and in audit.md. Amend G2.1's note to match it.
+3. Apply the answer test-first. With A:
+   - the "no other role" loop also skips the predefined pg_ roles;
+   - a new assertion requires that no role is a member of pg_read_all_data or pg_write_all_data, read from pg_auth_members.
+   Show the new membership assertion failing first, against a control: in the test, grant one throwaway test role membership in pg_read_all_data, and show the assertion catches it. Then remove that grant and show it green.
+   If the line as sent says B, implement B the same way, test-first, and stop if B needs a judgment the answer doesn't give.
+4. Finish G2.4 (E-6 to E-8 green) and confirm every G2 test passes. Tick G2.4 on disk.
+5. G2.7, the gate, into a new folder /tmp/gen-69e9931b/g2/gate-1/ (mkdir -p first), exactly as RV115 step 6 gives it:
+   - §4 steps 1 to 13;
+   - step 14: S2, S3, S4 and S1;
+   - step 15: stack:init, stack:up, stack:smoke;
+   - step 16 in CI's order: down -v, stack:up, build, test:e2e;
+   - step 17: down -v.
+   TC-AR-059's timeout alone is environment. Any other red step is fixed, never rerun until it passes. If the fix is not in the plan, add it as a step first, and stop if it changes an earlier unit's file beyond §3.
+6. Commit, push and watch CI as RV115 steps 7 and 8 say, then write the records and commit and push them.
+7. Stop and report, with RV115's report list. Do not start G3.
+
+RULES AND WHERE THEY COME FROM
+- RV115's rules, network list and reads, and RV116's allowed writes, hold unchanged. Both blocks are in audit.md; read them there.
+- Review: a scratch object in the throwaway test database is fine. Describe it as written, not as "read-only". Nothing against the stack's databases except through the gate's own steps.
+- Workflow (code-generation.md, via plan §3): a change to an earlier unit's file or assertion beyond §3 and RV116 is a stop.
+- Human: test-first, red then green. Every command runs in the foreground with Bash timeout 600000. Commit messages go inline, say "for #64", never a closing keyword, and end with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Review: prefer one Edit tool call per change for test and source edits, not a scripted replace.
+- Review: if the design is silent or contradictory on a case, stop and ask with a recommendation. Never shape code or tests to avoid a check. A refused command is a stop, never retried in another form (hazard 4). Every timestamp, SHA and run ID is copied from the command that produced it (hazard 27).
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict.
+
+OUT OF BOUNDS: G3 and later code; any compose.yaml change beyond RV116's four entries; earlier units' files or assertions beyond §3's G2 rows; contract changes; any services/*/Dockerfile; package changes; loosening a lint or type rule; rerunning a red check; opening a PR, merging, tagging; settings, rulesets, alerts; CI workflow changes; rewriting record entries; editing the slice brief, any PRD, or any other repository."
+**AI Response**: "Block recorded as received (step 1). Decision line: HUMAN DECISION: CG-TD-B5 A. Next: record the answer in the plan's section 7 and G2.1's note, then apply it test-first with the membership control."
+**Context**: Construction, U4 trace-data, G2. Reviewer block RV117 received.
+
+---
+
+## Construction — G2, CG-TD-B5 answer recorded
+**Timestamp**: 2026-12-25T19:51:58Z
+**User Input**: "HUMAN DECISION: CG-TD-B5 A"
+**AI Response**: "CG-TD-B5 A recorded in the plan's section 7; G2.1's note amended: the 'no other role' loop also skips PostgreSQL's predefined pg_ roles, and a second assertion requires that no role is a member of pg_read_all_data or pg_write_all_data (pg_auth_members), shown red first against a control membership on a throwaway role in the test server, then green."
+**Context**: Construction, U4 trace-data, G2.1.
+
+---

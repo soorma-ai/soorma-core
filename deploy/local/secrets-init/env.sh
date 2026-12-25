@@ -28,10 +28,12 @@ copy() { # copy <service> <uid> <secret>...
 
 find /out -mindepth 1 -delete
 
-# The environment store (postgres, 999).
+# The environment store (postgres, 999). Since M2 U4, S5's role's password too,
+# for the init script (Infra §5); S5's own copy comes with S5 (G5).
 copy db 999 \
   "$env-db-tls" "$env-db-superuser-password" "$env-db-app-password" \
-  "$env-db-migrator-password" "$env-db-data-password" "$env-db-ingest-password"
+  "$env-db-migrator-password" "$env-db-data-password" "$env-db-ingest-password" \
+  "$env-db-plane-password"
 
 # {env}-migrate (distroless nonroot, 65532): the migrator password and the CA only.
 copy migrate 65532 \

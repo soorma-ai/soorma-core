@@ -41,10 +41,11 @@ const record = (operation: string, over: Partial<AttributionRecord> = {}): Attri
 });
 
 describe('TC-AC-036: an envelope-free operation’s record carries no envelope', () => {
-  it('the list is exactly the two operations, and frozen', () => {
+  it('the list is exactly the three operations, and frozen', () => {
     expect([...ENVELOPE_FREE_AGENT_OPERATIONS]).toEqual([
       'exchangeBootstrap',
       'renewAgentCredential',
+      'submitSpans',
     ]);
     expect(Object.isFrozen(ENVELOPE_FREE_AGENT_OPERATIONS)).toBe(true);
   });
@@ -59,6 +60,14 @@ describe('TC-AC-036: an envelope-free operation’s record carries no envelope',
       );
     },
   );
+
+  it('submitSpans (M2 U4 BR-TD-18): accepted as an agent with no envelope; refused with one, or by a human', () => {
+    expect(() => checkRecord(record('submitSpans'))).not.toThrow();
+    expect(() => checkRecord(record('submitSpans', { envelope }))).toThrow(AttributionRecordError);
+    expect(() => checkRecord(record('submitSpans', { actor: human }))).toThrow(
+      AttributionRecordError,
+    );
+  });
 
   it('other agent operations carry an envelope (U7 D-ET-07, the reverse rule)', () => {
     expect(() => checkRecord(record('publish', { envelope }))).not.toThrow();

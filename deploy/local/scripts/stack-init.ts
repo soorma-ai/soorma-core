@@ -111,6 +111,8 @@ export function stackInit(options: { configPath?: string; dir?: string } = {}): 
     const data = `${env.environment}-db-data-password`;
     // S4's own database role (U7 D-ID-ET-04), likewise.
     const ingest = `${env.environment}-db-ingest-password`;
+    // S5's own database role (M2 U4 Infra §5), likewise.
+    const plane = `${env.environment}-db-plane-password`;
     for (const name of [
       env.logPseudonym,
       env.databasePassword,
@@ -118,6 +120,7 @@ export function stackInit(options: { configPath?: string; dir?: string } = {}): 
       superuser,
       data,
       ingest,
+      plane,
     ])
       write(name, `${key256()}\n`);
     for (const name of [
@@ -127,6 +130,7 @@ export function stackInit(options: { configPath?: string; dir?: string } = {}): 
       superuser,
       data,
       ingest,
+      plane,
     ])
       environmentNames.add(name);
 

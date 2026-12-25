@@ -17,6 +17,8 @@ export const ENV_APP = 'soorma_env_app';
 export const ENV_DATA = 'soorma_env_data';
 /** S4's own role (U7 D-ID-ET-04): added beside the three; their uses are unchanged. */
 export const ENV_INGEST = 'soorma_env_ingest';
+/** S5's own role (U4 trace-data, Infra §5; TD-ID-Q7 A): added beside the four; their uses are unchanged. */
+export const ENV_PLANE = 'soorma_env_plane';
 
 /** Runs env-roles.sql in the connected database, with the database name bound as the parameter. */
 export async function runEnvRolesSql(client: pg.ClientBase, database: string): Promise<void> {
