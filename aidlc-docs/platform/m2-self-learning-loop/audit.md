@@ -11079,3 +11079,19 @@ OUT OF BOUNDS:
 **Context**: CONSTRUCTION, U4 trace-data, design gate approved; Code Generation next
 
 ---
+
+## Unit Initialization (U4 trace-data, Code Generation)
+**Timestamp**: 2026-12-25T04:38:13Z
+**User Input**: "(none; RV111 Step 4)"
+**AI Response**: "Unit Initialization: loaded extension rules for [security-baseline (local-only), soorma-platform-invariants, pr-checkpoint (RV8-Q1 A), qa-test-cases (happy-path-negative), tickets] (unit: trace-data), before Code Generation Part 1. Read this session: security-baseline.md (overview, deployment context, compliance outcomes, per-clause compliance, enforcement integration), soorma-platform-invariants.md (per-invariant code-level checks I1 to I11, artifacts, enforcement: rows marked Implemented at Code Generation, an Invariant Compliance section in the completion message), pr-checkpoint.md (sections 1, 3A, 5, 5A: the code PR opened by the session, left unmerged, its checks waited for, CHECKS_GREEN recorded), qa-test-cases.md (sections 1.6 to 1.10, 2), tickets.md (fires at end of Inception only; nothing at Code Generation). inception/prd-gap-classification.md stays active for every construction stage (## PRD Intake exists)."
+**Context**: CONSTRUCTION, U4 trace-data, Unit Initialization before Code Generation
+
+---
+
+## Code Generation Part 1 (U4 trace-data): Plan Written; Approval Prompt
+**Timestamp**: 2026-12-25T04:48:38Z
+**User Input**: "(none: RV111 step 5)"
+**AI Response**: "Plan written to construction/working/trace-data-code-generation-plan.md (git-ignored), in U3's form. Groups: G1 contract (plane-gateway operations, components with SamplingThreshold, DO-5 exemption, DO-11 text, the shared reason table); G2 store (migrations 0007 and 0008, role soorma_env_plane, P7's envelope-free list); G3 packages/trace; G4 S5 plane-gateway, P9 loadPlaneGateway and the S4/S5 sharing exception, S5's image and CI, DO-3; G5 the local stack, smoke section, outage Case 5, backup lists, monitoring, README, the memory measurement with its stop above 691 MiB; G6 e2e, TC-AR-059's round trip, code summary, records and the code PR. Section 3 lists E-1 to E-21 with classes; class 3: E-1 (contract/test/plane-gateway.test.ts:20, 33 to 34), E-3 (contract/test/conventions-m2.test.ts:126 to 128), E-14 B3 (deploy/test/event-ingest.test.ts:107 to 118; Infra section 14 called it class 2), E-15 (deploy/test/data-gateway.test.ts:90, 95; not foreseen by Infra section 14); E-9 (envelope-free list) class 1 and named. Refusal sweep included. Technology decisions classified in section 6. Approval prompt: questions CG-TD-A1 (cadence, rec A), A2 (Docker per group, rec A), A3 (class 3 changes, rec A), A4 (reason table location, rec A: a contract export), A5 (lockfile importers only, rec A), A6 (memory measurement script, rec A), A7 (group boundaries, rec A). No code written."
+**Context**: CONSTRUCTION, U4 trace-data, Code Generation Part 1; awaiting the human's answers
+
+---
