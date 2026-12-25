@@ -10872,3 +10872,97 @@ OUT OF BOUNDS:
 **Context**: CONSTRUCTION, U4 trace-data, M2 shared infrastructure created; QA enrichment complete; next the Construction Design PR gate
 
 ---
+
+## Human Input: RV110 (review block)
+**Timestamp**: 2026-12-25T04:12:29Z
+**User Input**: "soorma-core M2, RV110: U4 enrichment verified; open U4's Construction Design PR and stop when its checks are green
+
+STEP 1, BEFORE ANY OTHER COMMAND: record this whole block, as sent, in audit.md as the human's input. Take the timestamp from `date -u +\"%Y-%m-%dT%H:%M:%SZ\"` FIRST, then append with `cat >>` and a quoted heredoc that contains that literal value.
+COMPACTION RULE: if your context is compacted at any point, your FIRST command afterwards is to read this block back from audit.md (grep -n for its first line, then sed -n over the entry). Only then continue.
+
+VERIFIED STATE (checked by the review)
+- origin/dev = ef3941cc1f014bcdef42f0269c37c965e37aa794, parent 196f3ae. CI run 51721509382: success. The tree is clean, apart from the git-ignored enrichment-delta.md.
+- construction/shared-infrastructure.md is new. §17 of trace-data's infrastructure-design.md points to it.
+- The trace-data specs hold 33 cases. TC-TD-001 to 023 keep their IDs and titles (the review diffed the index against 196f3ae); 024 to 033 are added.
+- U4's design stages are complete:
+  - Functional Design, approved (revised under v1.2; pageSize amended to limit);
+  - NFR Requirements, approved;
+  - NFR Design, SKIPPED (TD-Q7 A);
+  - Infrastructure Design, approved;
+  - QA enrichment, done.
+- The precedent: soorma-core PR 82, \"feat(construction): identity-control design complete (platform/m2-self-learning-loop)\", dev to main (WP-Q2 A). pr-checkpoint §5 holds the Construction Design PR Gate.
+
+STEPS
+1. Record this block (above).
+2. git fetch. Confirm origin/dev = ef3941c, a clean tree, and that origin/main (1301a49) is an ancestor of dev. On any difference, stop and report.
+3. Record the Construction Design PR gate for trace-data under PR Checkpoint State in aidlc-state.md, as U3's was. Commit (\"for #64\"), push, and watch CI in the foreground.
+4. Open the PR, dev to main, with `gh pr create --body-file`, the body file under /tmp/gen-69e9931b/, following pr-checkpoint §5.3 and PR 82's form:
+   - title: \"feat(construction): trace-data design complete (platform/m2-self-learning-loop)\";
+   - the body: the unit summary, for #64;
+     - the design by stage, with each stage's approval ID: Functional Design (revised under OBS v1.2), NFR Requirements, NFR Design skipped, Infrastructure Design, QA enrichment;
+     - GAP-TD-001 and its resolution at prd-observability-v1.2;
+     - the seal-key residual risk, and TD-ID-Q2 D carried;
+     - DO-3's widening (TD-ID-Q5 A); DO-11; the seams;
+     - M2's new shared-infrastructure.md;
+     - and it ends with \"🤖 Generated with [Claude Code](https://claude.com/claude-code)\".
+   - Before creating it, run closing_keywords.py on the body file, and on every commit message in origin/main..dev, as written and with line breaks joined.
+   - After creating it, show `gh pr view <n> --json closingIssuesReferences` reading [].
+5. Watch `gh pr checks <n> --watch` in the foreground. Never merge.
+6. Stop when every check is green, or at the first failure. Report:
+   - the PR number and its head SHA;
+   - mergeStateStatus;
+   - each check by its exact name and result;
+   - closingIssuesReferences;
+   - the commits in main..dev;
+   - the closing-keyword output.
+
+RULES AND WHERE THEY COME FROM
+- workflow (pr-checkpoint §5; content-validation.md; CLAUDE.md):
+  - The generator opens the PR and never merges it.
+  - Write \"for #N\", never a closing keyword.
+  - Before the gate, show closingIssuesReferences is [].
+  - audit.md is append-only, with real timestamps, and never rewritten whole.
+- human:
+  - WP-Q2 A (dev to main).
+  - Every command runs in the foreground with Bash timeout 600000. No background tasks.
+  - On a CI watch timeout, run the same watch once more and report. Watching again is not a rerun of CI.
+  - Commit messages go inline (heredoc to `git commit -F -`) and end with \"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\".
+  - PR bodies end with the Claude Code line above.
+- review:
+  - The reviewer merges only on the human's confirmation.
+  - Never run a command that reads stdin with nothing piped to it.
+  - A refused command is a stop. A network timeout gets one logged retry, then a stop.
+  - Never use git stash, reset, checkout of files, or any command that sets aside uncommitted work.
+  - Never read ~/.claude (memory files included) or any transcript.
+  - Create each scratch folder (mkdir -p) before any command redirects into it.
+
+Network: git fetch/push to origin (soorma-core); gh run, gh pr create/view/checks for soorma-ai/soorma-core.
+Reads: soorma-core; soorma-prd at its recorded tags; soorma-aidlc's .aidlc-rule-details (read only).
+Allowed writes:
+- aidlc-state.md; audit.md;
+- the PR body file and other scratch under /tmp/gen-69e9931b/;
+- one PR, dev to main.
+
+Precedence: on any conflict, the workflow rules win, except for RV8-Q1 and QA-Q2 A.
+
+OUT OF BOUNDS:
+- Code Generation;
+- any design or spec edit;
+- code, compose, CI, contract or test changes;
+- merging, tagging, or editing branch protection;
+- any write to soorma-prd, soorma-aidlc, the brief or any PRD;
+- issues;
+- settings;
+- ~/.claude and transcripts."
+**AI Response**: "Recorded before any other command (RV110 Step 1)."
+**Context**: CONSTRUCTION, U4 trace-data, Construction Design PR gate
+
+---
+
+## Construction Design PR Gate (U4 trace-data): Recorded
+**Timestamp**: 2026-12-25T04:14:21Z
+**User Input**: "(none; RV110 Step 3)"
+**AI Response**: "pr-checkpoint section 1 conditions hold: the extension is enabled; Functional Design, NFR Requirements and Infrastructure Design are approved, NFR Design skipped (TD-Q7 A), QA enrichment done; Code Generation not begun; no approved design gate for trace-data. Section 5.1: functional-design/ holds five files. Section 5.2: nfr-requirements/ and infrastructure-design/ present, nfr-design/ N/A. git fetch: origin/dev = HEAD = ef3941c; origin/main 1301a49 an ancestor of dev; the tree clean apart from this audit log and the git-ignored enrichment-delta.md. Recorded under PR Checkpoint State: Construction Design PR Gate — trace-data, Status PENDING, branch dev to main (WP-Q2 A), instructions construction/working/trace-data-design-pr-checkpoint-instructions.md (git-ignored, section 5.5, as U3's), created 2026-12-25T04:13:27Z. The PR body is at /tmp/gen-69e9931b/rv110/pr-body.md, checked with closing_keywords.py as written and joined, exit 0 each. The PR is opened by the generator after this commit's CI (RV8-Q1 A)."
+**Context**: CONSTRUCTION, U4 trace-data, Construction Design PR gate recorded PENDING
+
+---
