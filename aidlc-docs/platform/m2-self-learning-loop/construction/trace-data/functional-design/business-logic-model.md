@@ -102,7 +102,7 @@ its outcome. The four counts sum to the item count (BR-TD-21).
 ```
 POST /trace-reads  (S5, envelope-bearing: draft in the body's draft member)
  |-- steps 1 to 5 as M1's S4 (draft-in-body reading at step 5)
- |-- 6 body and draft schema: selection, cursor, pageSize; stamped / unknown fields
+ |-- 6 body and draft schema: selection, cursor, limit (amended, TD-NFR-Q9 A); stamped / unknown fields
  |-- admission O5 to O12 (origin stamped under C-4; denied without autonomy, O12)
  |-- evaluate {trace:read}: isHumanOnly first, then containment through P11 --> 403 forbidden
  v  packages/trace readItems(E, selection, page)

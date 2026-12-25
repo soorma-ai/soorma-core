@@ -10472,3 +10472,97 @@ OUT OF BOUNDS:
 **Context**: CONSTRUCTION, U4 trace-data, NFR Requirements, questions TD-NFR-Q1 to Q9 awaiting answer
 
 ---
+
+## Human Input: RV106 (review block)
+**Timestamp**: 2026-12-25T02:05:59Z
+**User Input**: "soorma-core M2, RV106: U4's NFR questions answered; write NFR Requirements, amend the FD's pageSize, and stop at the completion
+
+STEP 1, BEFORE ANY OTHER COMMAND: record this whole block, as sent, in audit.md as the human's input. Take the timestamp from `date -u +\"%Y-%m-%dT%H:%M:%SZ\"` FIRST, then append with `cat >>` and a quoted heredoc that contains that literal value.
+COMPACTION RULE: if your context is compacted at any point, your FIRST command afterwards is to read this block back from audit.md (grep -n for its first line, then sed -n over the entry). Only then continue.
+Quote the HUMAN DECISION line in your reply.
+
+VERIFIED STATE (checked by the review)
+- origin/dev = 438d34b029358eb53fe8f3e6f2cd028a5205f024, parent 6849888. CI run 51705876911: success. The tree is clean.
+- The plan, construction/working/trace-data-nfr-requirements-plan.md, holds TD-NFR-Q1 to Q9, Awaiting Answer.
+- U1's convention: contract/conventions/README.md:50-52, \"A list request takes an optional `limit` and an optional opaque `cursor`\".
+  - U4's Functional Design says pageSize at business-rules.md:81 (BR-TD-26), business-logic-model.md:105 and domain-entities.md:18.
+- U2's NFR-SC-21 (span-contract/nfr-requirements/nfr-requirements.md:82): 341.3 MiB heap growth per 16 MiB body in the worst shape; 21.33 GiB under 64 permits. U4 sets the budget.
+- TD-NFR-Q2's OpenTelemetry batch-export figures (every 5 s, 30 s timeout, 512 spans) are recalled, not read from a source this session.
+
+HUMAN DECISION: TD-NFR-Q1 A; TD-NFR-Q2 A; TD-NFR-Q3 A; TD-NFR-Q4 A; TD-NFR-Q5 A; TD-NFR-Q6 A; TD-NFR-Q7 A; TD-NFR-Q8 A; TD-NFR-Q9 A
+
+STEPS
+1. Record this block (above).
+2. git fetch. Confirm origin/dev = 438d34b and a clean tree. On any difference, stop and report.
+3. Record each answer in the plan's [Answer] tags (Status: Answered) and in audit.md, keyed by question ID.
+4. Under TD-NFR-Q9 A, amend the three pageSize mentions to `limit`, each marked \"(amended, TD-NFR-Q9 A)\", rewording nothing else: business-rules.md BR-TD-26, business-logic-model.md, domain-entities.md. Log the amendment in audit.md as a change to approved Functional Design text.
+5. Write the NFR Requirements artifacts under construction/trace-data/nfr-requirements/, following nfr-requirements.md:
+   - nfr-requirements.md: NFR-TD-nn, each with its source (OBS @ v1.2 §9 lines, NFR-SC-21, M1's patterns) and its verification target;
+   - tech-stack-decisions.md.
+   Keep TD-NFR-Q2's OpenTelemetry figures labelled as recalled. Run the security and invariant compliance checks the enabled extensions require. Classify any new build-time question before you resolve it.
+6. Commit (\"for #64\"). Push, and watch CI in the foreground.
+7. Present NFR Requirements' completion in nfr-requirements.md's standard 2-option form, with the compliance summaries. Stop there. Report:
+   - the commit SHA and its CI run;
+   - the amendment's diff;
+   - each NFR with its source;
+   - any question.
+
+RULES AND WHERE THEY COME FROM
+- workflow (CLAUDE.md Per-Unit Loop; nfr-requirements.md; prd-gap-classification.md; content-validation.md):
+  - Every answer is logged in audit.md by question ID.
+  - Use the standard 2-option completion message.
+  - audit.md is append-only, with real timestamps, and never rewritten whole.
+  - Write \"for #N\", never a closing keyword.
+  - On every question, give your own recommendation with reasoning and sources.
+- human:
+  - TD-Q7 A: NFR Design is skipped; Infrastructure Design runs.
+  - Every command runs in the foreground with Bash timeout 600000. No background tasks.
+  - On a CI watch timeout, run the same watch once more and report. Watching again is not a rerun of CI.
+  - Seams for deferred scope.
+  - Commit messages go inline (heredoc to `git commit -F -`) and end with \"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\".
+- review:
+  - Label any figure not read from a source this session as recalled.
+  - Never run a command that reads stdin with nothing piped to it.
+  - A refused command is a stop. A network timeout gets one logged retry, then a stop.
+  - Never use git stash, reset, checkout of files, or any command that sets aside uncommitted work.
+  - Never read ~/.claude (memory files included) or any transcript.
+  - Create each scratch folder (mkdir -p) before any command redirects into it.
+
+Network: git fetch/push to origin (soorma-core); git fetch --tags (soorma-prd); gh run list/view/watch for soorma-ai/soorma-core.
+Reads: soorma-core; soorma-prd at its recorded tags; soorma-aidlc's .aidlc-rule-details (read only).
+Allowed writes:
+- aidlc-state.md; audit.md; the NFR plan;
+- construction/trace-data/nfr-requirements/;
+- the three pageSize lines in construction/trace-data/functional-design/ (business-rules.md, business-logic-model.md, domain-entities.md), only as step 4 says;
+- scratch under /tmp/gen-69e9931b/.
+
+Precedence: on any conflict, the workflow rules win, except for RV8-Q1 and QA-Q2 A.
+
+OUT OF BOUNDS:
+- Infrastructure Design;
+- any other Functional Design edit;
+- code, contract or test changes;
+- any write to soorma-prd, soorma-aidlc, the brief or any PRD;
+- issues, merges, tags and PRs;
+- settings;
+- ~/.claude and transcripts."
+**AI Response**: "Recorded before any other command (RV106 Step 1)."
+**Context**: CONSTRUCTION, U4 trace-data, NFR Requirements answers; Functional Design amendment (TD-NFR-Q9 A)
+
+---
+
+## NFR Requirements (U4 trace-data): Answers Recorded
+**Timestamp**: 2026-12-25T02:06:34Z
+**User Input**: "HUMAN DECISION: TD-NFR-Q1 A; TD-NFR-Q2 A; TD-NFR-Q3 A; TD-NFR-Q4 A; TD-NFR-Q5 A; TD-NFR-Q6 A; TD-NFR-Q7 A; TD-NFR-Q8 A; TD-NFR-Q9 A"
+**AI Response**: "Answers logged by question ID, from construction/working/trace-data-nfr-requirements-plan.md, each recorded at its [Answer]: tag with Status Answered: TD-NFR-Q1 = A (M1's request throttle on every S5 request, 64 permits, 1 s wait, 503 unavailable, Retry-After 5; submitSpans reserves its declared Content-Length, or the body bound, from a byte budget equal to the body bound read from bounds.json; readTraces 4 read permits). TD-NFR-Q2 = A (10 s, one attempt, from the reservation to the commit). TD-NFR-Q3 = A (p95 at a typical 512-item export, target 1 s, and the acknowledgement at the body bound within the deadline; reported on the local stack, not a CI gate). TD-NFR-Q4 = A (batched identity check: in-memory in-submission pass, one sorted multi-row identity insert, one conflict read, one item insert). TD-NFR-Q5 = A (acknowledge after commit with synchronous_commit=on; a store-restart test; replication and backups carried to the first hosted deployment). TD-NFR-Q6 = A (a page at most 512 items and 4 MiB, at least one item; limit 1 to 512, default 512; logicalAgents at most 64, kinds at most 16; no longest window; items per second reported). TD-NFR-Q7 = A (no cache: the settings read in each ingest transaction). TD-NFR-Q8 = A (canonicalize one value at a time; no packages/jcs change). TD-NFR-Q9 = A (U1's limit; the Functional Design's three pageSize mentions amended). Reviewed for ambiguity (nfr-requirements.md Step 5): each answer is one lettered option with stated values; none vague; no follow-up needed. Pre-check (RV106 Step 2): origin/dev = HEAD = 438d34b029358eb53fe8f3e6f2cd028a5205f024; stash empty; only the RV106 block in audit.md uncommitted."
+**Context**: CONSTRUCTION, U4 trace-data, NFR Requirements answers recorded
+
+---
+
+## Functional Design (U4 trace-data): Amendment to Approved Text (TD-NFR-Q9 A)
+**Timestamp**: 2026-12-25T02:07:15Z
+**User Input**: "(none; RV106 Step 4, under TD-NFR-Q9 A)"
+**AI Response**: "A change to approved Functional Design text (approved RV105-Q1 A, 2026-12-25T01:54:57Z), made under TD-NFR-Q9 A and RV106 Step 4: the read's page-size member renamed from pageSize to limit, U1's convention (contract/conventions/README.md:50 to :52; BR-WC2-31). Three words, each marked (amended, TD-NFR-Q9 A), nothing else reworded: business-rules.md:81 BR-TD-26 'a smaller `pageSize` honoured' -> 'a smaller `limit` (amended, TD-NFR-Q9 A) honoured'; business-logic-model.md:105 'selection, cursor, pageSize;' -> 'selection, cursor, limit (amended, TD-NFR-Q9 A);' (inside the ASCII diagram, ASCII only); domain-entities.md:18 '`cursor`; `pageSize` (BR-TD-25, 26)' -> '`cursor`; `limit` (amended, TD-NFR-Q9 A) (BR-TD-25, 26)'. git diff --numstat: 1/1 in each file. No behaviour changes; no other Functional Design line touched; pageSize appears nowhere else in functional-design/."
+**Context**: CONSTRUCTION, U4 trace-data, Functional Design amended (TD-NFR-Q9 A)
+
+---

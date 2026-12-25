@@ -15,7 +15,7 @@ Resolved — PRD amended.
 | **SubmissionResult** | Per response | `accepted`; `rejected[]`; `droppedBySampling`; `alreadyRecorded` *(v1.2)*; `settings` (BR-TD-21, 22) | Only on an accepted submission | OBS FR-011; `spans.md` |
 | **Attribution record** (span submission) | Environment; E's store (`attribution_records`, M1) | Operation `submitSpans`; actor kind `agent`: registration, instance, sponsor as of the write, credential; no chain, origin or re-broadening (BR-TD-18) | Written once per accepted submission, in its transaction; never for a refused or failed one | PF FR-025, §25; OBS FR-008 |
 | **Attribution record** (read) | As above | Operation `readTraces`; the agent with chain and origin (BR-TD-29) | Written once per read that returns | PF FR-025 |
-| **Trace read selection** | Per request | `traceId`, or `from`, `to` over recorded at with optional `logicalAgents[]` and `kinds[]`; `cursor`; `pageSize` (BR-TD-25, 26) | — | OBS FR-017; §9 |
+| **Trace read selection** | Per request | `traceId`, or `from`, `to` over recorded at with optional `logicalAgents[]` and `kinds[]`; `cursor`; `limit` (amended, TD-NFR-Q9 A) (BR-TD-25, 26) | — | OBS FR-017; §9 |
 | **Returned trace item** | Per response | `{resource, scope, span}` in OTLP JSON; the stamps as `soorma.*` span attributes (BR-TD-27) | — | OBS FR-017 |
 | **Trace facts for Eval** | Per call, internal | `rootSubmittingInstance`; `actingAgents[]`; `ingested` (earliest recorded at) (BR-TD-30) | Never stored by U4; no attribution record | OBS FR-025; EVAL FR-018 (consumer, U9) |
 
