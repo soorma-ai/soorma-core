@@ -10666,3 +10666,98 @@ OUT OF BOUNDS:
 **Context**: CONSTRUCTION, U4 trace-data, Infrastructure Design Part 1: plan and questions; awaiting answers
 
 ---
+
+## Human Input: RV108 (review block)
+**Timestamp**: 2026-12-25T03:26:58Z
+**User Input**: "soorma-core M2, RV108: U4's Infrastructure Design questions answered; write the Infrastructure Design and stop at its completion
+
+STEP 1, BEFORE ANY OTHER COMMAND: record this whole block, as sent, in audit.md as the human's input. Take the timestamp from `date -u +\"%Y-%m-%dT%H:%M:%SZ\"` FIRST, then append with `cat >>` and a quoted heredoc that contains that literal value.
+COMPACTION RULE: if your context is compacted at any point, your FIRST command afterwards is to read this block back from audit.md (grep -n for its first line, then sed -n over the entry). Only then continue.
+Quote the HUMAN DECISION line in your reply.
+
+VERIFIED STATE (checked by the review)
+- origin/dev = ac6eb70a38f3a9a0b53331eafc42b45c6c959a99, parent bb4f2ec. CI run 51710955188: success. The tree is clean.
+- The plan, construction/working/trace-data-infrastructure-design-plan.md, holds TD-ID-Q1 to Q8 and proposals P-01 to P-18.
+- TD-ID-Q2's facts:
+  - contract/conventions/envelope.md:53-67: the platform verifies a forwarded envelope's seal.
+  - packages/envelope/src/seal.ts: the seal is HMAC-SHA-256, so verifying needs the sealing key.
+  - deploy/local/compose.yaml mounts e-seal-key-1 and e2-seal-key-1 only at :320 and :537, the S4 services.
+- TD-ID-Q3's fact: packages/config/src/tenancy.ts refuses a secret named by two parts with different labels (for example \"e (eventIngest)\"). An S5 part naming S4's agent verify key would fail it.
+- TD-ID-Q2 D (raised by the review, not built): keep the seal key in S4 only; S5 asks S4 to verify over a signed internal call. It is carried as the hardening seam for the first hosted deployment.
+- TD-ID-Q5 A widens AD-A4, which scoped DO-3 to S3, to S4 as well.
+
+HUMAN DECISION: TD-ID-Q1 A; TD-ID-Q2 A, with D carried to hosting as a residual risk; TD-ID-Q3 A; TD-ID-Q4 A; TD-ID-Q5 A; TD-ID-Q6 A; TD-ID-Q7 A; TD-ID-Q8 A
+
+STEPS
+1. Record this block (above).
+2. git fetch. Confirm origin/dev = ac6eb70 and a clean tree. On any difference, stop and report.
+3. Record each answer in the plan's [Answer] tags (Status: Answered) and in audit.md, keyed by question ID. Record:
+   - TD-ID-Q2 A's amendment to M1's \"only S4 holds the seal key\" rule, with the reason, and the residual risk: a compromised S5 could forge seals. Carry TD-ID-Q2 D to the first hosted deployment beside the items P-18 carries;
+   - TD-ID-Q5 A as a widening of AD-A4, with its reason.
+4. Write the Infrastructure Design artifacts under construction/trace-data/infrastructure-design/, following infrastructure-design.md, from the answers and P-01 to P-18:
+   - S5's services, ports, TLS, secrets, config part, image and --forbid list;
+   - the 768m limit and its measurement;
+   - the soorma_env_plane role and the grants in 0007, with none in 0008;
+   - the seal-key mount, and S5's verify-only test;
+   - the config check's narrow S4/S5 exception, with its tests;
+   - the CI job;
+   - DO-3 over S3 and S4;
+   - the seams P-16, P-17 and P-18, and TD-ID-Q2 D.
+   Run the security and invariant compliance checks the enabled extensions require. Classify any new build-time question before you resolve it.
+5. Commit (\"for #64\"). Push, and watch CI in the foreground.
+6. Present Infrastructure Design's completion in infrastructure-design.md's standard 2-option form, with the compliance summaries. Name the next stage per CLAUDE.md's \"Resolving [next-stage-name]\": QA enrichment if qa-test-cases is enabled, then the Construction Design PR gate if pr-checkpoint is enabled. Stop there. Report:
+   - the commit SHA and its CI run;
+   - each artifact;
+   - any question.
+
+RULES AND WHERE THEY COME FROM
+- workflow (CLAUDE.md Per-Unit Loop; infrastructure-design.md; prd-gap-classification.md; content-validation.md):
+  - Every answer is logged in audit.md by question ID.
+  - Use the standard 2-option completion message.
+  - audit.md is append-only, with real timestamps, and never rewritten whole.
+  - Write \"for #N\", never a closing keyword.
+  - On every question, give your own recommendation with reasoning and sources.
+- human:
+  - TD-Q7 A.
+  - Every command runs in the foreground with Bash timeout 600000. No background tasks.
+  - On a CI watch timeout, run the same watch once more and report. Watching again is not a rerun of CI.
+  - Seams for deferred scope.
+  - The S1 image is built whenever a group reaches S1's dependencies.
+  - Commit messages go inline (heredoc to `git commit -F -`) and end with \"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\".
+- review:
+  - Label any figure not read from a source this session as recalled.
+  - Never run a command that reads stdin with nothing piped to it.
+  - A refused command is a stop. A network timeout gets one logged retry, then a stop.
+  - Never use git stash, reset, checkout of files, or any command that sets aside uncommitted work.
+  - Never read ~/.claude (memory files included) or any transcript.
+  - Create each scratch folder (mkdir -p) before any command redirects into it.
+
+Network: git fetch/push to origin (soorma-core); git fetch --tags (soorma-prd); gh run list/view/watch for soorma-ai/soorma-core.
+Reads: soorma-core; soorma-prd at its recorded tags; soorma-aidlc's .aidlc-rule-details (read only).
+Allowed writes:
+- aidlc-state.md; audit.md; the Infrastructure Design plan;
+- construction/trace-data/infrastructure-design/;
+- scratch under /tmp/gen-69e9931b/.
+
+Precedence: on any conflict, the workflow rules win, except for RV8-Q1 and QA-Q2 A.
+
+OUT OF BOUNDS:
+- QA enrichment, the design PR, Code Generation;
+- code, compose, CI, contract or test changes;
+- Docker commands;
+- any write to soorma-prd, soorma-aidlc, the brief or any PRD;
+- issues, merges, tags and PRs;
+- settings;
+- ~/.claude and transcripts."
+**AI Response**: "Recorded before any other command (RV108 Step 1)."
+**Context**: CONSTRUCTION, U4 trace-data, Infrastructure Design answers; artifacts
+
+---
+
+## Infrastructure Design (U4 trace-data): Answers Recorded
+**Timestamp**: 2026-12-25T03:27:29Z
+**User Input**: "HUMAN DECISION: TD-ID-Q1 A; TD-ID-Q2 A, with D carried to hosting as a residual risk; TD-ID-Q3 A; TD-ID-Q4 A; TD-ID-Q5 A; TD-ID-Q6 A; TD-ID-Q7 A; TD-ID-Q8 A"
+**AI Response**: "Answers recorded in the plan's [Answer] tags (Status: Answered, RV108) and here, by question ID. TD-ID-Q1: A (mem_limit 768m, measured at Code Generation, a peak above 691 MiB stops for the human, never a raise). TD-ID-Q2: A, with D carried to hosting as a residual risk. A amends M1's rule that only S4 holds the environment's seal key ring (M1 U7 D-ID-ET-05, 06, 'copied nowhere else'): S5 holds it too. Reason: readTraces is envelope-bearing and check step 7 verifies a forwarded envelope's seal (contract/conventions/envelope.md:53 to :67); the seal is HMAC-SHA-256 (packages/envelope/src/seal.ts), so verifying needs the key. S5 verifies and never seals, asserted by an import check. Residual risk: a compromised S5 could forge seals, since it holds the key that makes them. TD-ID-Q2 D (raised by the review, not built: keep the seal key in S4 only, S5 asking S4 to verify over a signed internal call) is carried to the first hosted deployment as the hardening seam, beside the items P-18 carries. TD-ID-Q3: A (P9's no-shared-secret check admits the agent verify halves and the seal ring named by S4's and S5's parts of one environment, and no other; every other refusal unchanged; a config test per case). TD-ID-Q4: A (one serial image job, S5 added; parallel legs revisited and deferred again with numbers). TD-ID-Q5: A, a widening of AD-A4: AD-A4 A scoped DO-3 to S3's forbid list; S4 gains @soorma/trace,@soorma/memory,@soorma/eval too, for AD-A4's own reason (S4, like S3, serves no M2 operation, services.md section 1), which AD-A4 did not consider for S4. TD-ID-Q6: A (no log-pseudonym key for S5, as S4; BR-TD-31's phrase read as M1's agent logging, no Functional Design edit). TD-ID-Q7: A (one role soorma_env_plane; 0007 grants SELECT, INSERT on trace_identities and trace_items, SELECT on trace_settings, 0006's reads and INSERT on attribution_records, no UPDATE or DELETE; 0008 grants nothing). TD-ID-Q8: A (P-01 to P-18 accepted as written)."
+**Context**: CONSTRUCTION, U4 trace-data, Infrastructure Design answers recorded
+
+---
