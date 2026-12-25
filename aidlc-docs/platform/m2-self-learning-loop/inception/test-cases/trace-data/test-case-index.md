@@ -2,9 +2,9 @@
 
 Unit abbreviation: TD = trace-data
 
-Canonical source: [test-specs-narrative.md](test-specs-narrative.md). 23 test cases, happy-path-negative scope: 8 happy path, 15 negative (inception pass, 2026-12-19; run 2, 2026-12-21: TC-TD-005 to 008 and 012 revised, TC-TD-013 to 018 added, the rest unchanged; run 3, 2026-12-24: TC-TD-002 and 013 revised, TC-TD-019 to 023 added, the rest unchanged).
+Canonical source: [test-specs-narrative.md](test-specs-narrative.md). 33 test cases, happy-path-negative scope: 12 happy path, 21 negative (construction pass, 2026-12-25, RV109: TC-TD-001 to 023 refined in place, TC-TD-024 to 033 added; inception pass, 2026-12-19; run 2, 2026-12-21: TC-TD-005 to 008 and 012 revised, TC-TD-013 to 018 added, the rest unchanged; run 3, 2026-12-24: TC-TD-002 and 013 revised, TC-TD-019 to 023 added, the rest unchanged).
 
-Forward traceability, every case: `aidlc-docs/platform/m2-self-learning-loop/construction/trace-data/`
+Forward traceability: TC-TD-001 to 023, `aidlc-docs/platform/m2-self-learning-loop/construction/trace-data/`; TC-TD-024 to 033, `aidlc-docs/platform/m2-self-learning-loop/construction/trace-data/code/`
 
 | Test Case ID | Title | Source | Scope | Priority |
 |---|---|---|---|---|
@@ -31,3 +31,13 @@ Forward traceability, every case: `aidlc-docs/platform/m2-self-learning-loop/con
 | TC-TD-021 | Within one submission the identity rule applies in submission order, and a rejected earlier item spends no identity *(run 3)* | trace-data / M2-FR-11; M2-FR-12; M2-FR-13 | negative | High |
 | TC-TD-022 | An item the sampling rule drops spends no identity *(run 3)* | trace-data / M2-FR-12; M2-FR-13 | negative | Medium |
 | TC-TD-023 | The same trace and span identifiers in another environment are another identity *(run 3)* | trace-data / M2-FR-17; M2-FR-11; M2-FR-12 | happy-path | High |
+| TC-TD-024 | A reflection run pages a window of items in order, each item once *(construction pass)* | trace-data / M2-FR-15; M2-FR-17 | happy-path | High |
+| TC-TD-025 | A read outside the read's bounds is refused, and nothing is returned *(construction pass)* | trace-data / M2-FR-15 | negative | High |
+| TC-TD-026 | A cursor used with another selection, by another caller, or altered is refused *(construction pass)* | trace-data / M2-FR-15; M2-FR-17 | negative | High |
+| TC-TD-027 | A read with no draft, or with a member the read does not define, is refused *(construction pass)* | trace-data / M2-FR-15; M2-FR-04 | negative | Medium |
+| TC-TD-028 | A read triggered by an event forwards its context, and S5 verifies the seal *(construction pass)* | trace-data / M2-FR-15; M2-FR-04 | happy-path | High |
+| TC-TD-029 | A read forwarding an altered seal, or another environment's envelope, is refused *(construction pass)* | trace-data / M2-FR-04; M2-FR-17 | negative | High |
+| TC-TD-030 | S5's database role cannot rewrite or remove a recorded item or identity *(construction pass)* | trace-data / M2-FR-11; M2-FR-12 | negative | High |
+| TC-TD-031 | A submission of zero items is accepted, attributed, and returns the settings *(construction pass)* | trace-data / M2-FR-12; M2-FR-13 | happy-path | Medium |
+| TC-TD-032 | A body whose containers are of the wrong form, or of another media type, is refused whole *(construction pass)* | trace-data / M2-FR-12; M2-FR-13 | negative | Medium |
+| TC-TD-033 | Under a seeded `drop_content` setting, content is removed at ingest and structure is kept *(construction pass)* | trace-data / M2-FR-13; M2-FR-11 | happy-path | Medium |

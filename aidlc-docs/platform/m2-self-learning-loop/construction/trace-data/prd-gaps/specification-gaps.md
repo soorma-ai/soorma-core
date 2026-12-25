@@ -155,3 +155,7 @@ instance (Q7; §23 *Q7's check*); it matches **agent-asserted structure**, not t
 **What it leaves to technical design** (I11; §15 I11 at the tag): how an identity is kept spent, and how
 a derived item's span identifier is assigned (OBS §7a *Item Identity*; §23 *Unchanged*: "The build's own
 uniqueness of the identity (U4, BR-TD-20) is technology"). Both are U4's, at its Functional Design.
+
+**Applied at U4's Functional Design** (RV104, 2026-12-25): the rule as BR-TD-20, the structure match as
+BR-TD-33, and how an identity is kept spent as BR-TD-34 (`trace_identities`, a technology decision, TD-V12-1).
+A derived item's span identifier stays *Out* in M2 (L1 row 18). Status unchanged: Resolved — PRD amended.

@@ -1,7 +1,7 @@
 # Business Logic Model: U4 `trace-data`
 
-**Rules**: `business-rules.md` (BR-TD-nn). **Status: draft**, Functional Design not complete while
-GAP-TD-001 is open (soorma-prd#57). Services hold no business rules: each S5 entry point runs its
+**Rules**: `business-rules.md` (BR-TD-nn). **Status**: revised under OBS @ `prd-observability-v1.2` (RV104),
+awaiting approval; GAP-TD-001 (soorma-prd#57) is Resolved — PRD amended. Every v1.2 change is marked *(v1.2)*. Services hold no business rules: each S5 entry point runs its
 perimeter path, calls one `packages/trace` method, and returns (`component-methods.md` §6).
 
 ---
@@ -28,10 +28,14 @@ POST /spans  (S5, credential-only: no draft, no envelope)
  |-- BEGIN transaction
  |     read settings in effect (empty table -> th = 0, keep_content)
  |     sample accepted items by R >= T  -> kept, or counted droppedBySampling
- |     capture: drop_content removes content by structure.json; set content state
- |     stamp E, logical agent, instance, class asserted, content state,
- |           recorded at (one per transaction), span contract version
- |     insert kept items  (unique (E, trace, span): outcome on conflict = GAP-TD-001)
+ |     for each kept item, in submission order: the identity rule        (v1.2)
+ |       identity not recorded or spent in E -> record it:
+ |         capture: drop_content removes content by structure.json; set content state
+ |         stamp E, logical agent, instance, class asserted, content state,
+ |               recorded at (one per transaction), span contract version
+ |         insert identity row (trace_identities), then the item (trace_items)
+ |       repeat: same logical agent, structure matches -> alreadyRecorded, nothing written
+ |       otherwise ------------------------> rejected duplicate
  |     insert ONE attribution record (submitSpans; agent actor; no chain, no origin)
  |   COMMIT  ---------------------------------------------------> 200 SubmissionResult
  |   any failure: ROLLBACK -------------------------------------> 503 unavailable (failed)
@@ -40,8 +44,11 @@ POST /spans  (S5, credential-only: no draft, no envelope)
 Text form of the diagram: a submission passes six whole-submission checks in `errors.md`'s order. A
 refusal at any of them records nothing and returns no settings. An accepted body goes to `ingest`,
 which counts items against the item bound, judges each item within it, and normalises the accepted
-ones. One transaction then reads the settings, samples, applies capture, stamps, inserts the kept
-items and one attribution record, and commits. Any failure in the transaction rolls it back and
+ones. One transaction then reads the settings and samples. *(v1.2)* Each kept item, in submission order,
+meets the identity rule: an identity not yet recorded in E is recorded (captured, stamped, its identity
+row and then its item inserted); a repeat by the same logical agent with matching structure is counted
+already recorded and writes nothing; any other item under a recorded identity is rejected duplicate.
+The transaction inserts one attribution record and commits. Any failure in the transaction rolls it back and
 returns `unavailable`, with no settings.
 
 **Outcomes and what each leaves behind**:
@@ -50,12 +57,20 @@ returns `unavailable`, with no settings.
 |---|---|---|---|---|
 | Refused (steps 1 to 6) | 4xx | none | none | none |
 | Availability failure (step 4's read, or the transaction) | 503 `unavailable`, `Retry-After` | none | none | none |
-| Accepted, any number of items (zero included) | 200 | the kept items | exactly one | yes |
+| Accepted, any number of items (zero included; all repeats included *(v1.2)*) | 200 | the kept items not already recorded and not `duplicate` *(v1.2)* | exactly one | yes |
 
-**Where the identity case waits** (BR-TD-20): the unique key on (E, trace, span) is built. What
-`ingest` reports when an insert meets a recorded identity, or when two items of one submission share
-one, is GAP-TD-001's answer. No interim behaviour is designed, because Code Generation waits for
-Functional Design's completion.
+**The identity rule** *(v1.2)* (BR-TD-20, 33, 34; OBS @ v1.2 FR-008, `prd.md`:377; §7a *Item Identity*,
+`prd.md`:661 to :704):
+
+| Kept item meets | Outcome | Written | In the response |
+|---|---|---|---|
+| No identity recorded or spent in E (earlier items of the submission included) | Recorded | Its identity row and its item | Counted in `accepted` |
+| A recorded asserted item, the same logical agent (any instance), structure matching (BR-TD-33) | Repeat | Nothing; the recorded item keeps its stamps and content | Counted in `alreadyRecorded` |
+| A recorded item otherwise, or a spent identity (none in M2) | Rejected | Nothing | Listed in `rejected[]`, reason `duplicate` |
+
+An item rejected before sampling, or dropped by it, never meets the rule and spends no identity. *First*
+means first committed: a racing submission waits on the other's uncommitted identity row, then meets
+its outcome. The four counts sum to the item count (BR-TD-21).
 
 ## 2. Judging One Item (BR-TD-05 to 12)
 
@@ -87,7 +102,7 @@ Functional Design's completion.
 ```
 POST /trace-reads  (S5, envelope-bearing: draft in the body's draft member)
  |-- steps 1 to 5 as M1's S4 (draft-in-body reading at step 5)
- |-- 6 body and draft schema: selection, cursor, pageSize; stamped / unknown fields
+ |-- 6 body and draft schema: selection, cursor, limit (amended, TD-NFR-Q9 A); stamped / unknown fields
  |-- admission O5 to O12 (origin stamped under C-4; denied without autonomy, O12)
  |-- evaluate {trace:read}: isHumanOnly first, then containment through P11 --> 403 forbidden
  v  packages/trace readItems(E, selection, page)
@@ -109,7 +124,9 @@ answer, which U9's caller treats as refusing.
 
 ## 6. P7 and the Store (BR-TD-17 to 20)
 
-- **Migration `0007`**: `trace_items` (environment, trace, span as the unique key; parent; name;
+- **Migration `0007`**: `trace_identities` (environment, trace, span as its primary key; recorded at) *(v1.2)*,
+  the identity kept apart from the item (BR-TD-34); `trace_items` (environment, trace, span as its key, a
+  foreign key to `trace_identities` *(v1.2)*; parent; name;
   kind; times; status; the recognised kind; the stamps as columns; resource, scope, span attributes,
   events and links as recorded, after capture), `trace_settings` (§3). Indexes for the read's keyset
   and for `traceFactsForEval` are chosen at Code Generation.
@@ -136,12 +153,12 @@ reference to `aidlc-state.md`, *Carried Security Obligations*.
 | SECURITY-05 | Compliant | Type, length and format by schema: span contract v1's allowlist schema per item, every member bounded (BR-TD-06, BR-SC-17), `TraceIdentifier` and `SpanIdentifier` patterns, the content budget (BR-TD-09); arrays: the item bound and the schema's count bounds (BR-TD-05); the body bound first (BR-TD-02); `readTraces`' body closed, its arrays and window bounded at NFR (BR-TD-25); parameterized SQL only (M1's `sql()`); sanitization: content is stored and returned as JSON data, never rendered as HTML by U4 |
 | SECURITY-06 | N/A | No IAM policy. S5's database role is designed at Infrastructure Design, least privilege as `0006` |
 | SECURITY-07 | N/A at Functional Design | S5's ports and the local stack's network are Infrastructure Design's (TD-Q7 A); 2 *(hosted)* clauses carried |
-| SECURITY-08 | Compliant | Deny by default: both operations name `agentCredential`; `submitSpans` needs a valid unrevoked credential of E (O1 to O4), `readTraces` `trace:read` by P3 (BR-TD-24); object level: every query keyed on E, a supplied scope refused (BR-TD-28), a cursor bound to its caller and selection (BR-TD-26); function level: the human-only class refused first (BR-TD-24); token validation on every request (M1's P1, P5). CORS: N/A (no browser surface) |
+| SECURITY-08 | Compliant | *(v1.2)* `duplicate` discloses only that an identity is recorded or spent in E, never whose item, when or what, and another agent's item never replaces a recorded one (BR-TD-07, 20). Deny by default: both operations name `agentCredential`; `submitSpans` needs a valid unrevoked credential of E (O1 to O4), `readTraces` `trace:read` by P3 (BR-TD-24); object level: every query keyed on E, a supplied scope refused (BR-TD-28), a cursor bound to its caller and selection (BR-TD-26); function level: the human-only class refused first (BR-TD-24); token validation on every request (M1's P1, P5). CORS: N/A (no browser surface) |
 | SECURITY-09 | Compliant | Generic Problem bodies (U1 BR-WC2-22); no default credential; directory listing, storage, sample apps: N/A |
 | SECURITY-10 | Compliant; 1 clause N/A for the milestone, carried | No new dependency designed: JSON Schema validation and JCS are U2's and M1's (`packages/jcs`); the lock file and scanner as M1. SBOM: carried |
 | SECURITY-11 | Compliant | Security logic in P1, P3 and P7 and in `packages/trace`'s judge, never in S5; defence in depth (the body bound, the credential, the schema, the reserved namespace, the store's unique key and CHECKs); rate limiting by S5's throttle (BR-TD-32); misuse cases in `business-rules.md` |
 | SECURITY-12 | N/A | U4 issues and stores no credential; it verifies M1's agent credential through P1 |
-| SECURITY-13 | Compliant | Untrusted OTLP JSON validated against an allowlist schema before use, unknown members dropped (BR-TD-06, 10); critical changes recorded with actor and time (BR-TD-18); items never rewritten (BR-TD-20; OBS §7a) |
+| SECURITY-13 | Compliant | Untrusted OTLP JSON validated against an allowlist schema before use, unknown members dropped (BR-TD-06, 10); critical changes recorded with actor and time (BR-TD-18); items never rewritten: the first recorded wins, a repeat writes nothing, there is no `UPDATE` path (BR-TD-20, 33; OBS @ v1.2 §7a, `prd.md`:663 to :666) *(v1.2)* |
 | SECURITY-14 | Compliant; 3 clauses N/A for the milestone, carried | Monitoring as M1 (S5 health and metrics, Infrastructure Design). Alerting, log integrity, retention: carried |
 | SECURITY-15 | Compliant | Every external call handled: E's store and P7 (BR-TD-17, 19, 29), the revocation read (BR-TD-02); fail closed (`unavailable`, never a pass); transactions roll back (M1's `withTransaction`); the global error handler as M1 |
 
