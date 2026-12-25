@@ -1,0 +1,39 @@
+// SPDX-License-Identifier: FSL-1.1-ALv2
+// M2 U4: packages/trace's build. It references the shared reason module's project
+// (CG-TD-B1 A), so tsc -b builds @soorma/contract/span-contract before this package.
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "allowImportingTsExtensions": false,
+    "rewriteRelativeImportExtensions": true,
+    "emitDecoratorMetadata": false,
+    "erasableSyntaxOnly": true,
+    "declaration": true,
+    "declarationMap": false,
+    "composite": true,
+    "customConditions": [],
+    "sourceMap": true,
+    "rootDir": "src",
+    "outDir": "dist",
+    "tsBuildInfoFile": "dist/.tsbuildinfo"
+  },
+  "include": ["src/**/*.ts"],
+  "references": [
+    {
+      "path": "../../contract/tsconfig.span.json"
+    },
+    {
+      "path": "../jcs/tsconfig.build.json"
+    },
+    {
+      "path": "../service-kit/tsconfig.build.json"
+    },
+    {
+      "path": "../env-store/tsconfig.build.json"
+    },
+    {
+      "path": "../attribution/tsconfig.build.json"
+    }
+  ]
+}

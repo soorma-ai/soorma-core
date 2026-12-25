@@ -59,6 +59,9 @@
       "path": "./packages/attribution/tsconfig.build.json"
     },
     {
+      "path": "./packages/trace/tsconfig.build.json"
+    },
+    {
       "path": "./services/org-gateway/tsconfig.build.json"
     },
     {

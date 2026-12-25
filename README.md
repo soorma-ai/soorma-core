@@ -204,6 +204,7 @@ gives each one's set-up, and M1's figures.
 | [`authority`](packages/authority/README.md)             | S2, S4                       | Effective authority and origin, computed in one place; the envelope admission entry point                                                                                       |
 | [`policy-decision`](packages/policy-decision/README.md) | S2, S4                       | The policy-decision seam's default implementation: literal containment, deny by default                                                                                         |
 | [`jcs`](packages/jcs/README.md)                         | S2, S4                       | RFC 8785 canonical JSON, the one implementation in the repository                                                                                                               |
+| `trace`                                                 | S5                           | Trace data: span submission's judgement, sampling, capture, stamps and identity rule in one transaction; the agent's read; Eval's trace facts                                   |
 
 ## Documentation map
 

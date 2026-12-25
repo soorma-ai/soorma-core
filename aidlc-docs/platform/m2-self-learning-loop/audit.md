@@ -11691,3 +11691,244 @@ OUT OF BOUNDS: G3 and later code; any compose.yaml change beyond RV116's four en
 **Context**: Construction, U4 trace-data, G2.7 complete.
 
 ---
+
+## Construction — G3 (RV118, reviewer block received)
+**Timestamp**: 2026-12-25T20:25:19Z
+**User Input**: "soorma-core M2, RV118: U4 G3, packages/trace (judge, identity, ingest, read, facts), through its CI, then stop
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first and copy its output; then append at the bottom with cat >> and a quoted heredoc (<<'EOF').
+COMPACTION RULE: if your context is compacted during this turn, your first command afterwards reads this block back from audit.md, not from the plan or a transcript.
+
+VERIFIED STATE (review, 2026-12-25; each fact checked at its source)
+- origin/dev = HEAD = 0b0719c0ad6db7e3d924c2df571b105f84285885. The tree is clean.
+- G2 is 4a700bb63086eeb7497dd061f1fab7c2effdfe06 (20 paths). CI run 51841173889 success, images and e2e included.
+- Records commit 0b0719c: CI run 51842119149 success, with the images job skipped.
+- Both commit messages carry the trailer. closing_keywords.py finds no hit. pnpm-lock.yaml has no diff since 928b1fb.
+- CG-TD-B5 A is in plane-role.test.ts:250 and :273-284. Its red against the control role soorma_control_a52c69e6 is in your transcript.
+- Your turn-117 choices are accepted: the whole gate rerun after G2.6a, and the pg_ prefix match. Your open points are accepted: log 0b0719c's CI first, and log stack image pulls as network calls from G4 on.
+- Every workspace package has a reference in the root tsconfig.build.json (lines 5-71) and a row in README.md's Packages table (around line 189). Plan G3's table lists neither for packages/trace.
+- tools/checks/code.ts:22-36 (sourceProjects) walks packages/*/tsconfig.json, so the code checks reach packages/trace with no list edit.
+- Pacing is the human's earlier decision CG-TD-A1 A: stop after each group.
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Append the audit entry for 0b0719c's CI run 51842119149 (success), copying the run ID from gh run view output.
+3. Read the whole of G3 before writing any code:
+   - the plan's G3 (G3.1 to G3.7 and G3.6a) and §4;
+   - BR-TD-05 to 22, 25 to 27, 30, 33 and 34;
+   - NFR-TD-07, 10 and 13; DO-9;
+   - G3's TCs and L1 rows, and I1, I3, I4;
+   - U2's answered questions on what G3 consumes: SC-FD-A2 B, A3 A, A9 A, A10 B, A17 A, A20 A; SC-NFR-Q3 G, Q7 A, Q10 A; CG-SC-A5 A (the fixture judge), CG-SC-A6 A.
+   Collect every open point (a silent or contradictory design case, a plan step that can't be built as written, a needed change to an earlier unit's file). If there are any, stop once before code, most critical first, each with your recommendation, reasoning and sources.
+4. Lay out packages/trace like packages/attribution:
+   - package.json with private, "license": "FSL-1.1-ALv2", and the source/types/default exports;
+   - tsconfig.json and tsconfig.build.json, which references ../../contract/tsconfig.span.json (CG-TD-B1 A);
+   - the FSL-1.1-ALv2 SPDX header on every new file.
+   The review foresees by kind two composition-only additions to earlier files: one root tsconfig.build.json reference to ./packages/trace/tsconfig.build.json, and one README.md Packages-table row for trace. Make them if your reading confirms the convention, and list each in your report. Any other change outside the G3 table is a stop.
+5. Lock file (plan §4 step 1 for G3, CG-TD-A5 A): run pnpm install once, then show the pnpm-lock.yaml diff. It must hold only an importers entry for packages/trace naming versions already in the lock file, with no packages: or snapshots: change. Anything else is a stop: no reverting, no retrying.
+6. Build G3.1 to G3.6a test-first, in the plan's order. Show each red run's failing assertion, then green. Tick each box on disk as its step is done. The review's points for these tests:
+   - Every expected set (bounds, reasons, fixture outcomes) comes from bounds.json, U2's fixtures and the shared reason module, never from packages/trace's own code (review-checks 13).
+   - The edge tests the plan names must run against the real store under db:test: 513 items with the last one malformed; the content budget at Bc and Bc + 1; the parallel race on one identity (NFR-TD-07); the fixed statement count.
+   - Add one test that drops and errors log by pointer only: no content value, attribute value, body, credential or cursor in any log line (BR-TD-31; plan Standing rules).
+   - G3.6a runs sql.ts's real statements as soorma_env_plane, using the harness's ENV_PLANE.
+7. G3.7, the gate, into a new folder /tmp/gen-69e9931b/g3/gate-1/ (mkdir -p first): §4 steps 1 to 13, each a command of its own, with its exit code reported (step 12 with the test database as §4 gives it). Steps 14 to 17 don't run in G3 (CG-TD-A2). Any red step is fixed, never rerun until it passes. If the fix is not in the plan, add it as a step first.
+8. Commit G3 on dev. The message goes inline (heredoc to git commit -F -), says "for #64", and ends with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+   - Run your closing-keyword check first.
+   - Push. After a fetch, confirm origin/dev equals the commit and git status --short is empty.
+   - Watch the CI run in the foreground (gh run watch <id> --repo soorma-ai/soorma-core --exit-status; on a timeout, the same watch once more).
+   - Any red result is a stop.
+9. Once CI is green, write the records:
+   - tick G3.7 [x] in the plan on disk;
+   - update aidlc-state.md;
+   - append the result to audit.md;
+   - commit and push the records, and watch that run.
+10. Stop and report. Do not start G4.
+
+THE REPORT AT THIS STOP
+- Files changed, one line each, with the two root additions marked if made.
+- How each G3 BR and NFR row was implemented, with any departure.
+- The tests mapped to their TC IDs.
+- Each red run's failing assertion.
+- The lock-file diff, shown.
+- Each gate step's exit code, and the test counts.
+- Commit SHAs; origin/dev after a fetch; every CI run ID with each job's conclusion.
+- git status --short.
+- G3's plan checkboxes as they are on disk.
+- The audit entries added, each with its timestamp.
+- Anything you decided without asking. Every open point, most critical first, each with your own recommendation, reasoning and sources, marked as yours.
+
+RULES AND WHERE THEY COME FROM
+- Workflow (CLAUDE.md, Plan-Level Checkbox Enforcement; Prompts Logging): tick checkboxes in the same step as the work; audit.md is appended to only, with timestamps copied from date -u.
+- Workflow (CLAUDE.md, L1 Domain Coverage Gate): G3's L1 rows need explicit implementation and verification targets.
+- Workflow and plan (Standing rules): any build-time question is classified under prd-gap-classification.md before it is resolved. A specification gap or a contract-backed question is a stop. PRDs are read only with git show <tag>:<path> at their recorded tags.
+- Workflow (code-generation.md, via plan §3): a change to an earlier unit's file or assertion is a stop, except the two composition-only additions in step 4.
+- Human (CG-TD-A5 A; NFR-TD-16): add, remove or upgrade no registry package. Ajv 8.20.0 is already in the tree.
+- Human: test-first, red then green. Every command runs in the foreground with Bash timeout 600000; no background tasks. Commit messages go inline, never in a /tmp message file. Any command that reads stdin with nothing piped to it gets < /dev/null.
+- Review: if the design is silent or contradictory on a case, stop and ask with a recommendation; never pick an answer. A wrong step in the approved plan is a stop, not an edit.
+- Review: never shape code or tests to avoid a check. A red check is fixed, never rerun until it passes. A failing CI run is a stop.
+- Review: a refused command is a stop, never retried in another form, even where the refusal invites another way (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+- Review: every timestamp, SHA and run ID is copied from the output of the command that produced it (hazard 27).
+- Review: prefer one Edit or Write tool call per change, not a scripted replace. Any heredoc is quoted.
+- Review: no git stash, reset, checkout of files, rebase, amend or force-push.
+- Review: Docker only for the test database (db:test, db:test:stop). No image build or stack command in G3.
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict; don't silently follow either side.
+
+Network (log each call before it runs; a scratch log copied into audit.md is fine):
+- git fetch and git push to origin (soorma-ai/soorma-core);
+- gh run list, gh run view and gh run watch for soorma-ai/soorma-core;
+- the npm registry, for pnpm install and pnpm audit.
+Reads: the soorma-core working tree, and PRDs only by git show <tag>:<path>; /tmp/gen-69e9931b/ (your scratch folder; the reviewer's is separate). Never ~/.claude, memory files included, and never any transcript.
+Allowed writes:
+- packages/trace/ (new);
+- pnpm-lock.yaml, for the importers entry only;
+- the root tsconfig.build.json and README.md, for the one addition each in step 4;
+- the plan;
+- aidlc-docs/platform/m2-self-learning-loop/audit.md and aidlc-state.md;
+- /tmp/gen-69e9931b/.
+
+OUT OF BOUNDS: G4 and later (services/plane-gateway, P9, tenancy, compose.yaml, ci.yml, Dockerfiles); changes to contract/, packages/env-store, packages/attribution or any other earlier package; loosening a lint or type rule; package changes; image builds and stack commands; rerunning a red check; opening a PR, merging, tagging; settings, rulesets, alerts; CI workflow changes; rewriting record entries; editing the slice brief, any PRD, or any other repository."
+**AI Response**: "Block recorded as received (step 1). Next: the audit entry for 0b0719c's CI run, then read all of G3 before any code."
+**Context**: Construction, U4 trace-data, G3 (packages/trace). Reviewer block RV118 received.
+
+---
+
+## Construction — G2 records commit CI result (RV118 step 2)
+**Timestamp**: 2026-12-25T20:25:51Z
+**User Input**: "(none; RV118 step 2)"
+**AI Response**: "Records commit 0b0719c0ad6db7e3d924c2df571b105f84285885: dev CI run 51842119149 success (gh run view). Jobs: Build, check, and test: success; Changed files (does the image job run?): success; Dependency review: skipped; SBOM for main's commit: skipped; Images, image secret scans, stack smoke test, and the S1-stopped demonstration: skipped (no deployable file changed). Network: gh run view 51842119149, logged in /tmp/gen-69e9931b/g3/network.log before it ran."
+**Context**: Construction, U4 trace-data, G2 records closed out.
+
+---
+
+## Construction — G3 read-through: stop before code (RV118 step 3)
+**Timestamp**: 2026-12-25T20:31:36Z
+**User Input**: "(none; RV118 step 3: read all of G3, collect every open point, stop once before code)"
+**AI Response**: "G3 read: the plan's G3 (G3.1 to G3.7, G3.6a), section 4 and the standing rules; business-rules.md BR-TD-01 to 35 (in full) and Departures; NFR-TD-07, 10, 13; DO-9 (BR-TD-09, NFR-TD-13); G3's TCs (titles, and TC-TD-003, 004, 024, 026 in full); the L1 rows and I1, I3, I4 (plan section 1); U2's answers as audit.md records them (SC-FD-A2 B, A3 A, A9 A, A10 B, A17 A, A20 A; SC-NFR-Q3 G, Q7 A, Q10 A; CG-SC-A5 A, A6 A); contract/span-contract/v1 (bounds.json, structure.json, the schema's definitions, span-contract.md sections Kinds, Platform calls, Continuation, Events, Structure and content, Sampling, Item judgement, Bounds); contract/span/reasons.ts; the contract check's fixture judge and validator; service-kit's contract-validator; @soorma/jcs's exports; S4's raw-JSON self-check; OBS @ prd-observability-v1.2 prd.md, read with git show at its tag, for the environment stamp. Each question classified under prd-gap-classification.md: all four technology, none a specification gap or contract-backed. Stopped before code with four questions in the plan's section 7: CG-TD-C1 (blocking: the judge needs yaml 2.9.1, already in the lock file, to load components.openapi.yaml the way the contract's validator does, so the shared reason table's schema paths match; G3's table lists it not; recommended A, add it, importers only); CG-TD-C2 (v1's platform-call operation IDs are not published as data; recommended A, the operation IDs with x-soorma-since at most 0.2.0, less submitSpans); CG-TD-C3 (soorma.environment's value; recommended A, the environment identifier alone); CG-TD-C4 (rootSubmittingInstance with two parentless items; recommended A, the earliest recorded). No file outside the records changed; no pnpm install run."
+**Context**: Construction, U4 trace-data, G3 before G3.1. Awaiting CG-TD-C1 to C4.
+
+---
+
+## Construction — G3 (RV119, reviewer block received)
+**Timestamp**: 2026-12-25T20:40:17Z
+**User Input**: "soorma-core M2, RV119: CG-TD-C1 to C4 answered; build G3 (packages/trace) through its CI, then stop
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first and copy its output; then append at the bottom with cat >> and a quoted heredoc (<<'EOF'). Quote the decision line in your reply.
+COMPACTION RULE: if your context is compacted during this turn, your first command afterwards reads this block back from audit.md, then RV118's block above it, not the plan or a transcript.
+
+VERIFIED STATE (review, 2026-12-25; each fact checked at its source)
+- HEAD = origin/dev = 0b0719c0ad6db7e3d924c2df571b105f84285885. Only audit.md is modified.
+- CG-TD-C1 holds: contract/scripts/validator.ts:102-112 parses components.openapi.yaml; yaml 2.9.1 is in pnpm-lock.yaml (:1799); DEPENDENCIES.md:37 has its row.
+- DEPENDENCIES.md:36-37 (ajv, yaml) list each package that uses them. tools/checks/register.ts:13-24 checks names only, so the gate passes either way, but the rows go stale without packages/trace.
+- CG-TD-C2 holds: span-contract.md:80-90 writes out only the fixed names, plus "the client contract operation's operationId".
+- CG-TD-C3 holds: plane-gateway.openapi.yaml:306-315 and span-contract.md:220 fix seven stamps, soorma.environment as one stringValue, its value unstated.
+- CG-TD-C4: BR-TD-30 assumes one parentless root; OBS v1.2 doesn't define two. prd-eval-v1.0's offline binding needs "the trace rooted in a span the binding instance submitted" (eval prd.md:370, :966, :1185; the human's P4 decision), and it reads rootSubmittingInstance.
+  - The review's reasoning against A: a recipient learns the trace identifier from the delivered context (OBS prd.md:350). A root span ends, so exports, last (the review's inference from OpenTelemetry, not tested). So a recipient's parentless span could be recorded first and take the root.
+  - B returns "absent", which BR-TD-30 already allows, and Eval refuses: it fails closed.
+- Your turn-118 choices are accepted: the one-item judging, the sponsor lookup passed in by S5, one clock time per transaction, array statements, the keys-first read, the cursor digest, decimal strings for intValue stamps.
+- parseRawNumbers in place of JSON.rawJSON is a departure from the plan's G3 read.ts row (JSON.rawJSON takes only primitive JSON text).
+
+HUMAN DECISION: CG-TD-C1 A; CG-TD-C2 A; CG-TD-C3 A; CG-TD-C4 B
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Record each answer by its ID in the plan's §7 and in audit.md. Amend the plan before any code, as the answers on the decision line direct, and list each amendment in your report. With the prefilled answers:
+   - C1 A: the G3 table gains yaml 2.9.1 (importers only, as CG-TD-A5).
+   - C2 A: the recognition list rule goes in §6 as a decision, with a seam note: the rule is to be written into span-contract.md §Platform calls at its next change.
+   - C3 A: the environment identifier alone.
+   - C4 B: rootSubmittingInstance is absent when more than one parentless item of the trace is recorded. Add a G3.6 test: two parentless items from two instances give no rootSubmittingInstance.
+   - Record the parseRawNumbers departure at G3's read.ts row.
+   If the line as sent differs, follow it, and stop if it needs a judgment the answer doesn't give.
+3. In your report, answer the review's reasoning on C4 with your own view and sources, marked as yours. If you find it wrong, say so: the human may revisit C4 before G6's PR.
+4. Then RV118 steps 4 to 10 unchanged: the layout (with the root tsconfig.build.json reference and the README Packages row), the lock file, G3.1 to G3.6a test-first, the gate into /tmp/gen-69e9931b/g3/gate-1/, the commit, CI, records, and the stop.
+   - Add packages/trace to DEPENDENCIES.md's ajv and yaml rows: the Used by column, and the development or runtime column as its use is. List the change in your report.
+
+RULES AND WHERE THEY COME FROM
+- RV118's rules, network list, reads and report list hold unchanged. RV118's block is in audit.md; read it there.
+- Allowed writes: RV118's list, plus DEPENDENCIES.md for the two row changes in step 4.
+- Workflow and plan (Standing rules): any further build-time question is classified under prd-gap-classification.md before it is resolved. A specification gap or a contract-backed question is a stop.
+- Human: test-first, red then green. Every command runs in the foreground with Bash timeout 600000. Commit messages go inline, say "for #64", never a closing keyword, and end with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Review: if the design is silent or contradictory on a case, stop and ask with a recommendation; never pick an answer. Never shape code or tests to avoid a check. A refused command is a stop, never retried in another form (hazard 4). Every timestamp, SHA and run ID is copied from the command that produced it (hazard 27).
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict.
+
+OUT OF BOUNDS: RV118's list unchanged. In particular: no contract change (C2's seam note goes in the plan only), G4 and later, earlier packages' code, image builds and stack commands, opening a PR, merging, tagging."
+**AI Response**: "Block recorded as received (step 1). Decision line: HUMAN DECISION: CG-TD-C1 A; CG-TD-C2 A; CG-TD-C3 A; CG-TD-C4 B. Next: record the answers in the plan's section 7 and here, amend the plan, then build G3."
+**Context**: Construction, U4 trace-data, G3. Reviewer block RV119 received.
+
+---
+
+## Construction — G3, CG-TD-C1 to C4 answers recorded; plan amended
+**Timestamp**: 2026-12-25T20:41:09Z
+**User Input**: "HUMAN DECISION: CG-TD-C1 A; CG-TD-C2 A; CG-TD-C3 A; CG-TD-C4 B"
+**AI Response**: "Answers recorded by ID in the plan's section 7. Plan amended before any code: (1) C1 A: G3's package row gains yaml 2.9.1, importers only (CG-TD-A5). (2) C2 A: section 6 decision 9, the platform-call list rule (the four names plus every operationId with x-soorma-since at most 0.2.0, less submitSpans), with the seam note that the rule is to be written into span-contract.md section Platform calls at its next change. (3) C3 A: G3's stamp.ts row: soorma.environment is the environment identifier alone. (4) C4 B: G3's facts.ts row: rootSubmittingInstance absent when more than one parentless item of the trace is recorded; G3.6 gains the test (two parentless items from two instances: no rootSubmittingInstance). (5) G3's read.ts row records the parseRawNumbers departure (JSON.rawJSON takes only primitive JSON text). The decision line matches the prefilled answers."
+**Context**: Construction, U4 trace-data, G3 before the layout.
+
+---
+
+## Construction — G3 built and gated; commit held for CG-TD-C5 and C6 (RV119 steps 4 to 7)
+**Timestamp**: 2026-12-25T21:24:26Z
+**User Input**: "(none: RV119's steps continued)"
+**AI Response**: "Layout as RV118 step 4: packages/trace (package.json, tsconfig.json, tsconfig.build.json referencing ../../contract/tsconfig.span.json), plus two composition additions: the root tsconfig.build.json reference and README.md's Packages row. DEPENDENCIES.md: packages/trace added to the ajv and yaml rows' Used by and runtime columns, the rest of the table realigned by Prettier (padding only). Lock file: one pnpm install, whose diff is only the packages/trace importers entry (five workspace links, ajv 8.20.0, yaml 2.9.1), with no packages: or snapshots: change. G3.1 to G3.6a built test-first and ticked. Red runs: each new test file first failed at import (no source yet); the settings unreadable-threshold test failed on its assertion (the promise resolved instead of rejecting); four failures were the generator's own test mistakes, each fixed in the test: fixture 40's per-item kinds, a two-value AnyValue (type under SC-NFR-Q8 A), the drop order, and a missing-attribute helper. packages/trace: 9 test files, 267 tests, green. Gate-1 (/tmp/gen-69e9931b/g3/gate-1/), section 4 steps 1 to 13: every step exit 0. Step 12: 162 files passed, 10 skipped; 2437 tests passed, 33 skipped (G2's gate was 153 and 10, 2170 and 33: the difference is packages/trace's 9 files and 267 tests). Step 13: no known vulnerabilities. Step 1b compares the lock after --frozen-lockfile with the copy taken after the one install, because HEAD lacks the new importers entry. Network calls logged in /tmp/gen-69e9931b/g3/network.log: 20:42:45Z pnpm install; 21:19:18Z pnpm install --frozen-lockfile; 21:22:56Z pnpm audit. G3.7 not ticked; no commit, no push, no records commit. Open points added to the plan's section 7, most critical first. (1) CG-TD-C5, contract-backed, blocking: which recognised kind an item matching two recognitions is recorded with (two keys, or a key and a platform call's kind and name). Built to fail closed (JudgeError) as a placeholder. Recommendation A: the first in SC section Kinds' order, with a seam note for span-contract.md. (2) CG-TD-C6, blocking: TC-TD-017's 'U2's maximum-size fixture' is not a file; TC-SC-009 measures the item analytically (16,273,652 bytes). Recommendation A: build it in test support from the schema and bounds.json, assert its size equals U2's number, and submit it through ingest. (3) CG-TD-C7, not blocking G3: a drop warning's pointer carries a submitter-chosen member name of unbounded length. Recommendation A: S5's logger in G4 writes tokens over 128 characters as their length. Decided without asking (technology), to report: an unmapped Ajv error throws JudgeError (fail closed); a content value with no RFC 8785 form is type; an unknown capture value is treated as drop_content (contentStateOf); a stored threshold that is not a SamplingThreshold is UnavailableError (BR-TD-19); parent_span_id absent or empty is stored null; an absent resource or scope is recorded as {} (TraceItem requires both); drops are logged after the commit; within-submission drops are de-duplicated by pointer; the platform list holds 'subscribe {destination}' as 'subscribe ' plus at least one character; read.ts passes window bounds to the store as text, so microseconds survive; JudgeError propagates from ingest for S5 (G4) to map."
+**Context**: Construction, U4 trace-data, G3. Stop before the commit: two blocking open points.
+
+---
+
+## Construction — G3 (RV120, reviewer block received)
+**Timestamp**: 2026-12-25T22:18:26Z
+**User Input**: "soorma-core M2, RV120: CG-TD-C5 to C7 answered; finish G3 (C5 and C6 test-first, gate-2, commit, CI), then stop
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first and copy its output; then append at the bottom with cat >> and a quoted heredoc (<<'EOF'). Quote the decision line in your reply.
+COMPACTION RULE: if your context is compacted during this turn, your first command afterwards reads this block back from audit.md, then RV119's and RV118's blocks above it, not the plan or a transcript.
+
+VERIFIED STATE (review, 2026-12-25; each fact checked at its source)
+- HEAD = origin/dev = 0b0719c0ad6db7e3d924c2df571b105f84285885. Nothing is committed.
+- Uncommitted: packages/trace/ (27 new files), plus DEPENDENCIES.md, README.md, tsconfig.build.json, pnpm-lock.yaml and audit.md.
+- The pnpm-lock.yaml diff is one importers entry for packages/trace: five workspace links, ajv 8.20.0, yaml 2.9.1. No packages: or snapshots: change.
+- The DEPENDENCIES.md word diff is four packages/trace additions (ajv and yaml rows, Used by and runtime columns). Every new non-JSON file carries the FSL header; the JSON files can't, as in packages/attribution.
+- After your 20:47 compaction you re-read RV119 and RV118 from audit.md first, as the rule says.
+- CG-TD-C5 holds: span-contract.md:53-61 lets two kinds match (two keys, or a key plus a platform call's kind and name), and no source picks one.
+- CG-TD-C6 holds: no maximum-size fixture exists. TC-SC-009's 16,273,652 is computed (span-contract.test.ts:532).
+- CG-TD-C7: you explained it to the human at 22:07 and withdrew A, since a short secret in a name is under 128 characters. Your regex middle option (^[a-z][A-Za-z0-9]{0,63}$) also admits hex and base62 tokens, the usual shape of a secret. span-contract.md §Departures pins OTLP 1.12.0's proto at 0373fe874d44dc914aff4d7e9bc1e064d4a10a50 and names entityRefs and Span.type as members v1 doesn't define.
+- Your turn-119 choices are accepted: fail-closed defaults, {} for an absent resource or scope, window bounds as text. The file-name departures are accepted: facts.ts, not eval-facts.ts; drops in judge.ts, not normalize.ts; contract.ts added.
+- New-file reds were import failures. The tests in this round must go red on an assertion.
+
+CG-TD-C7 E (the review's, after your 22:07 analysis): S5's logger (G4, security-log.ts) writes an undefined member's own name in a drop pointer as its length (for example <undefined, 17 chars>), unless the name is a field name in the OTLP 1.12.0 proto at the contract's pin (0373fe87), which is written as it is. Names v1 defines, and array indexes, are written as they are. packages/trace's DropWarning is unchanged.
+
+HUMAN DECISION: CG-TD-C5 A; CG-TD-C6 A; CG-TD-C7 E
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Record each answer by its ID in the plan's §7, with E added to C7's options as defined above, and in audit.md. Amend the plan before any code, and list each amendment in your report:
+   - C5: the answer at G3.1, and a seam note in §6: the rule is to be written into span-contract.md §Kinds at its next change.
+   - C6: the builder step at G3.5.
+   - C7: the rule recorded for G4's security-log.ts. The allowed field-name list is to be taken from the pinned proto, as a fixed list the review can check, never typed from memory. G4's tests are a secret-shaped name written as a length, a 10 MB name written as a length, and entityRefs written as it is.
+   - The file-name departures at G3's table.
+   If the line as sent differs, follow it, and stop if it needs a judgment the answer doesn't give.
+3. C5, test-first: write the G3.1 test for an item matching two kinds (your subscribe plus gen_ai chat example, and gen_ai plus messaging). Show it red on an assertion against the current code (JudgeError is thrown, not the expected kind). Then change recognise to the answer and show it green.
+4. C6, test-first: write TC-TD-017 with the builder in packages/trace/test/support.ts.
+   - Its size assertion takes 16,273,652 from U2's measure, never from the builder (review-checks 13).
+   - Show a red on an assertion first: the size assertion against a builder that is not yet complete, or the ingest assertion before the item is accepted. Report which.
+   - Then green: accepted 1 and recorded.
+5. Nothing for C7 is built in G3. If you find E wrong, say so in your report, with your reasoning and sources, marked as yours.
+6. G3.7, gate-2, into /tmp/gen-69e9931b/g3/gate-2/ (mkdir -p first): §4 steps 1 to 13, each a command of its own, with its exit code reported, using step 1b as you ran it at gate-1. No steps 14 to 17 (CG-TD-A2).
+7. Commit G3, then push, watch CI, write the records, commit and push them, and stop, as RV118 steps 8 to 10 say. Do not start G4.
+
+RULES AND WHERE THEY COME FROM
+- RV118's rules, network list, reads and report list, and RV119's allowed writes (DEPENDENCIES.md for the two rows), hold unchanged. Both blocks are in audit.md; read them there.
+- Workflow and plan (Standing rules): any further build-time question is classified under prd-gap-classification.md before it is resolved. A specification gap or a contract-backed question is a stop.
+- Human: test-first, red on an assertion, then green. Every command runs in the foreground with Bash timeout 600000. Commit messages go inline, say "for #64", never a closing keyword, and end with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Review: if the design is silent or contradictory on a case, stop and ask with a recommendation; never pick an answer. Never shape code or tests to avoid a check. A red check is fixed, never rerun until it passes. A refused command is a stop, never retried in another form (hazard 4). Every timestamp, SHA and run ID is copied from the command that produced it (hazard 27).
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict.
+
+OUT OF BOUNDS: RV118's list unchanged. In particular: no contract change (C5's and C2's rules go in the plan only), G4 and later (C7 is G4's), earlier packages' code, image builds and stack commands, opening a PR, merging, tagging."
+**AI Response**: "Block recorded as received (step 1). Decision line: HUMAN DECISION: CG-TD-C5 A; CG-TD-C6 A; CG-TD-C7 E. Next: record the answers in the plan's section 7 and here, amend the plan, then C5 and C6 test-first."
+**Context**: Construction, U4 trace-data, G3. Reviewer block RV120 received.
+
+---
+
+## Construction — G3, CG-TD-C5 to C7 answers recorded; plan amended
+**Timestamp**: 2026-12-25T22:19:38Z
+**User Input**: "HUMAN DECISION: CG-TD-C5 A; CG-TD-C6 A; CG-TD-C7 E"
+**AI Response**: "Answers recorded by ID in the plan's section 7; C7 gains option E as RV120 defines it, and the generator's withdrawal of A (22:07) is noted there. Plan amended before any code: (1) C5 A at G3.1, which is reopened (unticked) until its test is red then green; section 6 decision 10 with the seam note that the rule is to be written into span-contract.md section Kinds at its next change, no contract change in U4. (2) C6 A at G3.5, reopened (unticked): the maximum-size item builder in packages/trace/test/support.ts, its size asserted against TC-SC-009's 16,273,652 (contract/test/span-contract.test.ts:532), never the builder's own figure, then submitted alone, accepted 1 and recorded. (3) C7 E recorded below G4's file table for security-log.ts: the allowed field-name list taken from the pinned proto (0373fe87) as a fixed list the review can check, never typed from memory; G4's tests a secret-shaped name, a 10 MB name, and entityRefs. Nothing for C7 in G3. (4) The file-name departures at G3's table (facts.ts row; a new contract.ts row naming the drops in judge.ts) and as section 6 decision 11."
+**Context**: Construction, U4 trace-data, G3, before C5 and C6's code.
+
+---

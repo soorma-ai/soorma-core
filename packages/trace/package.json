@@ -1,0 +1,29 @@
+{
+  "name": "@soorma/trace",
+  "private": true,
+  "description": "Trace data (M2 U4): span submission's judgement, sampling, capture, stamping and identity rule, recorded in one transaction; the agent's read; Eval's trace facts",
+  "type": "module",
+  "license": "FSL-1.1-ALv2",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@soorma/attribution": "workspace:*",
+    "@soorma/contract": "workspace:*",
+    "@soorma/env-store": "workspace:*",
+    "@soorma/jcs": "workspace:*",
+    "@soorma/service-kit": "workspace:*",
+    "ajv": "8.20.0",
+    "yaml": "2.9.1"
+  }
+}
