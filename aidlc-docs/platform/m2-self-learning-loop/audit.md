@@ -10566,3 +10566,103 @@ OUT OF BOUNDS:
 **Context**: CONSTRUCTION, U4 trace-data, Functional Design amended (TD-NFR-Q9 A)
 
 ---
+
+## NFR Requirements (U4 trace-data): Approval Prompt
+**Timestamp**: 2026-12-25T02:17:02Z
+**User Input**: "(none; RV106 Step 7)"
+**AI Response**: "NFR Requirements artifacts written and committed as bb4f2ec (for #64), pushed to dev; CI run 51707672192 success (headSha bb4f2ec5bb449aef0f1577a3a47d1fb3123c42ec). construction/trace-data/nfr-requirements/nfr-requirements.md: OBS section 9 NFR Profile at prd-observability-v1.2 carried (data face only); NFR-TD-01 to 17 from TD-NFR-Q1 to Q9 A; build-time questions TD-NFR-B1 (readTraces keeps M1's S4 read pattern, no new deadline), B2 (byte-budget waiters in arrival order), B3 (page size measured as summed UTF-8 JSON bytes), B4 (overloads logged as throttle.refused with a code per limit), each classified technology before resolving. tech-stack-decisions.md: T-TD-01 to 10, no new dependency. Security compliance per clause (local-only): no finding; hosted clauses N/A for the milestone, carried. Invariants: I1 to I10 covered (I2, I7, I8 strengthened), I11 N/A; no finding. L1 re-check: covered 23, N/A 2, missing 0. Premise corrected while writing: E's store has M1's on-demand backup (pg_dump of the whole soorma_env database, deploy/local/compose.yaml:411 to :420), which TD-NFR-Q5's recommendation did not mention; NFR-TD-09 records it, and replication and hosted backups stay carried. Presented the standard 2-option completion: Request Changes, or Continue to Next Stage: Infrastructure Design for trace-data."
+**Context**: CONSTRUCTION, U4 trace-data, NFR Requirements completion presented; awaiting approval
+
+---
+
+## Human Input: RV107 (review block)
+**Timestamp**: 2026-12-25T02:30:26Z
+**User Input**: "soorma-core M2, RV107: U4 NFR Requirements approved; start U4's Infrastructure Design and stop at its first questions
+
+STEP 1, BEFORE ANY OTHER COMMAND: record this whole block, as sent, in audit.md as the human's input. Take the timestamp from `date -u +\"%Y-%m-%dT%H:%M:%SZ\"` FIRST, then append with `cat >>` and a quoted heredoc that contains that literal value.
+COMPACTION RULE: if your context is compacted at any point, your FIRST command afterwards is to read this block back from audit.md (grep -n for its first line, then sed -n over the entry). Only then continue.
+Quote the HUMAN DECISION line in your reply.
+
+VERIFIED STATE (checked by the review)
+- origin/dev = bb4f2ec5bb449aef0f1577a3a47d1fb3123c42ec (U4 NFR Requirements; FD pageSize amended to limit), parent 438d34b. CI run 51707672192: success. Uncommitted: the approval-prompt audit entry.
+- construction/trace-data/nfr-requirements/ holds nfr-requirements.md (NFR-TD-01 to 17) and tech-stack-decisions.md (T-TD-01 to 10). NFR-TD-04 leaves S5's memory limit to Infrastructure Design.
+- deploy/local/compose.yaml sets synchronous_commit=on at :202, :337 and :554. Its e-backup service (:411-420) dumps the whole soorma_env database.
+- The human approved NFR Requirements through the review's question, choosing \"Continue to Next Stage (Recommended)\", with TD-NFR-Q5 A kept and B1 to B4 accepted. That is RV107-Q1 A.
+- TD-Q7 A, the human's: NFR Design SKIP; Infrastructure Design EXECUTE. What it sets: S5's image and --forbid list; the local stack's e-plane-gateway and e2-plane-gateway; E's store role for S5 (M2-TECH-05); the CI image leg and the parallel legs; DO-3.
+
+HUMAN DECISION: RV107-Q1 A
+
+STEPS
+1. Record this block (above).
+2. git fetch. Confirm origin/dev = bb4f2ec and the stash list is empty. On any difference, stop and report.
+3. Record RV107-Q1 A in audit.md, with B1 to B4 accepted and TD-NFR-Q5 A kept. In aidlc-state.md, mark U4's NFR Requirements APPROVED and NFR Design SKIPPED (TD-Q7 A).
+4. Start Infrastructure Design for U4, following construction/infrastructure-design.md: the plan and its questions.
+   - Cover what TD-Q7 A lists, S5's memory limit (NFR-TD-04), and migrations 0007 and 0008's roles: trace_identities and trace_items, reachable only by S5's role (BR-TD-34; M2-TECH-05).
+   - Read how M1's services and U5's NP-AR rules set images, roles and the stack before you propose anything: services.md, compose.yaml, and M1's infrastructure-design artifacts.
+   - Classify each build-time question under prd-gap-classification.md before resolving it.
+5. Commit the approvals and the plan's records (\"for #64\"); the plan is git-ignored. Push, and watch CI in the foreground.
+6. Stop at Infrastructure Design's first questions. Report:
+   - the commit SHA and its CI run;
+   - the plan's location;
+   - each question with its options, your recommendation, reasoning and sources.
+
+RULES AND WHERE THEY COME FROM
+- workflow (CLAUDE.md Per-Unit Loop; infrastructure-design.md; prd-gap-classification.md; question-format-guide.md; content-validation.md):
+  - Every answer is logged in audit.md by question ID.
+  - audit.md is append-only, with real timestamps, and never rewritten whole.
+  - Write \"for #N\", never a closing keyword.
+  - On every question, give your own recommendation with reasoning and sources.
+- human:
+  - TD-Q7 A.
+  - Every command runs in the foreground with Bash timeout 600000. No background tasks.
+  - On a CI watch timeout, run the same watch once more and report. Watching again is not a rerun of CI.
+  - Seams for deferred scope.
+  - The S1 image is built whenever a group reaches S1's dependencies.
+  - Commit messages go inline (heredoc to `git commit -F -`) and end with \"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\".
+- review:
+  - Label any figure not read from a source this session as recalled.
+  - Before you build on an earlier unit's contract item, read that unit's answered questions about it.
+  - Never run a command that reads stdin with nothing piped to it.
+  - A refused command is a stop. A network timeout gets one logged retry, then a stop.
+  - Never use git stash, reset, checkout of files, or any command that sets aside uncommitted work.
+  - Never read ~/.claude (memory files included) or any transcript.
+  - Create each scratch folder (mkdir -p) before any command redirects into it.
+
+Network: git fetch/push to origin (soorma-core); git fetch --tags (soorma-prd); gh run list/view/watch for soorma-ai/soorma-core.
+Reads: soorma-core; soorma-prd at its recorded tags; soorma-aidlc's .aidlc-rule-details (read only).
+Allowed writes:
+- aidlc-state.md; audit.md;
+- U4's Infrastructure Design plan and question file under construction/working/ (git-ignored);
+- scratch under /tmp/gen-69e9931b/.
+
+Precedence: on any conflict, the workflow rules win, except for RV8-Q1 and QA-Q2 A.
+
+OUT OF BOUNDS:
+- answering the questions yourself;
+- Infrastructure Design artifacts before the answers;
+- code, compose, CI, contract or test changes;
+- Docker commands;
+- any write to soorma-prd, soorma-aidlc, the brief or any PRD;
+- issues, merges, tags and PRs;
+- settings;
+- ~/.claude and transcripts."
+**AI Response**: "Recorded before any other command (RV107 Step 1)."
+**Context**: CONSTRUCTION, U4 trace-data, NFR Requirements approval; Infrastructure Design start
+
+---
+
+## NFR Requirements (U4 trace-data): Approval Recorded
+**Timestamp**: 2026-12-25T02:31:10Z
+**User Input**: "HUMAN DECISION: RV107-Q1 A"
+**AI Response**: "RV107-Q1 A recorded: NFR Requirements for U4 trace-data APPROVED (Continue to Next Stage), chosen through the review's question. TD-NFR-Q5 A kept (the on-demand backup premise correction accepted; NFR-TD-09 stands). TD-NFR-B1 accepted (readTraces keeps M1's S4 read pattern, no new deadline); TD-NFR-B2 accepted (byte-budget waiters in arrival order); TD-NFR-B3 accepted (a page's 4 MiB measured as summed UTF-8 JSON bytes); TD-NFR-B4 accepted (overloads logged as throttle.refused with a code per limit). aidlc-state.md: NFR Requirements [x] APPROVED; NFR Design SKIP (TD-Q7 A); Infrastructure Design started."
+**Context**: CONSTRUCTION, U4 trace-data, NFR Requirements approved; NFR Design skipped; Infrastructure Design next
+
+---
+
+## Infrastructure Design (U4 trace-data): Plan and Questions
+**Timestamp**: 2026-12-25T02:39:12Z
+**User Input**: "(none; RV107 Step 4)"
+**AI Response**: "Infrastructure Design started for U4 trace-data (TD-Q7 A). Plan and questions: construction/working/trace-data-infrastructure-design-plan.md (git-ignored), I1 to I5 done. Read first: M1 shared-infrastructure.md; M1 U7 event-transport Infrastructure Design and its code summary's memory record (S4 idle 67.6 MiB, peak 396.9 MiB of 512m); M1 U5 NP-AR-08 and NP-AR-09; deploy/local/compose.yaml, db/env-roles.sql, env-pg_hba.conf, init script, secrets-init/env.sh, config/tenancy.yaml; packages/config/src/tenancy.ts; migration 0006; ci.yml and runs 51277711816 and 51191281364 (image job 7 min 20 s and 6 min 51 s, the four images about 1 min 40 s); services.md, component-dependency.md, unit-of-work-dependency.md; DO-3 and AD-A4; ci-image-job's parallel-legs record; U1's check order for S5 and contract/conventions/envelope.md. Questions, each classified technology (OBS section 15 I11, prd.md:2052; M2-TECH-05), none contract-backed: TD-ID-Q1 S5's mem_limit (recommend A, 768m; estimate about 565 MiB, mine, on the condition that the read passes stored JSON text raw; stop above 691 MiB); TD-ID-Q2 the seal ring in S5 (found while writing the plan: readTraces is envelope-bearing, step 7 verifies a forwarded seal, the seal is an HMAC and M1 mounts it only into S4; recommend A, mount it into S5, verify only, with an import check); TD-ID-Q3 P9's no-shared-secret check, which would refuse S5 naming S4's agent verify half (recommend A, widen it to S4 and S5 of one environment only); TD-ID-Q4 the CI image job (recommend A, one serial job with S5 added, parallel legs re-deferred with numbers; the AD read #26's 'revisit' as 'gains'); TD-ID-Q5 DO-3's reach (recommend A, S3 and S4 both forbid the three plane packages; AD-A4 did not consider S4); TD-ID-Q6 a log-pseudonym key for S5 (recommend A, none, as S4; BR-TD-31's phrase read as M1's agent logging, no FD edit); TD-ID-Q7 S5's role soorma_env_plane and the grants of 0007 and 0008 (recommend A: one role; 0007 grants SELECT, INSERT on trace_identities and trace_items, SELECT on trace_settings, 0006's reads, INSERT on attribution_records, no UPDATE or DELETE; 0008 grants nothing); TD-ID-Q8 proposals P-01 to P-18 (M1's patterns applied to S5, and the seams for U5, U7, U8 and U9) (recommend A). Stopped at the first questions (RV107 Step 6)."
+**Context**: CONSTRUCTION, U4 trace-data, Infrastructure Design Part 1: plan and questions; awaiting answers
+
+---
