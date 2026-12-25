@@ -10966,3 +10966,116 @@ OUT OF BOUNDS:
 **Context**: CONSTRUCTION, U4 trace-data, Construction Design PR gate recorded PENDING
 
 ---
+
+## Construction Design PR Gate (U4 trace-data): PR Opened, Checks Green
+**Timestamp**: 2026-12-25T04:22:05Z
+**User Input**: "(none; RV110 Steps 4 to 6)"
+**AI Response**: "Before creating the PR: closing_keywords.py on /tmp/gen-69e9931b/rv110/pr-body.md as written and joined, exit 0 each; on each of the 8 commit messages in origin/main..origin/dev (8c489f4, 6849888, 438d34b, bb4f2ec, ac6eb70, 196f3ae, ef3941c, aa74f65), as written and joined, exit 0 each. The diff origin/main..origin/dev: 15 files, none outside aidlc-docs/. Opened https://github.com/soorma-ai/soorma-core/pull/85 (dev to main, WP-Q2 A; RV8-Q1 A) with gh pr create --body-file, title 'feat(construction): trace-data design complete (platform/m2-self-learning-loop)'. gh pr view 85: closingIssuesReferences [], headRefOid aa74f65d136e04eb6a80cc9554fd18f2f1701554, baseRefName main. gh pr checks 85 --watch, exit 0: PR CI run 51723380541 (Build, check, and test pass; Changed files pass; Dependency review pass; Images skipping; SBOM skipping); push CI run 51722852058 (Build, check, and test pass; Changed files pass; Images, Dependency review, SBOM skipping); cla-assistant run 51723380780 pass. mergeStateStatus CLEAN. Not merged: the gate stays PENDING until the human confirms (pr-checkpoint 5.8). This entry and the PR details in aidlc-state.md are left uncommitted so the PR's head does not move."
+**Context**: CONSTRUCTION, U4 trace-data, Construction Design PR 85 open with green checks; awaiting the human's confirmation
+
+---
+
+## Human Input: RV111 (review block)
+**Timestamp**: 2026-12-25T04:33:52Z
+**User Input**: "soorma-core M2, RV111: U4 design PR 85 merged; sync dev, then plan U4's Code Generation and stop at its questions
+
+STEP 1, BEFORE ANY OTHER COMMAND: record this whole block, as sent, in audit.md as the human's input. Take the timestamp from `date -u +\"%Y-%m-%dT%H:%M:%SZ\"` FIRST, then append with `cat >>` and a quoted heredoc that contains that literal value.
+COMPACTION RULE: if your context is compacted at any point, your FIRST command afterwards is to read this block back from audit.md (grep -n for its first line, then sed -n over the entry). Only then continue.
+Quote the HUMAN DECISION line in your reply.
+
+VERIFIED STATE (checked by the review)
+- PR 85 (dev to main, U4 Construction Design) is MERGED, at 2026-12-25T04:23:48Z, as 9e403320bdf90302e0bda7321f0a94ddb13b0d86.
+  - Its parents are 1301a49 and aa74f65. Its tree, 8b58091, equals that of aa74f65, the head CI tested.
+  - It is origin/main's head. closingIssuesReferences is []. #64 is OPEN.
+- Before the merge, the review ran the checklist (7 of 7). Required checks passed on PR run 51723380541 for aa74f65: cla-assistant; Build, check, and test; Dependency review. Images was skipped (aidlc-docs only).
+- origin/dev = aa74f65. Uncommitted: aidlc-state.md and audit.md (PR 85's record).
+- The human confirmed the merge, choosing \"Merge #85 (Recommended)\", which approves U4's Construction Design gate (pr-checkpoint §5.8). That is RV111-Q1 A.
+- U3's Code Generation plan is the form to follow:
+  - groups G1 to G5, each with its gate (plan §4 steps 1 to 17), commit and CI;
+  - a cadence question (CG-IC-A1 A: stop after each group);
+  - §3's list of changes to earlier units' tests, with their classes;
+  - the code PR at the last group.
+
+HUMAN DECISION: RV111-Q1 A
+
+STEPS
+1. Record this block (above).
+2. Sync: git fetch. On dev, `git merge --ff-only origin/main`. It must fast-forward to 9e40332, changing no file; any other result is a stop. Confirm `git merge-base --is-ancestor origin/main dev` exits 0, and that the stash list is empty.
+3. Record PR 85's merge and the design gate APPROVED in aidlc-state.md. Commit with the uncommitted records (\"for #64\"), push, and watch CI in the foreground.
+4. Unit Initialization for Code Generation: reload the enabled extensions' rules, log it, and keep prd-gap-classification.md active.
+5. Code Generation Part 1, following construction/code-generation.md, in U3's plan form. Write construction/working/trace-data-code-generation-plan.md (git-ignored) with:
+   - groups, each with its files, test-first steps, TCs and BRs;
+   - the gate (U3's §4 steps 1 to 17), adding S5's image and stack legs per Infrastructure Design;
+   - the S1 image built whenever a group reaches S1's dependencies;
+   - §3's foreseen changes to earlier units' code, tests, helpers and scripts, each classed; B3's S4 key-copy assertion is among them;
+   - DO-3, DO-5, DO-9 and DO-11 placed in groups;
+   - migrations 0007 and 0008, and the soorma_env_plane role;
+   - the L1 rows and invariants mapped to groups;
+   - S5's memory measurement and its stop above 691 MiB;
+   - the code PR at the last group;
+   - a refusal sweep, as U3's plan had;
+   - your questions, cadence among them, each with your recommendation.
+   Classify any build-time question before you resolve it.
+6. Commit the records (\"for #64\"); the plan is git-ignored. Push, and watch CI in the foreground.
+7. Stop at the plan's questions. Report:
+   - the sync;
+   - the commits and their CI runs;
+   - the plan's location;
+   - the groups, one line each;
+   - §3's class 3 changes;
+   - each question with its options, your recommendation, reasoning and sources.
+   Write no code.
+
+RULES AND WHERE THEY COME FROM
+- workflow (CLAUDE.md Per-Unit Loop; code-generation.md; prd-gap-classification.md; question-format-guide.md; content-validation.md):
+  - Part 1's plan is approved before Part 2.
+  - Classify changes to earlier units' tests. A class 3 change stops for the user.
+  - audit.md is append-only, with real timestamps, and never rewritten whole.
+  - Write \"for #N\", never a closing keyword.
+  - On every question, give your own recommendation with reasoning and sources.
+- human:
+  - Every command runs in the foreground with Bash timeout 600000. No background tasks.
+  - On a CI watch timeout, run the same watch once more and report. Watching again is not a rerun of CI.
+  - Test-first, red then green, when code starts.
+  - Seams for deferred scope.
+  - The S1 image is built whenever a group reaches S1's dependencies.
+  - Commit messages go inline (heredoc to `git commit -F -`) and end with \"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\".
+  - Dependabot and dependency upgrades are the human's separate work.
+- review:
+  - Before you build on an earlier unit's contract item, read that unit's answered questions about it.
+  - Never run a command that reads stdin with nothing piped to it.
+  - A refused command is a stop. A network timeout gets one logged retry, then a stop.
+  - Never end a process by PID or signal.
+  - Never use git stash, reset, checkout of files, or any command that sets aside uncommitted work.
+  - Never read ~/.claude (memory files included) or any transcript.
+  - Create each scratch folder (mkdir -p) before any command redirects into it.
+
+Network: git fetch/push to origin (soorma-core); git fetch --tags (soorma-prd); gh run list/view/watch for soorma-ai/soorma-core.
+Reads: soorma-core; soorma-prd at its recorded tags; soorma-aidlc's .aidlc-rule-details (read only).
+Allowed writes:
+- aidlc-state.md; audit.md;
+- construction/working/trace-data-code-generation-plan.md (git-ignored);
+- scratch under /tmp/gen-69e9931b/.
+
+Precedence: on any conflict, the workflow rules win, except for RV8-Q1 and QA-Q2 A.
+
+OUT OF BOUNDS:
+- any code, compose, CI, contract or test change;
+- Docker commands;
+- design or spec edits;
+- any write to soorma-prd, soorma-aidlc, the brief or any PRD;
+- issues, merges, tags and PRs;
+- settings;
+- ~/.claude and transcripts."
+**AI Response**: "Recorded before any other command (RV111 Step 1)."
+**Context**: CONSTRUCTION, U4 trace-data, design PR 85 merged; sync; Code Generation Part 1
+
+---
+
+## Construction Design PR Gate (U4 trace-data): Approved; dev Synced
+**Timestamp**: 2026-12-25T04:34:34Z
+**User Input**: "HUMAN DECISION: RV111-Q1 A"
+**AI Response**: "RV111-Q1 A recorded: the human confirmed the merge of PR 85, which approves U4's Construction Design gate (pr-checkpoint 5.8). PR 85 merged by the review as 9e403320bdf90302e0bda7321f0a94ddb13b0d86 at 2026-12-25T04:23:48Z, parents 1301a49 and aa74f65, its tree 8b58091 equal to aa74f65's; closingIssuesReferences []; #64 open. Sync: git fetch; on dev, git merge --ff-only origin/main fast-forwarded aa74f65..9e40332, no file changed; git merge-base --is-ancestor origin/main dev exit 0; stash list empty. aidlc-state.md: Construction Design PR Gate — trace-data APPROVED; Code Generation Part 1 started."
+**Context**: CONSTRUCTION, U4 trace-data, design gate approved; Code Generation next
+
+---
