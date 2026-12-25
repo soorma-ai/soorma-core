@@ -8,6 +8,11 @@
 # (conventions/envelope.md). Shared definitions are referenced from
 # conventions/components.openapi.yaml, never copied. The written rules are in
 # conventions/*.md.
+#
+# M2 U4 trace-data adds the two Observability operations: span submission
+# (submitSpans), the one credential-only operation here, with no draft
+# (conventions/spans.md; checkS5Draft's exemption), and the agent's trace read
+# (readTraces), envelope-bearing.
 openapi: 3.1.1
 info:
   title: soorma plane-gateway (S5)
@@ -15,13 +20,430 @@ info:
   description: >-
     The planes' agent operations in an environment: span submission, trace
     reads, memory writes, recall and proposals, and offline evaluation runs.
-    No operation yet: each is added with the unit that builds it. Pre-release
-    (0.y.z): see conventions/pre-release.md.
+    Each is added with the unit that builds it: span submission and the trace
+    read are defined. Pre-release (0.y.z): see conventions/pre-release.md.
   license:
     name: Apache 2.0
     identifier: Apache-2.0
-paths: {}
+paths:
+  /spans:
+    post:
+      operationId: submitSpans
+      x-soorma-since: 0.2.0
+      summary: Submit spans
+      description: >-
+        An agent instance submits an OTLP/HTTP JSON export with a valid agent
+        credential alone: no envelope and no draft (conventions/spans.md). The
+        submission is refused whole only on the grounds conventions/errors.md
+        lists for it; otherwise each item is judged on its own against the
+        declared span contract version (span contract v1, §Item judgement), and
+        the platform stamps, samples and captures each kept item, records it
+        under the item identity rule, and answers with what it did. Requires no
+        permission. A refusal and an availability failure record nothing and
+        carry no settings.
+      security:
+        - agentCredential: []
+      parameters:
+        - $ref: 'conventions/components.openapi.yaml#/components/parameters/SoormaContractVersion'
+        - $ref: 'conventions/components.openapi.yaml#/components/parameters/SoormaSpanContractVersion'
+      requestBody:
+        required: true
+        description: >-
+          The JSON mapping of an OpenTelemetry ExportTraceServiceRequest, at most
+          the body bound (16777216 bytes, span contract v1 bounds.json
+          bodyBound). The containers above the items are checked whole; every
+          entry of a spans array is an item, judged by itself. Protobuf is not
+          accepted in 0.2.0.
+        content:
+          application/json:
+            schema:
+              $ref: 'span-contract/v1/span-item.schema.json#/$defs/ExportTraceServiceRequest'
+      responses:
+        '200':
+          description: >-
+            Accepted. What was recorded, rejected, dropped by sampling and found
+            already recorded, and the settings in effect.
+          headers:
+            Soorma-Contract-Version:
+              $ref: '#/components/headers/Soorma-Contract-Version'
+            Soorma-Request-Id:
+              $ref: '#/components/headers/Soorma-Request-Id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubmissionResult'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/CredentialRefused'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+  /trace-reads:
+    post:
+      operationId: readTraces
+      x-soorma-since: 0.2.0
+      summary: Read traces
+      description: >-
+        An agent instance reads this environment's recorded items, out of the
+        request path, with a draft. Exactly one selection: a trace (traceId), or
+        a window over recorded at (from inclusive, to exclusive), which
+        logicalAgents and kinds may narrow. Items are ordered by (recorded at,
+        trace, span), at most limit per page (1 to 512, default 512) and at most
+        4 MiB of items as serialized, always at least one item; nextCursor is
+        present while more remain. Requires trace:read. The read is recorded.
+      security:
+        - agentCredential: []
+      parameters:
+        - $ref: 'conventions/components.openapi.yaml#/components/parameters/SoormaContractVersion'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TraceReadRequest'
+      responses:
+        '200':
+          description: A page of items, and the cursor for the next page while more remain.
+          headers:
+            Soorma-Contract-Version:
+              $ref: '#/components/headers/Soorma-Contract-Version'
+            Soorma-Request-Id:
+              $ref: '#/components/headers/Soorma-Request-Id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TracePage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/CredentialRefused'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/Unavailable'
 components:
+  schemas:
+    # Request side: closed, every string bounded.
+    TraceReadRequest:
+      description: >-
+        A trace read, with the draft and exactly one selection: traceId, or from
+        and to. Nothing else. from is before to, checked in code. A cursor is
+        valid only for the caller, environment and selection that received it.
+      type: object
+      additionalProperties: false
+      required:
+        - draft
+      properties:
+        draft:
+          $ref: 'conventions/components.openapi.yaml#/components/schemas/Draft'
+        traceId:
+          $ref: 'conventions/components.openapi.yaml#/components/schemas/TraceIdentifier'
+        from:
+          description: The window's start over recorded at, inclusive. RFC 3339, with an offset.
+          type: string
+          maxLength: 35
+          pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]{1,9})?(Z|[+-][0-9]{2}:[0-9]{2})$'
+        to:
+          description: The window's end over recorded at, exclusive. RFC 3339, with an offset.
+          type: string
+          maxLength: 35
+          pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]{1,9})?(Z|[+-][0-9]{2}:[0-9]{2})$'
+        logicalAgents:
+          description: Narrows the selection to items stamped with these logical agents.
+          type: array
+          minItems: 1
+          maxItems: 64
+          items:
+            $ref: 'conventions/components.openapi.yaml#/components/schemas/LogicalAgentIdentifier'
+        kinds:
+          description: Narrows the selection to items of these kinds.
+          type: array
+          minItems: 1
+          maxItems: 16
+          items:
+            $ref: '#/components/schemas/TraceItemKind'
+        limit:
+          description: The most items in a page, 1 to 512. Absent means 512.
+          type: integer
+          minimum: 1
+          maximum: 512
+        cursor:
+          $ref: 'conventions/components.openapi.yaml#/components/schemas/Cursor'
+      # Exactly one selection. Each branch names its members again, empty, so
+      # the strict validator finds each required member defined.
+      oneOf:
+        - required:
+            - traceId
+          properties:
+            traceId: {}
+        - required:
+            - from
+            - to
+          properties:
+            from: {}
+            to: {}
+      dependentRequired:
+        from:
+          - to
+        to:
+          - from
+    TraceItemKind:
+      description: >-
+        An item's kind, as span contract v1 §Kinds recognises it. An open set: a
+        kind the platform does not yet recognise selects nothing.
+      anyOf:
+        - enum:
+            - agent_invocation
+            - model_call
+            - tool_call
+            - publish
+            - delivery_processing
+            - platform_call
+            - continuation
+            - unrecognised
+        - type: string
+          maxLength: 64
+          pattern: '^[a-z][a-z0-9_]*$'
+
+    # Received side: open, codes and reasons open sets.
+    SubmissionResult:
+      description: >-
+        An accepted submission's result (received side). Open to unknown fields.
+        accepted + the number of rejected entries + droppedBySampling +
+        alreadyRecorded equals the number of items submitted.
+      type: object
+      additionalProperties: true
+      required:
+        - accepted
+        - rejected
+        - droppedBySampling
+        - alreadyRecorded
+        - settings
+      properties:
+        accepted:
+          description: The items recorded.
+          type: integer
+        rejected:
+          description: The items rejected, in submission order, each with its pointer and reason.
+          type: array
+          items:
+            $ref: '#/components/schemas/RejectedItem'
+        droppedBySampling:
+          description: The well-formed items not recorded under the sampling setting.
+          type: integer
+        alreadyRecorded:
+          description: >-
+            The items found already recorded: an item whose identity is recorded,
+            from the same logical agent, with matching structure. Done: submit
+            it no more.
+          type: integer
+        settings:
+          $ref: 'conventions/components.openapi.yaml#/components/schemas/Settings'
+    RejectedItem:
+      description: >-
+        A rejected item (received side): a JSON Pointer into the request, and its
+        one reason, the first in judgement order. traceId and spanId as
+        received, each when it is a well-formed identifier. Open to unknown
+        fields.
+      type: object
+      additionalProperties: true
+      required:
+        - pointer
+        - reason
+      properties:
+        pointer:
+          type: string
+        reason:
+          $ref: '#/components/schemas/SpanRejectionReason'
+        traceId:
+          type: string
+        spanId:
+          type: string
+    SpanRejectionReason:
+      description: >-
+        Why an item was rejected. An open set: tolerate reasons you do not know,
+        and treat an unknown reason as final. beyond_bound: the item came after
+        the item bound and was not judged; it may be submitted again. duplicate:
+        its identity is recorded or spent in this environment and the item is
+        not that recorded item; final. Every other reason is malformed or
+        reserved (span contract v1, §Item judgement); final.
+      anyOf:
+        - enum:
+            - missing_member
+            - identifier_malformed
+            - identifier_zero
+            - reserved_attribute
+            - reserved_event_name
+            - required_attribute_missing
+            - attribute_key_repeated
+            - continuation_member
+            - member_over_bound
+            - type
+            - beyond_bound
+            - duplicate
+        - type: string
+    TracePage:
+      description: A page of a trace read (received side). Open to unknown fields.
+      type: object
+      additionalProperties: true
+      required:
+        - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/TraceItem'
+        nextCursor:
+          $ref: 'conventions/components.openapi.yaml#/components/schemas/NextCursor'
+    TraceItem:
+      description: >-
+        One recorded item, in OTLP JSON shapes, as recorded: its resource, its
+        instrumentation scope, and its span, with content per its content state
+        and the platform's seven stamps as span attributes. soorma.environment,
+        soorma.logical_agent, soorma.instance, soorma.class (an ItemClass) and
+        soorma.content_state (a ContentState) as stringValue; soorma.recorded_at
+        (Unix nanoseconds) and soorma.span_contract_version as intValue. Open to
+        unknown fields at every level.
+      type: object
+      additionalProperties: true
+      required:
+        - resource
+        - scope
+        - span
+      properties:
+        resource:
+          type: object
+          additionalProperties: true
+        scope:
+          type: object
+          additionalProperties: true
+        span:
+          type: object
+          additionalProperties: true
+    ItemClass:
+      description: >-
+        An item's class, soorma.class: asserted, an item an agent emitted;
+        observed, an item the platform derived. An open set: tolerate classes
+        you do not know.
+      anyOf:
+        - enum:
+            - asserted
+            - observed
+        - type: string
+    ContentState:
+      description: >-
+        An item's content state, soorma.content_state: captured, its content
+        recorded; not_captured, its content removed at ingest by the capture
+        setting. An open set: tolerate states you do not know.
+      anyOf:
+        - enum:
+            - captured
+            - not_captured
+        - type: string
+
+  headers:
+    Soorma-Contract-Version:
+      $ref: 'conventions/components.openapi.yaml#/components/headers/Soorma-Contract-Version'
+    Soorma-Request-Id:
+      $ref: 'conventions/components.openapi.yaml#/components/headers/Soorma-Request-Id'
+    Retry-After:
+      $ref: 'conventions/components.openapi.yaml#/components/headers/Retry-After'
+    WWW-Authenticate:
+      description: Bearer, on a 401 (RFC 6750). Never on a 403.
+      required: true
+      schema:
+        type: string
+
+  responses:
+    BadRequest:
+      description: >-
+        malformed_request or unsupported_contract_version; on submitSpans,
+        unsupported_contract_version also for the Soorma-Span-Contract-Version
+        header, naming it, with supportedSpanContractVersions; on readTraces,
+        also stamped_field_set, unknown_field, invalid_inbound_context,
+        chain_too_deep, or envelope_too_large.
+      headers:
+        Soorma-Contract-Version:
+          $ref: '#/components/headers/Soorma-Contract-Version'
+        Soorma-Request-Id:
+          $ref: '#/components/headers/Soorma-Request-Id'
+      content:
+        application/problem+json:
+          schema:
+            $ref: 'conventions/components.openapi.yaml#/components/schemas/Problem'
+    CredentialRefused:
+      description: credential_refused or credential_expired.
+      headers:
+        Soorma-Contract-Version:
+          $ref: '#/components/headers/Soorma-Contract-Version'
+        Soorma-Request-Id:
+          $ref: '#/components/headers/Soorma-Request-Id'
+        WWW-Authenticate:
+          $ref: '#/components/headers/WWW-Authenticate'
+      content:
+        application/problem+json:
+          schema:
+            $ref: 'conventions/components.openapi.yaml#/components/schemas/Problem'
+    Forbidden:
+      description: forbidden (authority denied). No WWW-Authenticate.
+      headers:
+        Soorma-Contract-Version:
+          $ref: '#/components/headers/Soorma-Contract-Version'
+        Soorma-Request-Id:
+          $ref: '#/components/headers/Soorma-Request-Id'
+      content:
+        application/problem+json:
+          schema:
+            $ref: 'conventions/components.openapi.yaml#/components/schemas/Problem'
+    PayloadTooLarge:
+      description: >-
+        payload_too_large: the body exceeds its operation's limit, checked before
+        the credential is read. submitSpans: the body bound, 16777216 bytes (span
+        contract v1 bounds.json bodyBound). readTraces: 64 KiB.
+      headers:
+        Soorma-Contract-Version:
+          $ref: '#/components/headers/Soorma-Contract-Version'
+        Soorma-Request-Id:
+          $ref: '#/components/headers/Soorma-Request-Id'
+      content:
+        application/problem+json:
+          schema:
+            $ref: 'conventions/components.openapi.yaml#/components/schemas/Problem'
+    Unavailable:
+      description: >-
+        unavailable, with Retry-After. The request fails closed: nothing is
+        recorded and no settings are returned.
+      headers:
+        Soorma-Contract-Version:
+          $ref: '#/components/headers/Soorma-Contract-Version'
+        Soorma-Request-Id:
+          $ref: '#/components/headers/Soorma-Request-Id'
+        Retry-After:
+          $ref: '#/components/headers/Retry-After'
+      content:
+        application/problem+json:
+          schema:
+            $ref: 'conventions/components.openapi.yaml#/components/schemas/Problem'
+    InternalError:
+      description: internal_error, with no detail.
+      headers:
+        Soorma-Contract-Version:
+          $ref: '#/components/headers/Soorma-Contract-Version'
+        Soorma-Request-Id:
+          $ref: '#/components/headers/Soorma-Request-Id'
+      content:
+        application/problem+json:
+          schema:
+            $ref: 'conventions/components.openapi.yaml#/components/schemas/Problem'
+
   securitySchemes:
     agentCredential:
       $ref: 'conventions/components.openapi.yaml#/components/securitySchemes/agentCredential'

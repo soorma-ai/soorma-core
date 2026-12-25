@@ -1,0 +1,22 @@
+// SPDX-License-Identifier: Apache-2.0
+// M2 U4 (CG-TD-A4 A): the shared reason table (span/reasons.ts), compiled to
+// dist/span and exported as @soorma/contract/span-contract. Referenced by
+// the root tsconfig.build.json (CG-TD-B1 A), so the workspace build compiles
+// it; M1's images, which never import it, do not.
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "allowImportingTsExtensions": false,
+    "rewriteRelativeImportExtensions": true,
+    "declaration": true,
+    "declarationMap": false,
+    "composite": true,
+    "customConditions": [],
+    "sourceMap": true,
+    "rootDir": "span",
+    "outDir": "dist/span",
+    "tsBuildInfoFile": "dist/span/.tsbuildinfo"
+  },
+  "include": ["span/**/*.ts"]
+}

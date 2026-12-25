@@ -5,6 +5,9 @@
       "path": "./contract/tsconfig.build.json"
     },
     {
+      "path": "./contract/tsconfig.span.json"
+    },
+    {
       "path": "./seams/identity-resolution/tsconfig.build.json"
     },
     {

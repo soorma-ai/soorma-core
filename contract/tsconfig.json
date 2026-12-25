@@ -1,5 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 {
   "extends": "../tsconfig.base.json",
-  "include": ["scripts/**/*.ts", "generated/**/*.ts", "test/**/*.ts"]
+  // M2 U4: resolves @soorma/contract/span-contract to its source, as the packages do.
+  "compilerOptions": {
+    "customConditions": ["source"]
+  },
+  "include": ["scripts/**/*.ts", "generated/**/*.ts", "span/**/*.ts", "test/**/*.ts"]
 }

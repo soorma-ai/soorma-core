@@ -28,5 +28,11 @@ Span submission is a **credential-only** operation on S5: it carries no envelope
   submission: **refused with `unsupported_contract_version`, naming the header, with
   `supportedSpanContractVersions`** listing the span contract versions accepted
 - **The response is soorma-defined: the accepted count, the rejected items each with a pointer
-  into the request and a reason, the count dropped by sampling, and the current settings.** The
-  operation and its response schema are added by the unit that builds span submission
+  into the request and a reason, the count dropped by sampling, the count already recorded, and the
+  current settings.** The operation is `submitSpans` and its response schema `SubmissionResult`, in
+  [plane-gateway.openapi.yaml](../plane-gateway.openapi.yaml)
+- **The rejection reasons are an open set: a reason a reader does not recognise is never fatal**
+- **Retrying follows each item's outcome.** An item counted already recorded is done; an item
+  rejected `duplicate`, malformed, for a reserved attribute, or for a reason the reader does not
+  recognise is final, never retried as sent; an item rejected `beyond_bound` may be submitted again
+  in a later submission

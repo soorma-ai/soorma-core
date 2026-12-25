@@ -1265,6 +1265,9 @@ describe('span-contract.md, the normative text (G4.5)', () => {
       '`kvlistValue`',
       'leaves the attribute out',
       'seams',
+      // M2 U4 (DO-11, BR-TD-35; E-4, class 1): one span per identifier.
+      'names one span, never reused within its trace',
+      'already recorded or `duplicate`',
     ]) {
       expect(o).toContain(phrase);
     }

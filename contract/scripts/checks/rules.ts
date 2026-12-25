@@ -474,7 +474,7 @@ export function checkOneFace(contract: Contract): Finding[] {
  * S5 operations exempt from the draft rule, by operationId (RV28-Q1 A). Empty in U1: U4 adds
  * span submission's, the one credential-only S5 operation (DO-5). Nothing exempts itself.
  */
-export const S5_DRAFT_EXEMPT: readonly string[] = Object.freeze([]);
+export const S5_DRAFT_EXEMPT: readonly string[] = Object.freeze(['submitSpans']);
 
 const S5_DOCUMENT = 'plane-gateway.openapi.yaml';
 

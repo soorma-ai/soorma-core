@@ -123,8 +123,22 @@ describe('BR-WC2-23 to 26: spans', () => {
     expect(spans).toContain(
       'refused with `unsupported_contract_version`, naming the header, with `supportedSpanContractVersions`',
     );
+    // M2 U4 (DO-11, BR-TD-35; CG-TD-A3 A, E-3): the response gains the count already recorded.
     expect(spans).toContain(
-      'The response is soorma-defined: the accepted count, the rejected items each with a pointer into the request and a reason, the count dropped by sampling, and the current settings',
+      'The response is soorma-defined: the accepted count, the rejected items each with a pointer into the request and a reason, the count dropped by sampling, the count already recorded, and the current settings',
+    );
+  });
+
+  it('DO-11: the rejection reasons are an open set, and a retry follows each outcome (BR-TD-35)', () => {
+    expect(spans).toContain(
+      'The rejection reasons are an open set: a reason a reader does not recognise is never fatal',
+    );
+    expect(spans).toContain('An item counted already recorded is done');
+    expect(spans).toContain(
+      'an item rejected `duplicate`, malformed, for a reserved attribute, or for a reason the reader does not recognise is final, never retried as sent',
+    );
+    expect(spans).toContain(
+      'an item rejected `beyond_bound` may be submitted again in a later submission',
     );
   });
 });

@@ -29,6 +29,10 @@ export const requestSide: readonly string[] = [
   'conventions/components.openapi.yaml#/components/schemas/SpanReferenceInput',
   'conventions/components.openapi.yaml#/components/schemas/Cursor',
   'conventions/components.openapi.yaml#/components/schemas/EnrollmentMaterial',
+  // M2 U4 (DO-7): request side, as U5's settings record takes it; S5's Settings references it.
+  'conventions/components.openapi.yaml#/components/schemas/SamplingThreshold',
+  'plane-gateway.openapi.yaml#/components/schemas/TraceReadRequest',
+  'plane-gateway.openapi.yaml#/components/schemas/TraceItemKind',
   'org-gateway.openapi.yaml#/components/schemas/FirstAuthenticateRequest',
   'org-gateway.openapi.yaml#/components/schemas/AuthenticateRequest',
   'org-gateway.openapi.yaml#/components/schemas/ChangeMaterialRequest',
@@ -121,6 +125,16 @@ export const receivedSide: readonly string[] = [
   'data-gateway.openapi.yaml#/components/schemas/EnvironmentReference',
   'event-ingest.openapi.yaml#/components/schemas/StreamEnd',
   'event-ingest.openapi.yaml#/components/schemas/StreamEndCode',
+  // M2 U4 trace-data.
+  'conventions/components.openapi.yaml#/components/schemas/CaptureValue',
+  'conventions/components.openapi.yaml#/components/schemas/Settings',
+  'plane-gateway.openapi.yaml#/components/schemas/SubmissionResult',
+  'plane-gateway.openapi.yaml#/components/schemas/RejectedItem',
+  'plane-gateway.openapi.yaml#/components/schemas/SpanRejectionReason',
+  'plane-gateway.openapi.yaml#/components/schemas/TracePage',
+  'plane-gateway.openapi.yaml#/components/schemas/TraceItem',
+  'plane-gateway.openapi.yaml#/components/schemas/ItemClass',
+  'plane-gateway.openapi.yaml#/components/schemas/ContentState',
 ];
 
 /**
