@@ -10237,3 +10237,106 @@ OUT OF BOUNDS:
 **Context**: INCEPTION, Application Design run 3 APPROVED (RV103-Q1 A); next: the run-3 Inception PR gate (QA-R3-Q1 A)
 
 ---
+
+## Inception PR Gate — run 3: PR Opened
+**Timestamp**: 2026-12-25T00:37:03Z
+**User Input**: "(none; RV103 Steps 4 to 6)"
+**AI Response**: "Commit 6650d277b87f7b6eba25e37c0b545dbc594ae735 (RV103-Q1 A recorded; Application Design run 3 APPROVED; the run-3 Inception PR gate recorded under PR Checkpoint State, a departure from pr-checkpoint §1 under QA-R3-Q1 A) pushed to origin/dev; push CI run 51694179603 success. Closing-keyword check (closing_keywords.py, as written and with line breaks joined): the PR body /tmp/gen-69e9931b/rv103/pr-body.md exit 0 both; every commit message in origin/main..origin/dev exit 0 both (6650d27, 881b20d, dcdbbff, 438c657, 44b41cc, 8137af9, 2414c2e, ad24660, 393e294). Ticket states read before the body stated them: #60 to #69 OPEN. Opened https://github.com/soorma-ai/soorma-core/pull/84 (dev to main; title 'aidlc(inception): platform/m2-self-learning-loop — Inception run 3 (OBS v1.2 re-intake)'; gh pr create --body-file; RV8-Q1 A; QA-R3-Q1 A); head 6650d277b87f7b6eba25e37c0b545dbc594ae735; closingIssuesReferences []. gh pr checks 84 --watch exit 0: PR CI run 51694824420 Build, check, and test pass, Changed files (does the image job run?) pass, Dependency review pass, SBOM for main's commit skipping, Images, image secret scans, stack smoke test, and the S1-stopped demonstration skipping; cla-assistant run 51694824565 pass; push run 51694179603 as above. mergeStateStatus CLEAN; reviewDecision empty. Not merged (the human approves; the review merges on the human's confirmation). This entry is appended after the PR's head and is uncommitted."
+**Context**: INCEPTION, Inception PR gate run 3, PR 84 open with green checks; awaiting the human
+
+---
+
+## Human Input: RV104 (review block)
+**Timestamp**: 2026-12-25T01:32:32Z
+**User Input**: "soorma-core M2, RV104: run-3 Inception PR 84 merged; sync dev, revise U4's Functional Design under OBS v1.2, and stop at its completion
+
+STEP 1, BEFORE ANY OTHER COMMAND: record this whole block, as sent, in audit.md as the human's input. Take the timestamp from `date -u +\"%Y-%m-%dT%H:%M:%SZ\"` FIRST, then append with `cat >>` and a quoted heredoc that contains that literal value.
+COMPACTION RULE: if your context is compacted at any point, your FIRST command afterwards is to read this block back from audit.md (grep -n for its first line, then sed -n over the entry). Only then continue.
+Quote the HUMAN DECISION line in your reply.
+
+VERIFIED STATE (checked by the review)
+- PR 84 (dev to main, Inception run 3) is MERGED, at 2026-12-25T01:28:18Z, as 1301a49f0766a8b10cefeeb8f86c7537d0237aa3.
+  - Its parents are 6157d19 and 6650d27. Its tree, 7b99bda, equals that of 6650d27, the head CI tested.
+  - It is origin/main's head. closingIssuesReferences is []. #60 to #69 are all OPEN.
+- Before the merge, the review ran the checklist (7 of 7). Required checks passed on PR run 51694824420 for 6650d27: cla-assistant; Build, check, and test; Dependency review. Images was skipped (aidlc-docs only).
+- origin/dev = 6650d27. Uncommitted: the audit entry recording PR 84's opening.
+- U4's draft Functional Design is at 2414c2e: construction/trace-data/functional-design/, BR-TD-01 to 32. Its L1 row 1b is Open on GAP-TD-001.
+- GAP-TD-001 is Resolved (PRD amended) at prd-observability-v1.2. The approved run-3 requirements, stories, application design and the trace-data specs (TC-TD-019 to 023) carry the rule.
+- The human confirmed the merge, choosing \"Merge #84 (Recommended)\". That is RV104-Q1 A: sync, and resume U4's Functional Design.
+
+HUMAN DECISION: RV104-Q1 A
+
+STEPS
+1. Record this block (above).
+2. Sync: git fetch. On dev, `git merge --ff-only origin/main`. It must fast-forward to 1301a49, changing no file; any other result is a stop. Confirm `git merge-base --is-ancestor origin/main dev` exits 0 and the stash list is empty.
+3. Record PR 84's merge in aidlc-state.md: the run-3 Inception PR gate is MERGED. Commit it with the uncommitted audit entry (\"for #64\"). Push, and watch CI in the foreground.
+4. U4, as CLAUDE.md's Per-Unit Loop says:
+   - Unit Initialization: reload the enabled extensions' rules, and log it.
+   - Keep prd-gap-classification.md active.
+   - Re-run the L1 Domain Coverage Gate at prd-observability-v1.2, with §7a Item Identity among the sources, and log the result.
+5. Revise Functional Design Part B (B1 to B5) under v1.2, each change marked \"(v1.2)\" and citing its v1.2 line:
+   - BR-TD-20: the PRD's identity rule;
+   - BR-TD-07: `duplicate` among the open reasons (TD-Q2 A);
+   - BR-TD-14: sampling before the identity rule;
+   - BR-TD-21: the alreadyRecorded count;
+   - how a spent identity is kept: a seam, since removal and expiry are Out in M2;
+   - L1 row 1b and any new rows;
+   - the I1, I4, I7 and I9 rows;
+   - DO-11's carry to Code Generation.
+   Classify any new build-time question before you resolve it, and give your recommendation.
+6. Commit (\"for #64\"). Push, and watch CI in the foreground.
+7. Present Functional Design's completion in functional-design.md's standard 2-option form, with the security and invariant compliance summaries and the L1 matrix counts. Stop there.
+   Report: the sync, the commits and their CI runs, the gate result, each revised rule with its source, and any question.
+
+RULES AND WHERE THEY COME FROM
+- workflow (CLAUDE.md Per-Unit Loop; functional-design.md; prd-gap-classification.md; content-validation.md):
+  - Unit Initialization and the L1 gate come before Functional Design.
+  - A Missing L1 row from a PRD is a specification gap, not a choice.
+  - Use the standard 2-option completion message.
+  - audit.md is append-only, with real timestamps, and never rewritten whole.
+  - Write \"for #N\", never a closing keyword.
+  - On every question, give your own recommendation with reasoning and sources.
+- human:
+  - Every command runs in the foreground with Bash timeout 600000. No background tasks.
+  - On a CI watch timeout, run the same watch once more and report. Watching again is not a rerun of CI.
+  - Seams for deferred scope.
+  - Commit messages go inline (heredoc to `git commit -F -`) and end with \"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\".
+- review:
+  - Before you build on an earlier unit's contract item, read that unit's answered questions about it.
+  - Never run a command that reads stdin with nothing piped to it.
+  - A refused command is a stop. A network timeout gets one logged retry, then a stop.
+  - Never use git stash, reset, checkout of files, or any command that sets aside uncommitted work.
+  - Never read ~/.claude (memory files included) or any transcript.
+  - Create each scratch folder (mkdir -p) before any command redirects into it.
+
+Network: git fetch/push to origin (soorma-core); git fetch --tags (soorma-prd); gh run list/view/watch for soorma-ai/soorma-core.
+Reads: soorma-core; soorma-prd at its recorded tags (OBS at prd-observability-v1.2); soorma-aidlc's .aidlc-rule-details (read only).
+Allowed writes:
+- aidlc-state.md; audit.md;
+- construction/trace-data/functional-design/ (B1 to B5);
+- construction/trace-data/prd-gaps/specification-gaps.md;
+- the U4 plan (git-ignored);
+- scratch under /tmp/gen-69e9931b/.
+
+Precedence: on any conflict, the workflow rules win, except for RV8-Q1 and QA-Q2 A.
+
+OUT OF BOUNDS:
+- NFR Requirements and later stages;
+- code, contract or test changes;
+- editing inception artifacts;
+- any write to soorma-prd, soorma-aidlc, the brief or any PRD;
+- issues, merges, tags and PRs;
+- settings;
+- ~/.claude and transcripts."
+**AI Response**: "Recorded before any other command (RV104 Step 1)."
+**Context**: CONSTRUCTION, after the run-3 Inception PR 84 merged; U4 trace-data Functional Design resumes under OBS v1.2
+
+---
+
+## Inception PR Gate — run 3: Merged; dev Synced
+**Timestamp**: 2026-12-25T01:33:13Z
+**User Input**: "HUMAN DECISION: RV104-Q1 A"
+**AI Response**: "Answer logged by question ID: RV104-Q1 = A (the human confirmed the merge of PR 84, choosing Merge #84 (Recommended); sync dev and resume U4's Functional Design). PR 84 merged by the review on the human's confirmation as 1301a49f0766a8b10cefeeb8f86c7537d0237aa3 at 2026-12-25T01:28:18Z (RV104, VERIFIED STATE). Sync (RV104 Step 2): git fetch origin; origin/main = 1301a49; on dev, git merge --ff-only origin/main: Fast-forward 6650d27..1301a49; git diff 6650d27 1301a49 empty (no file changed); git merge-base --is-ancestor origin/main dev exit 0; stash list empty. aidlc-state.md: Inception PR Gate — run 3 APPROVED (MERGED) with PR 84's number, head, checks and merge commit; the current-stage line updated. This commit carries the PR-opened audit entry appended after PR 84's head."
+**Context**: INCEPTION, run-3 Inception PR gate MERGED; CONSTRUCTION, U4 trace-data resumes
+
+---
