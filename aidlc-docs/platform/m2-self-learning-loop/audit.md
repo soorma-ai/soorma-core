@@ -10142,3 +10142,98 @@ OUT OF BOUNDS:
 **Context**: INCEPTION, Application Design run 3 approval gate
 
 ---
+
+## Human Input: RV103 (review block)
+**Timestamp**: 2026-12-25T00:27:52Z
+**User Input**: "soorma-core M2, RV103: Application Design run 3 approved; open the run-3 Inception PR and stop when its checks are green
+
+STEP 1, BEFORE ANY OTHER COMMAND: record this whole block, as sent, in audit.md as the human's input. Take the timestamp from `date -u +\"%Y-%m-%dT%H:%M:%SZ\"` FIRST, then append with `cat >>` and a quoted heredoc that contains that literal value.
+COMPACTION RULE: if your context is compacted at any point, your FIRST command afterwards is to read this block back from audit.md (grep -n for its first line, then sed -n over the entry). Only then continue.
+Quote the HUMAN DECISION line in your reply.
+
+VERIFIED STATE (checked by the review)
+- origin/dev = 881b20dea420faf502e3a91e74af59f25c625c0e, parent dcdbbff. CI run 51692545969: success. The tree is clean.
+- Re-intake run 3's records on dev: 44b41cc, 438c657, dcdbbff, 881b20d (each CI green). U4's Functional Design draft is at 2414c2e, also on dev.
+- unit-of-work.md now cites OBS v1.2 at :13, and in the NFR profile sources at :73, :118 and :141. The review checked v1.2's :1540, and two §10 rows unchanged between v1.0 and v1.2.
+- The human approved Application Design run 3 through the review's question, choosing \"Approve & Continue (Recommended)\". That is RV103-Q1 A.
+- QA-R3-Q1 A, the human's: a run-3 Inception PR from dev to main, in PR 79's form, before U4's L1 gate re-runs.
+- The precedent, soorma-core PR 79, \"aidlc(inception): platform/m2-self-learning-loop — Inception run 2 (OBS v1.1 re-intake)\", MERGED. Its body: Initiative Summary; why the PR exists (QA-Q2 A, the departure from pr-checkpoint §1); what changed, by stage.
+
+HUMAN DECISION: RV103-Q1 A
+
+STEPS
+1. Record this block (above).
+2. git fetch. Confirm origin/dev = 881b20d, a clean tree, and that origin/main (6157d19) is an ancestor of dev. On any difference, stop and report.
+3. Record RV103-Q1 A in audit.md. Mark Application Design run 3 APPROVED in aidlc-state.md. Record the run-3 Inception PR gate under PR Checkpoint State, as run 2's was: a departure from pr-checkpoint §1, under QA-R3-Q1 A.
+   Commit (\"for #64\"), push, and watch CI in the foreground.
+4. Open the PR, dev to main, with `gh pr create --body-file`, the body file under /tmp/gen-69e9931b/:
+   - title: \"aidlc(inception): platform/m2-self-learning-loop — Inception run 3 (OBS v1.2 re-intake)\";
+   - the body in PR 79's form, covering:
+     - GAP-TD-001, soorma-prd#57, and OBS prd-observability-v1.2 (soorma-prd PR 58);
+     - why the PR exists (QA-R3-Q1 A);
+     - what run 3 changed, by stage, with each stage's approval ID;
+     - the RI3-Q1 correction (RV100);
+     - DO-11;
+     - that U4's draft Functional Design (2414c2e) rides along, parked and not for review: it is revised under v1.2 next, through U4's own Construction Design PR;
+     - the other four PRD tags unchanged;
+     - and it ends with \"🤖 Generated with [Claude Code](https://claude.com/claude-code)\".
+   - Before creating it, run closing_keywords.py on the body file, and on every commit message in origin/main..dev, as written and with line breaks joined.
+   - After creating it, show `gh pr view <n> --json closingIssuesReferences` reading [].
+5. Watch `gh pr checks <n> --watch` in the foreground. Never merge.
+6. Stop when every check is green, or at the first failure. Report:
+   - the PR number and its head SHA;
+   - mergeStateStatus;
+   - each check by its exact name and result;
+   - closingIssuesReferences;
+   - the commits in main..dev;
+   - the closing-keyword output.
+
+RULES AND WHERE THEY COME FROM
+- workflow (pr-checkpoint; content-validation.md; CLAUDE.md):
+  - The generator opens the PR and never merges it.
+  - Write \"for #N\", never a closing keyword.
+  - Before the gate, show closingIssuesReferences is [].
+  - audit.md is append-only, with real timestamps, and never rewritten whole.
+- human:
+  - QA-R3-Q1 A.
+  - Every command runs in the foreground with Bash timeout 600000. No background tasks.
+  - On a CI watch timeout, run the same watch once more and report. Watching again is not a rerun of CI.
+  - Commit messages go inline (heredoc to `git commit -F -`) and end with \"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\".
+  - PR bodies end with the Claude Code line above.
+- review:
+  - The reviewer merges only on the human's confirmation.
+  - Never run a command that reads stdin with nothing piped to it.
+  - A refused command is a stop. A network timeout gets one logged retry, then a stop.
+  - Never use git stash, reset, checkout of files, or any command that sets aside uncommitted work.
+  - Never read ~/.claude (memory files included) or any transcript.
+  - Create each scratch folder (mkdir -p) before any command redirects into it.
+
+Network: git fetch/push to origin (soorma-core); gh run, gh pr create/view/checks for soorma-ai/soorma-core.
+Reads: soorma-core; soorma-prd at its recorded tags; soorma-aidlc's .aidlc-rule-details (read only).
+Allowed writes:
+- aidlc-state.md; audit.md;
+- the PR body file and other scratch under /tmp/gen-69e9931b/;
+- one PR, dev to main.
+
+Precedence: on any conflict, the workflow rules win, except for RV8-Q1 and QA-Q2 A.
+
+OUT OF BOUNDS:
+- U4's Functional Design artifacts;
+- code, contract or test changes;
+- merging, tagging, or editing branch protection;
+- any write to soorma-prd, soorma-aidlc, the brief or any PRD;
+- issues;
+- settings;
+- ~/.claude and transcripts."
+**AI Response**: "Recorded before any other command (RV103 Step 1)."
+**Context**: INCEPTION, Application Design run 3 approval; run-3 Inception PR gate (QA-R3-Q1 A)
+
+---
+
+## Application Design (run 3): Answer Recorded
+**Timestamp**: 2026-12-25T00:28:57Z
+**User Input**: "HUMAN DECISION: RV103-Q1 A"
+**AI Response**: "Answer logged by question ID: RV103-Q1 = A (Application Design, run 3 re-run, across contract-design.md, component-methods.md, application-design.md, components.md and unit-of-work.md's OBS citations: Approve & Continue). Asked by the review as its question; the human chose Approve & Continue (Recommended). Pre-check (RV103 Step 2): git fetch origin; origin/dev = HEAD = 881b20dea420faf502e3a91e74af59f25c625c0e; origin/main = 6157d190421835137bbad83e9a49fbb6946c45d7, an ancestor of origin/dev (git merge-base --is-ancestor); the only working-tree change is the RV103 block appended to audit.md; stash list empty. aidlc-state.md: Application Design run 3 marked APPROVED at this timestamp; the run-3 Inception PR gate recorded under PR Checkpoint State as a departure from pr-checkpoint §1 under QA-R3-Q1 A, Status PENDING until the PR is opened and approved."
+**Context**: INCEPTION, Application Design run 3 APPROVED (RV103-Q1 A); next: the run-3 Inception PR gate (QA-R3-Q1 A)
+
+---
