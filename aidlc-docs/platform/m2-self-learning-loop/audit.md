@@ -10761,3 +10761,114 @@ OUT OF BOUNDS:
 **Context**: CONSTRUCTION, U4 trace-data, Infrastructure Design answers recorded
 
 ---
+
+## Infrastructure Design (U4 trace-data): Approval Prompt
+**Timestamp**: 2026-12-25T03:35:05Z
+**User Input**: "(none; RV108 Step 6)"
+**AI Response**: "Infrastructure Design artifacts written and committed as 196f3ae (for #64), pushed to dev; CI run 51717557860 success (headSha 196f3ae431b6f46e9976ef4c91d3f83c34747b16). construction/trace-data/infrastructure-design/infrastructure-design.md (D-ID-TD-01 to 22) and deployment-architecture.md. Build-time questions classified before resolving, each technology: TD-ID-B1 (S5 pins S4's build image as its Dockerfile has it today, node:26.15.0 by digest, not P-06's node:26.13.0 text); B2 (S5 checks synchronous_commit at start-up, as S4); B3 (S4's test asserting the keys go only into event-ingest/ changes, class 2, reported with its diff at Code Generation); B4 (no forwarded readTraces in smoke; the contract-runtime test covers it). Not written: an M2 construction/shared-infrastructure.md (outside RV108's allowed writes); U4's extensions to M1's shared rules are held in infrastructure-design.md section 17 and raised as a question. Security: no blocking finding; recorded risk, a compromised S5 could forge seals (TD-ID-Q2 A, D carried). Invariants: I1 to I10 compliant, I11 N/A. Presented the standard 2-option completion; next stage: QA enrichment for trace-data (qa-test-cases), then the Construction Design PR gate (pr-checkpoint)."
+**Context**: CONSTRUCTION, U4 trace-data, Infrastructure Design completion presented; awaiting approval
+
+---
+
+## Human Input: RV109 (review block)
+**Timestamp**: 2026-12-25T03:58:16Z
+**User Input**: "soorma-core M2, RV109: U4 Infrastructure Design approved; create M2's shared-infrastructure.md, run QA enrichment for trace-data, and stop
+
+STEP 1, BEFORE ANY OTHER COMMAND: record this whole block, as sent, in audit.md as the human's input. Take the timestamp from `date -u +\"%Y-%m-%dT%H:%M:%SZ\"` FIRST, then append with `cat >>` and a quoted heredoc that contains that literal value.
+COMPACTION RULE: if your context is compacted at any point, your FIRST command afterwards is to read this block back from audit.md (grep -n for its first line, then sed -n over the entry). Only then continue.
+Quote the HUMAN DECISION line in your reply.
+
+VERIFIED STATE (checked by the review)
+- origin/dev = 196f3ae431b6f46e9976ef4c91d3f83c34747b16 (U4 Infrastructure Design), parent ac6eb70. CI run 51717557860: success. Uncommitted: the approval-prompt audit entry.
+- construction/trace-data/infrastructure-design/:
+  - infrastructure-design.md, D-ID-TD-01 to 22, with §17 holding U4's extensions to M1's shared rules;
+  - deployment-architecture.md, whose ASCII block is plain ASCII.
+- S4's Dockerfile pins node:26.15.0 by digest (services/event-ingest/Dockerfile:18), as B1 says.
+- infrastructure-design.md Step 6 (:51) asks for {INITIATIVE_ROOT}/construction/shared-infrastructure.md. M1's copy is aidlc-docs/platform/m1-walking-skeleton/construction/shared-infrastructure.md.
+- inception/test-cases/trace-data/ holds test-case-index.md and test-specs-narrative.md, and no enrichment-delta.md.
+- The human answered through the review's questions:
+  - Infrastructure Design: \"Continue to Next Stage (Recommended)\", which is RV109-Q1 A;
+  - shared infrastructure: \"Create M2's file from §17 (Recommended)\", which is RV109-Q2 A.
+
+HUMAN DECISION: RV109-Q1 A; RV109-Q2 A
+
+STEPS
+1. Record this block (above).
+2. git fetch. Confirm origin/dev = 196f3ae and the stash list is empty. On any difference, stop and report.
+3. Record RV109-Q1 A and RV109-Q2 A in audit.md. Mark U4's Infrastructure Design APPROVED in aidlc-state.md.
+4. Under RV109-Q2 A, create aidlc-docs/platform/m2-self-learning-loop/construction/shared-infrastructure.md from §17 of U4's infrastructure-design.md:
+   - M2's extensions to M1's shared rules (cite M1's file, don't copy it): the seal ring's second holder and its residual risk; the S4/S5 sharing exception; S5's ports, memory limit and role;
+   - a section saying later units extend this file.
+   Point §17 at the new file, marked \"(moved, RV109-Q2 A)\".
+5. QA enrichment for trace-data, as qa-test-cases.md §2 requires, using the sources §2.5 allows: U4's Functional Design, NFR Requirements and Infrastructure Design.
+   - Update test-case-index.md and test-specs-narrative.md in place.
+   - Write enrichment-delta.md, which is git-ignored.
+   - Never renumber an existing TC. Append new TCs after TC-TD-023.
+   Announce it as its own step.
+6. Commit (\"for #64\"). Push, and watch CI in the foreground.
+7. Stop. Report:
+   - the commit SHA and its CI run;
+   - the shared file's sections;
+   - enrichment's changed and added TCs, with the source of each.
+   Name the next stage per CLAUDE.md, the Construction Design PR gate (pr-checkpoint), and do not start it.
+
+RULES AND WHERE THEY COME FROM
+- workflow (CLAUDE.md; infrastructure-design.md Step 6; qa-test-cases.md §2; artifact-durability.md; content-validation.md):
+  - Enrichment is a distinct announced step, after the design stages and before the design PR.
+  - The ID stability rule holds.
+  - enrichment-delta.md is a Session artifact.
+  - audit.md is append-only, with real timestamps, and never rewritten whole.
+  - Write \"for #N\", never a closing keyword.
+  - On every question, give your own recommendation with reasoning and sources.
+- human:
+  - Every command runs in the foreground with Bash timeout 600000. No background tasks.
+  - On a CI watch timeout, run the same watch once more and report. Watching again is not a rerun of CI.
+  - Seams for deferred scope.
+  - Commit messages go inline (heredoc to `git commit -F -`) and end with \"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\".
+- review:
+  - Never run a command that reads stdin with nothing piped to it.
+  - A refused command is a stop. A network timeout gets one logged retry, then a stop.
+  - Never use git stash, reset, checkout of files, or any command that sets aside uncommitted work.
+  - Never read ~/.claude (memory files included) or any transcript.
+  - Create each scratch folder (mkdir -p) before any command redirects into it.
+
+Network: git fetch/push to origin (soorma-core); gh run list/view/watch for soorma-ai/soorma-core.
+Reads: soorma-core; soorma-prd at its recorded tags; soorma-aidlc's .aidlc-rule-details (read only).
+Allowed writes:
+- aidlc-state.md; audit.md;
+- construction/shared-infrastructure.md (new);
+- the §17 pointer in construction/trace-data/infrastructure-design/infrastructure-design.md;
+- inception/test-cases/trace-data/ (the two spec files, and enrichment-delta.md);
+- scratch under /tmp/gen-69e9931b/.
+
+Precedence: on any conflict, the workflow rules win, except for RV8-Q1 and QA-Q2 A.
+
+OUT OF BOUNDS:
+- the Construction Design PR, Code Generation;
+- any other design edit;
+- code, compose, CI, contract or test changes;
+- Docker commands;
+- any write to soorma-prd, soorma-aidlc, the brief or any PRD;
+- issues, merges, tags and PRs;
+- settings;
+- ~/.claude and transcripts."
+**AI Response**: "Recorded before any other command (RV109 Step 1)."
+**Context**: CONSTRUCTION, U4 trace-data, Infrastructure Design approval; M2 shared infrastructure; QA enrichment
+
+---
+
+## Infrastructure Design (U4 trace-data): Approval Recorded
+**Timestamp**: 2026-12-25T03:58:49Z
+**User Input**: "HUMAN DECISION: RV109-Q1 A; RV109-Q2 A"
+**AI Response**: "RV109-Q1 A recorded: Infrastructure Design for U4 trace-data APPROVED (Continue to Next Stage), chosen through the review's question. RV109-Q2 A recorded: create M2's construction/shared-infrastructure.md from section 17 of U4's infrastructure-design.md (infrastructure-design.md Step 6), citing M1's file rather than copying it; section 17 is pointed at the new file, marked (moved, RV109-Q2 A). aidlc-state.md: Infrastructure Design [x] APPROVED. Next: QA enrichment for trace-data (qa-test-cases section 2), then the Construction Design PR gate."
+**Context**: CONSTRUCTION, U4 trace-data, Infrastructure Design approved; shared infrastructure decision
+
+---
+
+## Shared Infrastructure and QA Enrichment (U4 trace-data)
+**Timestamp**: 2026-12-25T04:03:35Z
+**User Input**: "(none; RV109 Steps 4 and 5)"
+**AI Response**: "Step 4, under RV109-Q2 A: created construction/shared-infrastructure.md for M2, citing M1's file without copying it: section 1, the seal ring's second holder (TD-ID-Q2 A), with the reason, the bound, the residual risk (a compromised S5 could forge seals) and TD-ID-Q2 D carried; section 2, P9's narrow S4/S5 sharing exception (TD-ID-Q3 A); section 3, S5's runtime, networks and ports (8448, 8449; later deployables from 8450), mem_limit 768m, secrets, configuration, role soorma_env_plane, image, CI (DO-3 over S3 and S4; one serial image job), start-up and carried items; section 4, later units extend this file. U4's infrastructure-design.md section 17 now points at it, marked (moved, RV109-Q2 A). Step 5, announced as its own step: QA enrichment for trace-data (qa-test-cases section 2). Gates passed: extension enabled; both spec files present; no enrichment-delta.md. Sources: construction/trace-data/functional-design/, nfr-requirements/, infrastructure-design/ only (2.5). TC-TD-001 to 023 refined in place, each with a Construction detail paragraph and construction references; IDs, inception text and forward links unchanged (2.9, 2.11). TC-TD-024 to 033 added, forward-linked to construction/trace-data/code/ (2.10): 024 paging; 025 read bounds refused; 026 cursor misuse refused; 027 no draft or unknown member refused; 028 forwarded read verified by S5's seal ring; 029 altered or other-environment seal refused; 030 S5's role cannot rewrite or remove; 031 zero-item submission accepted; 032 container form and media type refused; 033 seeded drop_content. Cases now 33 (12 happy path, 21 negative). enrichment-delta.md written (git-ignored). Timing, overload, deadline, memory, durability-restart and throughput checks left in their artifacts' verification columns, as at U3's pass."
+**Context**: CONSTRUCTION, U4 trace-data, M2 shared infrastructure created; QA enrichment complete; next the Construction Design PR gate
+
+---

@@ -395,19 +395,7 @@ Completion comes only with green PR checks.
 
 ## 17. What U4 Settles for the Shared Rules
 
-These extend M1's `shared-infrastructure.md` for M2. **It is not edited here**: it belongs to the M1
-initiative, and no M2 `construction/shared-infrastructure.md` exists yet (see the question in the completion
-message).
-
-| Area | U4's extension |
-|---|---|
-| Hardening | S5's `mem_limit: 768m`, sized from an estimate and to be measured; one S5 per environment, asserted |
-| Secrets | **The seal ring and the agent verify halves are held by S4 and S5 of one environment**, and nowhere else (TD-ID-Q2 A, Q3 A); the residual risk and TD-ID-Q2 D carried |
-| Configuration | `planeGateway` per environment; P9's narrow S4/S5 exception (§6.1) |
-| Stores | `soorma_env_plane`, S5's role; later plane grants to S5 are added to it (U7, U9) |
-| Networks | S5 `{env}-plane-gateway` joins `{env}` only; edges `8448` (E), `8449` (E2); later deployables take `8450` upward |
-| CI | `image-packages`: S5 forbids S4's four; **S3 and S4 also forbid `@soorma/trace,@soorma/memory,@soorma/eval`**; one serial image job, revisited when the images exceed half its time |
-| Carried | TD-ID-Q2 D; more than one S5 per environment; replication and hosted backups |
+*(moved, RV109-Q2 A)* U4's extensions to M1's shared rules are in M2's [shared-infrastructure.md](../../shared-infrastructure.md) (`construction/shared-infrastructure.md`): the seal ring's second holder and its residual risk (§1), P9's S4/S5 sharing exception (§2), and S5's ports, memory limit, role, image and CI rules (§3). Later units extend that file (§4).
 
 ## 18. Obligations Discharged
 
