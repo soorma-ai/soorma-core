@@ -7,6 +7,10 @@
 **Revised**: 2026-12-21 (run 2, re-opened by PRD re-intake run 2; OBS @ `prd-observability-v1.1`):
 scoped per prd-intake.md Step 9.6 to what requirements.md run 2 and stories.md run 2 change; every
 revised line is marked *(run 2)*
+**Revised**: 2026-12-24 (run 3, re-opened by PRD re-intake run 3; OBS @ `prd-observability-v1.2`; RV101, and
+AD-R3-Q1 B, RV102): scoped to what requirements.md run 3 and stories.md run 3 change (the identity rule,
+GAP-TD-001), in `contract-design.md`, `component-methods.md`, this document, `components.md`, and the OBS
+citations of `unit-of-work.md`; every revised line is marked *(run 3)*, citing OBS `prd.md` lines at the tag
 
 This document consolidates the stage's artifacts:
 - `components.md`: what each component is responsible for, check (a) and the *Out*-scope seams
@@ -109,8 +113,8 @@ stories: `services.md`, §2.
 | M2-FR-08 | S2 `registerHuman` under `human:manage` in E (coverage: some environment) |
 | M2-FR-09 | P10's organization-scoped record; P7 in E |
 | M2-FR-10 | S2 `grantToHuman`; P4 `checkGrantCeiling` |
-| M2-FR-11 | `trace.ingest` (class, stamping, reserved namespace) |
-| M2-FR-12 | S5 `submitSpans` (the body bound first, M2-TECH-10; an unparseable body refused *(run 2)*); `trace.ingest` (per-item validation; *beyond bound*; one transaction with P7 *(run 2)*) |
+| M2-FR-11 | `trace.ingest` (class, stamping, reserved namespace; **the identity rule**: one item per identity, the first recorded wins, no recorded item rewritten, a repeat by the stamped logical agent with matching agent-asserted structure, how a spent identity is kept U4's, BR-TD-20 *(run 3; OBS @ v1.2 FR-001, `prd.md`:314; §7a *Item Identity*, :661 to :704)*) |
+| M2-FR-12 | S5 `submitSpans` (the body bound first, M2-TECH-10; an unparseable body refused *(run 2)*); `trace.ingest` (per-item validation; *beyond bound*; one transaction with P7 *(run 2)*; the identity rule per item over the items sampling keeps, in submission order: *already recorded* or *duplicate*, the others spending no identity *(run 3; OBS @ v1.2 FR-008, `prd.md`:377; §7a, :679 to :685)*) |
 | M2-FR-13 | `trace.ingest`, `trace.settings`; `SubmissionResult` |
 | M2-FR-14 | S2 `setTraceSettings`, `readTraceSettings` |
 | M2-FR-15 | S5 and S2 `readTraces`; `trace.readItems` |
@@ -169,7 +173,7 @@ stories: `services.md`, §2.
 | SECURITY-10 | Compliant | S5's dependencies are workspace packages already pinned; no new third-party dependency is designed (the ranker uses PostgreSQL) |
 | SECURITY-11 | Compliant | Security logic in dedicated packages (P1, P3, P7, `isHumanOnly`); NP-AC-10 kept; misuse cases are *done when* 6 to 9; rate limiting on S5's edge at NFR Design, as M1's `throttle.ts` |
 | SECURITY-12 | Compliant | No new credential type; the second human uses M1's authentication |
-| SECURITY-13 | Compliant | Approval and reference provenance captured and immutable; every operation attributed |
+| SECURITY-13 | Compliant | Approval and reference provenance captured and immutable; every operation attributed; no recorded trace item rewritten, the first recorded winning, a later item under its identity never written (`contract-design.md` §3; `component-methods.md` `ingest`) *(run 3; OBS @ v1.2 §7a *Item Identity*, `prd.md`:663 to :666)* |
 | SECURITY-14 | Monitoring for S5 and the new operations designed into NFR Design; alerting, integrity, retention carried | — |
 | SECURITY-15 | Compliant | *No answer* refuses on every internal path; the seam fails closed; attribution fails closed |
 
@@ -179,15 +183,15 @@ stories: `services.md`, §2.
 
 | Code | Outcome | Where |
 |---|---|---|
-| I1 Isolation | Compliant | Every package method takes E; internal paths take E from the record or request; S2 and S5 never call each other |
+| I1 Isolation | Compliant | Every package method takes E; internal paths take E from the record or request; S2 and S5 never call each other; the identity rule checked within E only, the same identifiers in another environment another identity *(run 3; OBS @ v1.2 FR-023, `prd.md`:512; §7a, :703)* |
 | I2 Perimeter enforcement | Compliant | Every operation enforced on S5 or S2, independent of the SDK; span submission validated per item at ingest, its bounds enforced at S5 and ingest *(run 2)* |
 | I3 Portable credential | Compliant | S5 identifies by the presented agent credential only (CO, AE) |
-| I4 Attribution recoverable | Compliant | P7 on every operation with the right actor shape; one record per accepted span submission, none for a refused or failed one *(run 2)*; the organization-scoped record for registration |
+| I4 Attribution recoverable | Compliant | P7 on every operation with the right actor shape; one record per accepted span submission, none for a refused or failed one *(run 2)*, a submission of only repeats included; a repeat keeps the first submitter's stamps, so the recorded item's actor never changes *(run 3; OBS @ v1.2 FR-008, `prd.md`:377; §7a, :702; §9 *Failure Modes*, :1424)*; the organization-scoped record for registration |
 | I5 Monotonic authority | Compliant | `isHumanOnly` by shape on every path; containment through P11; the seam never grants |
 | I6 Two faces | Compliant | S5 data only, S2 control only; the two dual operations split into two |
-| I7 Contract compatibility | Compliant | `0.1.0` stays accepted; span contract versioned with a window; its bounds published with the version, raising compatible while the floor holds, lowering breaking *(run 2)*; compatibility proof designed |
+| I7 Contract compatibility | Compliant | `0.1.0` stays accepted; span contract versioned with a window; its bounds published with the version, raising compatible while the floor holds, lowering breaking *(run 2)*; the span submission response's rejection reasons an open set, so *duplicate* and the *already recorded* count are compatible additions (`contract-design.md` §7) *(run 3; OBS @ v1.2 §7b *Compatibility Policy*, `prd.md`:1041)*; compatibility proof designed |
 | I8 Packaging rule | Compliant | Only core assignments built; the seam's single-actor default only; *Out* absent with its attachment point named |
-| I9 Mechanism, not instance | Compliant | Content opaque; ranking over content only for a presenter who reads every ranked record (MEM FR-032); no score computed |
+| I9 Mechanism, not instance | Compliant | Content opaque; ranking over content only for a presenter who reads every ranked record (MEM FR-032); no score computed; a repeat compares agent-asserted structure by name and role, never content or the platform's stamps *(run 3; OBS @ v1.2 §7a *Item Identity*, `prd.md`:667 to :674)* |
 | I10 Runtime-later | Compliant | No managed-runtime dependency; trial binding by platform-stamped identifiers |
 | I11 No technology selection | N/A in Construction by design | Technology is selected here and in the units |
 

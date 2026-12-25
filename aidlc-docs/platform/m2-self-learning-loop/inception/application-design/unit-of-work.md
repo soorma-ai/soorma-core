@@ -10,7 +10,17 @@ contract, at a new contract version" and "span contract v1". PF work is cross-cu
 each face unit (PI-Q3 B). Harness: none. Ordinary: none.
 
 **PRDs, each at its tag**: PF @ `prd-platform-foundations-v1.4`; ID @ `prd-identity-v1.1`; OBS @
-`prd-observability-v1.0`; MEM @ `prd-memory-v1.1`; EVAL @ `prd-eval-v1.0`.
+`prd-observability-v1.2` *(run 3; `prd-observability-v1.0` at Units Generation)*; MEM @ `prd-memory-v1.1`; EVAL @ `prd-eval-v1.0`.
+
+**Revised**: 2026-12-24 (run 3, AD-R3-Q1 B, RV102): **a citation update, not a re-opening of Units Generation**:
+no unit, boundary or dependency changes. Each OBS section this document cites was diffed between
+`prd-observability-v1.0` and `prd-observability-v1.2` (`git show` at each tag). Where it changed, the
+citation is re-cited at v1.2 with its `prd.md` lines and marked *(run 3)*. **Identical at both tags, left as
+cited**: OBS FR-013, FR-022, FR-025; §7a *Citation Pin*, *Capture Setting*, *Sampling Setting*, *The
+Structure/Content Line*, *Attribution References*; §8a; the §9 *Operations* rows *Read traces — an agent*
+and *Eval's internal read*; the §10 *Operations* rows U5 cites (*Read traces — a human*, *Set the capture
+setting*, *Set the sampling setting*, *Read this plane's settings*, *Internal — pin, release*). Each reads
+the same at v1.2.
 
 **Every unit is `core` edition, in `soorma-core`.** Memory's approval-record read is "core
 (record); commercial (audit product)": only the record is built (I8).
@@ -60,16 +70,16 @@ No override of Step 2.5.2: every plane-face unit holds exactly one face and one 
 | Capability | Span contract v1 |
 | Shape | **contract** (brief, *Owns*: "span contract v1") |
 | Face | none |
-| NFR profile source | None of its own: OBS §7b @ `prd-observability-v1.0`; I7 |
+| NFR profile source | None of its own: OBS §7b @ `prd-observability-v1.2` (`prd.md`:975 to :1126; changed since v1.0: the bounds, the identifier obligation, the response's open reasons) *(run 3)*; I7 |
 | Edition / repository | core / soorma-core |
-| Consumers | `soorma-sdk`'s instrumentation; U4's ingest validates against it (OBS FR-008) |
+| Consumers | `soorma-sdk`'s instrumentation; U4's ingest validates against it (OBS FR-008; @ v1.2 `prd.md`:373 to :381, changed since v1.0: the bounds and the identity rule *(run 3)*) |
 | Builds | Span contract v1 in `contract/` under the same tag (M2-TECH-03): fields, the reserved namespace, class, `spanContractVersion: 1` and its transition window, the pinned OpenTelemetry conventions version (M2-TECH-07); conformance fixtures |
 | Operations (from PRD) | None |
 | M2-FRs | 02 |
 | Other requirements | M2-NFR-09 (the span contract's half); M2-TECH-03, 07 |
 | Stories | None directly; proved through US-06 and US-07 (U4) |
 | Design obligations | None (the `soorma.` namespace is DO-2's, U1) |
-| L1 sources | OBS §7a (*Span Semantics* §1 to §5), OBS §7b |
+| L1 sources | OBS §7a (*Span Semantics* §1 to §5), OBS §7b; both changed since v1.0 (§1, §3 and §5: continuation spans and the bounds; §7b: the bounds and the identifier obligation), read at v1.2 (`prd.md`:866 to :974; :975 to :1126) *(run 3)* |
 | Inherited gaps | None |
 | Depends on | — |
 | Proves | Nothing alone. Conformance fixtures accepted and rejected as v1 states |
@@ -105,17 +115,17 @@ No override of Step 2.5.2: every plane-face unit holds exactly one face and one 
 | Capability | Span ingest and the agent's trace read; Eval's trace read; S5 |
 | Shape | **plane face** (brief, *Builds*: **Observability** "span ingest at the Gateway, the trace record with its class and stamped identifiers … the agent's read … Eval's internal read"; **PF** "the credential-only class") |
 | Face | **data** |
-| NFR profile source | OBS §9 *NFR Profile* @ `prd-observability-v1.0` (M2-NFR-01) |
+| NFR profile source | OBS §9 *NFR Profile* @ `prd-observability-v1.2` (`prd.md`:1489 to :1501; changed since v1.0: durability covers an item acknowledged *already recorded*, :1500) *(run 3)* (M2-NFR-01) |
 | Edition / repository | core / soorma-core |
 | Builds | **S5 `plane-gateway`**: the service, its image, the local stack's `e-plane-gateway` and `e2-plane-gateway`, its CI image leg (`--forbid @soorma/org-identity,@soorma/identity-resolution,@soorma/agent-identity,@soorma/abuse-bound`; no migrations) and the image job's parallel legs (the ci-image-job follow-up). **`packages/trace`**: the trace store and migrations; `ingest` under span contract v1; settings **read** with the platform defaults; `readItems` for the agent; `traceFactsForEval`. **P1/P7**: the credential-only class at span submission (PF §25); `0005`'s constraint widened by a new migration (instance actor). **P3**: `evaluate` refuses by `isHumanOnly` before containment (UG-Q2 A) |
-| Operations (from PRD) | OBS §9 *Submit spans*; *Read traces — an agent*; *Eval's internal read*. `services.md` §2: 1 `submitSpans` (CO), 2 `readTraces` (agent, AE) |
+| Operations (from PRD) | OBS §9 *Submit spans* (@ v1.2 `prd.md`:1401, changed since v1.0: the bounds, *duplicate*, the *already recorded* count *(run 3)*); *Read traces — an agent*; *Eval's internal read*. `services.md` §2: 1 `submitSpans` (CO), 2 `readTraces` (agent, AE) |
 | Internal paths | Eval's trace read (`traceFactsForEval`, OBS FR-025, data) |
 | M2-FRs | 03, 11, 12, 13 (ingest), 15 (agent), 17 (Eval's read; environment keying) |
 | Other requirements | M2-NFR-01, M2-NFR-08 (S5 a separate surface) |
 | Stories | US-06, US-07 (at the defaults), US-09, US-17, US-25 (its share); contributes to US-28 |
 | Design obligations | **DO-3**: S3's `--forbid` list gains `@soorma/trace,@soorma/memory,@soorma/eval` (the first unit adding a plane package) |
-| L1 sources | OBS §6; OBS §7a (Trace Item, the Structure/Content Line, Capture Setting and Sampling Setting as read, Attribution References, Span Semantics); OBS §7b; OBS §8a; OBS §17; PF §25; PF §8b; PF FR-025 |
-| Inherited gaps | M1 GAP-INT-003 (#13, C-5; OBS FR-012); M1 GAP-INT-007 (#25) and GAP-AE-001 (#30), C-4, on the agent's read; M1 GAP-INT-009 (#28); M1 GAP-ET-001 (#31) |
+| L1 sources | OBS §6; OBS §7a (Trace Item, **Item Identity** *(run 3)*, the Structure/Content Line, Capture Setting and Sampling Setting as read, Attribution References, Span Semantics); OBS §7b; OBS §8a; OBS §17; PF §25; PF §8b; PF FR-025. Changed since v1.0 and read at v1.2 *(run 3)*: §6 (`prd.md`:553 to :606; spent identities, :562), §7a *Trace Item* (:613 to :718) with *Item Identity* (:661 to :704), *Span Semantics* (:866 to :974), §7b (:975 to :1126), §17 (:2070 to :2192, with *Item Identity (v1.2)*, :2139 to :2163) |
+| Inherited gaps | M1 GAP-INT-003 (#13, C-5; OBS FR-012, @ v1.2 `prd.md`:413: a derived item's span identifier platform-assigned; derivation stays *Out*, C-5 unchanged *(run 3)*); M1 GAP-INT-007 (#25) and GAP-AE-001 (#30), C-4, on the agent's read; M1 GAP-INT-009 (#28); M1 GAP-ET-001 (#31) |
 | Depends on | U1, U2, U3 |
 | Tests with only earlier units | Span submission (CO) under v1; per-item rejection; sampling and capture at their defaults; the agent's read (AE); `traceFactsForEval`; the act's refusal by `isHumanOnly` on S5 and S4 |
 | Later-unit dependency | **U5**: non-default settings (US-07's rest), proved there |
@@ -128,7 +138,7 @@ No override of Step 2.5.2: every plane-face unit holds exactly one face and one 
 | Capability | Settings and their configuration; the human's trace read; pins; no laundering through citations |
 | Shape | **plane face** (brief, *Builds*: **Observability** "the sampling and capture settings with their configuration, pins, the human's … read") |
 | Face | **control** |
-| NFR profile source | OBS §10 *NFR Profile* @ `prd-observability-v1.0` (M2-NFR-02) |
+| NFR profile source | OBS §10 *NFR Profile* @ `prd-observability-v1.2` (`prd.md`:1535 to :1544; changed since v1.0: durability adds spent identities, :1540, which arise only from removal and expiry, *Out* in M2) *(run 3)* (M2-NFR-02) |
 | Edition / repository | core / soorma-core |
 | Builds | **S2**: `setTraceSettings`, `readTraceSettings`, `readTraces` (human). **`packages/trace`**: `setSettings` (never retroactive); `readItems` for the human; `pin`, `release`; `reachesSpan`, `spanExists` |
 | Operations (from PRD) | OBS §10 *Read traces — a human*; *Set the capture setting*; *Set the sampling setting*; *Read this plane's settings*; *Internal — pin, release*. `services.md` §2: 15, 16, 17 |
@@ -137,7 +147,7 @@ No override of Step 2.5.2: every plane-face unit holds exactly one face and one 
 | Other requirements | M2-NFR-02 |
 | Stories | US-04, US-07 (completed), US-08, US-25 (its share); contributes to US-28 |
 | Design obligations | None |
-| L1 sources | OBS §7a (Capture Setting, Sampling Setting, Citation Pin, Trace Item); OBS §8a; OBS §17; PF §8b; PF FR-025 |
+| L1 sources | OBS §7a (Capture Setting, Sampling Setting, Citation Pin, Trace Item); OBS §8a; OBS §17; PF §8b; PF FR-025. Changed since v1.0 and read at v1.2 *(run 3)*: §7a *Trace Item* (`prd.md`:613 to :718) and §17 (:2070 to :2192) |
 | Inherited gaps | M1 GAP-INT-009 (#28) on pins; M1 GAP-ET-001 (#31) |
 | Depends on | U4 |
 | Tests with only earlier units | Setting and reading settings and their effect on ingest; the human's read; pin and release against a generic citing reference; `reachesSpan` |
@@ -311,7 +321,7 @@ Brownfield: M1's layout stands (`services/`, `packages/`, `seams/`, `contract/`,
 | I4 Attribution recoverable | N/A at this stage | Every face unit carries M2-FR-04; checked per unit |
 | I5 Monotonic authority | N/A at this stage | `isHumanOnly` split over U3 (registration) and U4 (the act), UG-Q2 A; checked per unit |
 | **I6 Two faces** | **Compliant** | Checked here, through the unit shapes: each plane-face unit has exactly one face and one NFR profile (U3, U5, U6, U8 control on S2; U4, U7, U9 data on S5); the contract units have no face; no override; each two-face capability's shared contract is recorded (`unit-of-work-dependency.md` §3) |
-| I7 Contract compatibility | Compliant | U1 and U2 are governed by I7 and PF §7 / OBS §7b; the `0.1.0` compatibility proof is U1's and US-28's |
+| I7 Contract compatibility | Compliant | U1 and U2 are governed by I7 and PF §7 / OBS §7b (@ v1.2 `prd.md`:975 to :1126 *(run 3)*); the `0.1.0` compatibility proof is U1's and US-28's |
 | I8 Packaging rule | Compliant | Every unit is one edition, `core`; the commercial audit product and every *Out* item are absent |
 | I9 Mechanism, not instance | N/A at this stage | Checked per unit |
 | I10 Runtime-later | N/A at this stage | Checked per unit |

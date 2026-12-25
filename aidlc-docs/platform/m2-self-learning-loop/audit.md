@@ -10038,3 +10038,107 @@ OUT OF BOUNDS:
 **Context**: INCEPTION, approval gates, Application Design run 3 and QA specs run 3
 
 ---
+
+## Human Input: RV102 (review block)
+**Timestamp**: 2026-12-25T00:12:30Z
+**User Input**: "soorma-core M2, RV102: QA specs approved; revise application-design.md, components.md and unit-of-work.md for v1.2 and stop at Application Design's approval
+
+STEP 1, BEFORE ANY OTHER COMMAND: record this whole block, as sent, in audit.md as the human's input. Take the timestamp from `date -u +\"%Y-%m-%dT%H:%M:%SZ\"` FIRST, then append with `cat >>` and a quoted heredoc that contains that literal value.
+COMPACTION RULE: if your context is compacted at any point, your FIRST command afterwards is to read this block back from audit.md (grep -n for its first line, then sed -n over the entry). Only then continue.
+Quote the HUMAN DECISION line in your reply.
+
+VERIFIED STATE (checked by the review)
+- origin/dev = dcdbbff1b2b521be1e61d0f9be1496a3955b057c, parent 438c657. CI run 51688682358: success. The tree is clean.
+- In application-design.md, the traceability and compliance rows carry run-2 revisions (:9, :103-113, :164).
+- unit-of-work.md still cites prd-observability-v1.0 at :13, :63, :108 and :131.
+  - :108 is U4's NFR profile source, \"OBS §9 NFR Profile @ prd-observability-v1.0\".
+  - v1.2 changed §9: :1424-1425 (the per-item outcomes) and :1500 (an already recorded item is recorded durably).
+- soorma-core PR 79 (\"Inception run 2 (OBS v1.1 re-intake)\") is MERGED: the run-2 precedent for QA-R3-Q1.
+- The human answered through the review's questions:
+  - AD-R3-Q1: \"B: revise all three (Recommended)\";
+  - QA-R3-Q1: \"A: run-3 Inception PR (Recommended)\";
+  - the QA trace-data inception specs (run 3): \"Approve & Continue (Recommended)\", which is RV102-Q1 A.
+- The review recommended B over your A on AD-R3-Q1: U4's NFR Requirements reads its NFR profile source, which the L1 gate's registered sections don't cover.
+
+HUMAN DECISION: AD-R3-Q1 B; QA-R3-Q1 A; RV102-Q1 A
+
+STEPS
+1. Record this block (above).
+2. git fetch. Confirm origin/dev = dcdbbff and a clean tree. On any difference, stop and report.
+3. Record the three answers in audit.md, keyed by ID. Mark the QA trace-data specs' run 3 APPROVED in aidlc-state.md.
+4. Under AD-R3-Q1 B, revise these in run 2's form, each change marked \"(run 3)\" and citing prd-observability-v1.2 lines:
+   - application-design.md: the M2-FR-11 and M2-FR-12 rows (the identity rule in trace.ingest); SECURITY-13; the I1, I4, I7 and I9 rows; the revision note;
+   - components.md: packages/trace's responsibility (the identity rule; how a spent identity is kept stays U4's, BR-TD-20);
+   - unit-of-work.md: re-cite each OBS citation to prd-observability-v1.2 where the cited section changed between v1.0 and v1.2. Diff each cited section at both tags. Add §7a Item Identity to U4's L1 sources row. Leave a citation whose section is unchanged, and say so.
+   This is a citation update, not a re-opening of Units Generation: no unit, boundary or dependency changes. If your reading shows one would, stop and ask.
+5. Commit (\"for #64\"). Push, and watch CI in the foreground.
+6. Stop at Application Design's approval, in application-design.md's form, covering all four files changed in run 3. Report:
+   - the commit SHA and its CI run;
+   - each changed row and citation, with its source;
+   - the citations you left, with the reason.
+   Don't open the Inception PR yet: it follows Application Design's approval, in PR 79's form.
+
+RULES AND WHERE THEY COME FROM
+- workflow (CLAUDE.md; prd-intake.md Step 9.6; application-design.md; content-validation.md):
+  - Re-opened stages re-run only where the change reaches. Each re-run waits for approval.
+  - Build against the tag. Qualify every PRD-scoped ID by its key.
+  - audit.md is append-only, with real timestamps, and never rewritten whole.
+  - Write \"for #N\", never a closing keyword.
+  - On every question, give your own recommendation with reasoning and sources.
+- human:
+  - Every command runs in the foreground with Bash timeout 600000. No background tasks.
+  - On a CI watch timeout, run the same watch once more and report. Watching again is not a rerun of CI.
+  - Commit messages go inline (heredoc to `git commit -F -`) and end with \"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\".
+- review:
+  - Before claiming that a cited section is unchanged, diff it at both tags.
+  - Never run a command that reads stdin with nothing piped to it.
+  - A refused command is a stop. A network timeout gets one logged retry, then a stop.
+  - Never use git stash, reset, checkout of files, or any command that sets aside uncommitted work.
+  - Never read ~/.claude (memory files included) or any transcript.
+  - Create each scratch folder (mkdir -p) before any command redirects into it.
+
+Network: git fetch/push to origin (soorma-core); git fetch --tags (soorma-prd); gh run list/view/watch for soorma-ai/soorma-core.
+Reads: soorma-core; soorma-prd at its recorded tags (OBS at v1.0, v1.1 and v1.2); soorma-aidlc's .aidlc-rule-details (read only).
+Allowed writes:
+- aidlc-state.md; audit.md;
+- inception/application-design/application-design.md, components.md and unit-of-work.md;
+- scratch under /tmp/gen-69e9931b/.
+
+Precedence: on any conflict, the workflow rules win, except for RV8-Q1 and QA-Q2 A.
+
+OUT OF BOUNDS:
+- U4's Functional Design artifacts;
+- the Inception PR (next round);
+- code, contract or test changes;
+- any write to soorma-prd, soorma-aidlc, the brief or any PRD;
+- issues, merges and tags;
+- settings;
+- ~/.claude and transcripts."
+**AI Response**: "Recorded before any other command (RV102 Step 1)."
+**Context**: INCEPTION, QA trace-data specs run 3 approval; Application Design run 3 continued under AD-R3-Q1 B; QA-R3-Q1 A
+
+---
+
+## Application Design and QA Specs (run 3): Answers Recorded
+**Timestamp**: 2026-12-25T00:13:05Z
+**User Input**: "HUMAN DECISION: AD-R3-Q1 B; QA-R3-Q1 A; RV102-Q1 A"
+**AI Response**: "Answers logged by question ID. AD-R3-Q1 = B (revise all three: application-design.md, components.md and unit-of-work.md; the review recommended B over my A, because U4's NFR Requirements reads its NFR profile source in unit-of-work.md, which the L1 gate's registered sections do not cover). QA-R3-Q1 = A (a run-3 Inception PR dev to main in PR 79's form, after Application Design's approval and before U4's L1 gate re-run; not opened this round). RV102-Q1 = A (QA trace-data inception specs, run 3: Approve & Continue). Pre-check (RV102 Step 2): git fetch origin; origin/dev = HEAD = dcdbbff1b2b521be1e61d0f9be1496a3955b057c; the only working-tree change is the RV102 block appended to audit.md; stash list empty. aidlc-state.md: the QA trace-data specs' run 3 marked APPROVED at this timestamp; QA-R3-Q1 A recorded beside it."
+**Context**: INCEPTION, QA specs run 3 APPROVED (RV102-Q1 A); Application Design run 3 continues under AD-R3-Q1 B
+
+---
+
+## Application Design: Run 3 Re-Run Continued (AD-R3-Q1 B)
+**Timestamp**: 2026-12-25T00:16:09Z
+**User Input**: "(none; RV102 Step 4)"
+**AI Response**: "Under AD-R3-Q1 B, revised in run 2's form, each change marked *(run 3)*, citing OBS @ prd-observability-v1.2 (fbf7be3) prd.md lines. OBS read with git show at v1.0 (3bba87f), v1.1 (f3bc2db) and v1.2 (fbf7be3) into /tmp/gen-69e9931b/rv102/; each cited section extracted by heading and diffed v1.0 against v1.2 (secdiff.py; §9 and §10 Operations row by row, rowdiff.py). application-design.md: revision note (run 3); M2-FR-11 row (trace.ingest: the identity rule; spent identities U4's, BR-TD-20; FR-001 :314; §7a Item Identity :661 to :704); M2-FR-12 row (the identity rule per kept item in submission order; FR-008 :377; §7a :679 to :685); SECURITY-13 (no recorded trace item rewritten; §7a :663 to :666); I1 (identity checked within E; FR-023 :512; §7a :703); I4 (an all-repeats submission keeps its one record; a repeat keeps the first submitter's stamps; FR-008 :377; §7a :702; §9 :1424); I7 (open reasons; duplicate and already recorded compatible; §7b :1041); I9 (a repeat compares agent-asserted structure only; §7a :667 to :674). Re-checked, unchanged: M2-FR-13 row (SubmissionResult stays its home), M2-FR-17 row (environment keying), SECURITY-05, SECURITY-08. components.md: revision note; packages/trace Responsibility adds the identity rule, with how a spent identity is kept and the store's uniqueness U4's (BR-TD-20) (FR-001 :314; FR-008 :377; §7a :661 to :704). unit-of-work.md, a citation update, not a re-opening of Units Generation (no unit, boundary or dependency changes): header OBS @ v1.2 (was v1.0 at Units Generation); revision note listing the unchanged sections; re-cited because the section changed v1.0 to v1.2: U2 NFR profile source §7b (:975 to :1126), U2 Consumers FR-008 (:373 to :381), U2 L1 sources Span Semantics §1 to §5 (:866 to :974; §1, §3, §5 changed, §2 and §4 identical) and §7b, U4 NFR profile source §9 NFR Profile (:1489 to :1501; durability :1500), U4 Operations §9 Submit spans (:1401), U4 L1 sources (§7a Item Identity added, :661 to :704; changed: §6 :553 to :606, §7a Trace Item :613 to :718, Span Semantics, §7b, §17 :2070 to :2192 with Item Identity (v1.2) :2139 to :2163), U4 Inherited gaps FR-012 (:413; derivation stays Out, C-5 unchanged), U5 NFR profile source §10 NFR Profile (:1535 to :1544; spent identities durability :1540, arising only from removal and expiry, Out in M2), U5 L1 sources (§7a Trace Item and §17 changed), the I7 row's §7b. Left, identical at both tags (diffed): FR-013, FR-022, FR-025; §7a Citation Pin, Capture Setting, Sampling Setting, The Structure/Content Line, Attribution References; §8a; §9 Operations rows Read traces — an agent and Eval's internal read; §10 Operations rows Read traces — a human, Set the capture setting, Set the sampling setting, Read this plane's settings, Internal — pin, release (only the uncited Internal — expire row changed). No unit, boundary or dependency change found. Closing-keyword check: every changed file clean as written and joined. aidlc-state.md: Application Design line records AD-R3-Q1 B and the RV102 revisions; awaiting approval."
+**Context**: INCEPTION, Application Design run 3 re-run (RV101, RV102); awaiting approval
+
+---
+
+## Approval Prompt: Application Design (run 3)
+**Timestamp**: 2026-12-25T00:16:09Z
+**User Input**: "(none)"
+**AI Response**: "Presented the Application Design completion message (application-design.md Step 12 form) covering the four files changed in run 3: contract-design.md, component-methods.md (RV101), application-design.md, components.md, and unit-of-work.md's OBS citations (RV102). Options: Request Changes / Approve & Continue to the run-3 Inception PR (QA-R3-Q1 A), then U4's Functional Design resume. The Inception PR is not opened this round."
+**Context**: INCEPTION, Application Design run 3 approval gate
+
+---
