@@ -2,6 +2,8 @@
 
 **Stage**: Application Design (comprehensive), from `inception/working/application-design-plan.md` (AD-Q1 to AD-Q5: A)
 **Base**: M1's components (m1-walking-skeleton `inception/application-design/components.md` and the unit artifacts that added packages; `inception/reverse-engineering/baseline.md` @ `f6a433d`)
+**Revised**: 2026-12-24 (run 3, re-opened by PRD re-intake run 3; OBS @ `prd-observability-v1.2`; AD-R3-Q1 B, RV102):
+`packages/trace`'s responsibility, for the identity rule; marked *(run 3)*
 
 Components are packages (`packages/`, `seams/`, `contract/`) and deployables (`services/`).
 Business rules are Functional Design's; this document fixes boundaries, responsibilities and
@@ -34,7 +36,11 @@ interfaces.
 ## 2. New in M2
 
 ### `packages/trace` (the Observability plane; AD-Q5 A)
-- **Responsibility**: the trace record and its identity (OBS FR-001); the class and the stamped
+- **Responsibility**: the trace record and its identity (OBS FR-001), with **the identity rule**: one item per
+  identity, the first recorded wins, a later item a repeat counted *already recorded* or else rejected
+  *duplicate*, applied after sampling, per item, in submission order, within one environment; how a spent
+  identity is kept, and the store's own uniqueness, are U4's Functional Design (BR-TD-20) *(run 3; OBS @ v1.2
+  FR-001, `prd.md`:314; FR-008, :377; §7a *Item Identity*, :661 to :704)*; the class and the stamped
   identifiers (FR-002, FR-003); per-item validation against span contract v1 (FR-008), under its item and
   member bounds, items beyond the item bound rejected *beyond bound* (OBS @ v1.1 FR-008, §7b)
   *(run 2)*; the

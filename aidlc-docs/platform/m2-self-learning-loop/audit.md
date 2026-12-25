@@ -9279,3 +9279,961 @@ OUT OF BOUNDS:
 **Context**: CONSTRUCTION - U3 identity-control, Code Generation Part 2, G5.1 (RV95)
 
 ---
+
+## Code Generation Part 2 - U3 identity-control G5.2: the code PR, checks green; stopped (RV95)
+**Timestamp**: 2026-12-23T07:45:00Z
+**User Input**: "(none)"
+**AI Response**: "Records commit 616708bf0455d300475df4cc0e479d83f42b8ae3 (for #63), push CI 51277009961 success. origin/main 0404cee an ancestor of dev. The title, the PR body and the 7 commit messages in origin/main..origin/dev checked with closing_keywords.py, as written and joined: exit 0 each. PR 83 opened dev to main with gh pr create --body-file at 2026-12-23T07:37:00Z; closingIssuesReferences []; head 616708b. gh pr checks --watch: every check green (PR CI 51277711816: Build, check, and test; Changed files; Dependency review; Images, image secret scans, stack smoke test, and the S1-stopped demonstration: pass; SBOM for main's commit: skipping; cla-assistant 51277711839 pass); mergeStateStatus CLEAN. G5.2 ticked; aidlc-state.md's Code PR record updated (uncommitted, so the PR head stays 616708b). Not merged: the human approves and the review merges on the human's confirmation. Stopped, per RV95 step 6."
+**Context**: CONSTRUCTION - U3 identity-control, Code Generation Part 2, G5.2 stop
+
+---
+
+## Code Generation - U3 identity-control: human input RV96
+**Timestamp**: 2026-12-23T07:53:49Z
+**User Input**: "soorma-core M2, RV96: U3 code PR 83 merged; sync dev, record U3 Code Generation's completion, then start U4 trace-data and stop at its first questions
+
+STEP 1, BEFORE ANY OTHER COMMAND: record this whole block, as sent, in audit.md as the human's input. Take the timestamp from `date -u +"%Y-%m-%dT%H:%M:%SZ"` FIRST, then append with `cat >>` and a quoted heredoc that contains that literal value. After any compaction, re-read THIS BLOCK from audit.md before any other step (not the plan, never a transcript). Quote the HUMAN DECISION line in your reply.
+
+VERIFIED STATE (checked by the review)
+- PR 83 (dev to main) is MERGED, at 2026-12-23T07:49:02Z, as 6157d190421835137bbad83e9a49fbb6946c45d7.
+  - Its parents are 0404cee and 616708b.
+  - Its tree, 7bc175d, equals that of 616708b, the head CI tested.
+  - It is origin/main's head.
+  - closingIssuesReferences is []. #63 is still OPEN.
+- Before the merge, the review ran the checklist (7 of 7). The four required checks passed on PR run 51277711816 for 616708b: cla-assistant; Build, check, and test; Images, image secret scans, stack smoke test, and the S1-stopped demonstration; Dependency review.
+- origin/dev = 616708b. Uncommitted: aidlc-state.md (the code PR record) and audit.md (the G5.2 stop entry).
+- RV96-Q1 (U3 Code Generation completion, code-generation.md's 2-option form): A) Continue to Next Stage; B) Request Changes, with the changes stated after B.
+
+HUMAN DECISION: RV96-Q1 A
+
+STEPS
+1. Record this block (above).
+2. Sync:
+   - git fetch;
+   - on dev, `git merge --ff-only origin/main`. It must fast-forward to 6157d19, changing no file; any other result is a stop;
+   - confirm `git merge-base --is-ancestor origin/main dev` exits 0, and that the stash list is empty.
+3. Record:
+   - RV96-Q1 A in audit.md, keyed by its ID;
+   - in aidlc-state.md: U3 Code Generation APPROVED with this timestamp; PR 83 merged as 6157d19; DO-4 Discharged; U3 complete; the next unit U4 trace-data (soorma-core#64).
+   Commit these post-merge records with the uncommitted G5.2 stop entry, message inline, "for #63". Push dev and watch CI in the foreground.
+4. Start U4 trace-data, as CLAUDE.md's Per-Unit Loop says:
+   - Unit Initialization: load every enabled extension's rules and log it.
+   - Keep prd-gap-classification.md active; log it.
+   - The L1 Domain Coverage Gate.
+   - Functional Design Part 1: the plan and its questions, following construction/functional-design.md.
+   - Bring in what aidlc-state.md assigns to U4: GAP-INT-003, GAP-INT-007, GAP-INT-009, GAP-AE-001, GAP-SC-001, DO-5 to DO-9 as they apply (DO-8, TD-FD-R1, is raised at U4's Functional Design). Classify each build-time question before resolving it.
+5. Stop at Functional Design's first questions. Report:
+   - the sync result;
+   - the records commit and its CI run;
+   - the U4 plan's location;
+   - each question with its options, your recommendation, reasoning and sources;
+   - which registered gaps and DOs each question touches.
+
+RULES AND WHERE THEY COME FROM
+- workflow (CLAUDE.md, functional-design.md, prd-gap-classification.md, question-format-guide.md):
+  - Unit Initialization and the L1 gate come before Functional Design.
+  - A specification gap is raised, not decided.
+  - Every answer is logged in audit.md by question ID.
+  - audit.md is append-only, with real timestamps, and never rewritten whole.
+  - On every question, give your own recommendation with reasoning and sources.
+- workflow (content-validation.md): write "for #N", never a closing keyword. Check each commit message, as written and with line breaks joined, before you push.
+- human:
+  - Every command runs in the foreground with Bash timeout 600000. No background tasks.
+  - On a CI watch timeout, run the same watch once more and report. Watching again is not a rerun of CI.
+  - Seams for deferred scope.
+  - Test-first, red then green, when code starts.
+  - Commit messages go inline (heredoc to `git commit -F -`) and end with "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>".
+  - Dependabot and dependency upgrades are the human's separate work.
+- review:
+  - Never run a command that reads stdin with nothing piped to it.
+  - A refused command is a stop. A network timeout gets one logged retry, then a stop.
+  - Never end a process by PID or signal.
+  - Never use git stash, reset, checkout of files, or any command that sets aside uncommitted work.
+  - Never read ~/.claude (memory files included) or any transcript.
+  - Create each scratch folder (mkdir -p) before any command redirects into it.
+  - Before you build on an earlier unit's contract item, read that unit's answered questions about it.
+
+Network: git fetch/push to origin; gh run list/view/watch and gh issue view for soorma-ai/soorma-core; reads of soorma-prd at its recorded tags.
+Reads: soorma-core; soorma-prd at the tags recorded in aidlc-state.md, with the PR discussion for those tags.
+Allowed writes:
+- aidlc-state.md; audit.md;
+- U4's Functional Design plan and question file under construction/working/ (git-ignored);
+- scratch under /tmp/gen-69e9931b/.
+
+Precedence: on any conflict, the workflow rules win, except for RV8-Q1 and QA-Q2 A.
+
+OUT OF BOUNDS:
+- any code, contract or test change;
+- answering U4's questions yourself;
+- merges, tags and PRs;
+- settings;
+- editing the slice brief or any PRD;
+- closing or editing issues;
+- ~/.claude and transcripts."
+**AI Response**: "Recorded RV96 as sent; proceeding with step 2."
+**Context**: CONSTRUCTION - U3 identity-control Code Generation completion; U4 trace-data start (RV96)
+
+---
+
+## Code Generation - U3 identity-control: RV96-Q1 answer recorded; U3 complete
+**Timestamp**: 2026-12-23T07:54:50Z
+**User Input**: "HUMAN DECISION: RV96-Q1 A"
+**AI Response**: "RV96-Q1 (U3 Code Generation completion, code-generation.md's 2-option form): A, Continue to Next Stage. U3 identity-control Code Generation APPROVED (2026-12-23T07:53:49Z, RV96); code PR 83 merged as 6157d190421835137bbad83e9a49fbb6946c45d7 (2026-12-23T07:49:02Z, parents 0404cee and 616708b, tree 7bc175d equal to 616708b's). Sync: git fetch; on dev, git merge --ff-only origin/main fast-forwarded 616708b to 6157d19, no file changed; git merge-base --is-ancestor origin/main dev exit 0; the stash list is empty. aidlc-state.md: U3 complete; Code Generation [x] APPROVED; the code PR record MERGED; DO-4 Discharged, effective at this approval; U4 trace-data (soorma-core#64) next. Post-merge records commit for #63 next, with the G5.2 stop entry."
+**Context**: CONSTRUCTION - U3 identity-control Code Generation APPROVED (RV96-Q1 A)
+
+---
+
+## Unit Initialization - U4 trace-data
+**Timestamp**: 2026-12-23T07:58:47Z
+**User Input**: "(none; RV96 step 4)"
+**AI Response**: "Unit Initialization: loaded extension rules for [security-baseline, soorma-platform-invariants, pr-checkpoint, qa-test-cases, tickets] (unit: trace-data). prd-gap-classification.md loaded and active for U4's stages (## PRD Intake exists). construction/functional-design.md loaded."
+**Context**: CONSTRUCTION - U4 trace-data, Unit Initialization (RV96)
+
+---
+
+## L1 Domain Coverage Gate - U4 trace-data
+**Timestamp**: 2026-12-23T08:04:49Z
+**User Input**: "(none; RV96 step 4)"
+**AI Response**: "L1 sources read with git show at their recorded tags, none at HEAD: OBS @ prd-observability-v1.1 (f3bc2db) FR-001 to FR-011, FR-017, FR-020, FR-023 to FR-026, §6, §7a (Trace Item, the Structure/Content Line, Capture Setting and Sampling Setting as read, Attribution References, Span Semantics §1 to §5), §7b (with Submission Bounds), §8a, §8b (Entry Points), §9, §17, §22; PF @ prd-platform-foundations-v1.4 (3bba87f) §25 (the credential-only class), §8b O9 and O12, FR-025. Applicable L1 requirements: 19 rows (plan §1, L1 rows). Assessment: covered 13 (identity keyed (E, trace, span) with no trace identifier allocated; the stamped attributes; the class; the reserved namespace; the structure/content line and capture at ingest; the sampling rule at ingest; the bounds and per-item rejection; settings on acceptance only; one attribution record per accepted submission, none on refusal or failure; continuation spans as ordinary items; isolation; the operations' authority; the credential-only class); non-applicable 5 (derived items and their attribution references, OBS FR-012, M2 relies on emitted items only; citation pins, retention, removal, derived health and the human's read, U5 or Out in M2; trace:read-sponsored, Out); missing 1 (row 1b: what ingest does with an item whose identity (E, trace, span) is already recorded, by the same instance or another; OBS FR-001 fixes the identity and §7a's state transitions allow no rewrite, but nothing says how a second item with that identity is treated). Row 1b originates from an approved PRD, so it is not decided: it is raised as question TD-Q3 for classification under prd-gap-classification.md (generator's classification: specification). Matrix written at Functional Design Part 2."
+**Context**: CONSTRUCTION - U4 trace-data, L1 Domain Coverage Gate (RV96)
+
+---
+
+## U4 trace-data: Functional Design Part 1, plan and questions
+**Timestamp**: 2026-12-23T08:08:40Z
+**User Input**: "(none; RV96 step 4, recorded at 2026-12-23T07:53:49Z)"
+**AI Response**: "Functional Design Part 1 plan written at construction/working/trace-data-functional-design-plan.md (git-ignored). Questions, each Awaiting Answer with the generator's recommendation: TD-Q3 duplicate item identity (classified specification; route options A raise against OBS @ prd-observability-v1.1, B resolve here, C reclassify, D work around; recommended A with 'first recorded wins, an identical same-instance retry accepted, otherwise rejected per item duplicate' as the reading proposed); TD-Q1 the unparseable boundary, DO-8 / TD-FD-R1 (technology; recommended A, containers above the items refused whole as malformed_request, a non-array spans included, every spans entry an item, an empty submission accepted); TD-Q2 the per-item wire reasons and rejection entry (technology; recommended A, the span contract's judgement names plus beyond_bound, open enumeration; a lone surrogate is type, DO-9); TD-Q5 readTraces selection, order, page, item (technology; recommended A); TD-Q6 the settings store and wire shape, DO-7 (technology; recommended A, U4 creates and reads the store, U5 adds writes); TD-Q4 content state of an item with no content (technology; recommended A, setting-based); TD-Q7 design stages after FD (recommended A: NFR Requirements execute, NFR Design skip, Infrastructure Design execute). Findings recorded in the plan: UG-Q2 A's evaluate change already built by U3 G2 (ca9f7fa), U4 owes TC-TD-011's proof only; TC-TD-011's memory:approve:{Tax} example read as a placeholder; U2's RV48 checks hold as built. The TD-Q3 gap entry file is outside RV96's allowed writes and waits for the answer. aidlc-state.md U4 section updated."
+**Context**: CONSTRUCTION, U4 trace-data, Functional Design Part 1 (Steps 1 to 4); stop at the first questions per RV96 step 5
+
+---
+
+## Human input: RV97 (block as sent)
+**Timestamp**: 2026-12-23T08:21:48Z
+**User Input**: "soorma-core M2, RV97: U4 questions answered; raise TD-Q3 as GAP-TD-001, then draft U4's Functional Design and stop before its completion
+
+STEP 1, BEFORE ANY OTHER COMMAND: record this whole block, as sent, in audit.md as the human's input. Take the timestamp from `date -u +\"%Y-%m-%dT%H:%M:%SZ\"` FIRST, then append with `cat >>` and a quoted heredoc that contains that literal value.
+COMPACTION RULE: if your context is compacted at any point, your FIRST command afterwards is to read this block back from audit.md (grep -n for its first line, then sed -n over the entry). Only then continue. Not the plan, never a transcript. You missed this in RV90 and RV96.
+Quote the HUMAN DECISION line in your reply.
+
+VERIFIED STATE (checked by the review)
+- origin/dev = 393e294b16a78186b7c4a9c5f8c510d9b7780bbf (U3 complete records), parent 6157d19 (PR 83's merge). CI run 51280819796: success.
+- Uncommitted: aidlc-state.md and audit.md (U4's Unit Initialization, L1 gate and plan entries). The stash list is empty.
+- The U4 plan, construction/working/trace-data-functional-design-plan.md, holds TD-Q1 to TD-Q7, Awaiting Answer. L1 gate: 13 covered, 5 N/A, 1 missing (row 1b, TD-Q3).
+- OBS @ prd-observability-v1.1, requirements/prd.md:
+  - FR-001 (:291) fixes the item identity as (environment, trace, span).
+  - §7a's Trace Item state transitions (:635-642) allow no rewrite of a recorded item.
+  - :498 and :1331 let the SDK retry within its bound.
+  - No rule addresses an item whose identity is already recorded (the review searched at the tag for duplicate, idempot, resubmi, retry, twice and unique).
+- The precedent issue, soorma-ai/soorma-prd#54: label spec-gap; title \"Specification gap from build: … (GAP-SC-001)\".
+
+HUMAN DECISION: TD-Q3 A; TD-Q1 A; TD-Q2 A; TD-Q4 A; TD-Q5 A; TD-Q6 A; TD-Q7 A
+
+STEPS
+1. Record this block (above).
+2. git fetch. Confirm origin/dev = 393e294 and the stash list is empty. On any difference, stop and report.
+3. Record each answer in the plan's [Answer] tags, with Status: Answered, and in audit.md, keyed by question ID.
+4. TD-Q3 A, under prd-gap-classification.md:
+   - Write construction/trace-data/prd-gaps/specification-gaps.md, entry GAP-TD-001:
+     - the build need;
+     - what OBS @ prd-observability-v1.1 says, citing FR-001, FR-008, FR-024 and §7a with lines;
+     - why it is specification;
+     - the three options considered, with option 1 (\"first recorded wins\") as the reading proposed;
+     - what U4 builds meanwhile: the identity's uniqueness held in the store; the reported outcome waits.
+   - Register it in aidlc-state.md's PRD Specification Gaps as Awaiting PRD.
+   - Commit these records with the uncommitted U4 entries (\"for #64\"), push, and watch CI in the foreground.
+   - Then open one issue on soorma-ai/soorma-prd in #54's form: label spec-gap; title \"Specification gap from build: <the question> (GAP-TD-001)\"; the body is the gap entry, citing the PRD tag, file and sections, and the soorma-core commit holding the entry. Write the body to a file under /tmp/gen-69e9931b/ and create the issue with --body-file.
+   - Record the issue number in the gap entry, aidlc-state.md and audit.md.
+5. Generate Functional Design Part B (B1 to B5) from the answers, with every L1 row traced to its implementation and verification targets:
+   - Row 1b is marked \"Awaiting PRD: GAP-TD-001\". The store's uniqueness is built either way.
+   - Record TC-TD-011's {Tax} as the placeholder for a lower-case DomainName (memory:approve:tax), under CG-IC-A7 A, in the business rule that covers it. Don't edit the test case.
+   - Run the security and invariant compliance checks the enabled extensions require.
+6. Commit B1 to B5 with the issue-number records (\"for #64\"), push, and watch CI in the foreground.
+7. Stop. DO NOT present Functional Design's completion message: completion waits for GAP-TD-001's answer. Report:
+   - the commits and their CI runs;
+   - the issue URL and number, and its closingIssuesReferences-free text;
+   - the artifacts' locations;
+   - the L1 matrix counts;
+   - the compliance summaries;
+   - any new question, classified, with your recommendation.
+
+RULES AND WHERE THEY COME FROM
+- workflow (CLAUDE.md, functional-design.md, prd-gap-classification.md, question-format-guide.md, content-validation.md):
+  - A specification gap is raised, not decided.
+  - Every answer is logged in audit.md by question ID.
+  - audit.md is append-only, with real timestamps, and never rewritten whole.
+  - L1 traceability for every applicable row.
+  - Write \"for #N\", never a closing keyword, in commits and the issue body.
+  - On every question, give your own recommendation with reasoning and sources.
+- human:
+  - Every command runs in the foreground with Bash timeout 600000. No background tasks.
+  - On a CI watch timeout, run the same watch once more and report. Watching again is not a rerun of CI.
+  - Seams for deferred scope.
+  - Commit messages go inline (heredoc to `git commit -F -`) and end with \"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\".
+  - Dependabot and dependency upgrades are the human's separate work.
+- review:
+  - Never run a command that reads stdin with nothing piped to it.
+  - A refused command is a stop. A network timeout gets one logged retry, then a stop.
+  - Never end a process by PID or signal.
+  - Never use git stash, reset, checkout of files, or any command that sets aside uncommitted work.
+  - Never read ~/.claude (memory files included) or any transcript.
+  - Create each scratch folder (mkdir -p) before any command redirects into it.
+  - Before you build on an earlier unit's contract item, read that unit's answered questions about it.
+
+Network: git fetch/push to origin (soorma-core); gh run list/view/watch for soorma-ai/soorma-core; gh issue create/view for soorma-ai/soorma-prd (one issue only); reads of soorma-prd at its recorded tags.
+Reads: soorma-core; soorma-prd at the tags recorded in aidlc-state.md, with the PR discussion for those tags.
+Allowed writes:
+- construction/trace-data/prd-gaps/specification-gaps.md;
+- construction/trace-data/functional-design/ (B1 to B5);
+- the U4 plan; aidlc-state.md; audit.md;
+- scratch under /tmp/gen-69e9931b/;
+- one issue on soorma-ai/soorma-prd.
+
+Precedence: on any conflict, the workflow rules win, except for RV8-Q1 and QA-Q2 A.
+
+OUT OF BOUNDS:
+- any code, contract or test change;
+- any write to the soorma-prd repository's files, the slice brief or any PRD;
+- deciding GAP-TD-001;
+- presenting Functional Design's completion;
+- merges, tags and PRs;
+- settings;
+- closing or editing issues;
+- ~/.claude and transcripts."
+**AI Response**: "Block recorded before any other command (RV97 step 1)."
+**Context**: CONSTRUCTION, U4 trace-data, Functional Design; RV97 received
+
+---
+
+## U4 trace-data: Functional Design answers (RV97)
+**Timestamp**: 2026-12-23T08:22:26Z
+**User Input**: "HUMAN DECISION: TD-Q3 A; TD-Q1 A; TD-Q2 A; TD-Q4 A; TD-Q5 A; TD-Q6 A; TD-Q7 A"
+**AI Response**: "Answers recorded in construction/working/trace-data-functional-design-plan.md, each Status Answered:
+- TD-Q1: A (containers above the items refused whole as malformed_request, a non-array spans included; every spans entry an item; an empty submission accepted, attributed, returns settings) (DO-8, TD-FD-R1)
+- TD-Q2: A (the span contract's judgement names in snake case plus beyond_bound, an open enumeration; each rejection carries its pointer, reason, and traceId/spanId when well-formed; a lone surrogate in an item string is type) (SC-FD-A3, SC-FD-A20, DO-9)
+- TD-Q3: A (raise against OBS @ prd-observability-v1.1 as GAP-TD-001; option 1, first recorded wins, the reading proposed; not decided here)
+- TD-Q4: A (content state follows the setting applied: captured under keep content, not captured under drop content)
+- TD-Q5: A (readTraces: a trace, or a recorded-at window narrowed by logical agents and recognised kinds; ordered by recorded at, trace, span; Cursor/NextCursor with a page bound set at NFR; OTLP items with the seven soorma.* stamps)
+- TD-Q6: A (U4 creates the per-environment settings store and reads it, defaults when empty, effective from; U5 adds writes; response settings { sampling: { threshold: SamplingThreshold }, capture: keep_content | drop_content }; SamplingThreshold added to components by U4) (DO-7)
+- TD-Q7: A (NFR Requirements EXECUTE; NFR Design SKIP; Infrastructure Design EXECUTE)"
+**Context**: CONSTRUCTION, U4 trace-data, Functional Design Step 5 (answers); RV97 step 3
+
+---
+
+## U4 trace-data: GAP-TD-001 recorded (TD-Q3 A)
+**Timestamp**: 2026-12-23T08:23:59Z
+**User Input**: "(none; RV97 step 4, recorded at 2026-12-23T08:21:48Z; TD-Q3 A)"
+**AI Response**: "Specification gap GAP-TD-001 written at construction/trace-data/prd-gaps/specification-gaps.md (raised 2026-12-23T08:23:12Z): what ingest does with an item whose identity (environment, trace, span) is already recorded. Raised against OBS @ prd-observability-v1.1 (f3bc2db), citing FR-001 (prd.md:291), §7a Record: Trace Item (:589 to :642; identifiers agent-asserted :604, :605; State transitions :635 to :642), FR-008 (:354), FR-024 (:498), §9 Failure Modes (:1331). Options: 1 first recorded wins with an identical same-instance retry idempotent, otherwise rejected per item duplicate (the reading proposed); 2 first recorded wins uniformly; 3 identity includes the submitting instance. Meanwhile U4 builds the store's unique key on (environment, trace, span); the reported outcome waits. Registered in aidlc-state.md PRD Specification Gaps with status Open, not Awaiting PRD as RV97 step 4 wrote: prd-gap-classification.md Step 2's status table reserves Awaiting PRD for a plane with no approved PRD, and OBS is approved; workflow rules win on conflict (RV97 Precedence). Reported to the review. Counts: Open 6, Awaiting PRD 1, Open - contract 0, Resolved 2. Existing-issue check (Step 3 On A item 1) runs before the issue is opened."
+**Context**: CONSTRUCTION, U4 trace-data, Functional Design; prd-gap-classification.md Step 2 and Step 4
+
+---
+
+## U4 trace-data: GAP-TD-001 raised on soorma-prd
+**Timestamp**: 2026-12-23T08:29:05Z
+**User Input**: "(none; RV97 step 4)"
+**AI Response**: "Records committed as ad246606c0b2ac5a61a25e558c8e7a0741552c86 ('aidlc(m2): U4 trace-data FD answers; GAP-TD-001 raised, for #64'; closing-keyword check clean as written and joined); pushed; CI run 51286071190 success (Build, check, and test; Changed files; Images, Dependency review and SBOM skipped). Existing-issue check (prd-gap-classification.md Step 3 On A item 1): gh issue list --label spec-gap --state open on soorma-ai/soorma-prd returned #13, #24, #25, #28, #30, #31, none covering this gap (a read the rule requires; RV97's network list names create/view, reported to the review). Opened https://github.com/soorma-ai/soorma-prd/issues/57, label spec-gap, title 'Specification gap from build: what ingest does with an item whose identity is already recorded (GAP-TD-001)', body from /tmp/gen-69e9931b/u4/gap-td-001-issue-body.md (closing-keyword check clean as written and joined): the PRD key, path and tag with permalinks at f3bc2db, context pinned to ad24660, the entry verbatim. The body as posted matches the file (only the trailing newline differs). Issue recorded in the gap entry (Issue field, Status) and the aidlc-state.md register."
+**Context**: CONSTRUCTION, U4 trace-data, Functional Design; prd-gap-classification.md Step 3 On A items 1 to 4
+
+---
+
+## U4 trace-data: Functional Design Part B drafted (completion not presented)
+**Timestamp**: 2026-12-23T08:36:46Z
+**User Input**: "(none; RV97 step 5)"
+**AI Response**: "Generated construction/trace-data/functional-design/: business-logic-model.md (B1; submission and read flows with text alternatives, settings seam for U5, the store, Security Compliance per clause), business-rules.md (B2; BR-TD-01 to BR-TD-32, each with implementation and verification targets; misuse considered; departures recorded), domain-entities.md (B3), l1-coverage-matrix.md (B4), invariant-coverage-matrix.md (B5). L1 matrix: 20 rows, Covered 17, Awaiting PRD 1 (row 1b, GAP-TD-001; the store's unique key built either way, BR-TD-20), N/A 2. Correction: the L1 gate's entry (2026-12-23T08:04:49Z) counted 19 rows, covered 13, N/A 5, missing 1; the table it cites has 20 rows, 17 covered, 1 missing, 2 N/A (grouping six items); no row's coverage changes. TC-TD-011's memory:approve:{Tax} recorded in BR-TD-24 as the placeholder for a lower-case DomainName (memory:approve:tax) under CG-IC-A7 A; the test case is not edited. Security baseline (local-only): SECURITY-01, 03, 05, 08, 09, 10, 11, 13, 14, 15 Compliant (hosted clauses N/A for the milestone, carried); SECURITY-02, 04, 06, 12 N/A; SECURITY-07 N/A at Functional Design (Infrastructure Design); no blocking finding. Invariants: I1 to I10 Covered, I11 N/A, Missing 0; I8 packaging table written. Found while drafting: two items sharing one identity within one submission is GAP-TD-001's case too; recorded in BR-TD-20 and the L1 row; it is not in the entry or #57 as raised, reported to the review. Functional Design's completion is not presented: it waits for GAP-TD-001 (prd-gap-classification.md Step 3; RV97 step 7)."
+**Context**: CONSTRUCTION, U4 trace-data, Functional Design Step 6 (draft); extension compliance checks
+
+---
+
+## U4 trace-data: RV97 stop and report
+**Timestamp**: 2026-12-23T08:41:25Z
+**User Input**: "(none; RV97 steps 6 and 7)"
+**AI Response**: "Part B committed as 2414c2e9316e044ca9218fd655d5a037bb32b44f ('aidlc(m2): U4 trace-data Functional Design drafted; GAP-TD-001 as soorma-prd#57, for #64'; closing-keyword check clean as written and joined); pushed; CI run 51288455740 success (Build, check, and test; Changed files; Images, Dependency review and SBOM skipped). Stopped per RV97 step 7: Functional Design's completion message not presented, it waits for GAP-TD-001 (soorma-prd#57). Reported: the commits and CI runs; the issue; the artifacts; the L1 counts and the gate's miscount; the compliance summaries; the register status Open, not Awaiting PRD; the gh issue list read; the within-submission case as a new question (GAP-TD-001-adjacent, specification; recommended adding it to #57 as a comment). This entry is uncommitted."
+**Context**: CONSTRUCTION, U4 trace-data, Functional Design; RV97 stop
+
+---
+
+## Human input: RV98 (block as sent)
+**Timestamp**: 2026-12-23T08:45:01Z
+**User Input**: "soorma-core M2, RV98: GAP-TD-001 raised as soorma-prd#57; add the in-submission case to it, commit the stop entry, and wait for the PRD's answer
+
+STEP 1, BEFORE ANY OTHER COMMAND: record this whole block, as sent, in audit.md as the human's input. Take the timestamp from `date -u +\"%Y-%m-%dT%H:%M:%SZ\"` FIRST, then append with `cat >>` and a quoted heredoc that contains that literal value.
+COMPACTION RULE: if your context is compacted at any point, your FIRST command afterwards is to read this block back from audit.md (grep -n for its first line, then sed -n over the entry). Only then continue.
+Quote the HUMAN DECISION line in your reply.
+
+VERIFIED STATE (checked by the review)
+- origin/dev = 2414c2e9316e044ca9218fd655d5a037bb32b44f, parent ad24660, parent 393e294.
+- CI runs 51286071190 (ad24660) and 51288455740 (2414c2e): success.
+- The working tree holds only the uncommitted RV97 stop entry in audit.md. The stash list is empty.
+- soorma-ai/soorma-prd#57 is OPEN, label spec-gap, titled \"Specification gap from build: what ingest does with an item whose identity is already recorded (GAP-TD-001)\".
+  - Its PRD links are pinned to f3bc2db (= prd-observability-v1.1); its soorma-core links to ad24660.
+  - Its body passes closing_keywords.py.
+- Your register status `Open` for GAP-TD-001 is right: prd-gap-classification.md:219 reserves `Awaiting PRD: {plane}` for a plane with no approved PRD. RV97's wording was the review's error.
+- The L1 matrix has 20 rows: 17 covered, 1 Open (row 1b, GAP-TD-001), 2 N/A.
+- Functional Design's completion has not been presented. The plan's B7 is unticked.
+- RV98-Q1 (the review's question): the in-submission duplicate case. A) add it to #57 as one comment; B) open a second issue.
+- RV98-Q2 (the review's question): while #57 is open.
+  - A) U4 waits; the human answers #57 through a soorma-prd session, and the build re-runs intake at the new OBS tag.
+  - B) work around it under option D now, and complete Functional Design.
+
+HUMAN DECISION: RV98-Q1 A; RV98-Q2 A
+
+STEPS
+1. Record this block (above).
+2. git fetch. Confirm origin/dev = 2414c2e and the stash list is empty. On any difference, stop and report.
+3. Record RV98-Q1 A and RV98-Q2 A in audit.md, keyed by ID.
+4. Under RV98-Q1 A, add one comment to soorma-ai/soorma-prd#57 holding the \"Noted after raising\" text from the gap entry: two items sharing an identity in one submission, and how each option in the entry treats it.
+   - Write it to a file under /tmp/gen-69e9931b/, run closing_keywords.py on it, and post it with `gh issue comment 57 --repo soorma-ai/soorma-prd --body-file <file>`.
+   - Record the comment's URL in the gap entry and in audit.md.
+5. Under RV98-Q2 A, record in aidlc-state.md that U4 waits on #57's answer, and that re-intake (prd-intake.md Step 9) runs at the new OBS tag.
+6. Commit the RV97 stop entry, step 4's and step 5's records (\"for #64\"). Push and watch CI in the foreground.
+7. Stop. Report:
+   - the comment's URL;
+   - the commit SHA and its CI run;
+   - what U4 needs from the new tag to complete Functional Design.
+   Then wait: no further U4 work until a block brings the PRD's answer.
+
+RULES AND WHERE THEY COME FROM
+- workflow (prd-gap-classification.md, prd-intake.md Step 9, content-validation.md):
+  - A specification gap is raised, not decided. It is resolved by a new tag and re-intake.
+  - Write \"for #N\", never a closing keyword, in commits and comments.
+  - audit.md is append-only, with real timestamps, and never rewritten whole.
+  - On every question, give your own recommendation with reasoning and sources.
+- human:
+  - Every command runs in the foreground with Bash timeout 600000. No background tasks.
+  - On a CI watch timeout, run the same watch once more and report. Watching again is not a rerun of CI.
+  - Commit messages go inline (heredoc to `git commit -F -`) and end with \"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\".
+  - Dependabot and dependency upgrades are the human's separate work.
+- review:
+  - Never run a command that reads stdin with nothing piped to it.
+  - A refused command is a stop. A network timeout gets one logged retry, then a stop.
+  - Never end a process by PID or signal.
+  - Never use git stash, reset, checkout of files, or any command that sets aside uncommitted work.
+  - Never read ~/.claude (memory files included) or any transcript.
+  - Create each scratch folder (mkdir -p) before any command redirects into it.
+
+Network: git fetch/push to origin (soorma-core); gh run list/view/watch for soorma-ai/soorma-core; gh issue view, list and comment (one comment, on #57 only) for soorma-ai/soorma-prd.
+Reads: soorma-core; soorma-prd at the tags recorded in aidlc-state.md.
+Allowed writes:
+- construction/trace-data/prd-gaps/specification-gaps.md;
+- aidlc-state.md; audit.md; the U4 plan;
+- scratch under /tmp/gen-69e9931b/;
+- one comment on soorma-ai/soorma-prd#57.
+
+Precedence: on any conflict, the workflow rules win, except for RV8-Q1 and QA-Q2 A.
+
+OUT OF BOUNDS:
+- any code, contract or test change;
+- deciding GAP-TD-001;
+- presenting Functional Design's completion, or starting NFR Requirements;
+- any write to soorma-prd's files, the slice brief or any PRD;
+- editing or closing issues;
+- merges, tags and PRs;
+- settings;
+- ~/.claude and transcripts."
+**AI Response**: "Block recorded before any other command (RV98 step 1)."
+**Context**: CONSTRUCTION, U4 trace-data, Functional Design (waiting on GAP-TD-001); RV98 received
+
+---
+
+## U4 trace-data: RV98 answers
+**Timestamp**: 2026-12-23T08:45:31Z
+**User Input**: "HUMAN DECISION: RV98-Q1 A; RV98-Q2 A"
+**AI Response**: "Recorded by question ID:
+- RV98-Q1: A (the in-submission duplicate case is added to soorma-prd#57 as one comment, not a second issue)
+- RV98-Q2: A (U4 waits while #57 is open; the human answers #57 through a soorma-prd session; the build re-runs intake, prd-intake.md Step 9, at the new OBS tag. No option D work-around; Functional Design's completion not presented)
+Sync confirmed: origin/dev = HEAD = 2414c2e9316e044ca9218fd655d5a037bb32b44f; stash list empty; only audit.md modified."
+**Context**: CONSTRUCTION, U4 trace-data, Functional Design (waiting on GAP-TD-001); RV98 steps 2 and 3
+
+---
+
+## U4 trace-data: in-submission case added to soorma-prd#57; U4 waits
+**Timestamp**: 2026-12-23T08:46:42Z
+**User Input**: "(none; RV98 steps 4 and 5)"
+**AI Response**: "RV98-Q1 A: one comment posted on soorma-ai/soorma-prd#57, https://github.com/soorma-ai/soorma-prd/issues/57#issuecomment-7986011064, body from /tmp/gen-69e9931b/u4/gap-td-001-comment.md (closing-keyword check clean as written and joined): two items sharing one identity within one submission; how options 1 and 2 treat it; that option 3 does not separate them, since one submission carries one instance's items (OBS @ prd-observability-v1.1 FR-007 prd.md:345; §7a Span Semantics §5 prd.md:888); option 1 still the reading proposed, not the answer. Verified: #57 OPEN, 1 comment. URL recorded in the gap entry (Issue field, Noted after raising, Status) and the aidlc-state.md register. RV98-Q2 A: aidlc-state.md records that U4 waits on #57's answer with no work-around, and that re-intake (prd-intake.md Step 9: 9.3, 9.4, 9.6, 9.7) runs at the new OBS tag before U4's Functional Design resumes."
+**Context**: CONSTRUCTION, U4 trace-data, Functional Design (waiting on GAP-TD-001); prd-gap-classification.md Step 3 On A
+
+---
+
+## Human input: RV99 (block as sent)
+**Timestamp**: 2026-12-24T22:01:36Z
+**User Input**: "soorma-core M2, RV99: GAP-TD-001 answered by prd-observability-v1.2; run re-intake run 3 and stop at its approval
+
+STEP 1, BEFORE ANY OTHER COMMAND: record this whole block, as sent, in audit.md as the human's input. Take the timestamp from `date -u +\"%Y-%m-%dT%H:%M:%SZ\"` FIRST, then append with `cat >>` and a quoted heredoc that contains that literal value.
+COMPACTION RULE: if your context is compacted at any point, your FIRST command afterwards is to read this block back from audit.md (grep -n for its first line, then sed -n over the entry). Only then continue.
+Quote the HUMAN DECISION line in your reply.
+
+VERIFIED STATE (checked by the review)
+- soorma-core: origin/dev = 8137af9e2d688ac984b3ad99fd6c7ef7cb959702; origin/main = 6157d19. The working tree is clean.
+- soorma-ai/soorma-prd#57 (GAP-TD-001) is CLOSED (completed), 2026-12-24T21:22:56Z. Its closing comment says it is answered in OBS v1.2, §23 Amendment, §7a Item Identity and §17.
+- The tag prd-observability-v1.2 is annotated and peels to fbf7be3dd7936c62da9bd43a499807bdd5908607: soorma-prd PR #58's merge, 2026-12-24T21:22:55Z, on soorma-prd main. The PRD at the tag reads Approved.
+- The slice brief, backlog/m2-self-learning-loop.md on soorma-prd main at 34fbc16325efb354800e2977ff214a82227521f2 (PR #59; brief commit 218779d):
+  - it draws on OBS @ prd-observability-v1.2;
+  - PF @ v1.4, ID @ v1.1, MEM @ v1.1 and EVAL @ v1.0 are unchanged;
+  - its status is Ready.
+- The human, verbatim: \"issue is resolved, re-intake if appropriate\".
+- RV99-Q1 (the review's question): A) run re-intake run 3 at prd-observability-v1.2, the brief pinned at 34fbc16, and stop at its approval.
+
+HUMAN DECISION: RV99-Q1 A
+
+STEPS
+1. Record this block (above).
+2. git fetch in soorma-core, and git fetch --tags in soorma-prd.
+   - Confirm origin/dev = 8137af9 with a clean tree and an empty stash list.
+   - Confirm prd-observability-v1.2^{commit} = fbf7be3, and that 34fbc16 is soorma-prd's origin/main.
+   - On any difference, stop and report.
+3. Run re-intake as prd-intake.md Step 9 says (run 3; run 2's form, RV48, is the precedent):
+   - pin the brief at 34fbc16 and check its status;
+   - verify OBS v1.2's approval at the tag, and load PR #58's review discussion;
+   - run the cross-PRD checks: MEM v1.1 and EVAL v1.0 against OBS v1.2;
+   - set GAP-TD-001's Resolved by against the tag's actual text, read in full: §7a Item Identity, FR-001, FR-007, FR-008, FR-011, FR-012, FR-014, FR-015, FR-024, §9, §17, §19 R-11, §23. Don't rely on the issue comment alone;
+   - update every row that cites prd-observability-v1.1;
+   - rebuild the coverage map for what v1.2 changes.
+4. Assess what v1.2 reaches, each item with its source line at the tag:
+   - completed U1 to U3, for example the contract's rejection reasons, `duplicate`, the already-recorded count, the span contract;
+   - U4's drafted Functional Design: BR-TD-20, BR-TD-07, TD-Q2's reason list, the response, L1 row 1b;
+   - U5 to U9's inputs.
+   Re-open only what the change reaches. Classify any new build-time question under prd-gap-classification.md, with your recommendation.
+5. Commit the re-intake records (\"for #64\"). Push, and watch CI in the foreground.
+6. Stop at re-intake's approval, in prd-intake.md's form. Report:
+   - the commit SHA and its CI run;
+   - GAP-TD-001's resolution, with cited lines;
+   - the reach assessment: what re-opens and what doesn't, with reasons;
+   - every new question, with your recommendation.
+   Don't resume U4's Functional Design until re-intake is approved.
+
+RULES AND WHERE THEY COME FROM
+- workflow (CLAUDE.md PRD Intake; prd-intake.md Step 9; prd-gap-classification.md; content-validation.md):
+  - Build against the tag, never HEAD. AI-DLC never edits a brief.
+  - Each PRD-scoped ID is qualified by its key (OBS FR-001).
+  - Re-intake waits for explicit approval.
+  - audit.md is append-only, with real timestamps, and never rewritten whole.
+  - Write \"for #N\", never a closing keyword.
+  - On every question, give your own recommendation with reasoning and sources.
+- human:
+  - Every command runs in the foreground with Bash timeout 600000. No background tasks.
+  - On a CI watch timeout, run the same watch once more and report. Watching again is not a rerun of CI.
+  - Seams for deferred scope.
+  - Commit messages go inline (heredoc to `git commit -F -`) and end with \"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\".
+  - Dependabot and dependency upgrades are the human's separate work.
+- review:
+  - Never run a command that reads stdin with nothing piped to it.
+  - A refused command is a stop. A network timeout gets one logged retry, then a stop.
+  - Never end a process by PID or signal.
+  - Never use git stash, reset, checkout of files, or any command that sets aside uncommitted work.
+  - Never read ~/.claude (memory files included) or any transcript.
+  - Create each scratch folder (mkdir -p) before any command redirects into it.
+  - Before you build on an earlier unit's contract item, read that unit's answered questions about it.
+
+Network: git fetch/push to origin (soorma-core); git fetch --tags (soorma-prd); gh run list/view/watch for soorma-ai/soorma-core; gh issue view and gh pr view (with comments) for soorma-ai/soorma-prd.
+Reads: soorma-core; soorma-prd at prd-observability-v1.2 and the other recorded tags, and the brief at 34fbc16.
+Allowed writes:
+- aidlc-state.md; audit.md;
+- the re-intake records prd-intake.md names;
+- construction/trace-data/prd-gaps/specification-gaps.md (GAP-TD-001's resolution);
+- the U4 plan (git-ignored);
+- scratch under /tmp/gen-69e9931b/.
+
+Precedence: on any conflict, the workflow rules win, except for RV8-Q1 and QA-Q2 A.
+
+OUT OF BOUNDS:
+- editing U4's Functional Design artifacts before re-intake is approved;
+- code, contract or test changes;
+- any write to soorma-prd, the brief or any PRD;
+- commenting on, editing or closing issues;
+- merges, tags and PRs;
+- settings;
+- ~/.claude and transcripts."
+**AI Response**: "Block recorded before any other command (RV99 step 1)."
+**Context**: CONSTRUCTION, U4 trace-data (waiting on GAP-TD-001); PRD Intake re-intake run 3 requested
+
+---
+
+## PRD Intake: Re-Intake Run 3, Steps 9.1 to 9.6 (RV99)
+**Timestamp**: 2026-12-24T22:10:39Z
+**User Input**: "(none; the RV99 block, logged above, directs this work; RV99-Q1 A)"
+**AI Response**: "Re-intake run 3 at prd-observability-v1.2 (prd-intake.md Step 9):
+- Step 2 facts: soorma-core origin/dev = HEAD = 8137af9e2d688ac984b3ad99fd6c7ef7cb959702, stash empty, only audit.md modified (the RV99 entry). soorma-prd origin/main = 34fbc16325efb354800e2977ff214a82227521f2. prd-observability-v1.2 is annotated and peels to fbf7be3dd7936c62da9bd43a499807bdd5908607. PR #58: MERGED as fbf7be3, 2026-12-24T21:22:55Z, closingIssuesReferences [#57]; no review, no comment, no inline comment. #57: CLOSED (COMPLETED) 2026-12-24T21:22:56Z; its closing comment (2026-12-24T21:39:48Z) points to §23, §7a Item Identity and §17. No newer tag for PF, ID, MEM or EVAL.
+- 9.1: not needed.
+- 9.2: brief re-pinned at 34fbc16 (Status Ready). Diff from 64b1065: one commit (218779d), 10 insertions, 9 deletions, OBS re-cites only (status note; Draws on; Not yet specified; In and Out headings; FR-001 to 003, FR-007 and 008, FR-024 and 026 rows add the identity rule and retry by outcome). soorma-core's column, Decide at intake and every Out row unchanged. Scope added: none. build-sequence.md at 34fbc16 (:79 to :81) draws on OBS v1.2.
+- 9.3: delta intake of OBS at v1.2: Approved (header; §21 row 'Amendment to v1.2 (§23)', approved by review of PR #58 2026-12-24T19:56:07Z); kind plane; Version 1.2 matches; upstream unchanged (PF v1.4, ID v1.0); invariants.md identical (sha256 c66c017052310db1, 205 lines); §15 I1 to I11 all Addressed. The reasoning is in §23 (OBS audit.md rounds 1 to 8). Cross-PRD: MEM v1.1 and EVAL v1.0 declare OBS v1.0 (RI3-Q1); the OBS FRs they cite (FR-003, 005, 013, 016, 017, 022, 025) are byte-identical v1.1 to v1.2.
+- 9.4: GAP-TD-001 Resolved — PRD amended. Resolved by OBS @ prd-observability-v1.2 §23 (GAP-TD-001-Q1 to Q7), §7a Item Identity (prd.md:661 to :704), FR-001 (:314), FR-008 (:377), FR-011 (:404), FR-012 (:413), FR-014 (:431), FR-015 (:440), FR-024 (:521), §9 Failure Modes (:1424, :1425), §17 Item Identity (:2139 to :2161), §19 R-11 (:2279). Read in full, not from the issue comment. Every What-the-build-needs item answered (gap entry, Resolution). Against the proposed option 1: a repeat is the same logical agent (not instance), matched on agent-asserted structure (not the item as submitted), and counted already recorded (not accepted). Other gaps unchanged; no issue comment owed.
+- 9.5: N/A.
+- 9.6: invariants row updated to the run 3 tags. Reach: U1 spans.md:30 to :32 (the response's members: already recorded, open reasons, retry by outcome) and U2 span-contract.md §Obligations (each span identifier names one span, FR-004 :341, §7b :986): text only, no code, proposed as DO-11 carried to U4 (RI3-Q2), U1 and U2 not re-opened; U3 nothing. U4 (draft at 2414c2e, not edited): BR-TD-20, 07, 14, 21, L1 row 1b and v1.2 rows, invariant matrix I1, I4, I9. U5: none (expiry and removal Out). U6, U7: none. U8, U9: none; noted for U9 that offline binding reads the root's first-submitter instance stamp (EVAL FR-007 :370; OBS §7a :702; M1 renewal keeps the instance, credentials.md:54). Stages re-opened, none re-run: Requirements Analysis (M2-FR-11, 12, 13; FR-17 re-checked); User Stories (US-06 re-check); Application Design (contract-design.md §3 submitSpans response cell; component-methods.md ingest row); QA trace-data inception specs; U4 Functional Design resumes. Workflow Planning and Units Generation re-checked, not re-opened.
+- Handed over: technical-design decisions 17 (+ how an identity is kept spent, U4 seam; how a derived span identifier is assigned, not built in M2); open risks 11 (+ OBS R-11, accepted); L1 sources 32 (+ OBS §23). No new specification gap.
+- Files: aidlc-state.md; inception/prd-intake/prd-coverage-map.md (header, PRDs, Cross-PRD Checks, L1 Sources, Open Risks, Re-Intake Run 3); construction/trace-data/prd-gaps/specification-gaps.md (Resolved by, Status, Resolution); inception/prd-intake/prd-intake-run-3-questions.md (git-ignored; RI3-Q1 to RI3-Q3).
+Questions (each with the generator's recommendation): RI3-Q1 the MEM and EVAL OBS declarations, recommend A accept; RI3-Q2 where v1.2's U1 and U2 contract text lands, recommend A DO-11 carried to U4; RI3-Q3 the run 3 approval, recommend B."
+**Context**: INCEPTION - PRD Intake, re-intake run 3 (Steps 9.1 to 9.6). Stages re-opened, none re-run. RI3-Q1 to RI3-Q3 Awaiting Answer.
+
+---
+
+## PRD Intake: Re-Intake Run 3, Approval Prompt (Step 9.7)
+**Timestamp**: 2026-12-24T22:11:04Z
+**User Input**: "(none; RV99 step 6)"
+**AI Response**: "Presenting the Step 7 message with run 3's additions (gaps resolved: GAP-TD-001, Resolved by OBS @ prd-observability-v1.2 §23, §7a Item Identity, FR-001, 008, 011, 012, 014, 015, 024, §9, §17, §19 R-11; scope added: none; stages re-opened: Requirements Analysis M2-FR-11 to 13, User Stories US-06 re-check, Application Design two cells, QA trace-data specs, U4 Functional Design resume). Asking RI3-Q1 (recommend A), RI3-Q2 (recommend A) and RI3-Q3, A Request Changes or B Continue to Next Stage (recommend B). Waiting for explicit approval; U4's Functional Design not resumed."
+**Context**: INCEPTION - PRD Intake, re-intake run 3, Step 9.7 approval prompt
+
+---
+
+## Human input: RV100 (block as sent)
+**Timestamp**: 2026-12-24T22:58:50Z
+**User Input**: "soorma-core M2, RV100: re-intake run 3 approved; correct RI3-Q1's reason, then re-run Requirements and User Stories for v1.2 and stop at their approval
+
+STEP 1, BEFORE ANY OTHER COMMAND: record this whole block, as sent, in audit.md as the human's input. Take the timestamp from `date -u +\"%Y-%m-%dT%H:%M:%SZ\"` FIRST, then append with `cat >>` and a quoted heredoc that contains that literal value.
+COMPACTION RULE: if your context is compacted at any point, your FIRST command afterwards is to read this block back from audit.md (grep -n for its first line, then sed -n over the entry). Only then continue.
+Quote the HUMAN DECISION line in your reply.
+
+VERIFIED STATE (checked by the review)
+- origin/dev = 44b41cc77f23a7711acfc5945db07dc5876f8fff (re-intake run 3), parent 8137af9. CI run 51676113292: success. The tree is clean; the stash list is empty.
+- The human approved re-intake run 3 through the review's question, choosing \"Approve re-intake run 3 (Recommended)\". That is RI3-Q3 B (Continue to Next Stage), with RI3-Q1 A (reason corrected) and RI3-Q2 A (DO-11).
+- RI3-Q1's recorded reason is wrong. \"Every OBS FR they cite is byte-identical between v1.1 and v1.2\" compared only FR-003, 005, 013, 016, 017, 022 and 025.
+  - The review diffed every OBS FR block between the tags. v1.2 changes FR-001, 004, 008, 011, 012, 014, 015, 023 and 024.
+  - MEM v1.1 cites OBS FR-014 (prd.md:153, pins persist past the window), FR-015 (:514) and FR-023 (:128, isolation).
+  - EVAL v1.0 cites OBS FR-015 (:754, :941).
+  - Each of the three changed only by an added sentence about identities:
+    - FR-014: an expired item's identity stays spent;
+    - FR-015: a whole-removed identity stays bound to its removal record;
+    - FR-023: spent identities are keyed on environment.
+  - No sentence they rely on changed: pinned items persist; content removal keeps structure; environment isolation. So A stands.
+- Run 2's precedent for re-opened stages: RV50 re-ran Requirements Analysis and User Stories, and widened the story re-check to every story tracing a revised requirement (RV50-Q1 A). RV51 re-ran Application Design. Each had its own approval.
+
+HUMAN DECISION: RI3-Q3 B; RI3-Q1 A; RI3-Q2 A
+
+STEPS
+1. Record this block (above).
+2. git fetch. Confirm origin/dev = 44b41cc, a clean tree and an empty stash list. On any difference, stop and report.
+3. Record RI3-Q1 A, RI3-Q2 A and RI3-Q3 B in audit.md, keyed by ID, with the run-3 approval.
+4. Correct RI3-Q1's reason wherever run 3's records state it: the coverage map's Re-Intake Run 3 section, aidlc-state.md's upstream-check rows and run-3 line, and the git-ignored questions file.
+   - Use the facts in VERIFIED STATE, with the line citations, verified by your own diff of every OBS FR block between the two tags.
+   - Make the correction in place, marked \"(corrected RV100)\". In audit.md, append a correction entry; don't edit the earlier one.
+5. Mark PRD Intake run 3 APPROVED in aidlc-state.md. Register DO-11 under RI3-Q2 A: U1's spans.md:30-32 and U2's span-contract §Obligations text, carried to U4's Code Generation.
+6. Re-run Requirements Analysis for what run 3 re-opened, in run 2's form (RV50), each revision marked \"(run 3)\":
+   - M2-FR-11, M2-FR-12, M2-FR-13; re-check M2-FR-17;
+   - any other requirement your diff shows v1.2 reaches.
+   Cite each revision at prd-observability-v1.2 with its line.
+7. Re-check User Stories: every story tracing a requirement revised in step 6 (RV50-Q1 A's scope), US-06 included. Change each only where a revision reaches it.
+8. Commit (\"for #64\"). Push, and watch CI in the foreground.
+9. Stop at the two stages' approval, in their rule files' forms. Report:
+   - the commit SHA and its CI run;
+   - the RI3-Q1 correction's diff;
+   - each requirement and story changed, with its v1.2 source line;
+   - any new question, classified, with your recommendation.
+   Do not start Application Design, the QA specs or U4's Functional Design.
+
+RULES AND WHERE THEY COME FROM
+- workflow (CLAUDE.md; prd-intake.md Step 9.6; requirements-analysis.md; user-stories.md; prd-gap-classification.md; content-validation.md):
+  - Re-opened stages re-run only where the change reaches. Each re-run waits for approval.
+  - Build against the tag. Qualify every PRD-scoped ID by its key.
+  - audit.md is append-only, with real timestamps, and never rewritten whole.
+  - Write \"for #N\", never a closing keyword.
+  - On every question, give your own recommendation with reasoning and sources.
+- human:
+  - Every command runs in the foreground with Bash timeout 600000. No background tasks.
+  - On a CI watch timeout, run the same watch once more and report. Watching again is not a rerun of CI.
+  - Seams for deferred scope.
+  - Commit messages go inline (heredoc to `git commit -F -`) and end with \"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\".
+  - Dependabot and dependency upgrades are the human's separate work.
+- review:
+  - Before claiming that an amended PRD's change leaves a dependent PRD unaffected, list every citation the dependent makes, by grep, and diff each cited block.
+  - Never run a command that reads stdin with nothing piped to it.
+  - A refused command is a stop. A network timeout gets one logged retry, then a stop.
+  - Never use git stash, reset, checkout of files, or any command that sets aside uncommitted work.
+  - Never read ~/.claude (memory files included) or any transcript.
+  - Create each scratch folder (mkdir -p) before any command redirects into it.
+
+Network: git fetch/push to origin (soorma-core); git fetch --tags (soorma-prd); gh run list/view/watch for soorma-ai/soorma-core.
+Reads: soorma-core; soorma-prd at its recorded tags, OBS at prd-observability-v1.1 and v1.2, and the brief at 34fbc16.
+Allowed writes:
+- aidlc-state.md; audit.md;
+- inception/prd-intake/prd-coverage-map.md and the run-3 questions file;
+- inception/requirements/requirements.md; inception/user-stories/stories.md;
+- scratch under /tmp/gen-69e9931b/.
+
+Precedence: on any conflict, the workflow rules win, except for RV8-Q1 and QA-Q2 A.
+
+OUT OF BOUNDS:
+- Application Design, the QA specs, U4's Functional Design;
+- code, contract or test changes;
+- any write to soorma-prd, the brief or any PRD;
+- issues, merges, tags and PRs;
+- settings;
+- ~/.claude and transcripts."
+**AI Response**: "Block recorded before any other command (RV100 step 1)."
+**Context**: INCEPTION - PRD Intake run 3 approved; Requirements Analysis and User Stories re-run requested
+
+---
+
+## PRD Intake: Re-Intake Run 3, Answers Recorded
+**Timestamp**: 2026-12-24T23:00:35Z
+**User Input**: "HUMAN DECISION: RI3-Q3 B; RI3-Q1 A; RI3-Q2 A"
+**AI Response**: "Recorded by question ID (the human chose 'Approve re-intake run 3 (Recommended)' through the review's question, RV100):
+- RI3-Q1: A (accept: proceed against the brief's tags; MEM v1.1 and EVAL v1.0 declaring OBS v1.0 is recorded). Its recorded reason is corrected (entry below).
+- RI3-Q2: A (DO-11: v1.2's text for U1's contract/conventions/spans.md:30 to :32 and U2's span-contract.md §Obligations is carried to U4; U4's Functional Design states it and its Code Generation makes the change; U1 and U2 not re-opened).
+- RI3-Q3: B (Continue to Next Stage): **PRD Intake re-intake run 3 APPROVED** 2026-12-24T23:00:35Z. The re-opened stages re-run, each with its own approval: Requirements Analysis and User Stories now (RV100); Application Design, the QA specs and U4's Functional Design later.
+Sync confirmed: origin/dev = HEAD = 44b41cc77f23a7711acfc5945db07dc5876f8fff; stash empty; only audit.md modified."
+**Context**: INCEPTION - PRD Intake, re-intake run 3, Step 9.7 approval (RV100 step 3)
+
+---
+
+## PRD Intake: Re-Intake Run 3, RI3-Q1 Reason Corrected (RV100)
+**Timestamp**: 2026-12-24T23:01:52Z
+**User Input**: "(none; RV100 step 4)"
+**AI Response**: "Correction, appended; the run 3 entry (2026-12-24T22:10:39Z) is not edited. Run 3 said every OBS FR MEM v1.1 and EVAL v1.0 cite is byte-identical between prd-observability-v1.1 and v1.2; it compared only FR-003, 005, 013, 016, 017, 022 and 025. My own diff of all 27 OBS FR blocks between the tags (script /tmp/gen-69e9931b/rv100/frdiff.py) finds nine changed: FR-001, 004, 008, 011, 012, 014, 015, 023, 024, agreeing with the review. Every MEM and EVAL citation of those nine, listed by script (cites.py, word-bounded): MEM v1.1 cites FR-014 (prd.md:153, pins kept past the window; :393, an unproposed record's spans follow the window), FR-015 (:788, structure kept after content removal) and FR-023 (:128, isolation); EVAL v1.0 cites FR-015 (:211, :514, :754, :941). The review's block placed MEM's FR-015 at :514 (MEM :514 is blank; :514 is EVAL's) and listed EVAL at :754 and :941 only; MEM FR-014 also at :393. Each of the three changed only by an inserted sentence, plus its traceability line: FR-014 (v1.2 prd.md:431) 'An expired item's identity stays spent (FR-001): the window bounds the items kept, their structure and content, not the identities spent (v1.2).'; FR-015 (:440) 'A whole-removed item's identity stays spent, bound to its removal record (FR-001), so no later item, a retry included, undoes the removal (v1.2).'; FR-023 (:512) ', spent identity (v1.2)' inserted in its list. No sentence MEM or EVAL relies on changed, so RI3-Q1 A stands. Corrected in place, marked '(corrected RV100)': aidlc-state.md (MEM and EVAL upstream-check rows; the run 3 stage line), the coverage map (Cross-PRD Checks, MEM and EVAL rows), and the questions file (RI3-Q1's first reason, struck through). Also recorded: run 3 APPROVED in aidlc-state.md and the coverage map; DO-11 registered under RI3-Q2 A."
+**Context**: INCEPTION - PRD Intake, re-intake run 3, correction (RV100 steps 4 and 5)
+
+---
+
+## Requirements Analysis: Run 3 (re-opened by PRD re-intake run 3)
+**Timestamp**: 2026-12-24T23:04:19Z
+**User Input**: "(none; RV100 step 6)"
+**AI Response**: "Re-ran Requirements Analysis, scoped to what OBS @ prd-observability-v1.2 changes (the nine FR blocks my diff shows changed, FR-001, 004, 008, 011, 012, 014, 015, 023, 024, with §7a Item Identity, §7b and §9), in run 2's form; every revised line marked (run 3) with its prd.md line at the tag. inception/requirements/requirements.md:
+- header: run 3 revision note; brief @ 34fbc16; OBS @ prd-observability-v1.2.
+- M2-FR-02: one span per identifier, the emitter obligation (FR-004 :341; §7b :986), text in span contract v1 §Obligations by U4 (DO-11); the SDK's handling of each per-item outcome (FR-024 :521; §17 :2139 to :2161), text in spans.md by U4 (DO-11).
+- M2-FR-11: one item per identity, the first recorded wins, the repeat test (same logical agent, any instance, matching agent-asserted structure; the first submitter's stamp kept) (FR-001 :314; §7a :661 to :704); spent identities (FR-001, FR-014 :431, FR-015 :440; §7a :688 to :693), Out in M2, with the seam that the store keeps the identity apart from the item's content; a derived item's span identifier platform-assigned (FR-012 :413), Out.
+- M2-FR-12: the identity rule per item, of kept items only (repeat counted already recorded; else duplicate; in submission order; a submission of repeats is accepted and attributed once) (FR-008 :377; §9 :1424, :1425; §7a :675 to :685); rejection reasons an open set (§7b :1041).
+- M2-FR-13: the accepted response carries the count already recorded (FR-011 :404).
+- M2-FR-17 (re-checked, revised): the identity rule and spent identities within one environment (FR-023 :512; §7a :703); FR-024's safe retry, the server's part reporting each outcome (:521).
+- M2-NFR-01: an acknowledged item, accepted or already recorded, recorded durably (§9 NFR Profile :1500).
+- Section 3 Absent from M2: OBS FR-012, FR-014 and FR-015 rows (derived span identifier; expired and whole-removed identities stay spent; kept open by keeping the identity apart from content).
+- Section 7: GAP-TD-001 raised and resolved by v1.2; this run raised none.
+- Section 8: OBS FR-001 to 003, FR-004 to 006, FR-007 to 008 and FR-022 to 025 rows note v1.2.
+- Section 9: OBS v1.2 §15 (:2042 to :2052) amends I1, I4, I7, I9, I11 evidence, all Addressed; invariant rows I1, I4, I7, I9; SECURITY-13 (no recorded trace item rewritten). Security findings: none blocking. Invariant findings: none blocking.
+Requirements not reached: M2-FR-01, 03 to 10, 14 to 16, 18 to 39; M2-NFR-02 to 14; M2-TECH-01 to 10 (the identity's uniqueness and the spent-identity seam are technology, U4's). No new question; no specification gap."
+**Context**: INCEPTION - Requirements Analysis, run 3 re-run (re-opened by PRD re-intake run 3; RV100)
+
+---
+
+## User Stories: Run 3 Re-run (re-opened by PRD re-intake run 3; RV50-Q1 A's scope)
+**Timestamp**: 2026-12-24T23:04:19Z
+**User Input**: "(none; RV100 step 7)"
+**AI Response**: "Re-checked every story tracing a requirement revised in run 3 (M2-FR-02, 11, 12, 13, 17; M2-NFR-01 traces no story): US-04, US-06, US-07, US-17, US-25, US-28. inception/user-stories/stories.md, each criterion marked (run 3):
+- US-06: the accepted response's already-recorded count (FR-011 :404); a retry, from the same or another of the agent's instances, counted already recorded and attributed once (FR-001 :314; FR-008 :377; §9 :1424); a non-repeat under a recorded identity rejected duplicate, the first submitter's stamp kept (§7a :675 to :678; §9 :1425); two items sharing one identity in one submission (§7a :679 to :682).
+- US-07: a dropped item meets no identity rule and spends no identity (FR-008 :377; §7a :683 to :685); a repeat under drop content writes no content (§7a :672 to :674); US-07's trace row gains M2-FR-11, and M2-FR-11's row gains US-07.
+- US-25: the same identifiers in F and E are separate identities (FR-023 :512; §7a :703).
+- US-28: a raw client tolerates an unknown rejection reason; duplicate, malformed and reserved-attribute final, beyond bound resubmittable (§7b :1041; FR-024 :521).
+- US-04 and US-17: re-checked, unchanged (the revisions to M2-FR-13 and M2-FR-17 do not reach configuring settings or reading source spans).
+Personas unchanged. No new story; no new question."
+**Context**: INCEPTION - User Stories, run 3 re-run (RV100)
+
+---
+
+## Requirements Analysis and User Stories: Run 3 Approval Prompts
+**Timestamp**: 2026-12-24T23:04:19Z
+**User Input**: "(none; RV100 step 9)"
+**AI Response**: "Presenting both completion messages in their rule files' forms (Requirements Analysis Complete: Request Changes or Approve & Continue to User Stories; User Stories Complete: Request Changes or Approve & Continue, the next stage being Application Design's run 3 re-run, since Workflow Planning was re-checked and not re-opened). Waiting for explicit approval of each. Application Design, the QA specs and U4's Functional Design not started."
+**Context**: INCEPTION - Requirements Analysis and User Stories, run 3 approval prompts
+
+---
+
+## Human Input: RV101 (review block)
+**Timestamp**: 2026-12-24T23:39:45Z
+**User Input**: "soorma-core M2, RV101: requirements and stories approved for v1.2; re-run Application Design and the QA trace-data specs and stop at their approval
+
+STEP 1, BEFORE ANY OTHER COMMAND: record this whole block, as sent, in audit.md as the human's input. Take the timestamp from `date -u +"%Y-%m-%dT%H:%M:%SZ"` FIRST, then append with `cat >>` and a quoted heredoc that contains that literal value.
+COMPACTION RULE: if your context is compacted at any point, your FIRST command afterwards is to read this block back from audit.md (grep -n for its first line, then sed -n over the entry). Only then continue.
+Quote the HUMAN DECISION line in your reply.
+
+VERIFIED STATE (checked by the review)
+- origin/dev = 438c657cebd80009e70f9353ec20cf051f578c79, parent 44b41cc. CI run 51683330429: success. The tree is clean.
+  - Its changes: aidlc-state.md, audit.md (+150/-0), prd-coverage-map.md, requirements.md, stories.md.
+- RV100's citation slips, which you found, are confirmed: MEM v1.1 cites OBS FR-015 at prd.md:788 (:514 is blank; :514 is EVAL's).
+- The v1.2 lines behind the revisions say what the revisions claim: FR-008 :377; §9 :1424-1425 and :1500.
+- The human approved both stages through the review's questions, choosing \"Approve & Continue (Recommended)\" for each:
+  - RV101-Q1, Requirements Analysis (run 3): A) Approve & Continue;
+  - RV101-Q2, User Stories (run 3): A) Approve & Continue, to Application Design's run-3 re-run.
+- What re-intake run 3 re-opened and has not yet re-run:
+  - Application Design, two cells: contract-design.md §3's submitSpans response, and component-methods.md's ingest row;
+  - the QA trace-data inception specs;
+  - U4's Functional Design and its L1 gate.
+
+HUMAN DECISION: RV101-Q1 A; RV101-Q2 A
+
+STEPS
+1. Record this block (above).
+2. git fetch. Confirm origin/dev = 438c657 and a clean tree. On any difference, stop and report.
+3. Record RV101-Q1 A and RV101-Q2 A in audit.md, keyed by ID. Mark both stages' run-3 re-runs APPROVED in aidlc-state.md.
+4. Application Design (run 3), in run 2's form (RV51), each revision marked \"(run 3)\", citing prd-observability-v1.2 lines:
+   - contract-design.md §3's submitSpans response: the already-recorded count; `duplicate` among the open rejection reasons;
+   - component-methods.md's ingest row: the identity rule after sampling, per item and in submission order; the repeat test by logical agent and agent-asserted structure;
+   - any other cell the approved requirements now reach.
+   No component, service or dependency is added unless your reading shows one is needed; if so, stop and ask.
+5. The QA trace-data inception specs (run 3), following the QA extension's rules:
+   - revise the test cases the approved requirements and stories reach;
+   - add cases for already recorded, duplicate, within-submission order, sampled-out spends no identity, and cross-environment identities;
+   - keep the TC-TD numbering stable, adding new numbers at the end.
+6. Commit (\"for #64\"). Push, and watch CI in the foreground.
+7. Stop at both approvals, in their rule files' forms. Report:
+   - the commit SHA and its CI run;
+   - each changed cell and test case, with its source;
+   - any new question, classified, with your recommendation.
+   Do not edit U4's Functional Design yet.
+
+RULES AND WHERE THEY COME FROM
+- workflow (CLAUDE.md; prd-intake.md Step 9.6; application-design.md; the QA extension's rules; content-validation.md):
+  - Re-opened stages re-run only where the change reaches. Each re-run waits for approval.
+  - Build against the tag. Qualify every PRD-scoped ID by its key.
+  - audit.md is append-only, with real timestamps, and never rewritten whole.
+  - Write \"for #N\", never a closing keyword.
+  - On every question, give your own recommendation with reasoning and sources.
+- human:
+  - Every command runs in the foreground with Bash timeout 600000. No background tasks.
+  - On a CI watch timeout, run the same watch once more and report. Watching again is not a rerun of CI.
+  - Seams for deferred scope.
+  - Commit messages go inline (heredoc to `git commit -F -`) and end with \"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\".
+- review:
+  - Never run a command that reads stdin with nothing piped to it.
+  - A refused command is a stop. A network timeout gets one logged retry, then a stop.
+  - Never use git stash, reset, checkout of files, or any command that sets aside uncommitted work.
+  - Never read ~/.claude (memory files included) or any transcript.
+  - Create each scratch folder (mkdir -p) before any command redirects into it.
+
+Network: git fetch/push to origin (soorma-core); git fetch --tags (soorma-prd); gh run list/view/watch for soorma-ai/soorma-core.
+Reads: soorma-core; soorma-prd at its recorded tags (OBS at prd-observability-v1.2).
+Allowed writes:
+- aidlc-state.md; audit.md;
+- inception/application-design/contract-design.md and component-methods.md;
+- inception/test-cases/trace-data/;
+- scratch under /tmp/gen-69e9931b/.
+
+Precedence: on any conflict, the workflow rules win, except for RV8-Q1 and QA-Q2 A.
+
+OUT OF BOUNDS:
+- U4's Functional Design artifacts;
+- code, contract or test changes;
+- any write to soorma-prd, the brief or any PRD;
+- issues, merges, tags and PRs;
+- settings;
+- ~/.claude and transcripts."
+**AI Response**: "Recorded before any other command (RV101 Step 1)."
+**Context**: INCEPTION, Requirements Analysis and User Stories run 3 approvals; Application Design and QA trace-data specs run 3 re-run requested
+
+---
+
+## Requirements Analysis and User Stories (run 3): Answers Recorded
+**Timestamp**: 2026-12-24T23:40:31Z
+**User Input**: "HUMAN DECISION: RV101-Q1 A; RV101-Q2 A"
+**AI Response**: "Answers logged by question ID. RV101-Q1 = A (Requirements Analysis, run 3 re-run: Approve & Continue). RV101-Q2 = A (User Stories, run 3 re-run: Approve & Continue, to Application Design's run 3 re-run). Both asked by the review as its questions; the human chose Approve & Continue (Recommended) for each (RV101, VERIFIED STATE). Pre-check (RV101 Step 2): git fetch origin; origin/dev = HEAD = 438c657cebd80009e70f9353ec20cf051f578c79; the only working-tree change is the RV101 block appended to audit.md; stash list empty. aidlc-state.md: both stages' run 3 re-runs marked APPROVED at this timestamp (Stage Progress, Requirements Analysis and User Stories lines; the current-stage line)."
+**Context**: INCEPTION, Requirements Analysis run 3 APPROVED (RV101-Q1 A); User Stories run 3 APPROVED (RV101-Q2 A); next: Application Design run 3 re-run and the QA trace-data specs run 3
+
+---
+
+## Application Design: Run 3 Re-Run (re-opened by PRD re-intake run 3)
+**Timestamp**: 2026-12-24T23:45:45Z
+**User Input**: "(none; RV101 Step 4)"
+**AI Response**: "Application Design re-run for run 3, in run 2's form (RV51): revised in place, each line marked *(run 3)*, citing OBS @ prd-observability-v1.2 (fbf7be3) prd.md lines, read with git show at the tag (scratch copy compared byte-for-byte). contract-design.md: header (run 3 revised note); §3 submitSpans Response cell: *duplicate* among the reasons, distinct from malformed and beyond bound, disclosing only that the identity is recorded or spent in E (FR-008 :377; §7a :675), the reasons an open set (§7b *Compatibility Policy* :1041), the *already recorded* count (FR-011 :404; §9 :1424), a submission of only repeats accepted (:1424), wire names final in U4 (BR-TD-07, BR-TD-21), the text in contract/conventions/spans.md by U4 (DO-11); §6 new row *Span identifiers*: FR-004's emitter obligation, one span per identifier, never reused within its trace (FR-004 :341; §7b obligation row :986), placed in span contract v1 (FR-004 :341; K-1 row :1794), so no new span contract version; ingest decides a reuse by the identity rule; text by U4 in span contract v1 §Obligations (DO-11); §6 *Beyond a bound*: of the items sampling keeps, the identity rule decides each in submission order and the others spend no identity (:377; §7a :679 to :685); §7 a bullet: *duplicate* and the count are compatible additions, the reasons an open set, a raw client treats an unknown reason as final (:1041; FR-024 :521). component-methods.md: header; trace.ingest output gains alreadyRecorded; its Purpose adds the identity rule after sampling, per item, in submission order: one item per identity, first recorded wins (:663 to :666), the repeat by stamped logical agent from any instance and agent-asserted structure, stamps and content never compared (:667 to :674), the first submitter's instance stamp kept (:702), otherwise *duplicate* (:675 to :678), in-submission order (:679 to :682), which items meet it (:683 to :685), keyed on E (:703); how an identity is kept spent and the store's uniqueness left to U4's Functional Design (BR-TD-20); its Requirements cell adds M2-FR-17, M2-NFR-01 and OBS @ v1.2 FR-001, FR-008, FR-011, FR-023, §7a *Item Identity*, §9 *Failure Modes*. Re-checked, unchanged: §3 readTraces and bindTrial (a root re-submitted by another instance of the logical agent is a repeat and keeps the first instance stamp, so 'submitted by this instance' still reads the stamp), §5 Records and Errors (*duplicate* is a per-item reason, not an error code), component-methods.md readItems, spanExists, traceFactsForEval (rootSubmittingInstance is the first recorder's stamp, unchanged in substance), services.md (operation 1 and the CO path: one record when accepted, all-repeats included), component-dependency.md, the unit files. No component, service or dependency added. Cells the approved requirements reach outside RV101's allowed writes, NOT written, raised as AD-R3-Q1: application-design.md requirement-to-component rows M2-FR-11 and M2-FR-12 (trace.ingest: the identity rule), SECURITY-13 (no recorded item rewritten), I1 (identity keyed on E), I4 (first recorder's stamp kept), I7 (reasons an open set), I9 (structure compared, never content), the rows requirements.md §9 revised at run 3; components.md packages/trace Responsibility (the identity rule beside the identity); unit-of-work.md U4's L1 sources row (no §7a *Item Identity*; and its NFR profile source still cites prd-observability-v1.0). Question raised: AD-R3-Q1 (not a PRD question: a delivery and write-scope decision). Generator's recommendation (mine): A, revise application-design.md and components.md in a follow-up block before this stage's approval, leave unit-of-work.md (Units Generation re-checked, not re-opened; U4's L1 gate reads the PRD sections registered in aidlc-state.md, which include §7a *Item Identity*). Extension compliance for this re-run: security-baseline SECURITY-05 Compliant (the identity rule applied per item after schema validation), SECURITY-08 Compliant (*duplicate* discloses only that the identity is recorded or spent, never by whom, when or what; another agent cannot overwrite), SECURITY-13 Compliant (no recorded item rewritten; first recorded wins), other clauses not reached (unchanged from run 2); soorma-platform-invariants I1 Compliant (keyed on E, :703), I3 Compliant (logical agent from the credential stamp), I4 Compliant (first submitter's stamp kept, one record per accepted submission), I7 Compliant (open set; additions compatible), I9 Compliant (structure compared, content never), I2, I5, I6, I8, I10 not reached, I11 N/A; pr-checkpoint: how the run-3 Inception artifacts reach main raised as QA-R3-Q1; qa-test-cases: the run 3 re-run, next entry; tickets: unchanged (U4 on soorma-core#64)."
+**Context**: INCEPTION, Application Design run 3 re-run (RV101); awaiting approval
+
+---
+
+## QA Inception Specs: Run 3 Re-Run, trace-data
+**Timestamp**: 2026-12-24T23:45:45Z
+**User Input**: "(none; RV101 Step 5)"
+**AI Response**: "qa-test-cases rules loaded (.aidlc-rule-details/extensions/qa-test-cases/qa-test-cases.md). trace-data specs re-run for run 3, derived from requirements.md run 3 and unit-of-work.md only (1.4): stories, the design and the PRD lines are cross-references in Technical references, not sources (QA-Q1 A form). IDs stable (1.6), new numbers at the end; two files only (1.7); each new case has context, scenario, preconditions, steps, expected outcome, scope, priority, Source, Construction artifacts, Technical references (1.8); index five columns (1.9). Revised: TC-TD-002 (the response also carries zero already recorded; M2-FR-13 run 3; OBS @ v1.2 :404); TC-TD-013 (the resubmitted beyond-bound item is recorded, neither already recorded nor duplicate: no identity spent; :377, :683 to :685). Added: TC-TD-019 a retry by the same logical agent from either instance counted already recorded, nothing written, first instance stamp kept, one attribution record per submission (M2-FR-11, 12, 13, M2-NFR-01; :314, :377, :404, :661 to :674, :702, :1424, :1500; happy-path, High); TC-TD-020 another logical agent, or different structure, rejected duplicate, disclosing nothing of the recorded item, X unchanged (M2-FR-11, 12; :377, :667 to :678, :1425; negative, High); TC-TD-021 in submission order: repeat, duplicate, a malformed and a reserved-attribute earlier item spending no identity (M2-FR-11, 12, 13; :377, :679 to :685; negative, High); TC-TD-022 a sampled-out item spends no identity, recorded when a later setting keeps it (M2-FR-12, 13; :377, :683 to :685; negative, Medium; seeded setting at U4, U5 sets it through its operation); TC-TD-023 the same identifiers in E2 are another identity (M2-FR-17, 11, 12; :314, :512, :703; happy-path, High). Re-checked, unchanged: TC-TD-001, 003 to 012, 014 to 018 (TC-TD-004's root submitting instance is the first recorder's stamp, unchanged in substance). Totals 23: 8 happy path, 15 negative. No other unit's specs touched. Closing-keyword check: every changed file clean as written and joined. Question raised: QA-R3-Q1, how the run-3 Inception artifacts reach main (pr-checkpoint has no re-run rule; QA-Q2 A decided run 2). Generator's recommendation (mine): A, a run-3 Inception PR dev to main in run 2's form (PR 79), opened by a generator after both approvals and before U4's L1 gate re-run, U4's Functional Design draft under construction/trace-data/ parked and not for review."
+**Context**: INCEPTION, End of Inception QA specs run 3 re-run, trace-data (RV101); awaiting approval
+
+---
+
+## Approval Prompts: Application Design and QA Specs (run 3)
+**Timestamp**: 2026-12-24T23:45:45Z
+**User Input**: "(none)"
+**AI Response**: "Presented the Application Design completion message (Request Changes / Approve & Continue to the QA trace-data specs' approval) and the QA inception specs completion message for trace-data (Request Changes / Approve & Continue to U4's Functional Design resume, after QA-R3-Q1's PR route), with AD-R3-Q1 and QA-R3-Q1 and my recommendations. No question file written: the application-design questions file is outside RV101's allowed writes; both questions are in the reply and this log."
+**Context**: INCEPTION, approval gates, Application Design run 3 and QA specs run 3
+
+---
+
+## Human Input: RV102 (review block)
+**Timestamp**: 2026-12-25T00:12:30Z
+**User Input**: "soorma-core M2, RV102: QA specs approved; revise application-design.md, components.md and unit-of-work.md for v1.2 and stop at Application Design's approval
+
+STEP 1, BEFORE ANY OTHER COMMAND: record this whole block, as sent, in audit.md as the human's input. Take the timestamp from `date -u +\"%Y-%m-%dT%H:%M:%SZ\"` FIRST, then append with `cat >>` and a quoted heredoc that contains that literal value.
+COMPACTION RULE: if your context is compacted at any point, your FIRST command afterwards is to read this block back from audit.md (grep -n for its first line, then sed -n over the entry). Only then continue.
+Quote the HUMAN DECISION line in your reply.
+
+VERIFIED STATE (checked by the review)
+- origin/dev = dcdbbff1b2b521be1e61d0f9be1496a3955b057c, parent 438c657. CI run 51688682358: success. The tree is clean.
+- In application-design.md, the traceability and compliance rows carry run-2 revisions (:9, :103-113, :164).
+- unit-of-work.md still cites prd-observability-v1.0 at :13, :63, :108 and :131.
+  - :108 is U4's NFR profile source, \"OBS §9 NFR Profile @ prd-observability-v1.0\".
+  - v1.2 changed §9: :1424-1425 (the per-item outcomes) and :1500 (an already recorded item is recorded durably).
+- soorma-core PR 79 (\"Inception run 2 (OBS v1.1 re-intake)\") is MERGED: the run-2 precedent for QA-R3-Q1.
+- The human answered through the review's questions:
+  - AD-R3-Q1: \"B: revise all three (Recommended)\";
+  - QA-R3-Q1: \"A: run-3 Inception PR (Recommended)\";
+  - the QA trace-data inception specs (run 3): \"Approve & Continue (Recommended)\", which is RV102-Q1 A.
+- The review recommended B over your A on AD-R3-Q1: U4's NFR Requirements reads its NFR profile source, which the L1 gate's registered sections don't cover.
+
+HUMAN DECISION: AD-R3-Q1 B; QA-R3-Q1 A; RV102-Q1 A
+
+STEPS
+1. Record this block (above).
+2. git fetch. Confirm origin/dev = dcdbbff and a clean tree. On any difference, stop and report.
+3. Record the three answers in audit.md, keyed by ID. Mark the QA trace-data specs' run 3 APPROVED in aidlc-state.md.
+4. Under AD-R3-Q1 B, revise these in run 2's form, each change marked \"(run 3)\" and citing prd-observability-v1.2 lines:
+   - application-design.md: the M2-FR-11 and M2-FR-12 rows (the identity rule in trace.ingest); SECURITY-13; the I1, I4, I7 and I9 rows; the revision note;
+   - components.md: packages/trace's responsibility (the identity rule; how a spent identity is kept stays U4's, BR-TD-20);
+   - unit-of-work.md: re-cite each OBS citation to prd-observability-v1.2 where the cited section changed between v1.0 and v1.2. Diff each cited section at both tags. Add §7a Item Identity to U4's L1 sources row. Leave a citation whose section is unchanged, and say so.
+   This is a citation update, not a re-opening of Units Generation: no unit, boundary or dependency changes. If your reading shows one would, stop and ask.
+5. Commit (\"for #64\"). Push, and watch CI in the foreground.
+6. Stop at Application Design's approval, in application-design.md's form, covering all four files changed in run 3. Report:
+   - the commit SHA and its CI run;
+   - each changed row and citation, with its source;
+   - the citations you left, with the reason.
+   Don't open the Inception PR yet: it follows Application Design's approval, in PR 79's form.
+
+RULES AND WHERE THEY COME FROM
+- workflow (CLAUDE.md; prd-intake.md Step 9.6; application-design.md; content-validation.md):
+  - Re-opened stages re-run only where the change reaches. Each re-run waits for approval.
+  - Build against the tag. Qualify every PRD-scoped ID by its key.
+  - audit.md is append-only, with real timestamps, and never rewritten whole.
+  - Write \"for #N\", never a closing keyword.
+  - On every question, give your own recommendation with reasoning and sources.
+- human:
+  - Every command runs in the foreground with Bash timeout 600000. No background tasks.
+  - On a CI watch timeout, run the same watch once more and report. Watching again is not a rerun of CI.
+  - Commit messages go inline (heredoc to `git commit -F -`) and end with \"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\".
+- review:
+  - Before claiming that a cited section is unchanged, diff it at both tags.
+  - Never run a command that reads stdin with nothing piped to it.
+  - A refused command is a stop. A network timeout gets one logged retry, then a stop.
+  - Never use git stash, reset, checkout of files, or any command that sets aside uncommitted work.
+  - Never read ~/.claude (memory files included) or any transcript.
+  - Create each scratch folder (mkdir -p) before any command redirects into it.
+
+Network: git fetch/push to origin (soorma-core); git fetch --tags (soorma-prd); gh run list/view/watch for soorma-ai/soorma-core.
+Reads: soorma-core; soorma-prd at its recorded tags (OBS at v1.0, v1.1 and v1.2); soorma-aidlc's .aidlc-rule-details (read only).
+Allowed writes:
+- aidlc-state.md; audit.md;
+- inception/application-design/application-design.md, components.md and unit-of-work.md;
+- scratch under /tmp/gen-69e9931b/.
+
+Precedence: on any conflict, the workflow rules win, except for RV8-Q1 and QA-Q2 A.
+
+OUT OF BOUNDS:
+- U4's Functional Design artifacts;
+- the Inception PR (next round);
+- code, contract or test changes;
+- any write to soorma-prd, soorma-aidlc, the brief or any PRD;
+- issues, merges and tags;
+- settings;
+- ~/.claude and transcripts."
+**AI Response**: "Recorded before any other command (RV102 Step 1)."
+**Context**: INCEPTION, QA trace-data specs run 3 approval; Application Design run 3 continued under AD-R3-Q1 B; QA-R3-Q1 A
+
+---
+
+## Application Design and QA Specs (run 3): Answers Recorded
+**Timestamp**: 2026-12-25T00:13:05Z
+**User Input**: "HUMAN DECISION: AD-R3-Q1 B; QA-R3-Q1 A; RV102-Q1 A"
+**AI Response**: "Answers logged by question ID. AD-R3-Q1 = B (revise all three: application-design.md, components.md and unit-of-work.md; the review recommended B over my A, because U4's NFR Requirements reads its NFR profile source in unit-of-work.md, which the L1 gate's registered sections do not cover). QA-R3-Q1 = A (a run-3 Inception PR dev to main in PR 79's form, after Application Design's approval and before U4's L1 gate re-run; not opened this round). RV102-Q1 = A (QA trace-data inception specs, run 3: Approve & Continue). Pre-check (RV102 Step 2): git fetch origin; origin/dev = HEAD = dcdbbff1b2b521be1e61d0f9be1496a3955b057c; the only working-tree change is the RV102 block appended to audit.md; stash list empty. aidlc-state.md: the QA trace-data specs' run 3 marked APPROVED at this timestamp; QA-R3-Q1 A recorded beside it."
+**Context**: INCEPTION, QA specs run 3 APPROVED (RV102-Q1 A); Application Design run 3 continues under AD-R3-Q1 B
+
+---
+
+## Application Design: Run 3 Re-Run Continued (AD-R3-Q1 B)
+**Timestamp**: 2026-12-25T00:16:09Z
+**User Input**: "(none; RV102 Step 4)"
+**AI Response**: "Under AD-R3-Q1 B, revised in run 2's form, each change marked *(run 3)*, citing OBS @ prd-observability-v1.2 (fbf7be3) prd.md lines. OBS read with git show at v1.0 (3bba87f), v1.1 (f3bc2db) and v1.2 (fbf7be3) into /tmp/gen-69e9931b/rv102/; each cited section extracted by heading and diffed v1.0 against v1.2 (secdiff.py; §9 and §10 Operations row by row, rowdiff.py). application-design.md: revision note (run 3); M2-FR-11 row (trace.ingest: the identity rule; spent identities U4's, BR-TD-20; FR-001 :314; §7a Item Identity :661 to :704); M2-FR-12 row (the identity rule per kept item in submission order; FR-008 :377; §7a :679 to :685); SECURITY-13 (no recorded trace item rewritten; §7a :663 to :666); I1 (identity checked within E; FR-023 :512; §7a :703); I4 (an all-repeats submission keeps its one record; a repeat keeps the first submitter's stamps; FR-008 :377; §7a :702; §9 :1424); I7 (open reasons; duplicate and already recorded compatible; §7b :1041); I9 (a repeat compares agent-asserted structure only; §7a :667 to :674). Re-checked, unchanged: M2-FR-13 row (SubmissionResult stays its home), M2-FR-17 row (environment keying), SECURITY-05, SECURITY-08. components.md: revision note; packages/trace Responsibility adds the identity rule, with how a spent identity is kept and the store's uniqueness U4's (BR-TD-20) (FR-001 :314; FR-008 :377; §7a :661 to :704). unit-of-work.md, a citation update, not a re-opening of Units Generation (no unit, boundary or dependency changes): header OBS @ v1.2 (was v1.0 at Units Generation); revision note listing the unchanged sections; re-cited because the section changed v1.0 to v1.2: U2 NFR profile source §7b (:975 to :1126), U2 Consumers FR-008 (:373 to :381), U2 L1 sources Span Semantics §1 to §5 (:866 to :974; §1, §3, §5 changed, §2 and §4 identical) and §7b, U4 NFR profile source §9 NFR Profile (:1489 to :1501; durability :1500), U4 Operations §9 Submit spans (:1401), U4 L1 sources (§7a Item Identity added, :661 to :704; changed: §6 :553 to :606, §7a Trace Item :613 to :718, Span Semantics, §7b, §17 :2070 to :2192 with Item Identity (v1.2) :2139 to :2163), U4 Inherited gaps FR-012 (:413; derivation stays Out, C-5 unchanged), U5 NFR profile source §10 NFR Profile (:1535 to :1544; spent identities durability :1540, arising only from removal and expiry, Out in M2), U5 L1 sources (§7a Trace Item and §17 changed), the I7 row's §7b. Left, identical at both tags (diffed): FR-013, FR-022, FR-025; §7a Citation Pin, Capture Setting, Sampling Setting, The Structure/Content Line, Attribution References; §8a; §9 Operations rows Read traces — an agent and Eval's internal read; §10 Operations rows Read traces — a human, Set the capture setting, Set the sampling setting, Read this plane's settings, Internal — pin, release (only the uncited Internal — expire row changed). No unit, boundary or dependency change found. Closing-keyword check: every changed file clean as written and joined. aidlc-state.md: Application Design line records AD-R3-Q1 B and the RV102 revisions; awaiting approval."
+**Context**: INCEPTION, Application Design run 3 re-run (RV101, RV102); awaiting approval
+
+---
+
+## Approval Prompt: Application Design (run 3)
+**Timestamp**: 2026-12-25T00:16:09Z
+**User Input**: "(none)"
+**AI Response**: "Presented the Application Design completion message (application-design.md Step 12 form) covering the four files changed in run 3: contract-design.md, component-methods.md (RV101), application-design.md, components.md, and unit-of-work.md's OBS citations (RV102). Options: Request Changes / Approve & Continue to the run-3 Inception PR (QA-R3-Q1 A), then U4's Functional Design resume. The Inception PR is not opened this round."
+**Context**: INCEPTION, Application Design run 3 approval gate
+
+---
+
+## Human Input: RV103 (review block)
+**Timestamp**: 2026-12-25T00:27:52Z
+**User Input**: "soorma-core M2, RV103: Application Design run 3 approved; open the run-3 Inception PR and stop when its checks are green
+
+STEP 1, BEFORE ANY OTHER COMMAND: record this whole block, as sent, in audit.md as the human's input. Take the timestamp from `date -u +\"%Y-%m-%dT%H:%M:%SZ\"` FIRST, then append with `cat >>` and a quoted heredoc that contains that literal value.
+COMPACTION RULE: if your context is compacted at any point, your FIRST command afterwards is to read this block back from audit.md (grep -n for its first line, then sed -n over the entry). Only then continue.
+Quote the HUMAN DECISION line in your reply.
+
+VERIFIED STATE (checked by the review)
+- origin/dev = 881b20dea420faf502e3a91e74af59f25c625c0e, parent dcdbbff. CI run 51692545969: success. The tree is clean.
+- Re-intake run 3's records on dev: 44b41cc, 438c657, dcdbbff, 881b20d (each CI green). U4's Functional Design draft is at 2414c2e, also on dev.
+- unit-of-work.md now cites OBS v1.2 at :13, and in the NFR profile sources at :73, :118 and :141. The review checked v1.2's :1540, and two §10 rows unchanged between v1.0 and v1.2.
+- The human approved Application Design run 3 through the review's question, choosing \"Approve & Continue (Recommended)\". That is RV103-Q1 A.
+- QA-R3-Q1 A, the human's: a run-3 Inception PR from dev to main, in PR 79's form, before U4's L1 gate re-runs.
+- The precedent, soorma-core PR 79, \"aidlc(inception): platform/m2-self-learning-loop — Inception run 2 (OBS v1.1 re-intake)\", MERGED. Its body: Initiative Summary; why the PR exists (QA-Q2 A, the departure from pr-checkpoint §1); what changed, by stage.
+
+HUMAN DECISION: RV103-Q1 A
+
+STEPS
+1. Record this block (above).
+2. git fetch. Confirm origin/dev = 881b20d, a clean tree, and that origin/main (6157d19) is an ancestor of dev. On any difference, stop and report.
+3. Record RV103-Q1 A in audit.md. Mark Application Design run 3 APPROVED in aidlc-state.md. Record the run-3 Inception PR gate under PR Checkpoint State, as run 2's was: a departure from pr-checkpoint §1, under QA-R3-Q1 A.
+   Commit (\"for #64\"), push, and watch CI in the foreground.
+4. Open the PR, dev to main, with `gh pr create --body-file`, the body file under /tmp/gen-69e9931b/:
+   - title: \"aidlc(inception): platform/m2-self-learning-loop — Inception run 3 (OBS v1.2 re-intake)\";
+   - the body in PR 79's form, covering:
+     - GAP-TD-001, soorma-prd#57, and OBS prd-observability-v1.2 (soorma-prd PR 58);
+     - why the PR exists (QA-R3-Q1 A);
+     - what run 3 changed, by stage, with each stage's approval ID;
+     - the RI3-Q1 correction (RV100);
+     - DO-11;
+     - that U4's draft Functional Design (2414c2e) rides along, parked and not for review: it is revised under v1.2 next, through U4's own Construction Design PR;
+     - the other four PRD tags unchanged;
+     - and it ends with \"🤖 Generated with [Claude Code](https://claude.com/claude-code)\".
+   - Before creating it, run closing_keywords.py on the body file, and on every commit message in origin/main..dev, as written and with line breaks joined.
+   - After creating it, show `gh pr view <n> --json closingIssuesReferences` reading [].
+5. Watch `gh pr checks <n> --watch` in the foreground. Never merge.
+6. Stop when every check is green, or at the first failure. Report:
+   - the PR number and its head SHA;
+   - mergeStateStatus;
+   - each check by its exact name and result;
+   - closingIssuesReferences;
+   - the commits in main..dev;
+   - the closing-keyword output.
+
+RULES AND WHERE THEY COME FROM
+- workflow (pr-checkpoint; content-validation.md; CLAUDE.md):
+  - The generator opens the PR and never merges it.
+  - Write \"for #N\", never a closing keyword.
+  - Before the gate, show closingIssuesReferences is [].
+  - audit.md is append-only, with real timestamps, and never rewritten whole.
+- human:
+  - QA-R3-Q1 A.
+  - Every command runs in the foreground with Bash timeout 600000. No background tasks.
+  - On a CI watch timeout, run the same watch once more and report. Watching again is not a rerun of CI.
+  - Commit messages go inline (heredoc to `git commit -F -`) and end with \"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\".
+  - PR bodies end with the Claude Code line above.
+- review:
+  - The reviewer merges only on the human's confirmation.
+  - Never run a command that reads stdin with nothing piped to it.
+  - A refused command is a stop. A network timeout gets one logged retry, then a stop.
+  - Never use git stash, reset, checkout of files, or any command that sets aside uncommitted work.
+  - Never read ~/.claude (memory files included) or any transcript.
+  - Create each scratch folder (mkdir -p) before any command redirects into it.
+
+Network: git fetch/push to origin (soorma-core); gh run, gh pr create/view/checks for soorma-ai/soorma-core.
+Reads: soorma-core; soorma-prd at its recorded tags; soorma-aidlc's .aidlc-rule-details (read only).
+Allowed writes:
+- aidlc-state.md; audit.md;
+- the PR body file and other scratch under /tmp/gen-69e9931b/;
+- one PR, dev to main.
+
+Precedence: on any conflict, the workflow rules win, except for RV8-Q1 and QA-Q2 A.
+
+OUT OF BOUNDS:
+- U4's Functional Design artifacts;
+- code, contract or test changes;
+- merging, tagging, or editing branch protection;
+- any write to soorma-prd, soorma-aidlc, the brief or any PRD;
+- issues;
+- settings;
+- ~/.claude and transcripts."
+**AI Response**: "Recorded before any other command (RV103 Step 1)."
+**Context**: INCEPTION, Application Design run 3 approval; run-3 Inception PR gate (QA-R3-Q1 A)
+
+---
+
+## Application Design (run 3): Answer Recorded
+**Timestamp**: 2026-12-25T00:28:57Z
+**User Input**: "HUMAN DECISION: RV103-Q1 A"
+**AI Response**: "Answer logged by question ID: RV103-Q1 = A (Application Design, run 3 re-run, across contract-design.md, component-methods.md, application-design.md, components.md and unit-of-work.md's OBS citations: Approve & Continue). Asked by the review as its question; the human chose Approve & Continue (Recommended). Pre-check (RV103 Step 2): git fetch origin; origin/dev = HEAD = 881b20dea420faf502e3a91e74af59f25c625c0e; origin/main = 6157d190421835137bbad83e9a49fbb6946c45d7, an ancestor of origin/dev (git merge-base --is-ancestor); the only working-tree change is the RV103 block appended to audit.md; stash list empty. aidlc-state.md: Application Design run 3 marked APPROVED at this timestamp; the run-3 Inception PR gate recorded under PR Checkpoint State as a departure from pr-checkpoint §1 under QA-R3-Q1 A, Status PENDING until the PR is opened and approved."
+**Context**: INCEPTION, Application Design run 3 APPROVED (RV103-Q1 A); next: the run-3 Inception PR gate (QA-R3-Q1 A)
+
+---
