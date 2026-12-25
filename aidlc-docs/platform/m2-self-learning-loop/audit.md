@@ -11932,3 +11932,11 @@ OUT OF BOUNDS: RV118's list unchanged. In particular: no contract change (C5's a
 **Context**: Construction, U4 trace-data, G3, before C5 and C6's code.
 
 ---
+
+## Construction — G3 committed, pushed, CI green (RV120)
+**Timestamp**: 2026-12-25T22:38:39Z
+**User Input**: "(none: RV120's steps continued)"
+**AI Response**: "C5 A test-first: three G3.1 tests (a CLIENT span named subscribe that is also a chat model call: model_call; a tool call that is also a publish: tool_call; a delivery processing that is also a platform call: delivery_processing). Red on an assertion against the placeholder: 'expected [Function] to not throw an error but JudgeError: an item matches 2 recogni... was thrown', all three; green after recognise takes the first kind in SC section Kinds' order (195 judge tests). C6 A test-first: TC-TD-017 with maximumSizeRequest() in test/support.ts, built from the schema and the components document as U2's measureFloor measures it; its size asserted against U2's 16,273,652 (contract/test/span-contract.test.ts:532), never the builder's count. The first run threw 'no longest value for Span at Span.parentSpanId' (an Error, not an assertion; fixed by finding the longest fixed-form value by its definition's pattern); then red on the size assertion, 'expected 26720685 to be 16273652', with the builder not yet selecting content keys by cap; green once it did (accepted 1, recorded). packages/trace: 9 files, 271 tests. Nothing built for C7 (G4). Gate-2 (/tmp/gen-69e9931b/g3/gate-2/), section 4 steps 1 to 13, step 1b as at gate-1: every step exit 0; step 12: 162 files passed, 10 skipped; 2441 tests passed, 33 skipped; step 13: no known vulnerabilities. Closing-keyword check on the message as written and joined on one line: exit 0, both. Committed on dev as b50db6a487a596788255e72a9663324f9dd7eb17 (32 paths); pushed; after a fetch origin/dev = b50db6a487a596788255e72a9663324f9dd7eb17 and git status --short empty. CI run 51857908762: success (Build, check, and test: success; Changed files: success; Images, image secret scans, stack smoke test, and the S1-stopped demonstration: success; Dependency review and SBOM for main's commit: skipped). Records: G3.7 ticked in the plan; aidlc-state.md updated (G3 committed, G4 next)."
+**Context**: Construction, U4 trace-data, G3 complete. Records commit next; then stop, G4 not started.
+
+---
