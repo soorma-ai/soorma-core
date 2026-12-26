@@ -16,6 +16,7 @@ import { SECURITY_EVENTS as S1_EVENTS } from '../../services/org-gateway/src/sec
 import { SECURITY_EVENTS as S2_EVENTS } from '../../services/control-gateway/src/security-log.ts';
 import { SECURITY_EVENTS as S3_EVENTS } from '../../services/data-gateway/src/security-log.ts';
 import { SECURITY_EVENTS as S4_EVENTS } from '../../services/event-ingest/src/security-log.ts';
+import { SECURITY_EVENTS as S5_EVENTS } from '../../services/plane-gateway/src/security-log.ts';
 
 const dir = resolve(import.meta.dirname, '../monitoring');
 const load = (name: string): unknown => parse(readFileSync(join(dir, name), 'utf8')) as unknown;
@@ -40,7 +41,7 @@ const alerts = load('alerts.yaml') as Alerts;
 const dashboard = load('dashboard.yaml') as Dashboard;
 const union: string[] = [...S1_EVENTS, ...S2_EVENTS];
 /** Every service's events, each name once (U6: S3 shares four of S2's names). */
-const all: string[] = [...new Set([...union, ...S3_EVENTS, ...S4_EVENTS])];
+const all: string[] = [...new Set([...union, ...S3_EVENTS, ...S4_EVENTS, ...S5_EVENTS])];
 
 describe('TC-EHA-087: the monitoring files validate, and name only defined events', () => {
   it('validate against their schemas', () => {
@@ -49,7 +50,7 @@ describe('TC-EHA-087: the monitoring files validate, and name only defined event
     expect(ajv.validate(schema('dashboard.schema.json'), dashboard), ajv.errorsText()).toBe(true);
   });
 
-  it("list exactly the union of S1's to S4's events, each once", () => {
+  it("list exactly the union of S1's to S5's events, each once", () => {
     expect(new Set(union).size).toBe(union.length);
     expect(S3_EVENTS.filter((e) => union.includes(e)).sort()).toEqual(
       ['credential.issued', 'credential.renewed', 'store.unavailable', 'throttle.refused'].sort(),

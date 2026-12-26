@@ -26,6 +26,9 @@
 # - Each environment's S4 (U7 Infrastructure Design §1, §7, §8): exactly one
 #   {env}-event-ingest, on 127.0.0.1:8446 (E) and 8447 (E2), on its own {env}
 #   network only; mem_limit 512m, the recorded number (D-ID-ET-17); no replicas
+# - Each environment's S5 (M2 U4 Infrastructure Design §1, §7, §8): exactly one
+#   {env}-plane-gateway, on 127.0.0.1:8448 (E) and 8449 (E2), on its own {env}
+#   network only; mem_limit 768m (D-ID-TD-10); no replicas
 # - Every container: a non-root user, a read-only root file system, all
 #   capabilities dropped, no new privileges; the one exception is
 #   org-secrets-init (root, only CHOWN, DAC_OVERRIDE, FOWNER; no network;
@@ -142,6 +145,28 @@ x-event-ingest: &event-ingest
   tmpfs:
     - /tmp
   mem_limit: 512m
+  healthcheck:
+    test: ['CMD', '/nodejs/bin/node', 'dist/healthcheck.js']
+    interval: 5s
+    timeout: 3s
+    retries: 24
+  restart: unless-stopped
+
+# An environment's S5 (M2 U4 Infrastructure Design §1, §8; D-ID-TD-01, 10). As
+# S4's, with its own image and memory: the byte budget and permits are per
+# instance, so exactly one per environment. It never waits for org-gateway or
+# the environment's S2, S3 or S4.
+x-plane-gateway: &plane-gateway
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ['no-new-privileges:true']
+  image: soorma/plane-gateway:local
+  command: ['dist/main.js']
+  configs:
+    - { source: tenancy, target: /etc/soorma/tenancy.yaml }
+  tmpfs:
+    - /tmp
+  mem_limit: 768m
   healthcheck:
     test: ['CMD', '/nodejs/bin/node', 'dist/healthcheck.js']
     interval: 5s
@@ -319,6 +344,7 @@ services:
       - e-event-ingest-tls
       - e-agent-verify-key-1
       - e-seal-key-1
+      - e-plane-gateway-tls
 
   e-db:
     <<: *env-db
@@ -509,6 +535,34 @@ services:
       e-secrets-init: { condition: service_completed_successfully }
       e-migrate: { condition: service_completed_successfully }
 
+  # e's S5 (M2 U4): its plane-gateway/ secrets only; on network e only.
+  e-plane-gateway:
+    <<: *plane-gateway
+    # Built here once; e2-plane-gateway runs the same image.
+    build:
+      context: ../..
+      dockerfile: services/plane-gateway/Dockerfile
+    environment:
+      SOORMA_PROJECT: p1
+      SOORMA_ENVIRONMENT: e
+      SOORMA_HEALTH_PORT: '8080'
+    volumes:
+      - {
+          type: volume,
+          source: e-secrets,
+          target: /run/secrets,
+          read_only: true,
+          volume: { subpath: plane-gateway },
+        }
+    ports:
+      - '127.0.0.1:8448:8443'
+    networks:
+      e:
+        aliases: [plane-gateway.e.soorma.internal]
+    depends_on:
+      e-secrets-init: { condition: service_completed_successfully }
+      e-migrate: { condition: service_completed_successfully }
+
   # ---- Environment e2 (U4 Infrastructure Design; Q1 A: written out in full) ----
 
   # Environment e2's one-shot secrets copy: it alone sees e2's secret files.
@@ -537,6 +591,7 @@ services:
       - e2-event-ingest-tls
       - e2-agent-verify-key-1
       - e2-seal-key-1
+      - e2-plane-gateway-tls
 
   e2-db:
     <<: *env-db
@@ -717,12 +772,36 @@ services:
       e2-secrets-init: { condition: service_completed_successfully }
       e2-migrate: { condition: service_completed_successfully }
 
+  # e2's S5 (M2 U4): its plane-gateway/ secrets only; on network e2 only.
+  e2-plane-gateway:
+    <<: *plane-gateway
+    environment:
+      SOORMA_PROJECT: p1
+      SOORMA_ENVIRONMENT: e2
+      SOORMA_HEALTH_PORT: '8080'
+    volumes:
+      - {
+          type: volume,
+          source: e2-secrets,
+          target: /run/secrets,
+          read_only: true,
+          volume: { subpath: plane-gateway },
+        }
+    ports:
+      - '127.0.0.1:8449:8443'
+    networks:
+      e2:
+        aliases: [plane-gateway.e2.soorma.internal]
+    depends_on:
+      e2-secrets-init: { condition: service_completed_successfully }
+      e2-migrate: { condition: service_completed_successfully }
+
 networks:
   org: {}
   # One internal network per environment: environments share no network.
   org-internal-e: {}
   org-internal-e2: {}
-  # Each environment's own network: its store, migrate service, S2, S3, and S4.
+  # Each environment's own network: its store, migrate service, S2, S3, S4, and S5.
   e: {}
   e2: {}
 
@@ -767,6 +846,7 @@ secrets:
   e-event-ingest-tls: { file: ./.secrets/e-event-ingest-tls }
   e-agent-verify-key-1: { file: ./.secrets/e-agent-verify-key-1 }
   e-seal-key-1: { file: ./.secrets/e-seal-key-1 }
+  e-plane-gateway-tls: { file: ./.secrets/e-plane-gateway-tls }
   e-signing-key-1: { file: ./.secrets/e-signing-key-1 }
   e-caller-key: { file: ./.secrets/e-caller-key }
   e-caller-public-key: { file: ./.secrets/e-caller-public-key }
@@ -785,6 +865,7 @@ secrets:
   e2-event-ingest-tls: { file: ./.secrets/e2-event-ingest-tls }
   e2-agent-verify-key-1: { file: ./.secrets/e2-agent-verify-key-1 }
   e2-seal-key-1: { file: ./.secrets/e2-seal-key-1 }
+  e2-plane-gateway-tls: { file: ./.secrets/e2-plane-gateway-tls }
   e2-signing-key-1: { file: ./.secrets/e2-signing-key-1 }
   e2-caller-key: { file: ./.secrets/e2-caller-key }
   e2-caller-public-key: { file: ./.secrets/e2-caller-public-key }

@@ -549,9 +549,10 @@ describe('Infra §5 (:134 to :138): the stack’s files create soorma_env_plane,
       expect(l).toMatch(/^hostssl\s+soorma_env\s+\S*soorma_env_plane\S*\s+\S+\s+scram-sha-256$/);
   });
 
-  it('env.sh copies its password into db/ only, for the init script, until S5 exists (G5)', () => {
+  it('env.sh copies its password into db/, for the init script, and into plane-gateway/, for S5 (Infra §3)', () => {
     const script = read('secrets-init/env.sh').replace(/\\\n\s*/g, ' ');
     const lines = script.split('\n').filter((l) => l.includes('$env-db-plane-password'));
-    expect(lines.map((l) => l.split(' ')[1])).toEqual(['db']);
+    // M2 U4 G5 (E-24; CG-TD-E13 A): S5's own copy, D-ID-TD-04.
+    expect(lines.map((l) => l.split(' ')[1])).toEqual(['db', 'plane-gateway']);
   });
 });

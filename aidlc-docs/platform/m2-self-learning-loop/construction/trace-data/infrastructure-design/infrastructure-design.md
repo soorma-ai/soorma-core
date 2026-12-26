@@ -290,6 +290,11 @@ publish either, and the runtime test covers it.
 Its agents and credentials come from the store-owner seeding helpers. Class 1: a case added, the existing
 cases and checks unchanged. It runs in CI's S1-stopped demonstration.
 
+*Pointer note (Code Generation, CG-TD-E2 A, RV127)*: no store-owner seeding helper exists in
+`deploy/local/scripts/` (the seed helpers are test harness, and a credential needs the agent signing key). Case 5
+seeds as Case 4 does: `trace:read` granted to H and registered as the agent's standing through E's S2 before S1
+stops, and the agent bootstrapped at E's S3 after.
+
 ## 11. Backup and Restore (D-ID-TD-14)
 
 - **U5's backup e2e** (`e2e/agent-registration.test.ts`): the `stop`, `rm -f` and `up -d --wait` lists gain
@@ -328,6 +333,16 @@ S5's events join `deploy/monitoring/`:
 
 The monitoring tests gain S5's items (class 1), in `deploy/test/plane-gateway-monitoring.test.ts` as S4's.
 Nothing evaluates them in M2 (SECURITY-14, carried).
+
+*Pointer note (Code Generation, CG-TD-E10 A, RV128)*: the `traces.read_denied` rule is grouped by code,
+as `spans.refused` and S4's burst rules are.
+
+*Pointer note (Code Generation, CG-TD-E11 A, RV129)*: both rules are `warning`, with the IDs
+`spans-refused-burst` and `traces-read-denied-burst`.
+
+*Pointer note (Code Generation, CG-TD-E12 B, RV129)*: `spans.dropped` carries no rule. S4's
+`envelope-refused-burst` counts S5's `envelope.refused` too; its description names S5's submissions and reads,
+and the rule is otherwise unchanged.
 
 ## 14. The Compose-Model Rules (D-ID-TD-17)
 

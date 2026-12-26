@@ -28,6 +28,9 @@
 // - Each environment's S4 secrets (U7 D-ID-ET-04, 05): its seal keys
 //   `{env}-seal-key-{n}` (256 bits, base64url) and the ingest role's password;
 //   its agent verify halves are S3's, now mounted into S4's subdirectory
+// - Each environment's S5 secrets (M2 U4 D-ID-TD-03, 04): the plane role's
+//   password and S5's TLS leaf (stack-certs); its agent verify halves and seal
+//   keys are S3's and S4's, mounted into S5's plane-gateway/ too
 // Secrets never pass through environment variables or arguments.
 import { createPrivateKey, createPublicKey, generateKeyPairSync, randomBytes } from 'node:crypto';
 import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';

@@ -39,13 +39,13 @@ and `e2`. The organization level is shared. Each environment has its own service
 PostgreSQL store, its own keys, and its own network. Nothing crosses from one environment to the
 other.
 
-| Service                                                    | Face                  | Who calls it | What it does                                                                                                                 | Local edge (`e` / `e2`)    |
-| ---------------------------------------------------------- | --------------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
-| [S1 `org-gateway`](services/org-gateway/README.md)         | Organization, control | Humans       | First authentication of a configured Admin, sign-in, renewal, logout, changing one's own secret or second factor             | `https://localhost:8441`   |
-| [S2 `control-gateway`](services/control-gateway/README.md) | Environment, control  | Humans       | Environment credentials from an S1 sign-in; grants to humans; registering logical agents; issuing their registration secrets | `8442` / `8443`            |
-| [S3 `data-gateway`](services/data-gateway/README.md)       | Environment, data     | Agents       | Exchanging a registration secret for a short-lived agent credential (bootstrap), and renewing it                             | `8444` / `8445`            |
-| [S4 `event-ingest`](services/event-ingest/README.md)       | Environment, data     | Agents       | Publishing an event, and subscribing to an environment's events over a server-sent event stream                              | `8446` / `8447`            |
-| [S5 `plane-gateway`](services/plane-gateway/README.md)     | Environment, data     | Agents       | Submitting spans (OTLP JSON), and reading an environment's trace items under `trace:read`                                    | Not yet in the local stack |
+| Service                                                    | Face                  | Who calls it | What it does                                                                                                                 | Local edge (`e` / `e2`)  |
+| ---------------------------------------------------------- | --------------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
+| [S1 `org-gateway`](services/org-gateway/README.md)         | Organization, control | Humans       | First authentication of a configured Admin, sign-in, renewal, logout, changing one's own secret or second factor             | `https://localhost:8441` |
+| [S2 `control-gateway`](services/control-gateway/README.md) | Environment, control  | Humans       | Environment credentials from an S1 sign-in; grants to humans; registering logical agents; issuing their registration secrets | `8442` / `8443`          |
+| [S3 `data-gateway`](services/data-gateway/README.md)       | Environment, data     | Agents       | Exchanging a registration secret for a short-lived agent credential (bootstrap), and renewing it                             | `8444` / `8445`          |
+| [S4 `event-ingest`](services/event-ingest/README.md)       | Environment, data     | Agents       | Publishing an event, and subscribing to an environment's events over a server-sent event stream                              | `8446` / `8447`          |
+| [S5 `plane-gateway`](services/plane-gateway/README.md)     | Environment, data     | Agents       | Submitting spans (OTLP JSON), and reading an environment's trace items under `trace:read`                                    | `8448` / `8449`          |
 
 Every edge serves TLS 1.3 on the host's loopback, with a certificate from a local CA that
 `pnpm stack:init` creates. Each service's README covers its operations, configuration, secrets,

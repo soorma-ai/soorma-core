@@ -23,10 +23,17 @@
 //    Delivery; restarted while S1 is stopped, it becomes healthy and serves
 //    the round trip again. Its agents are registered through S2 before S1
 //    stops, and bootstrapped at S3 after (not a done-when proof)
+//  Case 5 (M2 U4 D-ID-TD-13; Infrastructure Design §10): S5 never needs S1.
+//    With S1 stopped, the running e-plane-gateway serves a submission and its
+//    read; restarted while S1 is stopped, it becomes healthy and serves both
+//    again. Its agent is seeded as Case 4's: trace:read granted and registered
+//    as its standing through E's S2 before S1 stops, bootstrapped at E's S3
+//    after (CG-TD-E2 A)
 //
-// It leaves S1, both S2s, both S3s, and both S4s running.
+// It leaves S1, both S2s, both S3s, both S4s, and both S5s running.
+import { randomBytes } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import {
   agentCredentialOf,
@@ -38,14 +45,27 @@ import {
   failed,
   PRINCIPAL,
   publishAt,
+  readTracesAt,
   registeredAgent,
   renewAgent,
   SECRETS,
+  submitSpansAt,
   subscribeAt,
   type Reply,
 } from './stack-client.ts';
 
 const K = `outage ${Date.now().toString(36)} harbour lamp`;
+
+/** Span contract v1's well-formed item (U2's fixture), for Case 5. */
+const WELL_FORMED = JSON.parse(
+  readFileSync(
+    resolve(
+      import.meta.dirname,
+      '../../../contract/span-contract/v1/fixtures/valid/01-well-formed-item.json',
+    ),
+    'utf8',
+  ),
+) as unknown;
 const E = 8442;
 const E2 = 8443;
 
@@ -291,6 +311,56 @@ async function main(): Promise<void> {
   docker([...COMPOSE, 'restart', 'e-event-ingest']);
   check('(b) S4 restarted without S1 is healthy', await waitHealthy('e-event-ingest', 120));
   await roundTrip('(b)');
+  docker([...COMPOSE, 'start', 'org-gateway']);
+  check('S1 is healthy again', await waitHealthy('org-gateway', 120));
+
+  // ---- Case 5: S5 with S1 stopped (M2 U4 D-ID-TD-13). ----
+  console.log('Case 5: S5 serves a submission and its read while S1 is stopped');
+  const admin5 = credentialOf(await issue(token, E));
+  const traceGrant = await call('/grants', {
+    token: admin5,
+    port: E,
+    body: { target: PRINCIPAL, permissions: ['trace:read'] },
+  });
+  check('set-up: trace:read granted', traceGrant.status === 200);
+  const planeAgent = `outage-t-${Date.now().toString(36)}`;
+  const planeSecret = await registeredAgent(admin5, 'e', planeAgent, {
+    standingPermissions: ['trace:read'],
+    autonomyDeclared: true,
+  });
+  check('set-up: an agent registered in E with trace:read', planeSecret !== '');
+  check('set-up: e-plane-gateway is healthy', healthy('e-plane-gateway'));
+  docker([...COMPOSE, 'stop', 'org-gateway']);
+  const t = agentCredentialOf(await bootstrapAgent('e', planeAgent, planeSecret, 'i-1'));
+  check('set-up: the agent bootstrapped at S3 with S1 stopped', t !== '');
+  const submitAndRead = async (label: string): Promise<void> => {
+    if (!healthy('e-plane-gateway')) {
+      check(`${label} S5 is running`, false);
+      return;
+    }
+    const traceId = randomBytes(16).toString('hex').replace(/^0/, '1');
+    const item = structuredClone(WELL_FORMED) as {
+      resourceSpans: { scopeSpans: { spans: Record<string, unknown>[] }[] }[];
+    };
+    item.resourceSpans[0]!.scopeSpans[0]!.spans[0]!.traceId = traceId;
+    const submitted = await submitSpansAt('e', t, item);
+    check(
+      `${label} the agent submits one item`,
+      submitted.status === 200 &&
+        (JSON.parse(submitted.body) as { accepted?: unknown }).accepted === 1,
+      shown(submitted),
+    );
+    const read = await readTracesAt('e', t, { traceId });
+    check(
+      `${label} the agent reads it back`,
+      read.status === 200 && (JSON.parse(read.body) as { items?: unknown[] }).items?.length === 1,
+      shown(read),
+    );
+  };
+  await submitAndRead('(a)');
+  docker([...COMPOSE, 'restart', 'e-plane-gateway']);
+  check('(b) S5 restarted without S1 is healthy', await waitHealthy('e-plane-gateway', 120));
+  await submitAndRead('(b)');
   docker([...COMPOSE, 'start', 'org-gateway']);
   check('S1 is healthy again', await waitHealthy('org-gateway', 120));
 

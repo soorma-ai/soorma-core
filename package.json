@@ -35,6 +35,7 @@
     "stack:down": "docker compose -f deploy/local/compose.yaml down",
     "stack:smoke": "node deploy/local/scripts/smoke.ts",
     "stack:outage": "node deploy/local/scripts/s1-outage.ts",
+    "stack:plane-memory": "node --conditions=source deploy/local/scripts/plane-memory.ts",
     "stack:backup": "node deploy/local/scripts/stack-backup.ts",
     "stack:restore": "node deploy/local/scripts/stack-restore.ts",
     "db:test": "node deploy/local/scripts/db-test.ts start",

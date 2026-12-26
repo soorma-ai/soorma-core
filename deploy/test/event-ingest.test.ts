@@ -105,14 +105,15 @@ describe('D-ID-ET-06: S4’s secrets', () => {
   });
 
   it.each(ENVIRONMENTS)(
-    '%s: seal keys and verify halves only in this environment’s event-ingest/',
+    '%s: seal keys and verify halves only in this environment’s event-ingest/ and plane-gateway/',
     (env) => {
       for (const level of ENVIRONMENTS)
         for (const [dir, names] of Object.entries(copies(level)))
           for (const n of names)
             if (n.startsWith(`${env}-seal-key-`) || n.startsWith(`${env}-agent-verify-key-`)) {
               expect(level, n).toBe(env);
-              expect(dir, n).toBe('event-ingest');
+              // M2 U4 (E-14; TD-ID-Q2 A, Q3 A): S5 holds them too.
+              expect(['event-ingest', 'plane-gateway'], n).toContain(dir);
             }
     },
   );

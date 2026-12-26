@@ -91,6 +91,7 @@ describe('TC-EHA-079: secrets are mounted files only, and never cross a level', 
                 'db',
                 'event-ingest',
                 'migrate',
+                'plane-gateway',
                 'restore',
                 'secrets-init',
               ].map((r) => `${l}-${r}`),
@@ -143,6 +144,7 @@ describe('TC-EHA-079: secrets are mounted files only, and never cross a level', 
           `${env}-event-ingest-tls`,
           `${env}-agent-verify-key-1`,
           `${env}-seal-key-1`,
+          `${env}-plane-gateway-tls`,
         ].sort(),
       );
       for (const n of names) expect(n === 'stack-ca-cert' || n.startsWith(`${env}-`), n).toBe(true);
@@ -179,6 +181,7 @@ describe('TC-EHA-079: secrets are mounted files only, and never cross a level', 
         'db',
         'event-ingest',
         'migrate',
+        'plane-gateway',
         'restore',
       ]);
       expect(copies['control-gateway']).not.toContain(`${env}-db-migrator-password`);
@@ -204,6 +207,7 @@ describe('TC-EHA-079 / D-CG-EHA-23: the only environment variables are non-secre
         [`${env}-secrets-init`, []],
         [`${env}-data-gateway`, ['SOORMA_ENVIRONMENT', 'SOORMA_HEALTH_PORT', 'SOORMA_PROJECT']],
         [`${env}-event-ingest`, ['SOORMA_ENVIRONMENT', 'SOORMA_HEALTH_PORT', 'SOORMA_PROJECT']],
+        [`${env}-plane-gateway`, ['SOORMA_ENVIRONMENT', 'SOORMA_HEALTH_PORT', 'SOORMA_PROJECT']],
         [`${env}-backup`, ['PGPASSFILE']],
         [`${env}-restore`, ['PGPASSFILE']],
       ]),
@@ -237,7 +241,14 @@ describe('TC-EHA-079 / D-CG-EHA-23: the only environment variables are non-secre
 
   it('each environment service names its own environment and project', () => {
     for (const env of ENVIRONMENTS)
-      for (const r of ['db', 'migrate', 'control-gateway', 'data-gateway', 'event-ingest']) {
+      for (const r of [
+        'db',
+        'migrate',
+        'control-gateway',
+        'data-gateway',
+        'event-ingest',
+        'plane-gateway',
+      ]) {
         const vars = services[`${env}-${r}`]?.environment ?? {};
         expect(vars.SOORMA_ENVIRONMENT, `${env}-${r}`).toBe(env);
         if (r !== 'db') expect(vars.SOORMA_PROJECT, `${env}-${r}`).toBe('p1');
@@ -287,6 +298,7 @@ describe('TC-EHA-089: no network spans two environments; only the edges are publ
           `${env}-migrate`,
           `${env}-data-gateway`,
           `${env}-event-ingest`,
+          `${env}-plane-gateway`,
           `${env}-backup`,
           `${env}-restore`,
         ].sort(),
@@ -318,7 +330,7 @@ describe('TC-EHA-089: no network spans two environments; only the edges are publ
       if (role(name) === 'secrets-init') expect(services[name]?.network_mode, name).toBe('none');
   });
 
-  it('published: 127.0.0.1:8441 to 8447 only, each an edge; no store port', () => {
+  it('published: 127.0.0.1:8441 to 8449 only, each an edge; no store port', () => {
     const published = Object.entries(services).flatMap(([name, s]) =>
       (s.ports ?? []).map(
         (p) => `${name} ${p.host_ip ?? '0.0.0.0'}:${p.published ?? ''}->${p.target}`,
@@ -333,6 +345,8 @@ describe('TC-EHA-089: no network spans two environments; only the edges are publ
         'e2-data-gateway 127.0.0.1:8445->8443',
         'e-event-ingest 127.0.0.1:8446->8443',
         'e2-event-ingest 127.0.0.1:8447->8443',
+        'e-plane-gateway 127.0.0.1:8448->8443',
+        'e2-plane-gateway 127.0.0.1:8449->8443',
       ].sort(),
     );
   });

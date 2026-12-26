@@ -87,12 +87,14 @@ describe('TC-AC-087: S3’s secrets, roles, and networks are separated as design
   );
 
   it.each(ENVIRONMENTS)(
-    '%s: agent signing keys only in data-gateway/; verify halves only in event-ingest/ (U7)',
+    '%s: agent signing keys only in data-gateway/; verify halves only in event-ingest/ (U7) and plane-gateway/ (M2 U4)',
     (env) => {
       for (const [dir, names] of Object.entries(copies(env))) {
         for (const n of names) {
           if (/-agent-signing-key-/.test(n)) expect(dir, n).toBe('data-gateway');
-          if (/-agent-verify-key-/.test(n)) expect(dir, n).toBe('event-ingest');
+          // M2 U4 (E-15; TD-ID-Q3 A): S5 holds the verify halves too.
+          if (/-agent-verify-key-/.test(n))
+            expect(['event-ingest', 'plane-gateway'], n).toContain(dir);
           // U7 (the user's): every verify-key name in this environment's copies is its own.
           if (/-agent-verify-key-/.test(n)) expect(n.startsWith(`${env}-`), n).toBe(true);
         }

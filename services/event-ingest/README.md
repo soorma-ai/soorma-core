@@ -60,6 +60,9 @@ verifying for at least that long:
 Once the old key is removed, envelopes sealed with it can't be forwarded: a draft forwarding one
 is refused with `invalid_inbound_context`.
 
+Since M2 U4, E's S5 holds the seal ring too, to verify only: restart it with S4 at each step (its
+README, _Rotating E's seal key_).
+
 ### Rotating E's agent verify key
 
 In step with S3's agent key rotation (its README, _Rotating E's agent key_): add the new key's

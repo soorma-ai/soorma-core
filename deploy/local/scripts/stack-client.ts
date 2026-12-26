@@ -55,6 +55,8 @@ export function call(
     ca?: Buffer | null;
     maxVersion?: 'TLSv1.2';
     port?: number;
+    /** M2 U4 (E-23): further headers, merged over the defaults (S5's version headers). */
+    headers?: Record<string, string>;
   } = {},
 ): Promise<Reply> {
   const ca = options.ca === undefined ? readFileSync(join(SECRETS, 'stack-ca.pem')) : options.ca;
@@ -72,6 +74,7 @@ export function call(
           'soorma-contract-version': '0.1.0',
           ...(options.body === undefined ? {} : { 'content-type': 'application/json' }),
           ...(options.token ? { authorization: `Bearer ${options.token}` } : {}),
+          ...options.headers,
         },
       },
       (res) => {
@@ -244,3 +247,44 @@ export function subscribeAt(
     req.end(body);
   });
 }
+
+/** S5's edges (M2 U4 D-ID-TD-02): E's on 8448, E2's on 8449. */
+export const PLANE_GATEWAY = { e: 8448, e2: 8449 } as const;
+
+/** S5's version headers: contract 0.2.0 (S5's operations' x-soorma-since) and span contract 1. */
+const PLANE_HEADERS = {
+  'soorma-contract-version': '0.2.0',
+  'soorma-span-contract-version': '1',
+} as const;
+
+/** A draft for S5's readTraces, at version 0.2.0, with no forwarded context (envelope.md). */
+export const planeDraft = (): Record<string, unknown> => ({
+  ...draft(),
+  clientContractVersion: '0.2.0',
+});
+
+/** A span submission at an environment's S5: an OTLP JSON ExportTraceServiceRequest. */
+export const submitSpansAt = (
+  env: 'e' | 'e2',
+  credential: string,
+  request: unknown,
+): Promise<Reply> =>
+  call('/spans', {
+    port: PLANE_GATEWAY[env],
+    token: credential,
+    body: request,
+    headers: PLANE_HEADERS,
+  });
+
+/** A trace read at an environment's S5: `{ draft, ...selection }`. */
+export const readTracesAt = (
+  env: 'e' | 'e2',
+  credential: string,
+  selection: Record<string, unknown>,
+): Promise<Reply> =>
+  call('/trace-reads', {
+    port: PLANE_GATEWAY[env],
+    token: credential,
+    body: { draft: planeDraft(), ...selection },
+    headers: { 'soorma-contract-version': PLANE_HEADERS['soorma-contract-version'] },
+  });

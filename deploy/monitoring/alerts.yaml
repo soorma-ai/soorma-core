@@ -62,6 +62,12 @@ events:
   - stream.overflow
   - ingest.refused
   - envelope.refused
+  # Each environment's S5 (M2 U4 Infrastructure Design §13; BR-TD-31). envelope.refused,
+  # store.unavailable and throttle.refused are S2's, S3's or S4's names too, listed once above.
+  - spans.accepted
+  - spans.refused
+  - spans.dropped
+  - traces.read_denied
 
 rules:
   - id: auth-failed-repeated
@@ -128,12 +134,14 @@ rules:
     severity: critical
     description: An environment's store could not be read or written.
 
+  # Since M2 U4, S5's overloads too (NFR-TD-17), each naming its limit as its code:
+  # `requests`, `bytes`, `reads` or `deadline`. The rule counts every code (CG-TD-E7 A).
   - id: throttle-refused
     event: throttle.refused
     groupBy: environment
     threshold: { count: 1, windowMinutes: 5 }
     severity: warning
-    description: An environment's S2 refused requests at its limit on concurrent calls to S1.
+    description: An environment's S2 refused requests at its limit on concurrent calls to S1, or its S4 or S5 at one of its own limits.
 
   # Each environment's S2, U5's registration operations (NFR-AR-19; NP-AR-07). The
   # rule format has no reason filter, so attempted escalation (ceiling_exceeded,
@@ -242,4 +250,21 @@ rules:
     groupBy: code
     threshold: { count: 20, windowMinutes: 5 }
     severity: warning
-    description: A burst of publishes or subscribes refused by admit (steps 5 to 10).
+    description: A burst of publishes or subscribes (S4), or of span submissions or trace reads (S5), refused by admit (steps 5 to 10).
+
+  # Each environment's S5 (M2 U4 Infrastructure Design §13; CG-TD-E10 A, E11 A). As
+  # S4's bursts: by code, never by agent or a human. spans.accepted and spans.dropped
+  # carry no rule (CG-TD-E12 B).
+  - id: spans-refused-burst
+    event: spans.refused
+    groupBy: code
+    threshold: { count: 20, windowMinutes: 5 }
+    severity: warning
+    description: A burst of span submissions refused at one reason (S5's check steps or the body form).
+
+  - id: traces-read-denied-burst
+    event: traces.read_denied
+    groupBy: code
+    threshold: { count: 20, windowMinutes: 5 }
+    severity: warning
+    description: A burst of trace reads refused at one reason (S5's check steps, the grants, or the body form).
