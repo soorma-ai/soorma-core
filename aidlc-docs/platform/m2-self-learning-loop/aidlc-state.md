@@ -310,6 +310,15 @@ Written at opt-in under `local-only` (security-baseline.md, *Deployment Context 
 - **Created**: 2026-12-25T04:13:27Z
 - **Approved**: 2026-12-25T04:34:34Z (RV111-Q1 A; merged by the review on the human's confirmation: merge commit `9e403320bdf90302e0bda7321f0a94ddb13b0d86`, 2026-12-25T04:23:48Z, parents `1301a49` and `aa74f65`, its tree `8b58091` equal to `aa74f65`'s; `closingIssuesReferences` `[]`; #64 open; dev fast-forwarded to `9e40332`, no file changed)
 
+### Code PR — trace-data
+- **Status**: OPEN, CHECKS_GREEN on `2186bf0`; the head moves to this records commit, and its checks are waited for again (pr-checkpoint §5A.3, §5A.4)
+- **Branch**: `dev` → `main` (WP-Q2 A; `origin/main` `9e40332` an ancestor of `dev` `2186bf0`, confirmed 2026-12-26, RV131)
+- **PR**: https://github.com/soorma-ai/soorma-core/pull/86, opened by the generator with `gh pr create --body-file` (RV8-Q1 A; pr-checkpoint §5A.1); the title, the body and the 13 commit messages in `origin/main..origin/dev` checked with `closing_keywords.py`, as written and joined, exit 0 each
+- **Created**: 2026-12-26T09:04:08Z
+- **Head**: `2186bf0c802f901adc952eaf161f9bf4a7850ca2` at opening; `closingIssuesReferences` `[]`; `baseRefName` `main`
+- **Checks**: green on `2186bf0`: PR CI run 51925626113 (Build, check, and test; Changed files; Dependency review; Images, image secret scans, stack smoke test, and the S1-stopped demonstration: pass; SBOM for main's commit: skipping), push CI run 51924632051 (Build, check, and test; Changed files; Images, image secret scans, stack smoke test, and the S1-stopped demonstration: pass; Dependency review, SBOM: skipping), cla-assistant run 51925626295 (pass); `mergeStateStatus` CLEAN. The final head's checks are reported in audit.md
+- **Merged**: —
+
 ## Execution Plan Summary
 *Approved at Workflow Planning (2026-12-18T08:39:17Z; WP-Q1 A, WP-Q2 A, WP-Q3 C). Full plan: `inception/working/execution-plan.md` (git-ignored).*
 - **Risk**: High (irreversible core assignments across three planes; the security perimeter at every new entry point; two contracts `soorma-sdk` consumes)
