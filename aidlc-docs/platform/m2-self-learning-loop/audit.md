@@ -13624,3 +13624,93 @@ OUT OF BOUNDS: any code, test, migration, deploy or CI file (design only); mergi
 **Context**: Construction, U5 trace-control, Infrastructure Design Part 2.
 
 ---
+
+## Construction — U5 trace-control Infrastructure Design (RV141, Committed; approval prompt)
+**Timestamp**: 2026-12-26T22:19:28Z
+**User Input**: (none; RV141 steps 5 and 6)
+**AI Response**: "Committed 925a7efb52b2005adec60e27b434c30b4f468fa1 ('aidlc(m2): U5 trace-control Infrastructure Design, for #65'; message checked with closing_keywords.py as written and joined, exit 0 both): 6 files, 470 insertions, 3 deletions. Pushed once to origin dev (b557875..925a7ef). Push CI run 52016771929: success (Changed files: success; Build, check, and test: success; SBOM for main's commit, Dependency review, Images: skipped). aidlc-state.md's Infrastructure Design line now cites the commit and run (uncommitted, next records commit). Approval prompt presented: Infrastructure Design's 2-option completion message (Request Changes / Continue to Next Stage), next stage QA enrichment (qa-test-cases §2.6), then the Construction Design PR gate."
+**Context**: Construction, U5 trace-control, Infrastructure Design. Awaiting approval.
+
+---
+
+## Construction — U5 trace-control Infrastructure Design approval, QA enrichment, Construction Design PR (RV142, reviewer block received)
+**Timestamp**: 2026-12-26T22:24:06Z
+**User Input**: "soorma-core M2, RV142: U5 Infrastructure Design approved; record and commit, run QA enrichment, open the Construction Design PR, and stop at its gate
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first, then append with cat >> and a QUOTED heredoc (<<'EOF'), the timestamp typed into the text from that output, and the block's text unescaped, word for word. Quote the decision line in your reply.
+COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards is the read-back of this block from audit.md, before any other command or edit.
+
+VERIFIED STATE (review, 2026-12-26; each fact checked at its source)
+- HEAD = origin/dev = 925a7efb52b2005adec60e27b434c30b4f468fa1, U5's Infrastructure Design: 6 files, push CI run 52016771929 success. Only aidlc-state.md and audit.md are uncommitted.
+- In .github/workflows/ci.yml's image job, smoke runs on a stack that is then restarted from empty volumes before the outage demonstration, and again ("for e2e") before the build and test:e2e.
+- deploy/monitoring/alerts.yaml:139-144: throttle-refused has no codes filter. Its description still names only S2's limit on concurrent calls to S1. It is carried to Code Generation as a description update under RV129 step 3's precedent (as U4's E7 A did for S5), not changed now.
+- The human answered Infrastructure Design's completion question for U5 in a structured question: "Continue to Next Stage".
+- origin/main = 910aaaf65b417e4e5637eb3f388dab74e6789585, an ancestor of origin/dev.
+
+HUMAN DECISION: Continue to Next Stage
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Record the approval as your workflow records a stage's approval (infrastructure-design.md; CLAUDE.md): U5's Infrastructure Design line APPROVED, with the audit timestamp and "Continue to Next Stage", in U4's form.
+   Record the throttle-refused description item as carried to Code Generation.
+3. QA enrichment for U5, as qa-test-cases.md Section 2 says (§2.3 gate, §2.5 sources, §2.6 ordering, §2.8 to §2.12 outputs, IDs stable, new IDs per §2.10, the enrichment delta).
+   - Announce it as its own step.
+   - A spec the design leaves open is a stop, with a recommendation; collect all such points and stop once.
+4. Commit this round's changes (git status before and after).
+   - Use an inline message, "for #65", no closing keyword (closing_keywords.py first), and the trailer.
+   - Push once, watch its CI in the foreground, and report the SHA, the run ID and each job's conclusion.
+5. The Construction Design PR gate for U5, as pr-checkpoint.md says. Under RV8-Q1 A, you open the PR with gh pr create --body-file, dev to main, as U4's design PR 85 was:
+   - Confirm origin/main is an ancestor of origin/dev.
+   - Run closing_keywords.py on the title, the body and every commit message in origin/main..origin/dev, as written and joined.
+   - Open the PR, then report its number and URL from the command's output.
+   - Show closingIssuesReferences.
+   - Wait in the foreground for every check on its head. A red check is a stop.
+   - Record the PR under ## PR Checkpoint State as your workflow says.
+   - If recording it needs a commit, push it and wait for the checks again on the new head.
+6. Stop at the gate and report:
+   - the enrichment's outputs and delta;
+   - every SHA, run ID, and the PR number;
+   - the final head and each check's name and conclusion on it;
+   - mergeStateStatus and closingIssuesReferences;
+   - anything decided without asking.
+   Never merge; approving and merging the design PR are the human's.
+
+RULES AND WHERE THEY COME FROM
+- Workflow:
+  - qa-test-cases.md Section 2;
+  - pr-checkpoint.md, Construction Design Gate, with RV8-Q1 A (the generator opens design PRs);
+  - CLAUDE.md, Infrastructure Design approval;
+  - audit.md is appended, never rewritten;
+  - content validation, closing keywords, "for #N".
+- Human: every command runs in the foreground with Bash timeout 600000, and a CI watch that times out gets one more watch. Commit messages go inline, say "for #N", never use a closing keyword, and end with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Review:
+  - where the design or PRD is silent or contradictory, stop and ask, with a recommendation;
+  - a change to earlier approved work is a stop;
+  - scripted edits anchor on unique, line-anchored text and assert the count (hazard 14);
+  - a refused command is a stop, never retried in another form (hazard 4); a network timeout gets one logged retry, then a stop;
+  - every timestamp, SHA, run ID and PR number is copied from its command's output (hazard 27);
+  - list anything decided without asking.
+- Network list: git fetch and git push to origin; gh pr create, gh pr view and gh pr checks for the new design PR; gh run list, gh run view and gh run watch for this round's runs; reads of soorma-prd at the tags aidlc-state.md records.
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict.
+
+OUT OF BOUNDS: any code, test, migration, deploy or CI file; merging, tagging, settings, rulesets and alerts; closing, editing or commenting on any other issue or PR; edits to soorma-prd; ~/.claude, memory files included, and any transcript; Code Generation."
+**AI Response**: "Block recorded first. Proceeding: record U5 Infrastructure Design approval, QA enrichment, commit and push, open the Construction Design PR, stop at its gate."
+**Context**: Construction, U5 trace-control; Infrastructure Design approved (Continue to Next Stage); next stages QA enrichment and the Construction Design PR gate.
+
+---
+
+## Construction — U5 trace-control Infrastructure Design Approved (RV142)
+**Timestamp**: 2026-12-26T22:30:49Z
+**User Input**: "HUMAN DECISION: Continue to Next Stage"
+**AI Response**: "U5's Infrastructure Design recorded APPROVED 2026-12-26T22:24:06Z (RV142, Continue to Next Stage; commit 925a7ef, CI run 52016771929 success) in aidlc-state.md, in U4's form. Carried to Code Generation: the shared throttle-refused rule's description (deploy/monitoring/alerts.yaml:139 to :144), which names only S2's limit on concurrent calls to S1, is updated to name S2's new refusal codes too, under RV129 step 3's precedent (as U4's CG-TD-E7 A did for S5); the rule has no code filter and is not changed now (TC-ID-B1)."
+**Context**: Construction, U5 trace-control, Infrastructure Design approval; the RV142 block is the entry above, timestamp 2026-12-26T22:24:06Z.
+
+---
+
+## Construction — U5 trace-control QA Enrichment (qa-test-cases Section 2, RV142)
+**Timestamp**: 2026-12-26T22:30:49Z
+**User Input**: "(none; RV142 step 3)"
+**AI Response**: "QA enrichment for trace-control, announced as its own step (2.6). Gates: qa-test-cases Enabled (2.2); both inception spec files present (2.3); no enrichment-delta.md before this pass (2.4). Sources (2.5): construction/trace-control/functional-design/, nfr-requirements/ and infrastructure-design/ only; NFR Design skipped (TC-Q8 A). Ordering (2.6): after Infrastructure Design's approval, before the Construction Design PR gate and Code Generation. Outputs (2.8): test-specs-narrative.md and test-case-index.md updated in place; enrichment-delta.md created (git-ignored). TC-TC-001 to 013 refined in place, each with a Construction detail paragraph and construction references, IDs and forward links unchanged (2.9, 2.11). TC-TC-014 to 030 added, continuing the series, forward-linked to construction/trace-control/code/ (2.10, 2.11). 30 cases: 13 happy path, 17 negative. Not added, outside happy-path-negative scope: NFR-TC-01, 02, 04 to 09, 12; BR-TC-07's concurrent writes; BR-TC-08, 12's attribution failure; D-ID-TC-01 and 08 to 11's migration, monitoring, smoke and docs tests. No point the design leaves open; no specification gap; nothing contract-backed. Decided without asking: TC-TC-008's registration refusal code cites U3's BR-IC-04, 07 as a cross-reference (U5's design names the rule, not the code); TC-TC-002's dropped count read per item from BR-TD-14 (the inception text says unsampled roots); TC-TC-019 runs at the package level with an injected clock; example values (threshold 8, the citing references (memory, X) and (eval, Y)) chosen for the cases."
+**Context**: Construction, U5 trace-control, QA enrichment complete; next the Construction Design PR gate.
+
+---
