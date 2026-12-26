@@ -13722,3 +13722,93 @@ OUT OF BOUNDS: any code, test, migration, deploy or CI file; merging, tagging, s
 **Context**: Construction, U5 trace-control, Construction Design PR gate PENDING (PR 90).
 
 ---
+
+## Construction — U5 trace-control Design PR Record Pushed; Check Wait Refused, Stop (RV142, hazard 4)
+**Timestamp**: 2026-12-26T22:43:00Z
+**User Input**: "(none; RV142 step 5)"
+**AI Response**: "The gate record committed as 0f4c7441dc9f8dd8e424afa5bf59c999d63b0a70 and pushed once (02d5873..0f4c744). The foreground wait for PR 90's checks on the new head (a 30 s sleep, then gh pr view and gh pr checks --watch) was refused by the harness: 'Blocked: sleep 30 followed by: gh pr view 90 ... To wait for a condition, use Monitor with an until-loop ... or run_in_background: true. Do not chain shorter sleeps to work around this block.' A refused command is a stop, never retried in another form (hazard 4); the checks on 0f4c744 were not waited for or read. Stopped and reported. PR 90 not merged. This entry is uncommitted."
+**Context**: Construction, U5 trace-control, Construction Design PR gate PENDING (PR 90); stopped at a refused command before the new head's checks.
+
+---
+
+## Construction — U5 trace-control Design PR 90 Merged; Code Generation Part 1 (RV143, reviewer block received)
+**Timestamp**: 2026-12-26T22:55:35Z
+**User Input**: "soorma-core M2, RV143: U5 design PR 90 merged as 223a9d5; sync dev, record the gate, then write Code Generation's Part 1 plan and stop for its approval
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first, then append with cat >> and a QUOTED heredoc (<<'EOF'), the timestamp typed into the text from that output, and the block's text unescaped, word for word. Quote the decision line in your reply.
+COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards is the read-back of this block from audit.md, before any other command or edit.
+
+VERIFIED STATE (review, 2026-12-26; each fact checked at its source)
+- The human answered the Construction Design Gate question for U5 in a structured question: "Confirm PR Approved".
+- The review then merged soorma-ai/soorma-core#90 on the human's confirmation: MERGED at 2026-12-26T22:49:40Z as 223a9d5af005c1eac06015164fba686a2ba4e691 (parents 910aaaf6 and 0f4c7441). origin/main = 223a9d5. Its tree 8b39a8f3 equals 0f4c744's.
+- closingIssuesReferences was []. Issues #64 and #65 are OPEN.
+- Checks on 0f4c744, read by the review: PR CI run 52019829935 and push CI run 52019824814, Build, check, and test success; Dependency review success; Images skipped (docs only); cla-assistant run 52019828052 success.
+- origin/dev = 0f4c7441dc9f8dd8e424afa5bf59c999d63b0a70. Locally only audit.md is modified (your refusal entry).
+- Your earlier wait, "sleep 30" then "gh pr checks 90 --watch", was refused by the harness. That was correct to stop on. A CI wait is one plain watch command with no sleep before it (see the rules below).
+
+RV143-Q1 (the review's): in U5's Code Generation, do you stop after each group of the plan (gate, commit, push, green CI, records), as CG-TD-A1 A did for U4? A) yes; B) no, the whole plan in one turn.
+
+HUMAN DECISION: Confirm PR Approved; RV143-Q1 A
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Sync (the review's; hazard 16): git fetch origin; git merge --ff-only origin/main on dev; git push origin dev. If the fast-forward fails, stop and report; never a merge commit. Report git rev-parse HEAD origin/dev origin/main. All three must be 223a9d5.
+3. Record, as your workflow records the gate (pr-checkpoint.md, Construction Design Gate):
+   - U5's design gate APPROVED, with "Confirm PR Approved" and the audit timestamp;
+   - PR 90 MERGED, with the merge commit and time copied from your own gh pr view 90 --json state,mergeCommit,mergedAt.
+   Commit audit.md and aidlc-state.md only, with an inline message, "for #65", the trailer, and closing_keywords.py run first. Push once. Watch its push CI in the foreground with one plain gh run watch <id> --exit-status, finding the ID with gh run list --commit <sha>. Report the SHA and run ID.
+4. Code Generation Part 1 for U5, as code-generation.md says:
+   - run Unit Initialization's extension load if the context is new, and the L1 Domain Coverage Gate;
+   - read the whole of U5's approved design first;
+   - write the plan at construction/working/trace-control-code-generation-plan.md, in U4's plan's shape. It holds:
+     a) the commit groups, each test-first, with its own gate (§4 in CI's order) and stop, under RV143-Q1 A;
+     b) §3, every change to earlier units' code, tests, helpers and scripts, each with file:line, before and after, and its class: F-1 (readItems' human reader), F-2 (the changed column), T-1 (class 3) and T-2 to T-10 from the approved design. Also the throttle-refused description update at deploy/monitoring/alerts.yaml:144 (cosmetic, RV129 step 3's precedent, as U4's E7 A). Run a fresh sweep for anything the design missed, grepping the tests for every name, list, count and file the change moves;
+     c) the open points as questions (question-format-guide.md), each with your recommendation and reasoning, marked as yours. The class 3 change T-1 is asked for approval as worded.
+5. Stop at Part 1's approval and report:
+   - the sync, the commit and its CI;
+   - the plan's path;
+   - the groups;
+   - §3 in full;
+   - each question with your recommendation;
+   - any gap classified;
+   - anything decided without asking.
+   Write no code.
+
+RULES AND WHERE THEY COME FROM
+- Workflow:
+  - code-generation.md Part 1, with the plan approved before any code;
+  - pr-checkpoint.md;
+  - the L1 Domain Coverage Gate;
+  - question-format-guide.md;
+  - prd-gap-classification.md;
+  - audit.md is appended, never rewritten;
+  - content validation, closing keywords, "for #N".
+- Human:
+  - test-first, strict (RV123-Q1 A), carried into this plan;
+  - every command runs in the foreground with Bash timeout 600000;
+  - a CI or PR-check wait is one plain watch command (gh run watch <id> --exit-status, or gh pr checks <n> --watch) with no sleep before it, and if it times out it gets one more watch;
+  - commit messages go inline, say "for #N", never use a closing keyword, and end with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Review:
+  - where the design or PRD is silent or contradictory, stop and ask, with a recommendation; never pick an answer;
+  - read the whole stage first and stop once;
+  - a change to earlier approved work not in §3 is a stop;
+  - hostile or secret-shaped test content is a placeholder with no provider prefix or format;
+  - a refused command is a stop, never retried in another form (hazard 4); a network timeout gets one logged retry, then a stop;
+  - every timestamp, SHA and run ID is copied from its command's output (hazard 27);
+  - list anything decided without asking.
+- Network list: git fetch and git push to origin; gh pr view 90; gh run list, gh run view and gh run watch for this round's push; reads of soorma-prd at the tags aidlc-state.md records.
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict.
+
+OUT OF BOUNDS: any code, test, migration, deploy or CI file; merging, tagging, settings, rulesets and alerts; opening, closing, editing or commenting on any issue or PR; edits to soorma-prd; ~/.claude, memory files included, and any transcript; Code Generation Part 2."
+**AI Response**: "Block recorded first. Proceeding: sync dev to origin/main, record the design gate APPROVED and PR 90 MERGED, commit and watch CI, then Code Generation Part 1 for trace-control; stop at the plan's approval."
+**Context**: Construction, U5 trace-control; Construction Design PR gate approved (Confirm PR Approved); RV143-Q1 A (stop after each group).
+
+---
+
+## Construction — U5 trace-control Construction Design PR Gate Approved (pr-checkpoint §5.8, RV143)
+**Timestamp**: 2026-12-26T22:56:22Z
+**User Input**: "HUMAN DECISION: Confirm PR Approved; RV143-Q1 A"
+**AI Response**: "Sync: git fetch origin; git merge --ff-only origin/main on dev (Updating 0f4c744..223a9d5, Fast-forward); git push origin dev (0f4c744..223a9d5). git rev-parse HEAD origin/dev origin/main: 223a9d5af005c1eac06015164fba686a2ba4e691 for all three. gh pr view 90 --json state,mergeCommit,mergedAt: state MERGED, mergeCommit 223a9d5af005c1eac06015164fba686a2ba4e691, mergedAt 2026-12-26T22:49:40Z. closingIssuesReferences [] (the review's read). Recorded in aidlc-state.md: Construction Design PR Gate — trace-control APPROVED 2026-12-26T22:55:35Z (Confirm PR Approved), PR 90 merged as 223a9d5; the stage list's gate line ticked. RV143-Q1 A: U5's Code Generation stops after each group (gate, commit, push, green CI, records), as CG-TD-A1 A did for U4. Next: Code Generation Part 1 for trace-control."
+**Context**: Construction, U5 trace-control, Construction Design PR gate APPROVED; Code Generation Part 1 next.
+
+---
