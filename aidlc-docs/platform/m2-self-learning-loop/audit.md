@@ -12909,3 +12909,69 @@ OUT OF BOUNDS: merging, tagging, settings, rulesets and alerts; any code or test
 **Context**: Construction, U4 trace-data, Code Generation approval received.
 
 ---
+
+## Construction — U4 merged; U5 trace-control start (RV134, reviewer block received)
+**Timestamp**: 2026-12-26T17:46:08Z
+**User Input**: "soorma-core M2, RV134: PR 86 merged as 910aaaf; sync dev, record the merge, then begin U5 trace-control up to its first stop
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first, then append with cat >> and a QUOTED heredoc (<<'EOF'), the timestamp typed into the text from that output.
+COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards, before any edit, reads this block back from audit.md.
+
+VERIFIED STATE (review, 2026-12-26; each fact checked at its source)
+- The review merged soorma-ai/soorma-core#86 on the human's confirmation: MERGED at 2026-12-26T17:44:21Z as 910aaaf65b417e4e5637eb3f388dab74e6789585 (parents 9e403320 and bccd85e7). origin/main = 910aaaf. Its tree 3c00c3325e140ae0733d2ade49addbbe0ec0ed41 equals bccd85e's, the tree CI tested.
+- closingIssuesReferences was []. Issue #64 is still OPEN.
+- origin/dev = bccd85e71b39ab530fb67e8cfd29aeb674f0b984. Before this block's step 1 the tree is clean.
+- U5 trace-control's unit ticket is soorma-core#65, a sub-issue of #64 (aidlc-state.md, unit tickets table).
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Sync (the review's; hazard 16): git fetch origin; git merge --ff-only origin/main on dev; git push origin dev. If the fast-forward fails, stop and report; never a merge commit. Report git rev-parse HEAD origin/dev origin/main afterwards. All three must be 910aaaf.
+3. Record the merge (pr-checkpoint §5A.4, "MERGED is recorded only when the host shows it"):
+   - Check it yourself first with gh pr view 86 --repo soorma-ai/soorma-core --json state,mergeCommit,mergedAt, and copy the values from that output.
+   - Set the Code PR — trace-data entry to Status MERGED, Merged with the merge commit and time, and add it to U4's Code Generation line in U3's form.
+   - Commit audit.md and aidlc-state.md only, with an inline message that says "for #64" (U5 is for #65), no closing keyword, and the trailer. Push once and watch its push CI in the foreground. Report the SHA and run ID.
+4. Begin U5 trace-control as your workflow says (CLAUDE.md, Per-Unit Loop):
+   - Unit Initialization: load the enabled extensions' rules and log it.
+   - The L1 Domain Coverage Gate for U5.
+   - Then the first stage your stage list gives U5. Write its Part 1 plan and its questions (question-format-guide.md), with your recommendation and reasoning on each, marked as yours.
+   Read U5's scope in full first (units, requirements, the PRD sections at their tags, U4's code summary, and U4's seams U5 consumes: trace_settings and setSettings, DO-7). Collect every open point and stop once, most critical first.
+5. Stop and report:
+   - the sync output and the records commit with its CI;
+   - the stage U5 starts with, and why it runs or is skipped (per your stage list);
+   - the plan's path;
+   - each question with your recommendation;
+   - any gap classified under prd-gap-classification.md;
+   - anything decided without asking.
+   Write no U5 code.
+
+RULES AND WHERE THEY COME FROM
+- Workflow:
+  - CLAUDE.md Per-Unit Loop, Unit Initialization and the L1 Domain Coverage Gate;
+  - question-format-guide.md, where every answer is logged in audit.md by question ID;
+  - prd-gap-classification.md, where a specification gap is raised, never decided;
+  - pr-checkpoint §5A.4;
+  - content validation, closing keywords.
+- Human: every command runs in the foreground with Bash timeout 600000, and a CI watch that times out gets one more watch. Commit messages go inline, say "for #N", never use a closing keyword, and end with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Review:
+  - where a design or PRD is silent or contradictory, stop and ask, with a recommendation; never pick an answer;
+  - a change to earlier approved work's code or tests is a stop;
+  - a refused command is a stop, never retried in another form (hazard 4); a network timeout gets one logged retry, then a stop;
+  - every timestamp, SHA, run ID and PR state is copied from its command's output (hazard 27);
+  - never run a command that prints a credential;
+  - list anything decided without asking.
+- Network list: git fetch and git push to origin; gh pr view 86; gh run view and gh run watch for the records push; gh issue view for #64 and #65; reads of soorma-prd at the tags aidlc-state.md records.
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict.
+
+OUT OF BOUNDS: merging, tagging, settings, rulesets and alerts; closing, editing or commenting on any issue or PR; any code or test change; edits to soorma-prd; ~/.claude, memory files included, and any transcript; U5 code, and any U5 stage past its first plan's questions."
+**AI Response**: "Block recorded as received (step 1). No decision line in this block. Next: sync dev to origin/main by fast-forward, record PR 86's merge from gh pr view, commit and push the records, then U5's Unit Initialization, L1 gate and first stage's Part 1 plan and questions, and stop."
+**Context**: Construction, U4 merged; U5 trace-control starting.
+
+---
+
+## Construction — U4 trace-data code PR merged; dev synced (RV134 steps 2 and 3)
+**Timestamp**: 2026-12-26T17:47:01Z
+**User Input**: "(none; RV134 steps 2 and 3)"
+**AI Response**: "Sync: git fetch origin; git merge --ff-only origin/main (Updating bccd85e..910aaaf, Fast-forward); git push origin dev (bccd85e..910aaaf). HEAD, origin/dev and origin/main are 910aaaf65b417e4e5637eb3f388dab74e6789585. gh pr view 86: state MERGED, mergeCommit 910aaaf65b417e4e5637eb3f388dab74e6789585, mergedAt 2026-12-26T17:44:21Z. aidlc-state.md: Code PR — trace-data set to MERGED with the merge commit and time; U4's Code Generation line and the status line record the merge in U3's form."
+**Context**: Construction, U4 trace-data complete; pr-checkpoint §5A.4.
+
+---
