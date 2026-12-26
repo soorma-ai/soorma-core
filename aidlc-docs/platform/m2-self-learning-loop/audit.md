@@ -13338,3 +13338,115 @@ OUT OF BOUNDS: any code, test or migration file; merging, tagging, settings, rul
 **Context**: Construction, U5 trace-control, Functional Design approval (functional-design.md Step 9).
 
 ---
+
+## Construction — U5 trace-control Functional Design (RV138, Records Committed)
+**Timestamp**: 2026-12-26T20:38:11Z
+**User Input**: (none; RV138 step 4)
+**AI Response**: "Committed f2cde0c46934e817e94a16fb95403c1e4f53c618 ('aidlc(m2): U5 trace-control Functional Design approved, for #65'; message checked with closing_keywords.py as written and joined, exit 0 both): aidlc-state.md, audit.md, inception/application-design/services.md, contract-design.md, component-methods.md, construction/trace-control/functional-design/ (5 files); 10 files, 761 insertions, 7 deletions. Pushed once to origin dev (16690e2..f2cde0c). Push CI run 52004569589: success (Build, check, and test: success; Changed files: success; Dependency review, SBOM for main's commit, Images: skipped). U5's Functional Design line now cites the commit and run (uncommitted, next records commit)."
+**Context**: Construction, U5 trace-control, Functional Design records.
+
+---
+
+## Construction — U5 trace-control Unit Initialization (resumed context, RV138)
+**Timestamp**: 2026-12-26T20:38:11Z
+**User Input**: (none; RV138 step 5)
+**AI Response**: "Unit Initialization: loaded extension rules for [security-baseline, soorma-platform-invariants, pr-checkpoint, qa-test-cases, tickets] (unit: trace-control), at 2026-12-26T20:35:40Z, because this session's context was compacted; prd-gap-classification.md active."
+**Context**: Construction, U5 trace-control, Unit Initialization (per-session safety net).
+
+---
+
+## Construction — U5 trace-control NFR Requirements (RV138, Part 1 plan and questions)
+**Timestamp**: 2026-12-26T20:38:11Z
+**User Input**: (none; RV138 step 5)
+**AI Response**: "Plan written: construction/working/trace-control-nfr-requirements-plan.md (git-ignored). Seeded from OBS §10 NFR Profile @ prd-observability-v1.2 (prd.md:1535 to :1543), control face only. Decided in design, recorded: D-1 read-your-writes (one store, the view read in the write's transaction); D-2 pins before expiry (a seam, expiry Out); D-3 settings operations under S2's throttle and 16 KiB bound; D-4 the human read's body about 6 KiB, within 16 KiB; D-5 the write lock's wait bounded by the 5 s statement timeout; D-6 no new dependency. Questions, each classified technology under prd-gap-classification.md Step 1, Awaiting Answer:
+- TC-NFR-Q1: the bounded interval: U4's NFR-TD-12 says zero, which no longer holds under TC-Q13 A (the write's window from S2's clock read to its commit, plus the S2-S5 clock offset, zero on the local stack). Recommended A: a 5 s write deadline, the time read as late as possible, p95 write duration measured and reported, and a pointer note on U4's NFR-TD-12.
+- TC-NFR-Q2: durability and restore.test.ts (the item carried from Functional Design). Recommended A: extend restore.test.ts with the pin table, S2's grants and a single-setting row, as foreseen test change T-6, class 1, for approval at Code Generation Part 1.
+- TC-NFR-Q3: the human read: recommended A: 4 read permits on S2, 1 s wait, U4's page bounds, a p95 first-page target of 1 s measured and reported.
+- TC-NFR-Q4: the pin path: recommended A: fixed statements per call, sorted inserts, no count bound in U5; callers bound citations.
+No specification gap; no contract-backed question. Stopped at the questions."
+**Context**: Construction, U5 trace-control, NFR Requirements Part 1. Awaiting answers.
+
+---
+
+## Construction — U5 trace-control NFR Requirements (RV139, reviewer block received)
+**Timestamp**: 2026-12-26T21:04:34Z
+**User Input**: "soorma-core M2, RV139: U5 NFR Requirements TC-NFR-Q1 to Q4 and RV139-Q1 answered; write Part 2 and stop at its completion message
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first, then append with cat >> and a QUOTED heredoc (<<'EOF'), the timestamp typed into the text from that output, and the block's text unescaped, word for word. Quote the decision line in your reply.
+COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards is the read-back of this block from audit.md, before any other command or edit.
+
+VERIFIED STATE (review, 2026-12-26; each fact checked at its source)
+- HEAD = origin/dev = f2cde0c46934e817e94a16fb95403c1e4f53c618, U5's Functional Design approval: 10 files, push CI run 52004569589 success. Only aidlc-state.md and audit.md are uncommitted.
+- The plan construction/working/trace-control-nfr-requirements-plan.md holds TC-NFR-Q1 to Q4 at lines 88 to 183, Awaiting Answer, with options as written there.
+- U4's NFR-TD-12 (construction/trace-data/nfr-requirements/nfr-requirements.md:74) says the interval M2-NFR-02 asks of ingest is "zero".
+- Each S2 runs at mem_limit: 256m (deploy/local/compose.yaml:106).
+- business-rules.md's "departure 4" says no pointer note was added to component-methods.md:71, but f2cde0c added one.
+
+RV139-Q1 (the review's): under TC-NFR-Q3 A, is S2's peak memory measured on the local stack with four concurrent maximum-page human trace reads, against its 256m limit, as U4 did for S5 (D-ID-TD-10)? A) yes: recorded as an NFR, measured at Code Generation, a peak above 90 % of the limit is a stop for the human, and the limit is never raised; B) no measurement.
+
+HUMAN DECISION: TC-NFR-Q1 A; TC-NFR-Q2 A; TC-NFR-Q3 A; TC-NFR-Q4 A; RV139-Q1 A
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Write each answer after its [Answer]: tag, set each Status to Answered, and log each by ID in audit.md, RV139-Q1 included. Add RV139-Q1 to the plan as answered.
+3. Fix business-rules.md's "departure 4" so it says the note is on component-methods.md:71 (f2cde0c). Change nothing else in that file. Show the diff.
+4. Run the answers through the plan. A new open point is a stop, with a recommendation. Collect all of them, then stop once.
+5. Part 2: generate U5's NFR Requirements artifacts at construction/trace-control/nfr-requirements/ as nfr-requirements.md says. They include:
+   - TC-NFR-Q1 A's pointer note on U4's NFR-TD-12;
+   - TC-NFR-Q2 A's T-6 as a foreseen test change, class 1;
+   - RV139-Q1 A's measurement as an NFR with its stop;
+   - D-1 to D-6;
+   - the extension compliance summary.
+   Any PRD-backed question is classified under prd-gap-classification.md before it is resolved.
+6. Commit only this round's changes (git status before and after), if your workflow requires a commit at this stage. Use an inline message, "for #65", no closing keyword, closing_keywords.py run first, and the trailer. Push once, watch its CI in the foreground, and report the SHA, the run ID and each job's conclusion.
+7. Present NFR Requirements' standardized 2-option completion message (nfr-requirements.md) and stop. Report:
+   - each artifact's path;
+   - the extension compliance per rule;
+   - any gap classified;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Workflow:
+  - CLAUDE.md, NFR Requirements, with its 2-option completion message only;
+  - question-format-guide.md;
+  - prd-gap-classification.md;
+  - audit.md is appended, never rewritten;
+  - content validation, closing keywords.
+- Human: every command runs in the foreground with Bash timeout 600000, and a CI watch that times out gets one more watch. Commit messages go inline, say "for #N", never use a closing keyword, and end with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Review:
+  - where the design or PRD is silent or contradictory, stop and ask, with a recommendation;
+  - read the whole stage first and stop once;
+  - a change to earlier approved work beyond step 3's phrase and TC-NFR-Q1 A's pointer note is a stop;
+  - scripted edits anchor on unique, line-anchored text and assert the count (hazard 14);
+  - a refused command is a stop, never retried in another form (hazard 4); a network timeout gets one logged retry, then a stop;
+  - every timestamp, SHA and run ID is copied from its command's output (hazard 27);
+  - list anything decided without asking.
+- Network list: git fetch and git push to origin; gh run list, gh run view and gh run watch for this round's push; reads of soorma-prd at the tags aidlc-state.md records.
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict.
+
+OUT OF BOUNDS: any code, test or migration file; merging, tagging, settings, rulesets and alerts; opening, closing, editing or commenting on any issue or PR; edits to soorma-prd; ~/.claude, memory files included, and any transcript; any U5 stage after NFR Requirements."
+**AI Response**: "Recorded the block as received. Next: write the answers, fix departure 4's phrase, check for new open points, then Part 2."
+**Context**: Construction, U5 trace-control, NFR Requirements. RV139 received; decision TC-NFR-Q1 A, TC-NFR-Q2 A, TC-NFR-Q3 A, TC-NFR-Q4 A, RV139-Q1 A.
+
+---
+
+## Construction — U5 trace-control NFR Requirements (RV139, Answers Recorded)
+**Timestamp**: 2026-12-26T21:07:24Z
+**User Input**: "HUMAN DECISION: TC-NFR-Q1 A; TC-NFR-Q2 A; TC-NFR-Q3 A; TC-NFR-Q4 A; RV139-Q1 A" (RV139, recorded at 2026-12-26T21:04:34Z)
+**AI Response**: "Wrote each answer after its [Answer]: tag in construction/working/trace-control-nfr-requirements-plan.md, Status Answered, file status Answered; RV139-Q1 added to the plan as asked by the review, answered.
+- TC-NFR-Q1: A. The bounded interval is the settings write's window, from S2's clock read (as late as it can: under the lock, after the latest row, before the record and the row) to its commit, within a 5 s write deadline, plus the S2 to S5 clock offset, zero on the local stack; p95 write duration measured and reported; a pointer note on U4's NFR-TD-12.
+- TC-NFR-Q2: A. restore.test.ts extended (the pin table, a single-setting row, S2's grants), foreseen test change T-6, class 1, for approval at Code Generation Part 1.
+- TC-NFR-Q3: A. 4 read permits on S2 inside its 64, a 1 s wait, then 503; U4's page bounds; p95 first page 1 s, measured and reported.
+- TC-NFR-Q4: A. Fixed statements per pin call, rows sorted by (trace, span); no count bound in U5; callers bound citations.
+- RV139-Q1: A. S2's peak memory measured on the local stack with four concurrent maximum-page human reads against its 256m limit, at Code Generation; a peak above 90 % (230.4 MiB) is a stop for the human; the limit is never raised."
+**Context**: Construction, U5 trace-control, NFR Requirements. Question answers by ID (question-format-guide.md).
+
+---
+
+## Construction — U5 trace-control NFR Requirements (RV139, Part 2 written; completion message)
+**Timestamp**: 2026-12-26T21:07:24Z
+**User Input**: (none; RV139 steps 3 to 7)
+**AI Response**: "Step 3: business-rules.md departure 4's phrase 'no note added there.' replaced by 'its pointer note is on component-methods.md:71 (f2cde0c).'; nothing else changed. Step 4: the answers raise no new open point. Step 5: construction/trace-control/nfr-requirements/nfr-requirements.md (NFR-TC-01 to 15; build-time questions TC-NFR-B1 to B3, each technology; security compliance per clause, no finding; invariants unchanged, no finding; L1 re-check covered 12, N/A 2, missing 0) and tech-stack-decisions.md (T-TC-01 to 10, no new dependency). Pointer note appended, italic, on construction/trace-data/nfr-requirements/nfr-requirements.md:74 (NFR-TD-12). TC-NFR-B1: RV139-Q1 A's workload read as both of U4's phases (four oversized single items, then four maximum pages). Closing-keyword check clean on each file, as written and joined. Commit next (the plan's N7, as U4's), then the completion message: NFR Requirements' 2-option message (Request Changes / Continue to Next Stage), next stage Infrastructure Design (TC-Q8 A: NFR Design SKIP)."
+**Context**: Construction, U5 trace-control, NFR Requirements Part 2.
+
+---

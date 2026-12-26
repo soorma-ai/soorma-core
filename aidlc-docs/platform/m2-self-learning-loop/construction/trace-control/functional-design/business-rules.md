@@ -135,7 +135,8 @@ test; each is listed with its class and design item, and the exact lines are fix
 4. **`setSettings` reads its own time** (BR-TC-03, 07): `component-methods.md`:71's
    `setSettings(E, human, change, effectiveFrom)` names `effectiveFrom` as an input. The method reads S2's
    time under the lock and returns it, so lock order and time order agree; reading it before the lock could
-   refuse the later of two concurrent writes. A refinement of the indicative signature; no note added there.
+   refuse the later of two concurrent writes. A refinement of the indicative signature; its pointer note is on
+   `component-methods.md`:71 (`f2cde0c`).
 5. **`pin` answers `pinned` or `absent`, and throws `unavailable`** (TC-Q6 A), where `component-methods.md`:75
    says `ok | failed`: `absent` is the case the caller must act on (refuse the citation).
 6. **S2's `readTraces` is "as S5's" without the draft** (TC-Q7 A): `contract-design.md`:96 reads "As S5's"; a
