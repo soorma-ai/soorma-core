@@ -91,8 +91,8 @@ carries an envelope draft and is evaluated on authority path AE (`services.md`, 
 | Operation | Shape | Request | Response | Requires |
 |---|---|---|---|---|
 | `registerHuman` | `POST /humans` | The human's organization identifier *(final in the Identity unit)* | The `pending` principal and its single-use enrollment material, returned once | `human:manage` in E |
-| `setTraceSettings` | `POST /trace-settings` | Sampling setting and/or capture setting, effective from | The `Settings` | `trace:configure` |
-| `readTraceSettings` | `GET /trace-settings` | — | The `Settings` | `trace:configure` |
+| `setTraceSettings` | `POST /trace-settings` | Sampling setting and/or capture setting, effective from *(U5 Functional Design, TC-Q13 A, RV137: no effective from in the request; the platform sets it at the write, as OBS §7a `prd.md`:748, :791 and §10 :1514 to :1516; `construction/trace-control/functional-design/business-rules.md` BR-TC-03, 05)* | The `Settings` *(TC-Q14 A, RV137: a new settings view in `control-gateway.openapi.yaml`, each setting with its effective from and set-by; `Settings` stays span submission's; BR-TC-09, 11)* | `trace:configure` |
+| `readTraceSettings` | `GET /trace-settings` | — | The `Settings` *(U5 Functional Design, TC-Q14 A, RV137: the settings view, as `setTraceSettings`; BR-TC-11)* | `trace:configure` *(TC-Q1 A, RV135: `trace:configure` **or** `trace:read`, as OBS §8a `prd.md`:1211 and §10 :1517; BR-TC-10)* |
 | `readTraces` | `POST /trace-reads` | As S5's | As S5's | `trace:read` |
 | `registerDomain` | `POST /knowledge-domains` | Name | `KnowledgeDomain` | `memory:domain-manage` |
 | `readDomains` | `GET /knowledge-domains`, `GET /knowledge-domains/{D}` | — | Domains | `memory:domain-manage`, or `memory:approve:{D}` for D |

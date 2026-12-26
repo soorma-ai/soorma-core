@@ -56,7 +56,7 @@ request path), *per run, trial, score, comparison* (Eval, never in a request pat
 | 13 | `grantToHuman` *(M1, extended)* | S2 | control | HC + P4's `checkGrantCeiling` (family validity, IN) | `grant:human` | `registry` | M2-FR-05, 10 | US-03 |
 | 14 | `registerAgent` *(M1, extended)* | S2 | control | HC + P3's `checkRegistration` (`isHumanOnly`) | `agent:register` | `registry`, `authority` | M2-FR-05 | US-05 |
 | 15 | `setTraceSettings` | S2 | control | HC | `trace:configure` (human-only) | `trace` | M2-FR-14 | US-04 |
-| 16 | `readTraceSettings` | S2 | control | HC | `trace:configure` | `trace` | M2-FR-13, 14 | US-04 |
+| 16 | `readTraceSettings` | S2 | control | HC | `trace:configure` *(U5 Functional Design, TC-Q1 A, RV135: `trace:configure` **or** `trace:read`, as OBS §8a `prd.md`:1211 and §10 :1517; `construction/trace-control/functional-design/business-rules.md` BR-TC-10)* | `trace` | M2-FR-13, 14 | US-04 |
 | 17 | `readTraces` (human) | S2 | control | HC | `trace:read` | `trace` | M2-FR-15 | US-08 |
 | 18 | `registerDomain` | S2 | control | HC | `memory:domain-manage` | `memory` | M2-FR-21 | US-02 |
 | 19 | `readDomains` | S2 | control | HC | `memory:domain-manage` (all), or `memory:approve:{D}` (D only) | `memory` | M2-FR-21 | US-02 |
