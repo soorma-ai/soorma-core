@@ -13525,3 +13525,102 @@ OUT OF BOUNDS: any code, test, migration or deploy file; merging, tagging, setti
 **Context**: Construction, U5 trace-control, NFR Requirements approval (nfr-requirements.md Step 9).
 
 ---
+
+## Construction — U5 trace-control NFR Requirements (RV140, Records Committed)
+**Timestamp**: 2026-12-26T22:06:47Z
+**User Input**: (none; RV140 step 3)
+**AI Response**: "Committed b557875276f9f58b9f48fec71f096693be0e205b ('aidlc(m2): U5 trace-control NFR Requirements approved, for #65'; message checked with closing_keywords.py as written and joined, exit 0 both): aidlc-state.md and audit.md only, 2 files, 78 insertions, 3 deletions. Pushed once to origin dev (00606c6..b557875). Push CI run 52014726267: success (Changed files: success; Build, check, and test: success; Dependency review, SBOM for main's commit, Images: skipped)."
+**Context**: Construction, U5 trace-control, NFR Requirements records.
+
+---
+
+## Construction — U5 trace-control Infrastructure Design (RV140, Part 1 plan and questions)
+**Timestamp**: 2026-12-26T22:06:47Z
+**User Input**: (none; RV140 step 4)
+**AI Response**: "Plan written: construction/working/trace-control-infrastructure-design-plan.md (git-ignored). Read: U5's Functional Design and NFR Requirements; U4's Infrastructure Design; S2's Dockerfile, compose service, README, start-up check (synchronous_commit asserted, main.ts:88 to :90), CI image check (forbids only @soorma/org-identity, ci.yml:222); the monitoring files and their tests; the env-store privilege tests. Decided, recorded: D-1 S2 keeps mem_limit 256m (RV139-Q1 A), my estimate about 192 MiB worst (75 %); D-2 no stack:outage case; D-3 no CI job change. Proposals P-01 to P-10 (0009's changed column and trace_pins, S2's grants, 0009 tests, S2's image, S2's memory script, smoke, README and docs test, monitoring tests, shared-infrastructure.md). Questions, each technology under prd-gap-classification.md Step 1, Awaiting Answer:
+- TC-ID-Q1: S2's traces.read_denied shares S5's event; U4's plane-gateway-monitoring.test.ts:62 to :69 pins S5's overlap exactly. Recommended B: a distinct S2 event traces.human_read_denied with a pseudonym rule, a pointer note on BR-TC-28, U4's rule and tests unchanged (M2-NFR-08).
+- TC-ID-Q2: S2's other events. Recommended A: trace_settings.refused (forbidden) by pseudonym 1 in 15; trace_settings.read_denied by pseudonym 5 in 15; no rule for trace_settings.set; throttle.refused gains reads and deadline; a panel per event.
+- TC-ID-Q3: accept P-01 to P-10. Recommended A (P-07's smoke writes the values already in effect).
+No specification gap; no contract-backed question. Stopped at the questions."
+**Context**: Construction, U5 trace-control, Infrastructure Design Part 1. Awaiting answers.
+
+---
+
+## Construction — U5 trace-control Infrastructure Design (RV141, reviewer block received)
+**Timestamp**: 2026-12-26T22:11:37Z
+**User Input**: "soorma-core M2, RV141: U5 Infrastructure Design TC-ID-Q1 to Q3 answered; write Part 2 and stop at its completion message
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first, then append with cat >> and a QUOTED heredoc (<<'EOF'), the timestamp typed into the text from that output, and the block's text unescaped, word for word. Quote the decision line in your reply.
+COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards is the read-back of this block from audit.md, before any other command or edit.
+
+VERIFIED STATE (review, 2026-12-26; each fact checked at its source)
+- HEAD = origin/dev = b557875276f9f58b9f48fec71f096693be0e205b, U5's NFR approval records: push CI run 52014726267 success. Only aidlc-state.md and audit.md are uncommitted.
+- The plan construction/working/trace-control-infrastructure-design-plan.md holds TC-ID-Q1 (:71), Q2 (:103) and Q3 (:129), Awaiting Answer, with options as written there.
+- deploy/test/plane-gateway-monitoring.test.ts:62-69 pins S5's overlap with S1 to S4 at exactly envelope.refused, store.unavailable and throttle.refused.
+- M2-NFR-08 (inception/requirements/requirements.md:538) gives the data and control faces separate surfaces, each with its own NFR configuration.
+
+HUMAN DECISION: TC-ID-Q1 B; TC-ID-Q2 A; TC-ID-Q3 A
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Write each answer after its [Answer]: tag, set each Status to Answered, and log each by ID in audit.md.
+3. Run the answers through the plan. A new open point is a stop, with a recommendation. Collect all of them, then stop once.
+4. Part 2: generate U5's Infrastructure Design artifacts at construction/trace-control/infrastructure-design/ as infrastructure-design.md says, applying P-01 to P-10 and the three answers. They include:
+   - TC-ID-Q1 B's pointer note on BR-TC-28;
+   - every earlier test the infrastructure changes touch, listed as foreseen with its class, for Code Generation Part 1;
+   - the extension compliance summary.
+   The review's two items also go in:
+   a) State as a design constraint, beside D-1, that S2's human read passes stored JSON through as text: no parse and re-serialise of items. Cite the generator's estimate of about 192 MiB at worst against NFR-TC-08's 230.4 MiB stop.
+   b) Confirm, with ci.yml's line numbers, that e2e runs on a fresh stack after smoke, so P-07's write-back row cannot reach an e2e assumption about defaults. If it can, stop and say so.
+5. Commit only this round's changes (git status before and after). Use an inline message, "for #65", no closing keyword (closing_keywords.py first), and the trailer. Push once, watch its CI in the foreground, and report the SHA, the run ID and each job's conclusion.
+6. Present Infrastructure Design's standardized 2-option completion message (infrastructure-design.md) and stop. Report:
+   - each artifact's path;
+   - the foreseen test changes with their classes;
+   - the extension compliance per rule;
+   - item b's evidence;
+   - any gap classified;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Workflow:
+  - CLAUDE.md, Infrastructure Design, with its 2-option completion message only;
+  - question-format-guide.md;
+  - prd-gap-classification.md;
+  - audit.md is appended, never rewritten;
+  - content validation, closing keywords.
+- Human: every command runs in the foreground with Bash timeout 600000, and a CI watch that times out gets one more watch. Commit messages go inline, say "for #N", never use a closing keyword, and end with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Review:
+  - where the design or PRD is silent or contradictory, stop and ask, with a recommendation;
+  - read the whole stage first and stop once;
+  - a change to earlier approved work beyond TC-ID-Q1 B's pointer note is a stop;
+  - scripted edits anchor on unique, line-anchored text and assert the count (hazard 14);
+  - a refused command is a stop, never retried in another form (hazard 4); a network timeout gets one logged retry, then a stop;
+  - every timestamp, SHA and run ID is copied from its command's output (hazard 27);
+  - list anything decided without asking.
+- Network list: git fetch and git push to origin; gh run list, gh run view and gh run watch for this round's push; reads of soorma-prd at the tags aidlc-state.md records.
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict.
+
+OUT OF BOUNDS: any code, test, migration, deploy or CI file (design only); merging, tagging, settings, rulesets and alerts; opening, closing, editing or commenting on any issue or PR; edits to soorma-prd; ~/.claude, memory files included, and any transcript; any U5 stage after Infrastructure Design."
+**AI Response**: "Recorded the block as received. Next: write the answers, check for new open points and item b, then Part 2."
+**Context**: Construction, U5 trace-control, Infrastructure Design. RV141 received; decision TC-ID-Q1 B, TC-ID-Q2 A, TC-ID-Q3 A.
+
+---
+
+## Construction — U5 trace-control Infrastructure Design (RV141, Answers Recorded)
+**Timestamp**: 2026-12-26T22:15:27Z
+**User Input**: "HUMAN DECISION: TC-ID-Q1 B; TC-ID-Q2 A; TC-ID-Q3 A" (RV141, recorded at 2026-12-26T22:11:37Z)
+**AI Response**: "Wrote each answer after its [Answer]: tag in construction/working/trace-control-infrastructure-design-plan.md, Status Answered, file status Answered.
+- TC-ID-Q1: B. S2's human-read denial is the distinct event traces.human_read_denied, with traces-human-read-denied-repeated (by pseudonym, 5 in 15 minutes) and a panel by environment; BR-TC-28 gets a pointer note; S5's rule and U4's tests unchanged.
+- TC-ID-Q2: A. trace_settings.refused (code forbidden) by pseudonym 1 in 15; trace_settings.read_denied by pseudonym 5 in 15; no rule for trace_settings.set; throttle.refused's new codes counted by the shared rule; a panel per event by environment.
+- TC-ID-Q3: A. Proposals P-01 to P-10 accepted as written, P-07's smoke write-back included."
+**Context**: Construction, U5 trace-control, Infrastructure Design. Question answers by ID (question-format-guide.md).
+
+---
+
+## Construction — U5 trace-control Infrastructure Design (RV141, Part 2 written)
+**Timestamp**: 2026-12-26T22:15:27Z
+**User Input**: (none; RV141 steps 3 to 6)
+**AI Response**: "Step 3: no new open point. TC-ID-B1: the shared throttle-refused rule has no code filter (CG-TD-E7 A; plane-gateway-monitoring.test.ts:103), so S2's codes are counted with no edit; its description and comment unchanged, as TC-ID-Q2 A's 'unchanged otherwise' says. TC-ID-B2: S2's logs.test.ts pins its event list (:188 to :212) and each event's emission (:157), so T-7 and T-8, class 1. TC-ID-B3 (the review's item b): CI starts the stack (ci.yml:294 to :295), runs smoke (:297 to :298), restarts from empty volumes with down -v (:302 to :305), and again for e2e (:312 to :315), then runs e2e (:322 to :323), so smoke's write-back row cannot reach e2e. The review's item a recorded as design constraint D-ID-TC-06 beside D-ID-TC-05, citing the estimate of about 192 MiB at worst against 230.4 MiB. Part 2: construction/trace-control/infrastructure-design/infrastructure-design.md (D-ID-TC-01 to 13; security and invariant compliance, no finding), deployment-architecture.md; construction/shared-infrastructure.md gains §5; pointer note appended, italic, on functional-design/business-rules.md BR-TC-28. Foreseen test changes T-1 class 3; T-2 to T-10 class 1. Closing-keyword check clean on each file, as written and joined; the diagram ASCII only. Commit next, then the completion message: Infrastructure Design's 2-option message, next stage QA enrichment (qa-test-cases §2.6)."
+**Context**: Construction, U5 trace-control, Infrastructure Design Part 2.
+
+---
