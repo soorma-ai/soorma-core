@@ -12848,3 +12848,64 @@ OUT OF BOUNDS: merging, tagging, settings, rulesets and alerts; closing or editi
 **Context**: Construction, U4 trace-data, G6.4 and G6.5.
 
 ---
+
+## Construction — G6 (RV131 step 8: the final head's checks; RV131 step 9: the completion message)
+**Timestamp**: 2026-12-26T09:21:47Z
+**User Input**: "(none; RV131 steps 8 and 9)"
+**AI Response**: "Records commit 0df47ca261a86a451726f67187656ed1b08e6ae7 (aidlc-state.md's Code PR — trace-data entry, audit.md), message inline, for #64, closing_keywords.py exit 0 as written and joined; pushed once (2186bf0..0df47ca). PR 86's head is 0df47ca. gh pr checks 86 --watch exit 0 on it: PR CI run 51926616485 (pull_request) success: Build, check, and test pass; Changed files pass; Dependency review pass; Images, image secret scans, stack smoke test, and the S1-stopped demonstration pass; SBOM for main's commit skipping. Push CI run 51926612493 (push) success: Build, check, and test pass; Changed files pass; Images, Dependency review and SBOM skipping (records only). CLA Assistant run 51926614859 (pull_request_target) success. mergeStateStatus CLEAN; closingIssuesReferences []; state OPEN. This entry is uncommitted: it rides the next records commit. Code Generation's completion message presented next; the session stops there and never merges."
+**Context**: Construction, U4 trace-data, G6.5 done; Code Generation completion message.
+
+---
+
+## Construction — U4 trace-data Code Generation (RV133, reviewer block received)
+**Timestamp**: 2026-12-26T17:32:43Z
+**User Input**: "soorma-core M2, RV133: U4 trace-data Code Generation approved; record it, refresh PR 86's commit table, wait for its checks on the new head, then stop
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first, then append with cat >> and a QUOTED heredoc (<<'EOF'), the timestamp typed into the text from that output. Quote the decision line in your reply.
+COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards, before any edit, reads this block back from audit.md. Last turn the first command after a compaction was an edit; that is not to happen again.
+
+VERIFIED STATE (review, 2026-12-26; each fact checked at its source)
+- PR soorma-ai/soorma-core#86 (dev to main): OPEN; base main at 9e403320bdf90302e0bda7321f0a94ddb13b0d86, which is origin/main; head 0df47ca261a86a451726f67187656ed1b08e6ae7 = origin/dev; mergeStateStatus CLEAN; closingIssuesReferences [].
+- On 0df47ca: PR run 51926616485 success, with both required jobs success; push run 51926612493 success; cla-assistant success.
+- origin/main..origin/dev holds 14 commits. Each carries the Co-Authored-By trailer once, and closing_keywords.py exits 0 on the title, the body and all 14 messages.
+- The only local change is audit.md, which holds your entry for the final head's checks.
+- PR 86's body lists G6 as 2186bf0 only. It does not list 0df47ca or this round's records commit.
+- The human answered Code Generation's completion question for U4 trace-data in a structured question: "Continue to Next Stage".
+
+HUMAN DECISION: Continue to Next Stage
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Record the approval as your workflow records a stage's approval (code-generation.md; CLAUDE.md "Log user's response in audit.md"):
+   - mark aidlc-state.md's U4 Code Generation line APPROVED, with the audit timestamp, in the form U3 identity-control's line uses;
+   - the Code PR entry keeps Merged as "—" until the merge is seen (pr-checkpoint §5A.4);
+   - tick G6's remaining plan boxes.
+   Do not mark U5 started.
+3. Commit the records: audit.md and aidlc-state.md, and nothing else (git status before and after). The message goes inline, says "for #64", has no closing keyword, and ends with the trailer. Push once, tee'd to /tmp/gen-69e9931b/g6/.
+4. Refresh PR 86's body so the commit table also lists 0df47ca and the new records commit, each SHA from git rev-parse.
+   - Write the body to /tmp/gen-69e9931b/g6/pr/body-2.md.
+   - Run closing_keywords.py on it and on the new commit's message, as written and joined.
+   - Then: gh pr edit 86 --repo soorma-ai/soorma-core --body-file /tmp/gen-69e9931b/g6/pr/body-2.md. Show closingIssuesReferences afterwards.
+5. Wait in the foreground for every check on PR 86's new head (pr-checkpoint §5A.3). A red check is a stop, never rerun until it passes (code-generation.md Step 12a).
+6. Stop and report:
+   - the records commit SHA and the push output;
+   - the PR's new head SHA, every check's name and conclusion on that head with its run IDs, mergeStateStatus and closingIssuesReferences;
+   - the closing-keyword exit codes;
+   - anything decided without asking.
+   Do not start U5 and do not merge; the merge is the human's, asked by the review.
+
+RULES AND WHERE THEY COME FROM
+- Workflow: pr-checkpoint §5A.2, the session never merges the code PR; §5A.4, MERGED is recorded only when the host shows it; content validation, closing keywords; CLAUDE.md, every user input logged in audit.md.
+- Human: every command runs in the foreground with Bash timeout 600000, and a CI watch that times out gets one more watch. Commit messages go inline, say "for #64", never use a closing keyword, and end with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Review:
+  - a refused command is a stop, never retried in another form (hazard 4); a network timeout gets one logged retry, then a stop;
+  - every timestamp, SHA, run ID and PR state is copied from its command's output (hazard 27);
+  - never run a command that prints a credential.
+- Network list: git fetch and git push to origin; gh pr view, gh pr edit and gh pr checks for PR 86; gh run view and gh run watch for its runs.
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict.
+
+OUT OF BOUNDS: merging, tagging, settings, rulesets and alerts; any code or test change; closing or editing any other PR; ~/.claude, memory files included, and any transcript; U5 trace-control."
+**AI Response**: "Block recorded as received (step 1). Decision line: HUMAN DECISION: Continue to Next Stage. U4 trace-data Code Generation APPROVED 2026-12-26T17:32:43Z (RV133). Next: record the approval in aidlc-state.md and tick G6's plan boxes, commit the records, push, refresh PR 86's body, wait for its checks, stop."
+**Context**: Construction, U4 trace-data, Code Generation approval received.
+
+---
