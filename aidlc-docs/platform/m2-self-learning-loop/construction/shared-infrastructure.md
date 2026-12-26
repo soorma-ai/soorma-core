@@ -20,6 +20,11 @@ RV109-Q2 A from that design's §17. See `construction/trace-data/infrastructure-
 | **Residual risk, accepted for M2** | **A compromised S5 could forge seals**, because it holds the key that makes them |
 | **Carried to the first hosted deployment** | **TD-ID-Q2 D**: keep the seal key in S4 only; S5 asks S4 to verify a forwarded seal over a signed internal call. The seam: S5 verifies through one function taking the inbound envelope and its seal, which uses the ring in M2 and can call S4 at hosting |
 
+*Pointer note on **Bound** (U4 Code Generation, CG-TD-D1 A, RV122)*: the bound is proven on S5's own code: its
+sources never import `@soorma/envelope`, never call `seal(` or `createSealer`, and never read the admitted seal.
+P3's `admit` seals the stamped envelope at step 10 inside S5, which discards it. That seal-on-admit is carried with
+TD-ID-Q2 D to hosting, and the ring S5 hands to `admit` is where verification can call S4 then (U4 Infra §4).
+
 ## 2. Amendment: P9's No-Shared-Secret Check, One Narrow Exception (TD-ID-Q3 A)
 
 | Item | Rule |

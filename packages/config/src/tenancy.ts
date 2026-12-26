@@ -44,6 +44,56 @@ export interface Environment {
   dataGateway?: DataGatewayNames;
   /** The environment's S4 (U7 Infrastructure Design §6); only that S4 reads its secrets. */
   eventIngest?: EventIngestNames;
+  /**
+   * The environment's S5 (M2 U4 Infrastructure Design §6). It names the agent
+   * verify halves S4's part names, and reads the environment's sealKeys, the
+   * one exception to the no-shared-secret check (shared-infrastructure.md §2).
+   */
+  planeGateway?: PlaneGatewayNames;
+}
+
+/** S5's own database role (M2 U4 Infrastructure Design §5): its part may name no other. */
+export const PLANE_GATEWAY_ROLE = 'soorma_env_plane';
+
+/** An environment's S5 part as configured: settings, and secrets by name (D-ID-TD-07). */
+export interface PlaneGatewayNames {
+  edge: { port: number; tls: string };
+  health: { port: number };
+  database: {
+    host: string;
+    port: number;
+    name: string;
+    user: string;
+    password: string;
+    ca: string;
+  };
+  /** E's agent verify halves (SPKI), never a signing key. */
+  keys: { agentVerify: string[] };
+}
+
+/**
+ * S5's configuration, loaded for its own environment only (D-ID-TD-07), with
+ * the environment's seal keys, which S5 only verifies with (D-ID-TD-05). It
+ * holds no bound, budget, deadline or time value: those are code constants.
+ */
+export interface PlaneGatewayConfiguration {
+  settings: {
+    organization: string;
+    project: string;
+    environment: string;
+    edge: { port: number };
+    health: { port: number };
+    database: { host: string; port: number; name: string; user: string };
+  };
+  secrets: {
+    edgeTls: Buffer;
+    databasePassword: string;
+    databaseCa: Buffer;
+    /** E's agent verify halves, by name, in configuration order. */
+    agentVerifyKeys: { name: string; pem: Buffer }[];
+    /** E's seal key ring (U3 NP-02), each key exactly 256 bits. */
+    sealKeys: SealKeys;
+  };
 }
 
 /** S4's own database role (U7 D-ID-ET-04): its part may name no other. */
@@ -297,6 +347,47 @@ function duplicates(values: string[]): string[] {
   return [...out];
 }
 
+/** A name's role in an S4 or S5 part: an agent verify half, a seal-ring key, or both at once. */
+type SharableRole = 'verify' | 'seal' | 'mixed';
+
+/** One deployable's part in the no-shared-secret check. */
+interface Part {
+  readonly at: string;
+  /** The owner's label: `{env}`, `{env} (dataGateway)`, `{env} (eventIngest)`, `{env} (planeGateway)`. */
+  readonly env: string;
+  readonly names: string[];
+  /** S4's and S5's parts only: their environment, and the role of each verify half and seal key. */
+  readonly sharable?: {
+    readonly environment: string;
+    readonly roles: ReadonlyMap<string, SharableRole>;
+  };
+}
+
+function rolesOf(verify: readonly string[], seal: readonly string[]): Map<string, SharableRole> {
+  const roles = new Map<string, SharableRole>();
+  const add = (name: string, role: SharableRole): void => {
+    const had = roles.get(name);
+    roles.set(name, had === undefined || had === role ? role : 'mixed');
+  };
+  for (const name of verify) add(name, 'verify');
+  for (const name of seal) add(name, 'seal');
+  return roles;
+}
+
+/**
+ * The one exception (TD-ID-Q3 A; shared-infrastructure.md §2; CG-TD-D5 A): a
+ * name both S4's and S5's parts of one environment hold, as an agent verify
+ * half in both or as a seal-ring key in both. Nothing else is shared.
+ */
+function sharedByS4AndS5(a: Part, b: Part, name: string): boolean {
+  if (!a.sharable || !b.sharable || a.sharable.environment !== b.sharable.environment) return false;
+  const id = a.sharable.environment;
+  const pair = new Set([a.env, b.env]);
+  if (!pair.has(`${id} (eventIngest)`) || !pair.has(`${id} (planeGateway)`)) return false;
+  const role = a.sharable.roles.get(name);
+  return (role === 'verify' || role === 'seal') && b.sharable.roles.get(name) === role;
+}
+
 function readTenancy(configPath: string): { raw: RawTenancy; settings: OrganizationSettings } {
   let data: unknown;
   try {
@@ -357,7 +448,7 @@ function readTenancy(configPath: string): { raw: RawTenancy; settings: Organizat
   // environment's part, or with the organization level, other than the CA
   // certificate, which is public.
   const caNames = new Set<string>([level.database.ca]);
-  const parts: { at: string; env: string; names: string[] }[] = [];
+  const parts: Part[] = [];
   for (const [pi, project] of raw.projects.entries()) {
     for (const [ei, env] of project.environments.entries()) {
       const cg = env.controlGateway;
@@ -427,6 +518,7 @@ function readTenancy(configPath: string): { raw: RawTenancy; settings: Organizat
             at: `/projects/${pi}/environments/${ei}/sealKeys`,
             env: `${env.id} (eventIngest)`,
             names: [...new Set(seal)],
+            sharable: { environment: env.id, roles: rolesOf([], seal) },
           });
         continue;
       }
@@ -441,6 +533,34 @@ function readTenancy(configPath: string): { raw: RawTenancy; settings: Organizat
         at,
         env: `${env.id} (eventIngest)`,
         names: [...new Set([ig.edge.tls, ig.database.password, ...ig.keys.agentVerify, ...seal])],
+        sharable: { environment: env.id, roles: rolesOf(ig.keys.agentVerify, seal) },
+      });
+    }
+  }
+  // Each environment's S5 part (M2 U4 Infrastructure Design §6, §6.1), checked
+  // as S4's: its TLS, its database password, its agent verify halves, and the
+  // environment's seal ring, which it reads to verify. The one exception
+  // (TD-ID-Q3 A; shared-infrastructure.md §2): within one environment, S4's
+  // and S5's parts may both name the agent verify halves and the seal ring,
+  // each in the same role in both (CG-TD-D5 A). It connects as its own role only.
+  for (const [pi, project] of raw.projects.entries()) {
+    for (const [ei, env] of project.environments.entries()) {
+      const pg = env.planeGateway;
+      if (!pg) continue;
+      const at = `/projects/${pi}/environments/${ei}/planeGateway`;
+      const seal = (env.sealKeys?.keys ?? []).map((k) => k.secret);
+      for (const name of duplicates(pg.keys.agentVerify))
+        problems.push(`${at}/keys/agentVerify: ${name} is listed twice`);
+      if (pg.database.user !== PLANE_GATEWAY_ROLE)
+        problems.push(
+          `${at}/database/user: ${pg.database.user} is not S5's own role (${PLANE_GATEWAY_ROLE})`,
+        );
+      caNames.add(pg.database.ca);
+      parts.push({
+        at,
+        env: `${env.id} (planeGateway)`,
+        names: [...new Set([pg.edge.tls, pg.database.password, ...pg.keys.agentVerify, ...seal])],
+        sharable: { environment: env.id, roles: rolesOf(pg.keys.agentVerify, seal) },
       });
     }
   }
@@ -456,16 +576,16 @@ function readTenancy(configPath: string): { raw: RawTenancy; settings: Organizat
     level.keys.logPseudonym,
     ...level.enrollment.map((e) => e.secret),
   ]);
-  const owner = new Map<string, string>();
+  const owner = new Map<string, Part>();
   for (const part of parts) {
     for (const name of part.names) {
       if (caNames.has(name)) continue;
       if (organizationNames.has(name))
         problems.push(`${part.at}: ${name} is an organization-level secret`);
       const other = owner.get(name);
-      if (other !== undefined && other !== part.env)
-        problems.push(`${part.at}: ${name} is also named by environment ${other}`);
-      else owner.set(name, part.env);
+      if (other !== undefined && other.env !== part.env && !sharedByS4AndS5(other, part, name))
+        problems.push(`${part.at}: ${name} is also named by environment ${other.env}`);
+      else if (other === undefined) owner.set(name, part);
     }
   }
 
@@ -814,6 +934,63 @@ export function loadEventIngest(
         port: ig.database.port,
         name: ig.database.name,
         user: ig.database.user,
+      },
+    },
+    secrets,
+  };
+}
+
+/**
+ * An environment's S5 configuration at start-up (D-ID-TD-07). Reads only that
+ * environment's S5 part, its agent verify halves, and its seal keys: never
+ * S2's, S3's, S4's, the migrator's, another environment's, or the organization
+ * level's secret. Every problem is collected, then start-up is refused.
+ */
+export function loadPlaneGateway(
+  options: LoadOptions,
+  where: { project: string; environment: string },
+): PlaneGatewayConfiguration {
+  const { raw } = readTenancy(options.configPath);
+  const env = raw.projects
+    .find((p) => p.id === where.project)
+    ?.environments.find((e) => e.id === where.environment);
+  if (!env)
+    throw new ConfigurationError([
+      `environment ${where.project}/${where.environment} is not configured`,
+    ]);
+  const pg = env.planeGateway;
+  if (!pg)
+    throw new ConfigurationError([
+      `environment ${where.project}/${where.environment} has no planeGateway`,
+    ]);
+  if (!env.sealKeys)
+    throw new ConfigurationError([
+      `environment ${where.project}/${where.environment} has no sealKeys`,
+    ]);
+  const read = new SecretReader(options.secretsDir ?? DEFAULT_SECRETS_DIR);
+  const secrets = {
+    edgeTls: read.bytes(pg.edge.tls),
+    databasePassword: read.text(pg.database.password),
+    databaseCa: read.bytes(pg.database.ca),
+    agentVerifyKeys: pg.keys.agentVerify.map((name) => ({ name, pem: read.bytes(name) })),
+    sealKeys: {
+      current: env.sealKeys.current,
+      keys: env.sealKeys.keys.map((k) => ({ id: k.id, key: read.key(k.secret, true) })),
+    },
+  };
+  if (read.problems.length > 0) throw new ConfigurationError(read.problems);
+  return {
+    settings: {
+      organization: raw.organization,
+      project: where.project,
+      environment: env.id,
+      edge: { port: pg.edge.port },
+      health: { port: pg.health.port },
+      database: {
+        host: pg.database.host,
+        port: pg.database.port,
+        name: pg.database.name,
+        user: pg.database.user,
       },
     },
     secrets,

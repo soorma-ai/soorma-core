@@ -35,10 +35,10 @@ updates:
     open-pull-requests-limit: 5
 
   # The pinned images (D-CG-OI-10; NFR-OI-26): the build and run stages of
-  # all four service Dockerfiles, S1 to S4, here, and the stores, in the
-  # Compose file below. The four share one build pin and one runtime pin
+  # all five service Dockerfiles, S1 to S5, here, and the stores, in the
+  # Compose file below. The five share one build pin and one runtime pin
   # (deploy/test/base-image-pin.test.ts). The group, by dependency name,
-  # makes each image's bump one pull request across all four Dockerfiles: a
+  # makes each image's bump one pull request across all five Dockerfiles: a
   # node bump is one pull request, and a distroless bump another.
   - package-ecosystem: docker
     directories:
@@ -46,6 +46,7 @@ updates:
       - /services/control-gateway
       - /services/data-gateway
       - /services/event-ingest
+      - /services/plane-gateway
     target-branch: dev
     schedule:
       interval: weekly

@@ -72,6 +72,9 @@
     },
     {
       "path": "./services/event-ingest/tsconfig.build.json"
+    },
+    {
+      "path": "./services/plane-gateway/tsconfig.build.json"
     }
   ]
 }

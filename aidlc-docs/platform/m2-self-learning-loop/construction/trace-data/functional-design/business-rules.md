@@ -25,6 +25,11 @@ awaiting approval. Every v1.2 change is marked *(v1.2)*, citing OBS `prd.md` lin
 | BR-TD-03 | **The parse boundary** (TD-Q1 A; DO-8). Refused whole, `malformed_request` with the failing pointer: a body that is not JSON (a lone surrogate in any string included, as on S4), or whose media type is not `application/json`; a top level that is not an object; `resourceSpans` present and not an array, or an entry of it not an object; `scopeSpans` present and not an array, or an entry of it not an object; `spans` present and not an array. **Everything below a `spans` array is per item**: every entry of a `spans` array is an item, whatever its form (SC §Bounds); a failure in a resource's or a scope's members rejects every item under it (BR-TD-08). An absent `resourceSpans`, `scopeSpans` or `spans` is empty, so `{}` is an **accepted submission of zero items**: attributed (BR-TD-18), with settings (BR-TD-21). A non-array `spans` is refused, so the item count (SC-FD-A17 A) never meets one | `packages/trace/src/parse.ts` | TC-TD-015 (not JSON); one test per container (`resourceSpans` a string, an entry `null`, `scopeSpans` an object, `spans` a number): `malformed_request`, nothing recorded; `{}` and `{"resourceSpans":[]}`: 200, `accepted: 0`, one attribution record, settings |
 | BR-TD-04 | **A refusal records nothing**: no item, **no attribution record** (BR-AT-09; OBS FR-008), and its Problem carries **no settings** (OBS FR-011). This holds on every ground of BR-TD-02 and BR-TD-03, in any order | S5 edge: refusals return before `ingest` is called | TC-TD-006, 007, 008, 014, 015, 018: the store holds no item and no attribution record afterwards; the body has no `settings` |
 
+*Pointer note on BR-TD-03 (Code Generation, CG-TD-D4 A, RV122)*: "a lone surrogate in any string" is the raw form
+(invalid UTF-8, so not JSON), refused whole. An escaped `\ud800` inside an item rejects that item as `type`
+(BR-TD-09); an escaped one outside any item (a top-level member other than `resourceSpans`, or a resource or scope
+group with no item under it) is `malformed_request` at its pointer, refused whole.
+
 ## Item judgement (M2-FR-11, 12; OBS FR-003, FR-008; SC §Item judgement, §Bounds)
 
 | ID | Rule | Implementation | Verification |

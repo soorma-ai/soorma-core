@@ -117,6 +117,13 @@ exactly two subdirectories**: `event-ingest/` and `plane-gateway/`.
   - **The verify-only test** is an import check in `services/plane-gateway/test/`. It asserts that S5's
     source uses `@soorma/envelope`'s inbound verification (`verify` on the ring) and **never calls the
     sealer's `seal`**. Code Generation writes it red first, against a fixture source that calls `seal`.
+  - *Pointer note (Code Generation, CG-TD-D1 A, RV122)*: TC-AE-039 forbids any service importing
+    `@soorma/envelope`, and P3's `admit` verifies the forwarded seal (step 7) and seals the stamped envelope
+    (step 10) itself. So the bound is proven on **S5's own code**: its sources never import `@soorma/envelope`,
+    never call `seal(` or `createSealer`, and never read the admitted seal. P3's seal on admission, computed
+    and discarded in S5, is carried with TD-ID-Q2 D to hosting (§16); the ring S5 hands to `admit` is where
+    verification can call S4 then. The residual risk is unchanged. See the U4 code generation plan, §6
+    decision 12.
 - **Rotation runs both services in step**: the seal ring's two phases restart S4 and S5 together (§12).
 - **P9 still refuses** the seal ring in any other part, in another environment's part, or at the
   organization level (§6.1).

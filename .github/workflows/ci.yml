@@ -228,7 +228,7 @@ jobs:
         run: docker build -f services/data-gateway/Dockerfile -t soorma/data-gateway:local .
 
       - name: Check the S3 image's file system for secrets, and its installed packages
-        run: node tools/checks/run.ts secrets image-packages --image soorma/data-gateway:local --forbid @soorma/org-identity,@soorma/identity-resolution,@soorma/authority
+        run: node tools/checks/run.ts secrets image-packages --image soorma/data-gateway:local --forbid @soorma/org-identity,@soorma/identity-resolution,@soorma/authority,@soorma/trace,@soorma/memory,@soorma/eval
 
       - name: Check the S3 image ships no migrations
         run: |
@@ -247,7 +247,7 @@ jobs:
         run: docker build -f services/event-ingest/Dockerfile -t soorma/event-ingest:local .
 
       - name: Check the S4 image's file system for secrets, and its installed packages
-        run: node tools/checks/run.ts secrets image-packages --image soorma/event-ingest:local --forbid @soorma/org-identity,@soorma/identity-resolution,@soorma/agent-identity,@soorma/abuse-bound
+        run: node tools/checks/run.ts secrets image-packages --image soorma/event-ingest:local --forbid @soorma/org-identity,@soorma/identity-resolution,@soorma/agent-identity,@soorma/abuse-bound,@soorma/trace,@soorma/memory,@soorma/eval
 
       - name: Check the S4 image ships no migrations
         run: |
@@ -261,6 +261,31 @@ jobs:
         run: |
           docker run --rm soorma/event-ingest:local --input-type=module -e "const m = await import('/app/dist/raw-json-check.js'); m.checkRawJson(); console.log('S4 self-check passed in the image')"
           docker run --rm soorma/event-ingest:local --input-type=module -e "delete JSON.rawJSON; const m = await import('/app/dist/raw-json-check.js'); try { m.checkRawJson(); process.exit(1); } catch (e) { console.log('without JSON.rawJSON: ' + e.name); }"
+
+      # M2 U4 Infrastructure Design §15 (D-ID-TD-22; DO-3): S5's image, its
+      # secret scan, and its installed packages: no organization-level code,
+      # no identity resolution, no agent identity, no abuse bound, and no
+      # migrations; then S5's JSON.rawJSON self-check, run in the image itself,
+      # and refusing there once JSON.rawJSON is removed. S3's and S4's lists
+      # above forbid @soorma/trace, @soorma/memory and @soorma/eval (DO-3).
+      - name: Build the S5 image
+        run: docker build -f services/plane-gateway/Dockerfile -t soorma/plane-gateway:local .
+
+      - name: Check the S5 image's file system for secrets, and its installed packages
+        run: node tools/checks/run.ts secrets image-packages --image soorma/plane-gateway:local --forbid @soorma/org-identity,@soorma/identity-resolution,@soorma/agent-identity,@soorma/abuse-bound
+
+      - name: Check the S5 image ships no migrations
+        run: |
+          id=$(docker create soorma/plane-gateway:local)
+          if docker export "$id" | tar -t | grep -E 'env-store/migrations/'; then
+            echo "S5's image holds env-store's migrations"; exit 1
+          fi
+          docker rm "$id" > /dev/null
+
+      - name: Run S5's JSON.rawJSON self-check in its image
+        run: |
+          docker run --rm soorma/plane-gateway:local --input-type=module -e "const m = await import('/app/dist/raw-json-check.js'); m.checkRawJson(); console.log('S5 self-check passed in the image')"
+          docker run --rm soorma/plane-gateway:local --input-type=module -e "delete JSON.rawJSON; const m = await import('/app/dist/raw-json-check.js'); try { m.checkRawJson(); process.exit(1); } catch (e) { console.log('without JSON.rawJSON: ' + e.name); }"
 
       # Throwaway secrets for this run only, generated on the runner.
       - name: Generate the stack's secrets

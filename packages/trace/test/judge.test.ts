@@ -305,8 +305,8 @@ describe('what is dropped before recording, logged by pointer only (BR-TD-10)', 
 
   it('a member the contract does not define is dropped, and its value is never logged (SC-FD-A2 B)', () => {
     const warnings: DropWarning[] = [];
-    const span = { ...base(), futureMember: 'sk-secret-0000' };
-    const resource = { attributes: [], futureResourceMember: { token: 'sk-secret-1111' } };
+    const span = { ...base(), futureMember: 'PLACEHOLDER-secret-0000' };
+    const resource = { attributes: [], futureResourceMember: { token: 'PLACEHOLDER-secret-1111' } };
     const [o] = run(requestOf([span], resource), warnings);
     if (o?.outcome !== 'accepted') throw new Error('not accepted');
     expect(o.item.span).not.toHaveProperty('futureMember');
@@ -315,7 +315,7 @@ describe('what is dropped before recording, logged by pointer only (BR-TD-10)', 
       '/resourceSpans/0/resource/futureResourceMember',
       '/resourceSpans/0/scopeSpans/0/spans/0/futureMember',
     ]);
-    expect(JSON.stringify(warnings)).not.toContain('sk-secret');
+    expect(JSON.stringify(warnings)).not.toContain('PLACEHOLDER-secret');
   });
 
   it('what is dropped still counts toward the bounds as sent (BR-SC-17)', () => {

@@ -110,6 +110,21 @@ projects:
             ca: stack-ca-cert
           keys:
             agentVerify: [e-agent-verify-key-1]
+        # S5 (M2 U4 Infrastructure Design §6): its own role; E's agent verify half,
+        # shared with S4's part, and E's seal ring, read to verify only
+        # (shared-infrastructure.md §2).
+        planeGateway:
+          edge: { port: 8443, tls: e-plane-gateway-tls }
+          health: { port: 8080 }
+          database:
+            host: env-db.e.soorma.internal
+            port: 5432
+            name: soorma_env
+            user: soorma_env_plane
+            password: e-db-plane-password
+            ca: stack-ca-cert
+          keys:
+            agentVerify: [e-agent-verify-key-1]
       - id: e2
         firstAdmin: h@example.com
         # The environment's seal key ring (U7 D-ID-ET-05): read only by its S4.
@@ -165,6 +180,19 @@ projects:
             name: soorma_env
             user: soorma_env_ingest
             password: e2-db-ingest-password
+            ca: stack-ca-cert
+          keys:
+            agentVerify: [e2-agent-verify-key-1]
+        # S5 of E2, as E's.
+        planeGateway:
+          edge: { port: 8443, tls: e2-plane-gateway-tls }
+          health: { port: 8080 }
+          database:
+            host: env-db.e2.soorma.internal
+            port: 5432
+            name: soorma_env
+            user: soorma_env_plane
+            password: e2-db-plane-password
             ca: stack-ca-cert
           keys:
             agentVerify: [e2-agent-verify-key-1]
