@@ -46,11 +46,22 @@
 //     Delivery, scoped to that environment and sealed; the ingest role exists
 //     with U4's attributes and S4's session runs as soorma_env_ingest over TLS
 //     1.3; E's agent credential is refused at E2's S4
+// 13. S5 in E and E2 (M2 U4 D-ID-TD-12; Infrastructure Design §9), at S4's
+//     depth: each plane-gateway healthy, published on its own loopback port
+//     only (8448, 8449), hardened with its 768m memory limit, seeing exactly
+//     its own five secrets; TLS 1.2 refused; a submission with no credential is
+//     a Problem; an agent registered through S2 with trace:read and
+//     bootstrapped at S3 submits one valid item at its environment's S5 over
+//     TLS 1.3 and reads it back with its stamps; the plane role exists with
+//     U4's attributes and S5's session runs as soorma_env_plane over TLS 1.3;
+//     E's agent credential is refused at E2's S5; the span's content values
+//     join the log check (7)
 // The enrollment material is read from the handover file into the request
 // body only; it is never printed.
+import { randomBytes } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { connect } from 'node:net';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import {
   agentCredentialOf,
   bootstrapAgent,
@@ -62,15 +73,44 @@ import {
   EVENT_INGEST,
   dockerWithInput,
   failed,
+  PLANE_GATEWAY,
   PRINCIPAL,
   publishAt,
+  readTracesAt,
   registeredAgent,
   renewAgent,
   SECRETS,
+  submitSpansAt,
   subscribeAt,
 } from './stack-client.ts';
 
 const K = `smoke ${Date.now().toString(36)} lantern garden`;
+
+/** Span contract v1's well-formed item (U2's fixture), for S5's round trip (section 13). */
+const WELL_FORMED = JSON.parse(
+  readFileSync(
+    resolve(
+      import.meta.dirname,
+      '../../../contract/span-contract/v1/fixtures/valid/01-well-formed-item.json',
+    ),
+    'utf8',
+  ),
+) as unknown;
+
+/** Every `stringValue` in `node` replaced by `${marker}-${n}`; returns the values written. */
+function markContent(node: unknown, marker: string, out: string[] = []): string[] {
+  if (Array.isArray(node)) for (const x of node) markContent(x, marker, out);
+  else if (node !== null && typeof node === 'object') {
+    const o = node as Record<string, unknown>;
+    for (const [k, v] of Object.entries(o)) {
+      if (k === 'stringValue' && typeof v === 'string') {
+        o[k] = `${marker}-${out.length}`;
+        out.push(o[k] as string);
+      } else markContent(v, marker, out);
+    }
+  }
+  return out;
+}
 
 const refused = async (p: Promise<unknown>): Promise<boolean> =>
   p.then(
@@ -294,6 +334,9 @@ async function main(): Promise<void> {
   // 12. S4 in E and E2 (U7).
   secrets.push(...(await eventIngests()));
 
+  // 13. S5 in E and E2 (M2 U4).
+  secrets.push(...(await planeGateways()));
+
   // 7. The logs.
   const logs = docker([
     ...COMPOSE,
@@ -309,6 +352,8 @@ async function main(): Promise<void> {
     'e2-data-gateway',
     'e-event-ingest',
     'e2-event-ingest',
+    'e-plane-gateway',
+    'e2-plane-gateway',
   ]);
   const leaked = [PRINCIPAL.principal, material, K, token, ...secrets].filter(
     (s) => s.length > 0 && logs.includes(s),
@@ -956,6 +1001,235 @@ async function eventIngests(): Promise<string[]> {
   check(
     "E's agent credential is refused at E2's S4",
     crossed.status === 401,
+    String(crossed.status),
+  );
+
+  return seen.filter((x) => x.length > 0);
+}
+
+/**
+ * Section 13: S5 in E and E2 (M2 U4 Infrastructure Design §9). Returns the
+ * credentials, secrets and span content values it saw, for the log check.
+ */
+async function planeGateways(): Promise<string[]> {
+  const seen: string[] = [];
+  const id = (service: string): string => docker([...COMPOSE, 'ps', '-q', service]);
+  const sql = (env: 'e' | 'e2', query: string): string =>
+    dockerWithInput(
+      [
+        ...COMPOSE,
+        'exec',
+        '-T',
+        `${env}-db`,
+        'psql',
+        '-X',
+        '-q',
+        '-At',
+        '-U',
+        'postgres',
+        '-d',
+        'soorma_env',
+      ],
+      query,
+    ).stdout;
+  const sessions = (env: 'e' | 'e2', service: string): string => {
+    const ip = docker([
+      'inspect',
+      '-f',
+      `{{(index .NetworkSettings.Networks "soorma-local_${env}").IPAddress}}`,
+      id(`${env}-${service}`),
+    ]);
+    return sql(
+      env,
+      `SELECT DISTINCT a.usename || ':' || s.version FROM pg_stat_activity a JOIN pg_stat_ssl s USING (pid) WHERE a.client_addr = '${ip}' AND s.ssl;`,
+    );
+  };
+
+  let missing = false;
+  for (const env of ['e', 'e2'] as const) {
+    // 1. Healthy, published on its own loopback port only, hardened.
+    const s5 = id(`${env}-plane-gateway`);
+    check(
+      `${env}-plane-gateway is healthy`,
+      s5 !== '' && docker(['inspect', '-f', '{{.State.Health.Status}}', s5]) === 'healthy',
+    );
+    if (s5 === '') {
+      missing = true;
+      continue;
+    }
+    const ports = docker(['inspect', '-f', '{{json .HostConfig.PortBindings}}', s5]);
+    check(
+      `${env}-plane-gateway is published on 127.0.0.1:${PLANE_GATEWAY[env]} only`,
+      ports === `{"8443/tcp":[{"HostIp":"127.0.0.1","HostPort":"${PLANE_GATEWAY[env]}"}]}`,
+      ports,
+    );
+    const h = docker([
+      'inspect',
+      '-f',
+      '{{.Config.User}}|{{.HostConfig.ReadonlyRootfs}}|{{.HostConfig.CapDrop}}|{{.HostConfig.SecurityOpt}}|{{.HostConfig.Memory}}',
+      s5,
+    ]);
+    const [user, ro, caps, opts, memory] = h.split('|');
+    check(
+      `${env}-plane-gateway is hardened, with its 768m memory limit`,
+      !!user &&
+        user !== 'root' &&
+        user !== '0' &&
+        ro === 'true' &&
+        caps === '[ALL]' &&
+        opts === '[no-new-privileges:true]' &&
+        memory === String(768 * 1024 * 1024),
+      h,
+    );
+    // 2. Exactly its five secrets.
+    const listing = docker([
+      'exec',
+      s5,
+      '/nodejs/bin/node',
+      '-e',
+      "const fs=require('fs');console.log(fs.readdirSync('/run/secrets').sort().map(n=>{const s=fs.statSync('/run/secrets/'+n);return n+':'+s.uid+':'+(s.mode&0o777).toString(8)}).join(' '))",
+    ]);
+    const expected = [
+      `${env}-agent-verify-key-1`,
+      `${env}-db-plane-password`,
+      `${env}-plane-gateway-tls`,
+      `${env}-seal-key-1`,
+      'stack-ca-cert',
+    ]
+      .map((n) => `${n}:65532:400`)
+      .join(' ');
+    check(
+      `${env}-plane-gateway sees exactly its own five secrets (no signing key, no other role's password), 65532, 0400`,
+      listing === expected,
+      listing,
+    );
+    // 3. TLS 1.3 only.
+    check(
+      `${env}'s S5 refuses TLS 1.2`,
+      await refused(call('/spans', { port: PLANE_GATEWAY[env], maxVersion: 'TLSv1.2' })),
+    );
+    // 4. No credential: a Problem.
+    const anonymous = await submitSpansAt(env, '', { resourceSpans: [] });
+    let problem: { code?: unknown; instance?: unknown } = {};
+    try {
+      problem = JSON.parse(anonymous.body) as typeof problem;
+    } catch {
+      // checked below
+    }
+    check(
+      `a submission with no credential at ${env}'s S5 is 401 credential_refused, a Problem, over TLS 1.3`,
+      anonymous.status === 401 &&
+        anonymous.protocol === 'TLSv1.3' &&
+        problem.code === 'credential_refused' &&
+        typeof anonymous.headers['soorma-request-id'] === 'string' &&
+        problem.instance === `urn:soorma:request:${String(anonymous.headers['soorma-request-id'])}`,
+      `${anonymous.status} ${anonymous.protocol}`,
+    );
+  }
+
+  // Without both S5s, the round trips cannot run; check 1 has failed already.
+  if (missing) return seen;
+
+  // 5. Set-up, as S4's: an agent per environment with trace:read standing.
+  const signIn = await call('/sign-ins', { body: { principal: PRINCIPAL, secret: K } });
+  const signInToken =
+    signIn.status === 200
+      ? (JSON.parse(signIn.body) as { signIn: { token: string } }).signIn.token
+      : '';
+  const tokens: Record<'e' | 'e2', string> = { e: '', e2: '' };
+  for (const env of ['e', 'e2'] as const) {
+    const port = env === 'e' ? 8442 : 8443;
+    const issued = await call('/environment-credentials', { token: signInToken, port });
+    const credential =
+      issued.status === 200 ? (JSON.parse(issued.body) as { credential: string }).credential : '';
+    const granted = await call('/grants', {
+      token: credential,
+      port,
+      body: { target: PRINCIPAL, permissions: ['trace:read'] },
+    });
+    check(`set-up: trace:read granted in ${env}`, granted.status === 200);
+    const agent = `smoke-pg-${env}-${Date.now().toString(36)}`;
+    const secret = await registeredAgent(credential, env, agent, {
+      standingPermissions: ['trace:read'],
+      autonomyDeclared: true,
+    });
+    check(`set-up: an agent registered in ${env} with trace:read`, secret !== '');
+    const booted = await bootstrapAgent(env, agent, secret);
+    check(`set-up: bootstrapped at ${env}'s S3`, booted.status === 200, String(booted.status));
+    const token = agentCredentialOf(booted);
+    tokens[env] = token;
+    seen.push(credential, secret, token);
+
+    // 6. One valid fixture item, under a fresh trace, every content value this run's own.
+    const traceId = randomBytes(16).toString('hex').replace(/^0/, '1');
+    const item = structuredClone(WELL_FORMED) as {
+      resourceSpans: { scopeSpans: { spans: Record<string, unknown>[] }[] }[];
+    };
+    const span = item.resourceSpans[0]!.scopeSpans[0]!.spans[0]!;
+    span.traceId = traceId;
+    seen.push(...markContent(item, `smoke-content-${env}-${Date.now().toString(36)}`));
+    const content = (span.attributes as { value: unknown }[])[0]?.value;
+    const submitted = await submitSpansAt(env, token, item);
+    let counts: Record<string, unknown> = {};
+    try {
+      counts = JSON.parse(submitted.body) as typeof counts;
+    } catch {
+      // checked below
+    }
+    check(
+      `a submission of one valid item at ${env}'s S5 is 200, accepted 1, with the default settings, over TLS 1.3`,
+      submitted.status === 200 &&
+        submitted.protocol === 'TLSv1.3' &&
+        counts.accepted === 1 &&
+        counts.alreadyRecorded === 0 &&
+        counts.droppedBySampling === 0 &&
+        JSON.stringify(counts.rejected) === '[]' &&
+        JSON.stringify(counts.settings) ===
+          JSON.stringify({ sampling: { threshold: '0' }, capture: 'keep_content' }),
+      `${submitted.status} ${submitted.protocol}`,
+    );
+
+    // 7. The read path: the item back, with its stamps.
+    const read = await readTracesAt(env, token, { traceId });
+    let items: { span: { spanId?: string; attributes?: { key: string; value: unknown }[] } }[] = [];
+    try {
+      items = (JSON.parse(read.body) as { items: typeof items }).items;
+    } catch {
+      // checked below
+    }
+    const stamp = (key: string): unknown =>
+      items[0]?.span.attributes?.find((a) => a.key === key)?.value;
+    check(
+      `a read of that trace at ${env}'s S5 returns the item with its stamps`,
+      read.status === 200 &&
+        items.length === 1 &&
+        items[0]?.span.spanId === span.spanId &&
+        JSON.stringify(stamp('soorma.environment')) === JSON.stringify({ stringValue: env }) &&
+        JSON.stringify(stamp('soorma.logical_agent')) === JSON.stringify({ stringValue: agent }) &&
+        JSON.stringify(stamp('order.id')) === JSON.stringify(content),
+      String(read.status),
+    );
+
+    // 8. The role, right after the round trip, while S5's pool holds a session.
+    check(
+      `${env}: soorma_env_plane exists with U4's attributes`,
+      sql(
+        env,
+        "SELECT rolcanlogin, rolsuper, rolcreatedb, rolcreaterole, rolinherit, rolreplication, rolbypassrls FROM pg_roles WHERE rolname = 'soorma_env_plane';",
+      ) === 't|f|f|f|f|f|f',
+    );
+    check(
+      `${env}'s S5 connects as soorma_env_plane over TLS 1.3`,
+      sessions(env, 'plane-gateway') === 'soorma_env_plane:TLSv1.3',
+      sessions(env, 'plane-gateway'),
+    );
+  }
+
+  // 9. Cross-environment.
+  const crossed = await submitSpansAt('e2', tokens.e, { resourceSpans: [] });
+  check(
+    "E's agent credential is refused at E2's S5",
+    crossed.status === 401 && crossed.body.includes('credential_refused'),
     String(crossed.status),
   );
 

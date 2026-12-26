@@ -1,0 +1,272 @@
+// SPDX-License-Identifier: FSL-1.1-ALv2
+//
+// The agent's read (BR-TD-25 to 29; NFR-TD-10), called by S5 after admission
+// and authority (BR-TD-23, 24). One transaction: the page's keys first (the
+// keyset position, the identifiers, each item's stored size), then only the
+// page's items, then one attribution record (operation readTraces; the agent
+// with chain and origin, BR-TD-29). A failure rolls back whole: no items, no
+// record (C-1).
+//
+// - Order and page: (recorded at, trace, span); at most `limit` items (1 to
+//   512, default 512) and at most 4 MiB of items as serialized, and always at
+//   least one: an item above 4 MiB is a page of its own.
+// - The cursor: base64url of the keyset position and a SHA-256 digest of (E,
+//   the caller's logical agent, the normalized selection, the position). Sent
+//   back with another selection, by another caller, altered, or in any form but
+//   the one written, it is a CursorError, which S5 answers as
+//   malformed_request at /cursor; it is checked before the transaction.
+// - Each item is returned as recorded, its numbers as stored (each number a
+//   JSON.rawJSON of its stored text, read with @soorma/jcs's parseRawNumbers:
+//   the departure recorded at RV118, accepted RV119), with the seven stamps
+//   appended as soorma.* span attributes (BR-TD-27).
+import { createHash } from 'node:crypto';
+import { recordAttribution, type EnvelopeFacts } from '@soorma/attribution';
+import { environmentParams, newRecordId, withTransaction } from '@soorma/env-store';
+import { canonicalize, parseRawNumbers } from '@soorma/jcs';
+import type { Clock, Queryable, Store } from '@soorma/service-kit';
+import { SQL } from './sql.ts';
+import { renderStamps, unixNano, type Environment, type Submitter } from './stamp.ts';
+
+/** The page bound (NFR-TD-10): items per page, and the default `limit`. */
+export const PAGE_ITEMS = 512;
+/** The page bound in bytes of items as serialized (NFR-TD-10). */
+export const PAGE_BYTES = 4 * 1024 * 1024;
+
+/** BR-TD-25: exactly one of a trace, or a window of recorded at, optionally narrowed. */
+export type Selection =
+  | { readonly traceId: string }
+  | {
+      readonly from: string;
+      readonly to: string;
+      readonly logicalAgents?: readonly string[];
+      readonly kinds?: readonly string[];
+    };
+
+export interface ReadRequest {
+  readonly requestId?: string;
+  readonly environment: Environment;
+  /** The reading agent, verified, and the credential presented. */
+  readonly agent: Submitter & {
+    readonly credential: { readonly kind: string; readonly id: string };
+  };
+  /** The stamped envelope's facts, for the record (BR-TD-29). */
+  readonly envelope: EnvelopeFacts;
+  readonly selection: Selection;
+  readonly cursor?: string;
+  readonly limit?: number;
+}
+
+export interface ReadPage {
+  /** Each `{ resource, scope, span }`, with numbers as raw JSON: serialize with JSON.stringify. */
+  readonly items: readonly unknown[];
+  readonly nextCursor?: string;
+}
+
+export interface ReadDeps {
+  /** E's store, as soorma_env_plane. */
+  readonly store: Store;
+  readonly clock: Clock;
+  readonly sponsorOf: (
+    tx: Queryable,
+    environment: Environment,
+    agent: string,
+  ) => Promise<string | undefined>;
+}
+
+/** A cursor this read did not write for this caller and selection (S5: malformed_request at /cursor). */
+export class CursorError extends Error {
+  constructor() {
+    super('the cursor is not one this read wrote for this caller and selection');
+    this.name = 'CursorError';
+  }
+}
+
+interface Position {
+  readonly recordedUs: string;
+  readonly traceId: string;
+  readonly spanId: string;
+}
+
+const MICROS = /^(0|[1-9][0-9]*)$/;
+const TRACE = /^[0-9a-f]{32}$/;
+const SPAN = /^[0-9a-f]{16}$/;
+
+/** The selection in one form, so the same selection always digests the same. */
+function normalized(selection: Selection): unknown {
+  if ('traceId' in selection) return { traceId: selection.traceId };
+  const set = (v: readonly string[] | undefined) => (v ? [...new Set(v)].sort() : null);
+  return {
+    from: selection.from,
+    to: selection.to,
+    logicalAgents: set(selection.logicalAgents),
+    kinds: set(selection.kinds),
+  };
+}
+
+function digest(request: ReadRequest, p: Position): string {
+  const e = request.environment;
+  const input = [
+    e.organization,
+    e.project,
+    e.environment,
+    request.agent.registration,
+    normalized(request.selection),
+    [p.recordedUs, p.traceId, p.spanId],
+  ];
+  return createHash('sha256').update(canonicalize(input).bytes).digest('base64url');
+}
+
+function cursorOf(request: ReadRequest, p: Position): string {
+  const payload = [p.recordedUs, p.traceId, p.spanId, digest(request, p)];
+  return Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');
+}
+
+/** The cursor's position, or CursorError: only the exact text this read writes is accepted. */
+function positionOf(request: ReadRequest, cursor: string): Position {
+  let payload: unknown;
+  try {
+    payload = JSON.parse(Buffer.from(cursor, 'base64url').toString('utf8'));
+  } catch {
+    throw new CursorError();
+  }
+  if (
+    !Array.isArray(payload) ||
+    payload.length !== 4 ||
+    typeof payload[0] !== 'string' ||
+    !MICROS.test(payload[0]) ||
+    typeof payload[1] !== 'string' ||
+    !TRACE.test(payload[1]) ||
+    typeof payload[2] !== 'string' ||
+    !SPAN.test(payload[2])
+  ) {
+    throw new CursorError();
+  }
+  const p: Position = { recordedUs: payload[0], traceId: payload[1], spanId: payload[2] };
+  if (cursorOf(request, p) !== cursor) throw new CursorError();
+  return p;
+}
+
+interface KeyRow {
+  recorded_us: string;
+  trace_id: string;
+  span_id: string;
+  bytes: number;
+}
+
+interface ItemRow {
+  recorded_us: string;
+  trace_id: string;
+  span_id: string;
+  logical_agent: string;
+  instance: string;
+  item_class: string;
+  content_state: string;
+  span_contract_version: string;
+  item: string;
+}
+
+/** A stored item as returned: its numbers as stored, the seven stamps appended. */
+function render(environment: Environment, row: ItemRow): unknown {
+  const item = parseRawNumbers(row.item) as { span: Record<string, unknown> };
+  const stamps = renderStamps(
+    {
+      environment: environment.environment,
+      logicalAgent: row.logical_agent,
+      instance: row.instance,
+      itemClass: row.item_class,
+      contentState: row.content_state,
+      spanContractVersion: Number(row.span_contract_version),
+    },
+    unixNano(row.recorded_us),
+  );
+  const attributes: unknown[] = Array.isArray(item.span.attributes)
+    ? (item.span.attributes as unknown[])
+    : [];
+  item.span.attributes = [...attributes, ...stamps];
+  return item;
+}
+
+export async function readItems(deps: ReadDeps, request: ReadRequest): Promise<ReadPage> {
+  const limit = request.limit ?? PAGE_ITEMS;
+  if (!Number.isInteger(limit) || limit < 1 || limit > PAGE_ITEMS) {
+    throw new RangeError(`limit is 1 to ${PAGE_ITEMS}`);
+  }
+  const after = request.cursor === undefined ? undefined : positionOf(request, request.cursor);
+  const { environment, selection, agent } = request;
+  const env = environmentParams(environment);
+  const at = [after?.recordedUs ?? null, after?.traceId ?? null, after?.spanId ?? null];
+
+  return withTransaction(deps.store, async (tx) => {
+    const keys =
+      'traceId' in selection
+        ? await tx.query<KeyRow>(SQL.readKeysByTrace, [...env, selection.traceId, ...at, limit + 1])
+        : await tx.query<KeyRow>(SQL.readKeysByWindow, [
+            ...env,
+            selection.from,
+            selection.to,
+            selection.logicalAgents ? [...selection.logicalAgents] : null,
+            selection.kinds ? [...selection.kinds] : null,
+            ...at,
+            limit + 1,
+          ]);
+
+    // Only the items that can be on the page: while their stored sizes (each at most its
+    // serialized size) stay within the bound, and the one that crosses it.
+    const wanted: KeyRow[] = [];
+    let stored = 0;
+    for (const k of keys.slice(0, limit)) {
+      wanted.push(k);
+      stored += Number(k.bytes);
+      if (stored > PAGE_BYTES) break;
+    }
+    const rows = await tx.query<ItemRow>(SQL.readItems, [
+      ...env,
+      wanted.map((k) => k.trace_id),
+      wanted.map((k) => k.span_id),
+    ]);
+
+    const items: unknown[] = [];
+    let last: ItemRow | undefined;
+    let bytes = 0;
+    for (const row of rows) {
+      const item = render(environment, row);
+      const size = Buffer.byteLength(JSON.stringify(item), 'utf8');
+      if (items.length > 0 && bytes + size > PAGE_BYTES) break;
+      items.push(item);
+      bytes += size;
+      last = row;
+    }
+
+    const sponsor = await deps.sponsorOf(tx, environment, agent.registration);
+    if (sponsor === undefined) throw new Error('no registration for a verified agent');
+    await recordAttribution(tx, {
+      id: newRecordId(),
+      recordedAt: deps.clock.now(),
+      ...(request.requestId ? { requestId: request.requestId } : {}),
+      environment,
+      operation: 'readTraces',
+      actor: {
+        kind: 'agent',
+        registration: agent.registration,
+        instance: agent.instance,
+        sponsor,
+        credential: { kind: agent.credential.kind, id: agent.credential.id },
+      },
+      envelope: request.envelope,
+    });
+
+    const more = items.length < keys.length;
+    return {
+      items,
+      ...(more && last
+        ? {
+            nextCursor: cursorOf(request, {
+              recordedUs: last.recorded_us,
+              traceId: last.trace_id,
+              spanId: last.span_id,
+            }),
+          }
+        : {}),
+    };
+  });
+}

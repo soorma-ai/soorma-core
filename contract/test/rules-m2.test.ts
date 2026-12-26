@@ -36,9 +36,25 @@ const withDraft = body({
 const withoutDraft = body({ type: 'object', properties: { x: { type: 'string', maxLength: 8 } } });
 
 describe('TC-WC-022: every S5 operation requires a draft, unless explicitly exempt', () => {
-  it('exempts nothing in U1, and finds nothing on the real contract', () => {
-    expect([...S5_DRAFT_EXEMPT]).toEqual([]);
+  // M2 U4 (DO-5; CG-TD-A3 A, E-2, class 1): span submission's operationId is the one entry.
+  it('exempts only submitSpans, frozen, and finds nothing on the real contract', () => {
+    expect([...S5_DRAFT_EXEMPT]).toEqual(['submitSpans']);
+    expect(Object.isFrozen(S5_DRAFT_EXEMPT)).toBe(true);
     expect(checkS5Draft(contract)).toEqual([]);
+  });
+
+  it('DO-5: the listed submitSpans passes with no draft; the same body unlisted still fails', () => {
+    expect(
+      checkS5Draft(withS5Operation({ operationId: 'submitSpans', requestBody: withoutDraft })),
+    ).toEqual([]);
+    expect(
+      located(
+        withS5Operation({ operationId: 'submitSpansLater', requestBody: withoutDraft }),
+        checkS5Draft,
+      ),
+    ).toEqual([
+      'plane-gateway.openapi.yaml#/paths/~1trial-things/post: its request body does not require draft',
+    ]);
   });
 
   it('passes an S5 operation whose body requires draft', () => {

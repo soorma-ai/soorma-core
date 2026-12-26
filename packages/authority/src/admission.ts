@@ -85,20 +85,34 @@ export type MemberMeasure = (
   value: unknown,
 ) => { readonly bytes: number } | { readonly invalid: string };
 
-/** A body member beside the draft: required, and bounded when a measure is given. */
+/**
+ * A body member beside the draft: required unless marked optional (M2 U4
+ * CG-TD-D2 B), and bounded when a measure is given; an absent optional member
+ * is not measured.
+ */
 export interface BodyFormMember {
   readonly name: string;
+  readonly optional?: boolean;
   readonly measure?: MemberMeasure;
   /** The bound, in the measure's bytes: over it is payload_too_large. */
   readonly maxBytes?: number;
 }
 
+/**
+ * The caller's judgement of the body's own members (M2 U4 CG-TD-D2 B): the
+ * fields failing, each pointed from the body's root. Judged in step 6 with the
+ * draft's failures as malformed_request, under the published precedence.
+ */
+export type BodyValidator = (body: Readonly<Record<string, unknown>>) => readonly FieldError[];
+
 /** Where the draft sits in the body, and what else the body holds (U7 D-ET-01). */
 export interface BodyForm {
   /** The member holding the draft. */
   readonly draft: string;
-  /** Every other member the body must hold; any other member is unknown_field. */
+  /** Every other member the body may hold; any other member is unknown_field. */
   readonly members: readonly BodyFormMember[];
+  /** Rules over the members a schema per member cannot state (M2 U4 CG-TD-D2 B). */
+  readonly validate?: BodyValidator;
 }
 
 export interface EnvelopeRequest {
@@ -198,7 +212,7 @@ function judgeBody(
     .filter((k) => !named.has(k))
     .map((k) => ({ pointer: pointerTo(k) }));
   const missing: FieldError[] = form.members
-    .filter((m) => !Object.hasOwn(body, m.name))
+    .filter((m) => !m.optional && !Object.hasOwn(body, m.name))
     .map((m) => ({ pointer: pointerTo(m.name) }));
   const failed = draft.ok ? undefined : draft.refusal;
   const draftErrors = rebase(failed?.errors, base);
@@ -211,16 +225,22 @@ function judgeBody(
       reason: failed?.code === 'unknown_field' ? failed.reason : 'unknown_field',
       errors: list([...(failed?.code === 'unknown_field' ? draftErrors : []), ...unknown]),
     };
-  if (failed?.code === 'malformed_request' || missing.length > 0)
+  // The caller's rules over the members (CG-TD-D2 B): any other failure, so malformed_request.
+  const invalid: FieldError[] = form.validate ? [...form.validate(body)] : [];
+  if (failed?.code === 'malformed_request' || missing.length > 0 || invalid.length > 0)
     return {
       code: 'malformed_request',
       reason: failed?.code === 'malformed_request' ? failed.reason : 'schema',
-      errors: list([...(failed?.code === 'malformed_request' ? draftErrors : []), ...missing]),
+      errors: list([
+        ...(failed?.code === 'malformed_request' ? draftErrors : []),
+        ...missing,
+        ...invalid,
+      ]),
     };
   if (failed) return { ...failed, errors: draftErrors };
 
   for (const member of form.members) {
-    if (!member.measure) continue;
+    if (!member.measure || !Object.hasOwn(body, member.name)) continue;
     const measured = member.measure(body[member.name]);
     if ('invalid' in measured)
       return {

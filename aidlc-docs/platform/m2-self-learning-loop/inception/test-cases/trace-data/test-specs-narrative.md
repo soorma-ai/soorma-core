@@ -302,6 +302,8 @@ unit's construction pass fixes them.
 
 **Construction detail** *(construction pass, RV109)*: The required permission is written **`memory:approve:tax`**: a capitalised domain (`{Tax}`) is `malformed_request` at the schema, before `evaluate`. `evaluate` refuses it as **400 `human_only_permission`** before containment, and P11 is not asked, on S5 and on S4.
 
+> **Pointer note** *(G4, RV123-Q2 A)*: the refusal is **403 `forbidden`**, with the internal reason `human_only_permission` in the log only. `contract/conventions/errors.md`:24 defines the code `human_only_permission` for a registration whose standing set holds a human-only permission; an agent calling an operation that needs one is refused `forbidden` by P3 (U3 TC-AE-026). G4's `flows.test.ts` asserts P3's answer.
+
 **Scope**: negative · **Priority**: High
 
 **Source**: trace-data / M2-FR-05  
@@ -412,6 +414,8 @@ unit's construction pass fixes them.
 **Expected outcome**: The submission is refused whole as unparseable: nothing is recorded, no attribution record is written for it, and the response carries no settings.
 
 **Construction detail** *(construction pass, RV109)*: **400 `malformed_request`**, refused whole at check step 6 (the parse boundary). A lone surrogate in any string is the same refusal.
+
+*Pointer note (Code Generation, CG-TD-D4 A, RV122)*: "a lone surrogate" here is the raw form, invalid UTF-8, so not JSON, refused whole. An escaped `\ud800` inside an item rejects that item as `type` (BR-TD-09); an escaped one outside any item (a top-level member other than `resourceSpans`, or a resource or scope group with no item under it) is 400 `malformed_request` at its pointer.
 
 **Scope**: negative · **Priority**: High
 

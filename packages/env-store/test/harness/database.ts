@@ -12,7 +12,7 @@ import type { Store } from '@soorma/service-kit';
 import { connect } from '../../../org-identity/test/harness/global-setup.ts';
 import { connectEnvStore } from '../../src/index.ts';
 import type { EnvDatabaseInfo } from './global-setup.ts';
-import { ENV_APP, ENV_DATA, ENV_INGEST, ENV_MIGRATOR, runEnvRolesSql } from './roles.ts';
+import { ENV_APP, ENV_DATA, ENV_INGEST, ENV_MIGRATOR, ENV_PLANE, runEnvRolesSql } from './roles.ts';
 
 export interface TestEnvDatabase {
   name: string;
@@ -31,6 +31,8 @@ export interface TestEnvDatabase {
   data(): Promise<pg.Client>;
   /** A client as S4's role, soorma_env_ingest (U7 D-ID-ET-04). */
   ingest(): Promise<pg.Client>;
+  /** A client as S5's role, soorma_env_plane (M2 U4, Infra §5). */
+  plane(): Promise<pg.Client>;
   drop(): Promise<void>;
 }
 
@@ -103,6 +105,7 @@ export async function testEnvDatabase(options: { empty?: boolean } = {}): Promis
     migrator: () => client(ENV_MIGRATOR, info.migratorPassword),
     data: () => client(ENV_DATA, info.dataPassword),
     ingest: () => client(ENV_INGEST, info.ingestPassword),
+    plane: () => client(ENV_PLANE, info.planePassword),
     async drop() {
       await store.close();
       const a = connect(info.url, adminDb);

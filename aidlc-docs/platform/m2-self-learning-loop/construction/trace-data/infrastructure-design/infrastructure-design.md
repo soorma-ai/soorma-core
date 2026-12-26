@@ -117,6 +117,13 @@ exactly two subdirectories**: `event-ingest/` and `plane-gateway/`.
   - **The verify-only test** is an import check in `services/plane-gateway/test/`. It asserts that S5's
     source uses `@soorma/envelope`'s inbound verification (`verify` on the ring) and **never calls the
     sealer's `seal`**. Code Generation writes it red first, against a fixture source that calls `seal`.
+  - *Pointer note (Code Generation, CG-TD-D1 A, RV122)*: TC-AE-039 forbids any service importing
+    `@soorma/envelope`, and P3's `admit` verifies the forwarded seal (step 7) and seals the stamped envelope
+    (step 10) itself. So the bound is proven on **S5's own code**: its sources never import `@soorma/envelope`,
+    never call `seal(` or `createSealer`, and never read the admitted seal. P3's seal on admission, computed
+    and discarded in S5, is carried with TD-ID-Q2 D to hosting (§16); the ring S5 hands to `admit` is where
+    verification can call S4 then. The residual risk is unchanged. See the U4 code generation plan, §6
+    decision 12.
 - **Rotation runs both services in step**: the seal ring's two phases restart S4 and S5 together (§12).
 - **P9 still refuses** the seal ring in any other part, in another environment's part, or at the
   organization level (§6.1).
@@ -283,6 +290,11 @@ publish either, and the runtime test covers it.
 Its agents and credentials come from the store-owner seeding helpers. Class 1: a case added, the existing
 cases and checks unchanged. It runs in CI's S1-stopped demonstration.
 
+*Pointer note (Code Generation, CG-TD-E2 A, RV127)*: no store-owner seeding helper exists in
+`deploy/local/scripts/` (the seed helpers are test harness, and a credential needs the agent signing key). Case 5
+seeds as Case 4 does: `trace:read` granted to H and registered as the agent's standing through E's S2 before S1
+stops, and the agent bootstrapped at E's S3 after.
+
 ## 11. Backup and Restore (D-ID-TD-14)
 
 - **U5's backup e2e** (`e2e/agent-registration.test.ts`): the `stop`, `rm -f` and `up -d --wait` lists gain
@@ -321,6 +333,16 @@ S5's events join `deploy/monitoring/`:
 
 The monitoring tests gain S5's items (class 1), in `deploy/test/plane-gateway-monitoring.test.ts` as S4's.
 Nothing evaluates them in M2 (SECURITY-14, carried).
+
+*Pointer note (Code Generation, CG-TD-E10 A, RV128)*: the `traces.read_denied` rule is grouped by code,
+as `spans.refused` and S4's burst rules are.
+
+*Pointer note (Code Generation, CG-TD-E11 A, RV129)*: both rules are `warning`, with the IDs
+`spans-refused-burst` and `traces-read-denied-burst`.
+
+*Pointer note (Code Generation, CG-TD-E12 B, RV129)*: `spans.dropped` carries no rule. S4's
+`envelope-refused-burst` counts S5's `envelope.refused` too; its description names S5's submissions and reads,
+and the rule is otherwise unchanged.
 
 ## 14. The Compose-Model Rules (D-ID-TD-17)
 

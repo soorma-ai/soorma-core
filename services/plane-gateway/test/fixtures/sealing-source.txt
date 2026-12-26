@@ -1,0 +1,9 @@
+// A fixture for verify-only.test.ts (TD-ID-Q2 A; CG-TD-D1 A): a source that
+// seals, which S5's own sources must never resemble. Text only, never compiled.
+import { createSealer } from '@soorma/envelope';
+
+export function forge(ring, admitted, bytes) {
+  const sealer = createSealer(ring);
+  const seal = sealer.seal(bytes);
+  return { seal, forwarded: admitted.seal };
+}

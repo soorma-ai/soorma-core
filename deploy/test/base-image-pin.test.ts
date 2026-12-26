@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 //
-// One build image and one runtime image for the four service images
-// (D-CG-OI-10; NFR-OI-26): S1 to S4's Dockerfiles name the identical
+// One build image and one runtime image for the five service images
+// (D-CG-OI-10; NFR-OI-26): S1 to S5's Dockerfiles name the identical
 // digest-pinned `node` build stage and distroless runtime stage.
 //
-// Dependabot's docker entry covers all four directories and groups updates by
+// Dependabot's docker entry covers all five directories and groups updates by
 // dependency name (.github/dependabot.yml): a node bump is one pull request
-// across all four Dockerfiles, and a distroless bump another. This test fails
+// across all five Dockerfiles, and a distroless bump another. This test fails
 // if a bump, or a hand edit, moves some Dockerfiles and not the others.
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -18,6 +18,7 @@ const DOCKERFILES = [
   'services/control-gateway/Dockerfile',
   'services/data-gateway/Dockerfile',
   'services/event-ingest/Dockerfile',
+  'services/plane-gateway/Dockerfile',
 ] as const;
 
 const PINNED = /^[^\s@]+:[^\s@]+@sha256:[0-9a-f]{64}$/;
@@ -39,7 +40,7 @@ const byImage = (stage: 'build' | 'runtime'): string[] => {
   return [...files].map(([image, paths]) => `${image} in ${paths.join(', ')}`);
 };
 
-describe('the service base images: one build pin and one runtime pin across S1 to S4', () => {
+describe('the service base images: one build pin and one runtime pin across S1 to S5', () => {
   it('each Dockerfile has a node build stage and a distroless runtime stage, digest-pinned', () => {
     for (const s of stages) {
       expect(s.images, s.path).toHaveLength(2);
@@ -50,12 +51,12 @@ describe('the service base images: one build pin and one runtime pin across S1 t
   });
 
   for (const stage of ['build', 'runtime'] as const)
-    it(`the four Dockerfiles name one ${stage} image`, () => {
+    it(`the five Dockerfiles name one ${stage} image`, () => {
       const found = byImage(stage);
       expect(
         found,
         `the ${stage} stage differs across the service Dockerfiles: ${found.join('; ')}. ` +
-          'All four share one pin; a base-image bump edits every Dockerfile to match',
+          'All five share one pin; a base-image bump edits every Dockerfile to match',
       ).toHaveLength(1);
     });
 });

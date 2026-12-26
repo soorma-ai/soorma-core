@@ -72,11 +72,14 @@ export class AttributionRecordError extends Error {
  * origin, or re-broadening outcome, and its operation states why. The store's
  * attribution_envelope_free_operations CHECK (env-store 0004) repeats it.
  * U7 (D-ET-07) closes the rule the other way: an agent record for any other
- * operation carries envelope facts (env-store 0005 repeats it).
+ * operation carries envelope facts (env-store 0005 repeats it). M2 U4
+ * (BR-TD-18) adds S5's submitSpans: the instance as actor, no chain or origin
+ * (PF §25); env-store 0008 widens both constraints.
  */
 export const ENVELOPE_FREE_AGENT_OPERATIONS: readonly string[] = Object.freeze([
   'exchangeBootstrap',
   'renewAgentCredential',
+  'submitSpans',
 ]);
 
 /**

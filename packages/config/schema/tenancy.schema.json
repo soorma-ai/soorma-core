@@ -96,6 +96,9 @@
         },
         "eventIngest": {
           "$ref": "#/$defs/EventIngest"
+        },
+        "planeGateway": {
+          "$ref": "#/$defs/PlaneGateway"
         }
       }
     },
@@ -583,6 +586,78 @@
         },
         "keys": {
           "description": "E's agent verify halves (D-ID-ET-06): each names an Ed25519 public key in SPKI PEM. S4 holds no signing key.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["agentVerify"],
+          "properties": {
+            "agentVerify": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "$ref": "#/$defs/SecretName"
+              }
+            }
+          }
+        }
+      }
+    },
+    "PlaneGateway": {
+      "description": "An environment's S5 plane-gateway (M2 U4 Infrastructure Design §6; D-ID-TD-07). It names secrets only; each is read from the secrets directory by that environment's own S5, with the environment's sealKeys, which S5 only verifies with. It has no field for a bound, a budget, a deadline or any other time value: those are code constants, and the bounds come from span contract v1's bounds.json.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["edge", "health", "database", "keys"],
+      "properties": {
+        "edge": {
+          "$ref": "#/$defs/Listener"
+        },
+        "health": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["port"],
+          "properties": {
+            "port": {
+              "$ref": "#/$defs/Port"
+            }
+          }
+        },
+        "database": {
+          "description": "S5 connects as its own role, soorma_env_plane (M2 U4 Infrastructure Design §5), never as S2's, S3's, S4's, or the migrator's.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["host", "port", "name", "user", "password", "ca"],
+          "properties": {
+            "host": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 253,
+              "pattern": "^[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?$"
+            },
+            "port": {
+              "$ref": "#/$defs/Port"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 63,
+              "pattern": "^[a-z_][a-z0-9_]*$"
+            },
+            "user": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 63,
+              "pattern": "^[a-z_][a-z0-9_]*$"
+            },
+            "password": {
+              "$ref": "#/$defs/SecretName"
+            },
+            "ca": {
+              "$ref": "#/$defs/SecretName"
+            }
+          }
+        },
+        "keys": {
+          "description": "E's agent verify halves, the same ones S4's part names (shared-infrastructure.md §2): each names an Ed25519 public key in SPKI PEM. S5 holds no signing key.",
           "type": "object",
           "additionalProperties": false,
           "required": ["agentVerify"],

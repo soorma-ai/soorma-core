@@ -19,15 +19,18 @@ psql -v ON_ERROR_STOP=1 --no-psqlrc --username "$POSTGRES_USER" --dbname "$POSTG
   --set=migrator_file="/run/secrets/$env-db-migrator-password" \
   --set=app_file="/run/secrets/$env-db-app-password" \
   --set=data_file="/run/secrets/$env-db-data-password" \
-  --set=ingest_file="/run/secrets/$env-db-ingest-password" <<'SQL'
+  --set=ingest_file="/run/secrets/$env-db-ingest-password" \
+  --set=plane_file="/run/secrets/$env-db-plane-password" <<'SQL'
 SELECT set_config('soorma.target_database', :'target_database', false);
 \i /soorma/db/env-roles.sql
 \set migrator_password `cat :migrator_file`
 \set app_password `cat :app_file`
 \set data_password `cat :data_file`
 \set ingest_password `cat :ingest_file`
+\set plane_password `cat :plane_file`
 ALTER ROLE soorma_env_migrator PASSWORD :'migrator_password';
 ALTER ROLE soorma_env_app PASSWORD :'app_password';
 ALTER ROLE soorma_env_data PASSWORD :'data_password';
 ALTER ROLE soorma_env_ingest PASSWORD :'ingest_password';
+ALTER ROLE soorma_env_plane PASSWORD :'plane_password';
 SQL

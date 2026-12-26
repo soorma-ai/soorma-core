@@ -527,6 +527,9 @@ does.
 
 - **Emit the declared shape**: spans in the shape of the span contract version declared, which it
   declares on every submission; never set an attribute in the reserved namespace (§Reserved names).
+- **One span per identifier**: each span identifier an emitter emits
+  names one span, never reused within its trace. Ingest records the first item under an identity and
+  answers a later one already recorded or `duplicate` ([spans.md](../../conventions/spans.md)).
 - **Readers tolerate** unknown values of the class, and unknown attributes and span kinds.
 - **Every member within its bound.** A content value beyond its bound is brought within it before
   submitting, keeping the item.
@@ -635,6 +638,10 @@ The first span contract version, published with the wire contract `0.2.0`. It de
 kinds, the three `soorma.` events, the continuation span, the attributes by role at the pins, the
 reserved names, the structure list, the sampling rule, the encodings, the item judgement, and the item,
 member and body bounds.
+
+**Added before release** (M2 U4 `trace-data`, DO-11): the emitter's obligation that each span
+identifier names one span, never reused within its trace (§Obligations). Version 1 is unreleased, so
+this changes no released text.
 
 **Against M1's span shape**, which is pre-contract: it declares no span contract version and is owed no
 compatibility. v1 keeps M1's names unless the pinned conventions name them otherwise, and each such

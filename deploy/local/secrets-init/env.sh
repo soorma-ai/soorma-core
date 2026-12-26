@@ -28,10 +28,12 @@ copy() { # copy <service> <uid> <secret>...
 
 find /out -mindepth 1 -delete
 
-# The environment store (postgres, 999).
+# The environment store (postgres, 999). Since M2 U4, S5's role's password too,
+# for the init script (Infra §5); S5's own copy is in plane-gateway/ below.
 copy db 999 \
   "$env-db-tls" "$env-db-superuser-password" "$env-db-app-password" \
-  "$env-db-migrator-password" "$env-db-data-password" "$env-db-ingest-password"
+  "$env-db-migrator-password" "$env-db-data-password" "$env-db-ingest-password" \
+  "$env-db-plane-password"
 
 # {env}-migrate (distroless nonroot, 65532): the migrator password and the CA only.
 copy migrate 65532 \
@@ -62,4 +64,10 @@ copy data-gateway 65532 \
 # password; the agent verify half and the seal ring, never a signing key.
 copy event-ingest 65532 \
   "$env-event-ingest-tls" stack-ca-cert "$env-db-ingest-password" \
+  "$env-agent-verify-key-1" "$env-seal-key-1"
+
+# {env}-plane-gateway (distroless nonroot, 65532; U4 D-ID-TD-04): its own role's
+# password; the agent verify half and the seal ring, verified only, never a signing key.
+copy plane-gateway 65532 \
+  "$env-plane-gateway-tls" stack-ca-cert "$env-db-plane-password" \
   "$env-agent-verify-key-1" "$env-seal-key-1"

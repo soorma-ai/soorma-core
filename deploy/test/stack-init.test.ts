@@ -108,6 +108,7 @@ describe("U4 Infrastructure Design §3: each environment's secrets", () => {
     `${env}-db-app-password`,
     `${env}-db-migrator-password`,
     `${env}-db-superuser-password`,
+    `${env}-db-plane-password`,
     `${env}-control-gateway-tls`,
     `${env}-db-tls`,
   ];

@@ -16,6 +16,7 @@ export {
   type Admitted,
   type BodyForm,
   type BodyFormMember,
+  type BodyValidator,
   type MemberMeasure,
   type CheckedAgentContext,
   type EnvelopeAdmission,

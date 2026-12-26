@@ -54,7 +54,7 @@ const denied = async (text: string, params: unknown[] = []): Promise<void> => {
 };
 
 describe('TC-ET-081: migrations 0005 and 0006 apply after 0001 to 0004', () => {
-  it('the store has applied all six, in order', async () => {
+  it('the store has applied all eight, in order', async () => {
     const su = await db.superuser();
     const { rows } = await su
       .query<{ version: string }>('SELECT version FROM schema_migrations ORDER BY version')
@@ -66,8 +66,10 @@ describe('TC-ET-081: migrations 0005 and 0006 apply after 0001 to 0004', () => {
       '0004_attribution_envelope_free',
       '0005_attribution_envelope_bearing',
       '0006_event_ingest_role',
+      '0007_trace_data',
+      '0008_attribution_submit_spans',
     ]);
-    expect(readdirSync(ENV_MIGRATIONS_DIR).filter((f) => f.endsWith('.sql'))).toHaveLength(6);
+    expect(readdirSync(ENV_MIGRATIONS_DIR).filter((f) => f.endsWith('.sql'))).toHaveLength(8);
   });
 
   it('0005 holds the one CHECK, alone', () => {

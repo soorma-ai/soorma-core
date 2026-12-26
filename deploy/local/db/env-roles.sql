@@ -69,6 +69,16 @@ BEGIN
       NULL; -- created by a concurrent run
     END;
   END IF;
+  -- S5's own role (M2 U4 Infrastructure Design §5; TD-ID-Q7 A): least privilege
+  -- per deployable. Its table grants are in env-store's 0007 only.
+  IF NOT EXISTS (SELECT FROM pg_catalog.pg_roles WHERE rolname = 'soorma_env_plane') THEN
+    BEGIN
+      CREATE ROLE soorma_env_plane
+        LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS;
+    EXCEPTION WHEN duplicate_object OR unique_violation THEN
+      NULL; -- created by a concurrent run
+    END;
+  END IF;
 END
 $roles$;
 
@@ -84,6 +94,7 @@ BEGIN
   EXECUTE format('GRANT CONNECT ON DATABASE %I TO soorma_env_migrator, soorma_env_app', target);
   EXECUTE format('GRANT CONNECT ON DATABASE %I TO soorma_env_data', target);
   EXECUTE format('GRANT CONNECT ON DATABASE %I TO soorma_env_ingest', target);
+  EXECUTE format('GRANT CONNECT ON DATABASE %I TO soorma_env_plane', target);
 END
 $database$;
 
@@ -95,5 +106,6 @@ GRANT USAGE, CREATE ON SCHEMA public TO soorma_env_migrator;
 GRANT USAGE ON SCHEMA public TO soorma_env_app;
 GRANT USAGE ON SCHEMA public TO soorma_env_data;
 GRANT USAGE ON SCHEMA public TO soorma_env_ingest;
+GRANT USAGE ON SCHEMA public TO soorma_env_plane;
 
 COMMIT;

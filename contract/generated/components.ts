@@ -137,6 +137,21 @@ export interface components {
         Cursor: string;
         /** @description The cursor for the next page, present when more remain (received side). An opaque string: send it back unchanged. */
         NextCursor: string;
+        /** @description A sampling threshold, as span contract v1 §Sampling writes it: 1 to 14 lowercase hex digits, right-padded with zeros to 14 and read as a 56-bit integer T. A trace is kept iff the last 14 hex digits of its identifier, read the same way, are at least T. "0" keeps every trace. */
+        SamplingThreshold: string;
+        /** @description The capture setting: keep_content records content; drop_content removes every content member at ingest, by the structure list, and keeps structure. An open set: tolerate values you do not know. */
+        CaptureValue: "keep_content" | "drop_content" | (string & {});
+        /** @description The settings in effect in the environment (received side). Open to unknown fields. With no setting recorded, the built-in defaults: threshold "0" and keep_content. */
+        Settings: {
+            sampling: {
+                threshold: components["schemas"]["SamplingThreshold"];
+            } & {
+                [key: string]: unknown;
+            };
+            capture: components["schemas"]["CaptureValue"];
+        } & {
+            [key: string]: unknown;
+        };
         /** @description An identifier as received: an opaque string, compared exactly. Never validate its syntax: identifier patterns and lengths constrain only what the platform accepts (BR-ID-11). */
         ReceivedIdentifier: string;
         /** @description The environment the envelope belongs to: its identity composed with its organization and project. Two scopes are equal only when all three parts are equal. Every part is configured, never inferred. */

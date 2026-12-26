@@ -314,6 +314,30 @@ importers:
         specifier: 8.23.1
         version: 8.23.1
 
+  packages/trace:
+    dependencies:
+      '@soorma/attribution':
+        specifier: workspace:*
+        version: link:../attribution
+      '@soorma/contract':
+        specifier: workspace:*
+        version: link:../../contract
+      '@soorma/env-store':
+        specifier: workspace:*
+        version: link:../env-store
+      '@soorma/jcs':
+        specifier: workspace:*
+        version: link:../jcs
+      '@soorma/service-kit':
+        specifier: workspace:*
+        version: link:../service-kit
+      ajv:
+        specifier: 8.20.0
+        version: 8.20.0
+      yaml:
+        specifier: 2.9.1
+        version: 2.9.1
+
   seams/identity-resolution: {}
 
   seams/policy-decision: {}
@@ -537,6 +561,66 @@ importers:
       yaml:
         specifier: 2.9.1
         version: 2.9.1
+
+  services/plane-gateway:
+    dependencies:
+      '@nestjs/common':
+        specifier: 12.6.3
+        version: 12.6.3(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@10.2.2)
+      '@nestjs/core':
+        specifier: 12.6.3
+        version: 12.6.3(@nestjs/common@12.6.3(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@10.2.2))(reflect-metadata@0.2.2)(rxjs@7.8.2)
+      '@nestjs/platform-fastify':
+        specifier: 12.6.3
+        version: 12.6.3(@nestjs/common@12.6.3(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@10.2.2))(@nestjs/core@12.6.3(@nestjs/common@12.6.3(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@10.2.2))(reflect-metadata@0.2.2)(rxjs@7.8.2))(rxjs@7.8.2)
+      '@soorma/attribution':
+        specifier: workspace:*
+        version: link:../../packages/attribution
+      '@soorma/authority':
+        specifier: workspace:*
+        version: link:../../packages/authority
+      '@soorma/config':
+        specifier: workspace:*
+        version: link:../../packages/config
+      '@soorma/contract':
+        specifier: workspace:*
+        version: link:../../contract
+      '@soorma/credentials':
+        specifier: workspace:*
+        version: link:../../packages/credentials
+      '@soorma/env-store':
+        specifier: workspace:*
+        version: link:../../packages/env-store
+      '@soorma/jcs':
+        specifier: workspace:*
+        version: link:../../packages/jcs
+      '@soorma/perimeter':
+        specifier: workspace:*
+        version: link:../../packages/perimeter
+      '@soorma/policy-decision':
+        specifier: workspace:*
+        version: link:../../packages/policy-decision
+      '@soorma/policy-decision-seam':
+        specifier: workspace:*
+        version: link:../../seams/policy-decision
+      '@soorma/registry':
+        specifier: workspace:*
+        version: link:../../packages/registry
+      '@soorma/service-kit':
+        specifier: workspace:*
+        version: link:../../packages/service-kit
+      '@soorma/trace':
+        specifier: workspace:*
+        version: link:../../packages/trace
+      fastify:
+        specifier: 5.12.8
+        version: 5.12.8
+      reflect-metadata:
+        specifier: 0.2.2
+        version: 0.2.2
+      rxjs:
+        specifier: 7.8.2
+        version: 7.8.2
 
   tools:
     devDependencies:

@@ -10966,3 +10966,1946 @@ OUT OF BOUNDS:
 **Context**: CONSTRUCTION, U4 trace-data, Construction Design PR gate recorded PENDING
 
 ---
+
+## Construction Design PR Gate (U4 trace-data): PR Opened, Checks Green
+**Timestamp**: 2026-12-25T04:22:05Z
+**User Input**: "(none; RV110 Steps 4 to 6)"
+**AI Response**: "Before creating the PR: closing_keywords.py on /tmp/gen-69e9931b/rv110/pr-body.md as written and joined, exit 0 each; on each of the 8 commit messages in origin/main..origin/dev (8c489f4, 6849888, 438d34b, bb4f2ec, ac6eb70, 196f3ae, ef3941c, aa74f65), as written and joined, exit 0 each. The diff origin/main..origin/dev: 15 files, none outside aidlc-docs/. Opened https://github.com/soorma-ai/soorma-core/pull/85 (dev to main, WP-Q2 A; RV8-Q1 A) with gh pr create --body-file, title 'feat(construction): trace-data design complete (platform/m2-self-learning-loop)'. gh pr view 85: closingIssuesReferences [], headRefOid aa74f65d136e04eb6a80cc9554fd18f2f1701554, baseRefName main. gh pr checks 85 --watch, exit 0: PR CI run 51723380541 (Build, check, and test pass; Changed files pass; Dependency review pass; Images skipping; SBOM skipping); push CI run 51722852058 (Build, check, and test pass; Changed files pass; Images, Dependency review, SBOM skipping); cla-assistant run 51723380780 pass. mergeStateStatus CLEAN. Not merged: the gate stays PENDING until the human confirms (pr-checkpoint 5.8). This entry and the PR details in aidlc-state.md are left uncommitted so the PR's head does not move."
+**Context**: CONSTRUCTION, U4 trace-data, Construction Design PR 85 open with green checks; awaiting the human's confirmation
+
+---
+
+## Human Input: RV111 (review block)
+**Timestamp**: 2026-12-25T04:33:52Z
+**User Input**: "soorma-core M2, RV111: U4 design PR 85 merged; sync dev, then plan U4's Code Generation and stop at its questions
+
+STEP 1, BEFORE ANY OTHER COMMAND: record this whole block, as sent, in audit.md as the human's input. Take the timestamp from `date -u +\"%Y-%m-%dT%H:%M:%SZ\"` FIRST, then append with `cat >>` and a quoted heredoc that contains that literal value.
+COMPACTION RULE: if your context is compacted at any point, your FIRST command afterwards is to read this block back from audit.md (grep -n for its first line, then sed -n over the entry). Only then continue.
+Quote the HUMAN DECISION line in your reply.
+
+VERIFIED STATE (checked by the review)
+- PR 85 (dev to main, U4 Construction Design) is MERGED, at 2026-12-25T04:23:48Z, as 9e403320bdf90302e0bda7321f0a94ddb13b0d86.
+  - Its parents are 1301a49 and aa74f65. Its tree, 8b58091, equals that of aa74f65, the head CI tested.
+  - It is origin/main's head. closingIssuesReferences is []. #64 is OPEN.
+- Before the merge, the review ran the checklist (7 of 7). Required checks passed on PR run 51723380541 for aa74f65: cla-assistant; Build, check, and test; Dependency review. Images was skipped (aidlc-docs only).
+- origin/dev = aa74f65. Uncommitted: aidlc-state.md and audit.md (PR 85's record).
+- The human confirmed the merge, choosing \"Merge #85 (Recommended)\", which approves U4's Construction Design gate (pr-checkpoint §5.8). That is RV111-Q1 A.
+- U3's Code Generation plan is the form to follow:
+  - groups G1 to G5, each with its gate (plan §4 steps 1 to 17), commit and CI;
+  - a cadence question (CG-IC-A1 A: stop after each group);
+  - §3's list of changes to earlier units' tests, with their classes;
+  - the code PR at the last group.
+
+HUMAN DECISION: RV111-Q1 A
+
+STEPS
+1. Record this block (above).
+2. Sync: git fetch. On dev, `git merge --ff-only origin/main`. It must fast-forward to 9e40332, changing no file; any other result is a stop. Confirm `git merge-base --is-ancestor origin/main dev` exits 0, and that the stash list is empty.
+3. Record PR 85's merge and the design gate APPROVED in aidlc-state.md. Commit with the uncommitted records (\"for #64\"), push, and watch CI in the foreground.
+4. Unit Initialization for Code Generation: reload the enabled extensions' rules, log it, and keep prd-gap-classification.md active.
+5. Code Generation Part 1, following construction/code-generation.md, in U3's plan form. Write construction/working/trace-data-code-generation-plan.md (git-ignored) with:
+   - groups, each with its files, test-first steps, TCs and BRs;
+   - the gate (U3's §4 steps 1 to 17), adding S5's image and stack legs per Infrastructure Design;
+   - the S1 image built whenever a group reaches S1's dependencies;
+   - §3's foreseen changes to earlier units' code, tests, helpers and scripts, each classed; B3's S4 key-copy assertion is among them;
+   - DO-3, DO-5, DO-9 and DO-11 placed in groups;
+   - migrations 0007 and 0008, and the soorma_env_plane role;
+   - the L1 rows and invariants mapped to groups;
+   - S5's memory measurement and its stop above 691 MiB;
+   - the code PR at the last group;
+   - a refusal sweep, as U3's plan had;
+   - your questions, cadence among them, each with your recommendation.
+   Classify any build-time question before you resolve it.
+6. Commit the records (\"for #64\"); the plan is git-ignored. Push, and watch CI in the foreground.
+7. Stop at the plan's questions. Report:
+   - the sync;
+   - the commits and their CI runs;
+   - the plan's location;
+   - the groups, one line each;
+   - §3's class 3 changes;
+   - each question with its options, your recommendation, reasoning and sources.
+   Write no code.
+
+RULES AND WHERE THEY COME FROM
+- workflow (CLAUDE.md Per-Unit Loop; code-generation.md; prd-gap-classification.md; question-format-guide.md; content-validation.md):
+  - Part 1's plan is approved before Part 2.
+  - Classify changes to earlier units' tests. A class 3 change stops for the user.
+  - audit.md is append-only, with real timestamps, and never rewritten whole.
+  - Write \"for #N\", never a closing keyword.
+  - On every question, give your own recommendation with reasoning and sources.
+- human:
+  - Every command runs in the foreground with Bash timeout 600000. No background tasks.
+  - On a CI watch timeout, run the same watch once more and report. Watching again is not a rerun of CI.
+  - Test-first, red then green, when code starts.
+  - Seams for deferred scope.
+  - The S1 image is built whenever a group reaches S1's dependencies.
+  - Commit messages go inline (heredoc to `git commit -F -`) and end with \"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\".
+  - Dependabot and dependency upgrades are the human's separate work.
+- review:
+  - Before you build on an earlier unit's contract item, read that unit's answered questions about it.
+  - Never run a command that reads stdin with nothing piped to it.
+  - A refused command is a stop. A network timeout gets one logged retry, then a stop.
+  - Never end a process by PID or signal.
+  - Never use git stash, reset, checkout of files, or any command that sets aside uncommitted work.
+  - Never read ~/.claude (memory files included) or any transcript.
+  - Create each scratch folder (mkdir -p) before any command redirects into it.
+
+Network: git fetch/push to origin (soorma-core); git fetch --tags (soorma-prd); gh run list/view/watch for soorma-ai/soorma-core.
+Reads: soorma-core; soorma-prd at its recorded tags; soorma-aidlc's .aidlc-rule-details (read only).
+Allowed writes:
+- aidlc-state.md; audit.md;
+- construction/working/trace-data-code-generation-plan.md (git-ignored);
+- scratch under /tmp/gen-69e9931b/.
+
+Precedence: on any conflict, the workflow rules win, except for RV8-Q1 and QA-Q2 A.
+
+OUT OF BOUNDS:
+- any code, compose, CI, contract or test change;
+- Docker commands;
+- design or spec edits;
+- any write to soorma-prd, soorma-aidlc, the brief or any PRD;
+- issues, merges, tags and PRs;
+- settings;
+- ~/.claude and transcripts."
+**AI Response**: "Recorded before any other command (RV111 Step 1)."
+**Context**: CONSTRUCTION, U4 trace-data, design PR 85 merged; sync; Code Generation Part 1
+
+---
+
+## Construction Design PR Gate (U4 trace-data): Approved; dev Synced
+**Timestamp**: 2026-12-25T04:34:34Z
+**User Input**: "HUMAN DECISION: RV111-Q1 A"
+**AI Response**: "RV111-Q1 A recorded: the human confirmed the merge of PR 85, which approves U4's Construction Design gate (pr-checkpoint 5.8). PR 85 merged by the review as 9e403320bdf90302e0bda7321f0a94ddb13b0d86 at 2026-12-25T04:23:48Z, parents 1301a49 and aa74f65, its tree 8b58091 equal to aa74f65's; closingIssuesReferences []; #64 open. Sync: git fetch; on dev, git merge --ff-only origin/main fast-forwarded aa74f65..9e40332, no file changed; git merge-base --is-ancestor origin/main dev exit 0; stash list empty. aidlc-state.md: Construction Design PR Gate — trace-data APPROVED; Code Generation Part 1 started."
+**Context**: CONSTRUCTION, U4 trace-data, design gate approved; Code Generation next
+
+---
+
+## Unit Initialization (U4 trace-data, Code Generation)
+**Timestamp**: 2026-12-25T04:38:13Z
+**User Input**: "(none; RV111 Step 4)"
+**AI Response**: "Unit Initialization: loaded extension rules for [security-baseline (local-only), soorma-platform-invariants, pr-checkpoint (RV8-Q1 A), qa-test-cases (happy-path-negative), tickets] (unit: trace-data), before Code Generation Part 1. Read this session: security-baseline.md (overview, deployment context, compliance outcomes, per-clause compliance, enforcement integration), soorma-platform-invariants.md (per-invariant code-level checks I1 to I11, artifacts, enforcement: rows marked Implemented at Code Generation, an Invariant Compliance section in the completion message), pr-checkpoint.md (sections 1, 3A, 5, 5A: the code PR opened by the session, left unmerged, its checks waited for, CHECKS_GREEN recorded), qa-test-cases.md (sections 1.6 to 1.10, 2), tickets.md (fires at end of Inception only; nothing at Code Generation). inception/prd-gap-classification.md stays active for every construction stage (## PRD Intake exists)."
+**Context**: CONSTRUCTION, U4 trace-data, Unit Initialization before Code Generation
+
+---
+
+## Code Generation Part 1 (U4 trace-data): Plan Written; Approval Prompt
+**Timestamp**: 2026-12-25T04:48:38Z
+**User Input**: "(none: RV111 step 5)"
+**AI Response**: "Plan written to construction/working/trace-data-code-generation-plan.md (git-ignored), in U3's form. Groups: G1 contract (plane-gateway operations, components with SamplingThreshold, DO-5 exemption, DO-11 text, the shared reason table); G2 store (migrations 0007 and 0008, role soorma_env_plane, P7's envelope-free list); G3 packages/trace; G4 S5 plane-gateway, P9 loadPlaneGateway and the S4/S5 sharing exception, S5's image and CI, DO-3; G5 the local stack, smoke section, outage Case 5, backup lists, monitoring, README, the memory measurement with its stop above 691 MiB; G6 e2e, TC-AR-059's round trip, code summary, records and the code PR. Section 3 lists E-1 to E-21 with classes; class 3: E-1 (contract/test/plane-gateway.test.ts:20, 33 to 34), E-3 (contract/test/conventions-m2.test.ts:126 to 128), E-14 B3 (deploy/test/event-ingest.test.ts:107 to 118; Infra section 14 called it class 2), E-15 (deploy/test/data-gateway.test.ts:90, 95; not foreseen by Infra section 14); E-9 (envelope-free list) class 1 and named. Refusal sweep included. Technology decisions classified in section 6. Approval prompt: questions CG-TD-A1 (cadence, rec A), A2 (Docker per group, rec A), A3 (class 3 changes, rec A), A4 (reason table location, rec A: a contract export), A5 (lockfile importers only, rec A), A6 (memory measurement script, rec A), A7 (group boundaries, rec A). No code written."
+**Context**: CONSTRUCTION, U4 trace-data, Code Generation Part 1; awaiting the human's answers
+
+---
+
+## Human Input: RV112 (review block)
+**Timestamp**: 2026-12-25T04:59:00Z
+**User Input**: "soorma-core M2, RV112: U4 Code Generation plan approved; run G1 (the contract) and stop after its CI
+
+STEP 1, BEFORE ANY OTHER COMMAND: record this whole block, as sent, in audit.md as the human's input. Take the timestamp from `date -u +\"%Y-%m-%dT%H:%M:%SZ\"` FIRST, then append with `cat >>` and a quoted heredoc that contains that literal value.
+COMPACTION RULE: if your context is compacted at any point, your FIRST command afterwards is to read this block back from audit.md (grep -n for its first line, then sed -n over the entry). Only then continue.
+Quote the HUMAN DECISION line in your reply.
+
+VERIFIED STATE (checked by the review)
+- origin/dev = 9679776205fd986b4ff461c047a8313b38883af1, parent 3dfabb4, parent 9e40332 (PR 85's merge). CI runs 51725373139 and 51727150879: success. The tree is clean.
+- The plan, construction/working/trace-data-code-generation-plan.md (git-ignored):
+  - §2 groups G1 to G6; G1 steps G1.1 to G1.7;
+  - §3 changes to earlier units' tests;
+  - §4 the gate;
+  - §7 the open points.
+- The class 3 changes, checked against the tests by the review:
+  - E-1: contract/test/plane-gateway.test.ts:33-34 asserts \"has no operation yet\";
+  - E-3: the DO-11 response bullet;
+  - E-14: deploy/test/event-ingest.test.ts:107-118, seal and verify keys only in event-ingest/;
+  - E-15: deploy/test/data-gateway.test.ts:90-95, verify halves only in event-ingest/.
+- The human approved the plan through the review's question, choosing \"Approve plan, all A (Recommended)\". That is CG-TD-A1 to A7, all A:
+  - A1: stop after each group;
+  - A2: Docker in G1, G2 and G4 to G6;
+  - A3: E-1, E-3, E-14 and E-15 approved as §3 words them, E-9 as class 1;
+  - A4: the reason table as a compiled @soorma/contract/span-contract export;
+  - A5: lockfile importers entries only;
+  - A6: plane-memory.ts reads cgroup memory.peak;
+  - A7: six groups.
+
+HUMAN DECISION: CG-TD-A1 A; CG-TD-A2 A; CG-TD-A3 A; CG-TD-A4 A; CG-TD-A5 A; CG-TD-A6 A; CG-TD-A7 A
+
+STEPS
+1. Record this block (above).
+2. git fetch. Confirm origin/dev = 9679776, a clean tree, and an empty stash list. On any difference, stop and report.
+3. Record each answer in the plan (§7 [Answer] tags, Status: Answered) and in audit.md, keyed by ID. Mark the plan APPROVED in its \"Plan approval\" section and in aidlc-state.md.
+4. Run G1.1 to G1.6 as the plan words them, each test-first: show the red result, then the green one.
+   - Make E-1 and E-3 as §3 words them.
+   - A class 3 change §3 does not list is a stop.
+   - A red result must show the behaviour missing, not a mistake in your own expected values.
+   - To show a red result, write the test first, or show the failing run before the edit.
+5. G1.7: prettier, then gate steps 1-17 (plan §4) under the Docker conditions below, building the images G1.7 names, S1 included. Commit \"for #64\", push to dev, and watch CI in the foreground.
+6. Stop after G1's CI. Report:
+   - the commit SHA, the CI run ID and its conclusion;
+   - the files against the plan's G1 list;
+   - red and green for each step, with its TCs;
+   - check:contract's result;
+   - every gate step's exit code;
+   - the closing-keyword check;
+   - each choice the plan did not settle, with your recommendation.
+
+RULES AND WHERE THEY COME FROM
+- workflow (CLAUDE.md; code-generation.md; content-validation.md):
+  - Mark plan checkboxes in the same interaction as the work.
+  - A class 3 change stops for the user before it is made, except as answered.
+  - L1 traceability for each row G1 covers.
+  - audit.md is append-only, with real timestamps, and never rewritten whole.
+  - Write \"for #N\", never a closing keyword.
+  - On every question, give your own recommendation with reasoning and sources.
+- human:
+  - Every command runs in the foreground with Bash timeout 600000. No background tasks.
+  - On a CI watch timeout, run the same watch once more and report. Watching again is not a rerun of CI.
+  - Test-first, red then green.
+  - Seams for deferred scope.
+  - The S1 image is built whenever a group reaches S1's dependencies.
+  - Commit messages go inline (heredoc to `git commit -F -`) and end with \"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\".
+  - Dependabot and dependency upgrades are the human's separate work.
+- review:
+  - Never run a command that reads stdin with nothing piped to it.
+  - A refused command is a stop. A network timeout gets one logged retry, then a stop.
+  - Never end a process by PID or signal.
+  - Never use git stash, reset, checkout of files, or any command that sets aside uncommitted work.
+  - Never read ~/.claude (memory files included) or any transcript.
+  - Create each scratch folder (mkdir -p) before any command redirects into it.
+  - Before you build on an earlier unit's contract item, read that unit's answered questions about it.
+- review (Docker, gate):
+  - Start Docker Desktop only if `docker info` fails, and stop it only if you started it.
+  - Run db:test through the wrapper; TEST_DATABASE_URL is never written to disk. Run db:test:stop whatever the result.
+  - Build only the named images, and run only the Docker commands the plan's gate steps name. Use only the local stack's own containers and volumes, and run `compose down -v` whatever the result. Prune nothing.
+  - A test:e2e failure that is only TC-AR-059's timeout is recorded as environment (Docker Desktop for Mac).
+
+Network: git fetch/push to origin (soorma-core); gh run list/view/watch for soorma-ai/soorma-core; the npm registry for the frozen install and the audit; the image registries the gate's builds pull from.
+Reads: soorma-core; soorma-prd at its recorded tags; soorma-aidlc's .aidlc-rule-details (read only).
+Allowed writes:
+- G1's files as the plan lists them: the contract documents, components, rules, sides, generated types, span-contract text and the shared reason module, CHANGELOG, fixtures, and the tests E-1 and E-3 name;
+- the plan; audit.md; aidlc-state.md;
+- scratch under /tmp/gen-69e9931b/.
+
+Precedence: on any conflict, the workflow rules win, except for RV8-Q1 and QA-Q2 A.
+
+OUT OF BOUNDS:
+- G2 and later groups;
+- a breaking change in the OpenAPI diff;
+- any contract change G1 does not list;
+- merges, tags and PRs;
+- settings;
+- any write to soorma-prd, soorma-aidlc, the brief or any PRD;
+- ~/.claude and transcripts."
+**AI Response**: "Recorded before any other command (RV112 Step 1)."
+**Context**: CONSTRUCTION, U4 trace-data, Code Generation plan approved; G1
+
+---
+
+## Code Generation Part 1 (U4 trace-data): Plan Approved
+**Timestamp**: 2026-12-25T04:59:36Z
+**User Input**: "HUMAN DECISION: CG-TD-A1 A; CG-TD-A2 A; CG-TD-A3 A; CG-TD-A4 A; CG-TD-A5 A; CG-TD-A6 A; CG-TD-A7 A"
+**AI Response**: "Answers recorded, keyed by ID: CG-TD-A1 A (stop for review after each group); CG-TD-A2 A (gate steps 14 to 17 for G1, G2, G4, G5, G6; G3 steps 1 to 13; S1 at G1 and G4 and every stack run); CG-TD-A3 A (E-1, E-3, E-14, E-15 approved as section 3 words them; E-9 class 1); CG-TD-A4 A (REASONS, REASON_TABLE, reasonOf in a compiled @soorma/contract/span-contract export, re-exported by span-contract.ts); CG-TD-A5 A (lockfile importers entries only, checked in G3 and G4); CG-TD-A6 A (deploy/local/scripts/plane-memory.ts reading cgroup memory.peak at G5's gate, a stop above 691 MiB); CG-TD-A7 A (six groups). Plan marked APPROVED (File status and Plan approval); aidlc-state.md U4 Code Generation line and Current Stage updated. Sync check: git fetch; origin/dev = HEAD = 9679776; tree clean but for this audit entry; stash list empty."
+**Context**: CONSTRUCTION, U4 trace-data, Code Generation plan approved; Part 2 G1 next
+
+---
+
+## Code Generation Part 2 (U4 trace-data) G1: Steps G1.1 to G1.6 Green; Gate Red at Step 14 (a Stop)
+**Timestamp**: 2026-12-25T05:20:48Z
+**User Input**: "(none: RV112 steps 4 and 5)"
+**AI Response**: "G1.1 to G1.6 done test-first, each red then green: G1.1 E-1 (contract/test/plane-gateway.test.ts, red: paths [] vs ['/spans','/trace-reads']); G1.2 contract/test/plane-gateway-trace.test.ts (red: 20 of 21 failing on missing definitions; green after plane-gateway.openapi.yaml's submitSpans and readTraces, components SamplingThreshold, CaptureValue, Settings, sides.ts); G1.3 DO-5 (red: S5_DRAFT_EXEMPT [] and the s5-draft finding on /spans; green with ['submitSpans']); G1.4 E-3 and E-4, DO-11 (red: text absent; green with spans.md and span-contract.md section Obligations and Changelog); G1.5 the shared reason module contract/span/reasons.ts, exported as @soorma/contract/span-contract (red: export missing; green; U2's span-contract.test.ts passing with only E-4's phrases); G1.6 generate, check:generated 0, check:contract 0 (40 differences, three CHANGELOG diff lines added), contract suite 589 passed. Gate: 1 install 0, lockfile 0, check:deps 0, check:workflows 0, build 0, lint 0 (after fixing five lint errors in the new tests), format:check 0, check:code 0, check:secrets 0, check:breached 0, check:generated 0, check:contract 0, 12 pnpm test 0 (152 files passed, 10 skipped; 2143 tests passed, 33 skipped; db:test 0, db:test:stop 0), 13 audit 0. Step 14 RED: the S1 image build fails with TS6053, contract/tsconfig.build.json referencing ./tsconfig.span.json, which M1's Dockerfiles do not copy (services/*/Dockerfile contract COPY lines). Not foreseen by section 3, and each fix is outside RV112's allowed writes: a stop. Question CG-TD-B1 added to the plan (recommendation A: move the reference to the root tsconfig.build.json). Docker was already running and is left running; no container was started; nothing committed."
+**Context**: CONSTRUCTION, U4 trace-data, Code Generation Part 2 G1; stopped at gate step 14
+
+---
+
+## Human Input: RV113 (review block)
+**Timestamp**: 2026-12-25T05:28:44Z
+**User Input**: "soorma-core M2, RV113: apply CG-TD-B1, rerun G1's gate, commit and push G1, and stop after its CI
+
+STEP 1: before anything else, append this whole block, exactly as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md as the human's input. Get the timestamp from `date -u +\"%Y-%m-%dT%H:%M:%SZ\"` first, and append with cat >> and a quoted heredoc.
+COMPACTION RULE: if your context is compacted during this turn, your first command afterwards reads this block back from audit.md.
+
+VERIFIED STATE (the reviewer checked each of these)
+- origin/dev is 9679776. G1.1 to G1.6 are in the working tree, uncommitted: 19 files modified, 4 new. The stash is empty.
+- Gate steps 1 to 13 exited 0. pnpm test: 2143 passed, 33 skipped. check:contract: 40 differences, the checks passed.
+- Step 14, the S1 image build, failed with TS6053. contract/tsconfig.build.json references ./tsconfig.span.json, and services/org-gateway/Dockerfile:25 does not copy that file.
+- Image builds run `tsc -b services/<svc>/tsconfig.build.json` and never build the root tsconfig.build.json. The root `pnpm build` does build it (package.json:11). @soorma/contract is private.
+- Your four unplanned changes are accepted: contract/tsconfig.span.json, the customConditions [\"source\"] line in contract/tsconfig.json, the sides.ts classifications, and the build reference (which B1 A moves).
+- Your choices 1 to 5 in turn 112 are accepted. Record choice 3 (the 64 KiB readTraces body limit) in the plan as your technology choice.
+
+HUMAN DECISION: CG-TD-B1 A
+
+STEPS
+1. Record CG-TD-B1's answer in the plan, at the question (plan:517), and in audit.md. Mark the question answered.
+2. Apply A:
+   - Remove the `references` entry and its comment from contract/tsconfig.build.json, so the file matches 9679776 again.
+   - Add { \"path\": \"./contract/tsconfig.span.json\" } to the root tsconfig.build.json, right after ./contract/tsconfig.build.json.
+   - Update tsconfig.span.json's header comment to say the root build references it.
+   - Run `git diff 9679776 -- contract/tsconfig.build.json` and confirm it is empty.
+3. Add a note to the plan's G3 and G4 entries: packages/trace's tsconfig.build.json and S5's tsconfig.build.json each reference ../../contract/tsconfig.span.json, and S5's Dockerfile copies contract/tsconfig.span.json and contract/span/. The image build is the test that proves it.
+4. Rerun the whole §4 gate from step 1, in the foreground. Write each step's output to /tmp/gen-69e9931b/g1/gate2/ (mkdir -p it first). For the image steps, build the images G1.7 names, S1 included, with CI's checks in CI's order. The S1 build must exit 0.
+   - On any red result, stop and report it with its log. Do not commit.
+5. If the gate is green, commit G1 on dev:
+   - The message goes inline (heredoc to `git commit -F -`), says \"for #64\", and ends with the trailer Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>.
+   - Run the closing-keyword check on the message, as written and with line breaks joined, before committing.
+   - Push. Confirm `git rev-parse origin/dev` equals the commit.
+6. Watch dev's CI run for that SHA until it finishes, in the foreground. If the watch times out, watch once more; watching again is not a rerun of CI. Record the run ID and each job's conclusion.
+7. Mark G1.7 [x] in the plan once CI is green. Update aidlc-state.md. Append the result to audit.md. Then stop.
+8. Reply with:
+   - the decision line, quoted;
+   - the commit SHA and the CI run ID, with each job's conclusion;
+   - each gate step's exit code;
+   - anything you decided without asking, each with your recommendation and its sources, marked as your own.
+   Choice 6 (TC-TD-011, human_only_permission) waits for G4; restate it there with your recommendation.
+
+RULES AND WHERE THEY COME FROM
+- Workflow (CLAUDE.md, code-generation.md): plan checkboxes are marked in the same interaction as the work. audit.md is appended only, at the bottom, with a real timestamp. Every human input is logged in full.
+- Workflow (content-validation.md, Closing Keywords): write \"for #N\", never a closing keyword. Check both as written and with line breaks joined.
+- Human: test-first, red then green, for any code change. Here the S1 image build is the red, and it must turn green.
+- Human: every command runs in the foreground with Bash timeout 600000. No background tasks.
+- Human: commit messages go inline. Never a /tmp message file.
+- Human: never a command that reads stdin with nothing piped to it; give such commands < /dev/null.
+- Review: a refused command is a stop. A network timeout gets one logged retry, then a stop.
+- Review: never end a process by PID or signal. No git stash, reset, checkout of files, or any command that sets aside uncommitted work.
+- Review (Docker and gate):
+  - Start Docker Desktop only if `docker info` fails, and stop it only if you started it.
+  - db:test runs through the wrapper. TEST_DATABASE_URL is never written to disk. db:test:stop runs whatever the result.
+  - Build only the images G1.7 and CI's image job name, and run only the Docker commands §4 names.
+  - Use only the local stack's own containers and volumes, and run `compose down -v` whatever the result. Prune nothing.
+  - A test:e2e failure that is only TC-AR-059's timeout is recorded as environment.
+- Review: seams for deferred scope. Step 3's note is the seam for G3 and G4.
+- Review: before you build on an earlier unit's contract item, read that unit's answered questions about it. Label any figure not read from a source this session as recalled.
+- Review: Dependabot and dependency upgrades are the human's separate work. Do not touch them.
+- Review: the reviewer merges only on the human's confirmation. You open no PR in this round. The code PR is G6.
+
+Network: git fetch and push to origin (soorma-ai/soorma-core); gh run list, view and watch for soorma-ai/soorma-core; the registries pnpm install and docker build already use.
+Reads: the soorma-core working tree; /tmp/gen-69e9931b/. Never ~/.claude, memory files included, and never any transcript.
+Allowed writes:
+- the root tsconfig.build.json;
+- contract/tsconfig.build.json (back to 9679776);
+- contract/tsconfig.span.json (comment only);
+- G1's files as already in the tree;
+- the plan;
+- aidlc-docs/platform/m2-self-learning-loop/audit.md and aidlc-state.md;
+- /tmp/gen-69e9931b/.
+
+Precedence: the workflow rules win over this block, except for RV8-Q1 and QA-Q2 A.
+
+OUT OF BOUNDS
+- Any services/*/Dockerfile.
+- packages/trace and S5 (G3 and G4).
+- Opening a PR, merging, tagging.
+- Repository settings.
+- Editing the slice brief or any PRD.
+- Starting G2."
+**AI Response**: "Recorded before any other command (RV113 Step 1)."
+**Context**: CONSTRUCTION, U4 trace-data, Code Generation Part 2 G1; CG-TD-B1 answered
+
+---
+
+## Code Generation Part 2 (U4 trace-data) G1: CG-TD-B1 Answered and Applied
+**Timestamp**: 2026-12-25T05:29:32Z
+**User Input**: "HUMAN DECISION: CG-TD-B1 A"
+**AI Response**: "CG-TD-B1 A recorded in the plan (Answered, RV113). Applied: the references entry and its comment removed from contract/tsconfig.build.json (git diff 9679776 -- contract/tsconfig.build.json empty); { \"path\": \"./contract/tsconfig.span.json\" } added to the root tsconfig.build.json after ./contract/tsconfig.build.json; tsconfig.span.json's header comment names the root build. Plan: build-seam notes at G3 and G4 (packages/trace's and S5's tsconfig.build.json reference ../../contract/tsconfig.span.json; S5's Dockerfile copies contract/tsconfig.span.json and contract/span/; the image build proves it); section 6 records choice 6 (readTraces body limit 64 KiB, technology) and 7 (CG-TD-B1 A)."
+**Context**: CONSTRUCTION, U4 trace-data, Code Generation Part 2 G1; gate rerun next
+
+---
+
+## Code Generation Part 2 (U4 trace-data) G1: Gate Rerun; Step 16 Red on My Procedure; Stopped Uncommitted
+**Timestamp**: 2026-12-25T05:47:54Z
+**User Input**: "(none: RV113 step 4)"
+**AI Response**: "Gate rerun with CG-TD-B1 A applied, logs in /tmp/gen-69e9931b/g1/gate2/. Step 1 install 0, lockfile 0; 2 check:deps 0; 3 check:workflows 0; 4 build 0; 5 lint 0; 6 format:check 0; 7 check:code 0; 8 check:secrets 0; 9 check:breached 0; 10 check:generated 0; 11 check:contract 0; 12 db:test 0, pnpm test 0 (152 files passed, 10 skipped; 2143 tests passed, 33 skipped), db:test:stop 0; 13 audit 0. Step 14: S1 build 0 (the TS6053 red turned green), S1 check 0, S2 build 0 and check 0, S3 build 0, check 0, no migrations 0, S4 build 0, check 0, no migrations 0, rawJSON self-check 0 and its negative 0. Step 15: stack:init 0, stack:up 0, stack:smoke 0. Step 16 RED, an error in my procedure: test:e2e ran on the stack stack:smoke had used, without the restart from empty volumes that CI and U3's gates run first (audit, U3 G1: step 16 restart from empty volumes as CI does before e2e); e2e/agent-registration.test.ts failed at 'first authentication: 403' and 8 dependent tests (9 failed, 19 passed). Step 17 down -v 0. Steps 15 to 17 rerun in CI's order (rerun15-17/): stack:init 0, stack:up 0, stack:smoke 0; down -v 0, stack:up 0, build 0, test:e2e 27 passed, 1 failed on TC-AR-059's 30 s timeout only (environment, as the rules record it); down -v 0. Under RV113 step 4 (on any red result, stop, do not commit), G1 is not committed; the plan records step 16's corrected order. Docker was already running and is left running; no container remains."
+**Context**: CONSTRUCTION, U4 trace-data, Code Generation Part 2 G1; stopped before commit
+
+---
+
+## Construction — G1 commit (RV114, reviewer block received)
+**Timestamp**: 2026-12-25T18:53:31Z
+**User Input**: "soorma-core M2, RV114 (reissued by a new reviewer session): commit and push G1 on RV113's gate result, and stop after its CI
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first and copy its output; then append at the bottom with cat >> and a quoted heredoc (<<'EOF'). Quote the decision line in your reply.
+COMPACTION RULE: if your context is compacted during this turn, your first command afterwards reads this block back from audit.md, not from the plan or a transcript.
+
+VERIFIED STATE (review, 2026-12-25; each fact checked at its source)
+- HEAD and origin/dev are 9679776205fd986b4ff461c047a8313b38883af1 (dev CI run 51727150879 success). The stash is empty. git status --porcelain lists 23 paths. Your step 1 append makes audit.md, already one of them, change again.
+- The newest change among those paths is audit.md at 2026-12-25T05:47:55Z. Nothing has changed since your turn 113.
+- CG-TD-B1 A is applied. git diff 9679776 -- contract/tsconfig.build.json is empty. The root tsconfig.build.json gains exactly one reference, ./contract/tsconfig.span.json.
+- RV113's gate: steps 1 to 14 exited 0 (12-test.txt: 2143 passed, 33 skipped), and the S1 to S4 images built.
+- Step 16 rerun in CI's order (rerun15-17/16-e2e.txt): 27 passed, 1 failed. The failure is TC-AR-059's TestTimeoutError at 30000 ms, which the rules record as environment.
+- soorma-core has 0 open Dependabot alerts.
+- /tmp/gen-69e9931b/g1/gate2/ also holds U3's logs from 2026-12-22.
+
+RV114-Q1: A) commit G1 on RV113's gate result; B) rerun the whole gate from step 1 first, then commit.
+HUMAN DECISION: RV114-Q1 A
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Record RV114-Q1's answer, as the decision line gives it, at G1.7 in the plan and in audit.md. If the line says B, run the full gate from step 1 into /tmp/gen-69e9931b/g1/gate-3/ before step 3, and stop on any red result other than TC-AR-059's timeout.
+3. Commit G1 on dev with the 23 uncommitted paths. Leave out any git-ignored file.
+   - The message goes inline (heredoc to git commit -F -). It names G1's contents and CG-TD-B1 A, says "for #64", and ends with the trailer: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+   - Before committing, run your closing-keyword check on the message, as written and with line breaks joined: a closing keyword (close, fix, resolve and their forms) followed by #N, owner/repo#N or an issue URL. Read the result before you commit. A hit is a stop.
+4. Push. After a fetch, confirm that git rev-parse origin/dev equals the commit and that git status --short is empty.
+5. Watch dev's CI run for that SHA in the foreground until it finishes: gh run watch <id> --repo soorma-ai/soorma-core --exit-status. If the watch times out, run the same watch once more; that is not a rerun.
+   - Record the run ID and each job's conclusion.
+   - If e2e fails only on TC-AR-059's timeout, report it as environment. Rerun nothing.
+   - On any other red result, stop and report it with the failing job's log lines.
+6. Once CI is green:
+   - mark G1.7 [x] in the plan on disk;
+   - update aidlc-state.md;
+   - append the result to audit.md;
+   - commit and push those records (the plan is git-ignored and stays out of the commit), and watch that push's CI run as in step 5.
+7. Record in the plan's §4: from G2 on, each gate writes to a new folder, /tmp/gen-69e9931b/<group>/gate-<n>/, created with mkdir -p before use.
+8. Stop and report. Do not start G2.
+
+THE REPORT AT THIS STOP
+- The decision line, quoted.
+- Files changed, one line each.
+- Commit SHAs; origin/dev after a fetch; every CI run ID with each job's conclusion.
+- Lock-file status. git status --short.
+- Plan checkboxes for G1 as they are on disk.
+- The audit.md entries added, each with its timestamp.
+- Anything you decided without asking. Every open point, most critical first, each with your own recommendation, its reasoning and its sources, marked as yours.
+
+RULES AND WHERE THEY COME FROM
+- Workflow (CLAUDE.md, Plan-Level Checkbox Enforcement): tick plan checkboxes in the same step as the work.
+- Workflow (CLAUDE.md, Prompts Logging Requirements): audit.md is appended to only, at the bottom, with a timestamp copied from date -u.
+- Workflow (content-validation.md, Closing Keywords): write "for #N", never a closing keyword. Check as written and with line breaks joined.
+- Workflow and project: commit trailer Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>.
+- Human: test-first, red then green, for any code change. This round has no code change.
+- Human: every command runs in the foreground, with Bash timeout 600000. No background tasks.
+- Human: commit messages go inline, never in a /tmp message file. Any command that reads stdin with nothing piped to it gets < /dev/null.
+- Human (earlier round): stop after each group of the plan. This round covers G1's commit only.
+- Review: every timestamp, SHA and run ID is copied from the output of the command that produced it, never typed (hazard 27).
+- Review: a refused command is a stop, never retried in another form, even where the refusal invites another way (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+- Review: a red check is fixed, never rerun until it passes. Any red result in CI other than TC-AR-059's timeout is a stop.
+- Review: never shape code or tests to avoid a check.
+- Review: if the plan or design turns out silent, contradictory or wrong for any step here, stop and ask with a recommendation. Never edit the approved plan's steps or pick an answer.
+- Review: never end a process by PID or signal. No git stash, reset, checkout of files, rebase, amend or force-push.
+- Review: Docker is not needed in this round, unless the decision line says RV114-Q1 B. With A, run no docker or stack command.
+- Review: seams for deferred scope. G3's and G4's notes on tsconfig.span.json stay in the plan.
+- Review: Dependabot and dependency upgrades are the human's separate work. Add, remove or upgrade no package.
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict; don't silently follow either side.
+
+Network (log each call before it runs): git fetch and git push to origin (soorma-ai/soorma-core); gh run list, gh run view and gh run watch for soorma-ai/soorma-core.
+Reads: the soorma-core working tree; /tmp/gen-69e9931b/ (your scratch folder; the reviewer's is separate). Never ~/.claude, memory files included, and never any transcript.
+Allowed writes:
+- the 23 uncommitted paths, committed as they are;
+- the plan;
+- aidlc-docs/platform/m2-self-learning-loop/audit.md and aidlc-state.md;
+- /tmp/gen-69e9931b/.
+
+OUT OF BOUNDS: any code, test or contract change; any services/*/Dockerfile; packages/trace and S5 (G3, G4); starting G2; opening a PR, merging, tagging; repository settings, rulesets and alerts; CI workflow changes; rewriting record entries; editing the slice brief, any PRD, or any other repository."
+**AI Response**: "Block recorded as received (step 1). Next: record RV114-Q1 A at G1.7 and in audit.md, then commit G1."
+**Context**: Construction, G1 (commit and CI). Reviewer block RV114 received; decision line: HUMAN DECISION: RV114-Q1 A
+
+---
+
+## Construction — G1, RV114-Q1 answer recorded
+**Timestamp**: 2026-12-25T18:54:21Z
+**User Input**: "HUMAN DECISION: RV114-Q1 A"
+**AI Response**: "RV114-Q1 A recorded at G1.7 in the plan: G1 is committed on RV113's gate result (gate2/ steps 1 to 15 and 17; rerun15-17/ step 16: 27 passed, 1 failed on TC-AR-059's 30000 ms timeout, recorded as environment). No gate rerun, no docker or stack command this round. Next: closing-keyword check on the commit message, commit the 23 paths on dev, push, watch CI."
+**Context**: Construction, U4 trace-data, G1.7. Question RV114-Q1 (A: commit on RV113's gate result; B: rerun the gate first). Answer: A.
+
+---
+
+## Construction — G1 committed, pushed, CI green (RV114)
+**Timestamp**: 2026-12-25T19:03:01Z
+**User Input**: "(none since the RV114 block; acting on RV114 steps 3 to 7)"
+**AI Response**: "Closing-keyword check on the commit message, as written and with line breaks joined: no hit (the one keyword-like word, 'closed' in 'closed body', is followed by no reference). G1 committed on dev as 91fa8ee1b1ff3874ce6b8bcc79d61f0f07276611 (23 paths; no git-ignored file), message inline, 'for #64', trailer Co-Authored-By: Claude Opus 5.5. Pushed (9679776..91fa8ee); after a fetch origin/dev = 91fa8ee1b1ff3874ce6b8bcc79d61f0f07276611 and git status --short empty. Dev CI run 51832521232: success. Jobs: Build, check, and test: success; Changed files (does the image job run?): success; Images, image secret scans, stack smoke test, and the S1-stopped demonstration: success (e2e green, TC-AR-059 included); SBOM for main's commit: skipped; Dependency review: skipped. G1.7 ticked [x] in the plan; aidlc-state.md updated (G1 committed, G2 not started); plan section 4 records the per-gate log folder /tmp/gen-69e9931b/<group>/gate-<n>/ from G2 on. Network calls, logged before each ran (/tmp/gen-69e9931b/g1/commit/network.log): 18:55:15Z git push origin dev; 18:55:18Z git fetch origin; 18:55:23Z gh run list --commit 91fa8ee; 18:55:28Z gh run watch 51832521232 --exit-status; 19:02:25Z gh run view 51832521232. Next: commit and push these records, watch that run, then stop. G2 not started."
+**Context**: Construction, U4 trace-data, G1.7 complete. RV114-Q1 A.
+
+---
+
+## Construction — G2 (RV115, reviewer block received)
+**Timestamp**: 2026-12-25T19:24:08Z
+**User Input**: "soorma-core M2, RV115: U4 G2, the store (migrations 0007 and 0008, soorma_env_plane, P7's submitSpans), through its CI, then stop
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first and copy its output; then append at the bottom with cat >> and a quoted heredoc (<<'EOF').
+COMPACTION RULE: if your context is compacted during this turn, your first command afterwards reads this block back from audit.md, not from the plan or a transcript.
+
+VERIFIED STATE (review, 2026-12-25; each fact checked at its source)
+- origin/dev = HEAD = 928b1fbbe6f4d78d9d99503c40397952f1737253. The tree is clean.
+- G1 is 91fa8ee1b1ff3874ce6b8bcc79d61f0f07276611 (23 paths). CI run 51832521232 success: Build, check, and test; Changed files; and the images job, with e2e and TC-AR-059 passing.
+- Records commit 928b1fb (aidlc-state.md, audit.md): CI run 51833503098 success, with the images job skipped.
+- Both commit messages carry the trailer. closing_keywords.py finds no hit in either.
+- On disk, the plan has G1.1 to G1.7 [x]. §4 (line 429) holds the per-group gate-folder rule.
+- Infra §5 (construction/trace-data/infrastructure-design/infrastructure-design.md:132-169) asks of the privilege test more than plan step G2.1 lists:
+  - no UPDATE or DELETE on any table;
+  - nothing on grants, agent_credentials, registration_secrets or schema_migrations;
+  - no column of registrations beyond 0006's eight;
+  - CONNECT on the database and USAGE on public, with no CREATE;
+  - no other role getting anything on the trace tables at U4.
+- Tests that pin the migration list: packages/env-store/test/ingest-role.test.ts, store.test.ts and agent-credentials.test.ts. These are §3's E-6 to E-8; no other test pins it. smoke.ts has no exact-secrets check on the environment database.
+- Your open points from turn 114 are accepted:
+  - log the records commit's CI result as this round's first audit entry;
+  - leave gate2/ as it is.
+- Pacing is the human's earlier decision CG-TD-A1 A: stop after each group, once its gate, commit, push and green CI are done.
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Append the audit entry for 928b1fb's CI run 51833503098 (success), copying the run ID from gh run view output.
+3. Read the whole of G2 before writing any code:
+   - the plan's G2, §3 (E-6 to E-11, E-9 named for the user) and §4;
+   - Infra §5;
+   - BR-TD-17, 18 and 34, and the functional design's Departures 1;
+   - TC-TD-030 and the store halves of TC-TD-001 and 031;
+   - L1 rows 1a, 1e, 7 and 11, and I4;
+   - M1 U7's role precedent (ingest-role.test.ts, harness/roles.ts, harness/database.ts).
+   Collect every open point and, if there are any, stop once before code, most critical first, each with your recommendation.
+4. The review's check for G2.1 (TC-TD-030), run before any code:
+   - Hold the privilege test to Infra §5's test list, not only to G2.1's bullets.
+   - Write its expected set from §5's table, citing §5's line for each grant. Never derive it from 0007's text or the catalogue (review-checks 13).
+   - Make it exact: compare every table privilege type (SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER) on every table in public, plus column SELECT on registrations, so an extra grant fails.
+   - If you read G2.1 as deliberately narrower than §5, or §5 and a BR row disagree, stop and ask.
+5. Build G2.1 to G2.6 test-first, in the plan's order. Show each red run's failing assertion, then green. Tick each box on disk as its step is done.
+   - E-6 to E-11 are made only as §3 words them. Any other earlier test or assertion that changes is a stop.
+   - G2.6: re-run the refusal sweep for 0008 and report each test's single cause.
+6. G2.7, the gate (§4), into a new folder /tmp/gen-69e9931b/g2/gate-1/ (mkdir -p first):
+   - Steps 1 to 13 as §4 gives them, each a command of its own, with its exit code reported.
+   - Step 14: build S2, S3 and S4 with CI's image checks, and S1 for the stack.
+   - Step 15: pnpm stack:init, pnpm stack:up, pnpm stack:smoke.
+   - Step 16 as G1.7's note records it, in CI's order (ci.yml): docker compose -f deploy/local/compose.yaml down -v, pnpm stack:up, pnpm run build, pnpm test:e2e.
+   - Step 17: down -v, whatever the result.
+   - A failure of only TC-AR-059's timeout is environment: record it and go on. Any other red step: fix it, never rerun it until it passes. If the fix is not in the plan, add it as a step first, and stop if it changes an earlier unit's file beyond §3.
+7. Commit G2 on dev. The message goes inline (heredoc to git commit -F -), says "for #64", and ends with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+   - Run your closing-keyword check on the message first, as written and with line breaks joined.
+   - Push. After a fetch, confirm origin/dev equals the commit and git status --short is empty.
+   - Watch the CI run for that SHA in the foreground (gh run watch <id> --repo soorma-ai/soorma-core --exit-status). On a watch timeout, run the same watch once more.
+   - Any red result other than TC-AR-059's timeout is a stop.
+8. Once CI is green, write the records:
+   - tick G2.7 [x] in the plan on disk, with the commit and run;
+   - update aidlc-state.md;
+   - append the result to audit.md;
+   - commit and push the records, and watch that run.
+9. Stop and report. Do not start G3.
+
+THE REPORT AT THIS STOP
+- Files changed, one line each.
+- How each G2 design row was implemented (§5's grants and refusals, BR-TD-17, 18 and 34, Departures 1), with any departure.
+- The tests mapped to their TC IDs. Each changed earlier assertion with its E number and class, shown before and after.
+- Each red run's failing assertion.
+- Each gate step's exit code and the e2e pass and fail counts.
+- Commit SHAs; origin/dev after a fetch; every CI run ID with each job's conclusion.
+- Lock-file status. git status --short.
+- G2's plan checkboxes as they are on disk.
+- The audit entries added, each with its timestamp.
+- Anything you decided without asking. Every open point, most critical first, each with your own recommendation, reasoning and sources, marked as yours.
+
+RULES AND WHERE THEY COME FROM
+- Workflow (CLAUDE.md, Plan-Level Checkbox Enforcement): tick checkboxes in the same step as the work.
+- Workflow (CLAUDE.md, Prompts Logging): audit.md is appended to only, at the bottom, with timestamps copied from date -u.
+- Workflow (CLAUDE.md, L1 Domain Coverage Gate): G2's L1 rows need explicit implementation and verification targets before completion.
+- Workflow (code-generation.md, via plan §3): a change to an earlier unit's tests beyond §3 is a stop.
+- Workflow (content-validation.md, Closing Keywords): write "for #N", never a closing keyword.
+- Workflow and plan (Standing rules): any build-time question is classified under prd-gap-classification.md before it is resolved. A specification gap or a contract-backed question is a stop.
+- Human (plan approval, CG-TD-A2 A): Docker, images, the stack and e2e run in this gate under §4's conditions. Only the images G2 names, the test database and the stack's own containers and volumes; nothing pruned; never end a process by PID or signal.
+- Human (plan approval, CG-TD-A5 A, NFR-TD-16): add, remove or upgrade no package. pnpm-lock.yaml shows no diff in G2.
+- Human: test-first, red then green. Every command runs in the foreground with Bash timeout 600000; no background tasks. Commit messages go inline, never in a /tmp message file. Any command that reads stdin with nothing piped to it gets < /dev/null.
+- Review: if the design is silent or contradictory on a case, stop and ask with a recommendation; never pick an answer. A wrong step in the approved plan is a stop, not an edit.
+- Review: never shape code or tests to avoid a check. A red check is fixed, never rerun until it passes.
+- Review: a refused command is a stop, never retried in another form, even where the refusal invites another way (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+- Review: every timestamp, SHA and run ID is copied from the output of the command that produced it (hazard 27).
+- Review: no git stash, reset, checkout of files, rebase, amend or force-push. No removal inside a chain or a variable.
+- Review: before building on an earlier unit's contract or store item, read that unit's answered questions about it.
+- Review: Dependabot and dependency upgrades are the human's separate work.
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict; don't silently follow either side.
+
+Network (log each call before it runs; a scratch log copied into audit.md is fine):
+- git fetch and git push to origin (soorma-ai/soorma-core);
+- gh run list, gh run view and gh run watch for soorma-ai/soorma-core;
+- the npm registry, for pnpm install --frozen-lockfile and pnpm audit;
+- the image registries docker build pulls from.
+Reads: the soorma-core working tree, and PRDs only by git show <tag>:<path> at their recorded tags; /tmp/gen-69e9931b/ (your scratch folder; the reviewer's is separate). Never ~/.claude, memory files included, and never any transcript.
+Allowed writes:
+- G2's files as the plan's G2 table and §3 (E-6 to E-11) list them;
+- the plan;
+- aidlc-docs/platform/m2-self-learning-loop/audit.md and aidlc-state.md;
+- /tmp/gen-69e9931b/;
+- git-ignored files stack:init writes (if one would be tracked, stop).
+
+OUT OF BOUNDS: G3 and later (packages/trace, services/plane-gateway, P9, compose.yaml, ci.yml); earlier units' files or assertions beyond §3's G2 rows; contract changes; any services/*/Dockerfile; loosening a lint or type rule; package changes; rerunning a red check; opening a PR, merging, tagging; repository settings, rulesets and alerts; CI workflow changes; rewriting record entries; editing the slice brief, any PRD, or any other repository."
+**AI Response**: "Block recorded as received (step 1). Next: the audit entry for 928b1fb's CI run, then read all of G2 before any code."
+**Context**: Construction, U4 trace-data, G2 (the store). Reviewer block RV115 received.
+
+---
+
+## Construction — G1 records commit CI result (RV115 step 2)
+**Timestamp**: 2026-12-25T19:24:43Z
+**User Input**: "(none; RV115 step 2)"
+**AI Response**: "Records commit 928b1fbbe6f4d78d9d99503c40397952f1737253: dev CI run 51833503098 success (gh run view, 2026-12-25T19:24:43Z). Jobs: Build, check, and test: success; Changed files (does the image job run?): success; SBOM for main's commit: skipped; Dependency review: skipped; Images, image secret scans, stack smoke test, and the S1-stopped demonstration: skipped (no deployable file changed). Network: gh run view 51833503098 (logged in /tmp/gen-69e9931b/g2/network.log before it ran)."
+**Context**: Construction, U4 trace-data, G1 records closed out.
+
+---
+
+## Construction — G2 read-through: stop before code (RV115 step 3)
+**Timestamp**: 2026-12-25T19:27:48Z
+**User Input**: "(none; RV115 step 3: read all of G2, collect every open point, stop once before code)"
+**AI Response**: "G2 read in full: plan G2, section 3 (E-6 to E-11), section 4; Infra section 5 (:132 to :169); BR-TD-17, 18, 34 and Departures 1; TC-TD-030, the store halves of TC-TD-001 and 031; L1 rows 1a, 1e, 7, 11; I4; M1 U7's ingest-role.test.ts, harness roles.ts, database.ts, global-setup.ts; migrations 0001 to 0006; P7's record.ts and envelope-free.test.ts; env-roles.sql, the init script, env-pg_hba.conf, env.sh, stack-init.ts, compose-model.test.ts. Each question classified under prd-gap-classification.md: all three technology, none a specification gap or contract-backed. Stopped before code with three questions, written to the plan's section 7: CG-TD-B2 (blocking: the plane password's compose.yaml wiring, which env.sh and E-11's G2 half need and G2 neither lists nor allows; recommended A, four compose.yaml lines in G2); CG-TD-B3 (trace_items' columns: plan row vs business-logic-model.md section 6; recommended A, the design's list); CG-TD-B4 (S5's real trace statements are G3's; recommended A, stand-ins in G2.1 plus a G3 step running sql.ts as soorma_env_plane). No code, test or deploy file changed."
+**Context**: Construction, U4 trace-data, G2 before G2.1. Awaiting the human's answers to CG-TD-B2, B3, B4.
+
+---
+
+## Construction — G2 (RV116, reviewer block received)
+**Timestamp**: 2026-12-25T19:35:54Z
+**User Input**: "soorma-core M2, RV116: U4 G2 with CG-TD-B2 to B4 answered; build G2 through its CI, then stop
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first and copy its output; then append at the bottom with cat >> and a quoted heredoc (<<'EOF'). Quote the decision line in your reply.
+COMPACTION RULE: if your context is compacted during this turn, your first command afterwards reads this block back from audit.md, then RV115's block above it, not the plan or a transcript.
+
+VERIFIED STATE (review, 2026-12-25; each fact checked at its source)
+- HEAD = origin/dev = 928b1fbbe6f4d78d9d99503c40397952f1737253. Only audit.md is modified.
+- CG-TD-B2 holds:
+  - env.sh:12 runs under set -eu.
+  - compose.yaml:302-320 and :520-532 are the e- and e2-secrets-init secret lists; :750-785 are the top-level declarations.
+  - compose-model.test.ts:185-186 requires every secret env.sh copies to be listed in {env}-secrets-init.
+  - RV115's allowed writes left compose.yaml out. That was the review's miss.
+- CG-TD-B3 holds: business-logic-model.md §6 lists trace_items' parent, name, kind, times, status, the recognised kind and the stamps as columns, and leaves indexes to Code Generation.
+- CG-TD-B4 holds:
+  - plan G3.1 to G3.7 have no privilege step;
+  - packages/registry/src/registrations.ts:153 (sponsorForRecord) and :240 (agentFactsFromStore) exist.
+- Your expected privilege set for G2.1 matches Infra §5 (:136, :145-152, :158). attribution_records.id is a text primary key, so no sequence privilege is needed (as for S4 in 0006).
+- RV116-Q1 is the review's question about your trace_settings primary key (organization, project, environment, effective from), a refusal no design states:
+  A) keep it; "the row with the latest effective from" (business-logic-model.md §3) is then unique;
+  B) no uniqueness, and ask for a tie-break rule.
+
+HUMAN DECISION: CG-TD-B2 A; CG-TD-B3 A; CG-TD-B4 A; RV116-Q1 A
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Record each answer by its ID in the plan's §7 and in audit.md. Then amend the plan as the answers on the decision line direct, before any code, and list each amendment in your report. With the prefilled answers:
+   - CG-TD-B2 A: the G2 table gains compose.yaml: {env}-db-plane-password in both {env}-secrets-init lists and both top-level declarations, four entries in all. S5's service stays in G5.
+   - CG-TD-B3 A: the G2 0007 row follows business-logic-model.md §6's columns, plus the item as recorded as JSON text, plus one index for the read by recorded-at time.
+   - CG-TD-B4 A: G2.1 runs the shared real statements (registry agentFactsFromStore and sponsorForRecord, the revocation read, P7's insert for a submitSpans record with no chain), plus stand-in statements on the three trace tables, each marked as a stand-in in the test. G3 gains a step, before G3.7, that runs packages/trace's real statements as soorma_env_plane.
+   - RV116-Q1 A: trace_settings' primary key as you proposed, recorded in §6 as a decision.
+   If the line as sent differs from the prefilled answers, amend the plan to match it. Stop if that needs a judgment the answer doesn't give.
+3. G2.1's privilege test uses your expected set from turn 115, with one change from the review: the "other roles hold nothing on the trace tables" check loops over every role in pg_roles, skipping only the table owner, superusers and soorma_env_plane, instead of naming four roles.
+4. Build G2.1 to G2.6 test-first, in the plan's order, as RV115 steps 5 and 6 say:
+   - show each red run's failing assertion, then green;
+   - tick each box on disk as its step is done;
+   - make E-6 to E-11 only as §3 words them; any other earlier test or assertion that changes is a stop;
+   - your turn-115 choices stand: plane-role.test.ts holds G2.2 and G2.3, P7's test is a new it in envelope-free.test.ts, and global-setup.ts gains the plane password.
+5. G2.7, the gate, into a new folder /tmp/gen-69e9931b/g2/gate-1/ (mkdir -p first), exactly as RV115 step 6 gives it:
+   - §4 steps 1 to 13;
+   - step 14: S2, S3, S4 and S1;
+   - step 15: stack:init, stack:up, stack:smoke;
+   - step 16 in CI's order: down -v, stack:up, build, test:e2e;
+   - step 17: down -v.
+   TC-AR-059's timeout alone is environment. Any other red step is fixed, never rerun until it passes.
+6. Commit, push and watch CI as RV115 steps 7 and 8 say, then write the records and commit them.
+7. Stop and report, with RV115's report list. Do not start G3.
+
+RULES AND WHERE THEY COME FROM
+- RV115's rules, network list and reads hold unchanged for this round. RV115's block is in audit.md; read it there.
+- Workflow (code-generation.md, via plan §3): a change to an earlier unit's file or assertion beyond §3 and this block is a stop.
+- Workflow (CLAUDE.md, Plan-Level Checkbox Enforcement; Prompts Logging): tick checkboxes in the same step as the work; audit.md is appended to only, with timestamps copied from date -u.
+- Human (CG-TD-A2 A, A5 A): Docker, images, the stack and e2e under §4's conditions. pnpm-lock.yaml shows no diff in G2.
+- Human: test-first, red then green. Every command runs in the foreground with Bash timeout 600000. Commit messages go inline, say "for #64", never a closing keyword, and end with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Review: if the design is silent or contradictory on a case, stop and ask with a recommendation. A wrong step in the approved plan is a stop, not an edit. The amendments in step 2 are the human's.
+- Review: never shape code or tests to avoid a check. A refused command is a stop, never retried in another form (hazard 4). Every timestamp, SHA and run ID is copied from the command that produced it (hazard 27).
+- Review: no git stash, reset, checkout of files, rebase, amend or force-push.
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict.
+
+Allowed writes: RV115's list, plus deploy/local/compose.yaml for exactly the four {env}-db-plane-password entries in step 2.
+
+OUT OF BOUNDS: any other compose.yaml change (S5's service, ports, networks: G5); G3 and later code; earlier units' files or assertions beyond §3's G2 rows and this block; contract changes; any services/*/Dockerfile; package changes; loosening a lint or type rule; rerunning a red check; opening a PR, merging, tagging; settings, rulesets, alerts; CI workflow changes; rewriting record entries; editing the slice brief, any PRD, or any other repository."
+**AI Response**: "Block recorded as received (step 1). Decision line: HUMAN DECISION: CG-TD-B2 A; CG-TD-B3 A; CG-TD-B4 A; RV116-Q1 A. Next: record each answer in the plan's section 7 and here, amend the plan, then build G2.1 test-first."
+**Context**: Construction, U4 trace-data, G2. Reviewer block RV116 received.
+
+---
+
+## Construction — G2, CG-TD-B2 to B4 and RV116-Q1 answers recorded; plan amended
+**Timestamp**: 2026-12-25T19:36:55Z
+**User Input**: "HUMAN DECISION: CG-TD-B2 A; CG-TD-B3 A; CG-TD-B4 A; RV116-Q1 A"
+**AI Response**: "Answers recorded by ID in the plan's section 7: CG-TD-B2 A, CG-TD-B3 A, CG-TD-B4 A, RV116-Q1 A (a new entry). Plan amended, the human's amendments as RV116 step 2 gives them, before any code: (1) G2's table gains deploy/local/compose.yaml, {env}-db-plane-password in both {env}-secrets-init lists and both top-level declarations, four entries, S5's service stays in G5 (B2 A); section 3's code list gains them. (2) G2's 0007 row: trace_items takes business-logic-model.md section 6's columns (parent span, name, kind, start, end, status code, recognised kind, the six stamp columns), the item as recorded as JSON text, and one index (organization, project, environment, recorded at, trace, span) (B3 A); trace_settings' primary key (organization, project, environment, effective from) (RV116-Q1 A). (3) G2.1 gains two sub-bullets: the shared real statements plus marked stand-ins (B4 A), and the expected set from Infra section 5 with the pg_roles loop (RV116 step 3). (4) G3 gains G3.6a before G3.7: packages/trace's sql.ts statements run as soorma_env_plane (B4 A). (5) Section 6 gains decision 8 (RV116-Q1 A). The decision line matches the prefilled answers, so no judgment beyond them was needed."
+**Context**: Construction, U4 trace-data, G2, before G2.1.
+
+---
+
+## Construction — G2.1 to G2.6 built; stop before the gate on CG-TD-B5 (RV116)
+**Timestamp**: 2026-12-25T19:47:26Z
+**User Input**: "(none since RV116)"
+**AI Response**: "Built test-first in the plan's order. G2.1 red: the role absent (42704, runs/g2.1-red.txt), then with the role in env-roles.sql 7 failed, 3 passed (runs/g2.1-red2.txt). G2.2 red: 6 failed, 0007's tables absent (runs/g2.2-red.txt). G2.3 red: 7 failed, 5 passed (runs/g2.3-red.txt): submitSpans with no chain refused by attribution_envelope_bearing_operations; chained and human rows accepted; P7 throws; the controls pass. G2.4: E-6 to E-8 red (3 failed, the lists), then 0007, 0008, record.ts: 94 passed, 1 failed. G2.5: red 5 failed (E-11's two lists; the init script, pg_hba and env.sh wiring tests in plane-role.test.ts); green with the init script, env-pg_hba.conf, env.sh, stack-init.ts and compose.yaml's four entries: 217 passed, 1 failed (runs/g2.5-green2.txt). G2.6: the refusal sweep finds no earlier test using submitSpans; each keeps one cause. The one red is the 'no other role' check as RV116 step 3 words it: PostgreSQL 18.6's predefined pg_read_all_data (SELECT) and pg_write_all_data (INSERT, UPDATE, DELETE) hold rights on the three trace tables by definition, not by grant; nothing in the repository grants them. A red check is fixed, not rerun, and the fix needs a judgment the design and RV116 do not give, so I stopped before the gate (G2.7) and asked CG-TD-B5 in the plan's section 7 (recommended A: skip the predefined roles in the loop and require that no role is a member of either). Plan: G2.1, G2.2, G2.3, G2.5, G2.6 ticked; G2.4 and G2.7 not. Nothing committed; no gate run; no stack or image command run. Network: none this step."
+**Context**: Construction, U4 trace-data, G2, before G2.7. Awaiting CG-TD-B5.
+
+---
+
+## Construction — G2 (RV117, reviewer block received)
+**Timestamp**: 2026-12-25T19:51:07Z
+**User Input**: "soorma-core M2, RV117: CG-TD-B5 answered; finish G2 (G2.4 green, gate, commit, CI), then stop
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first and copy its output; then append at the bottom with cat >> and a quoted heredoc (<<'EOF'). Quote the decision line in your reply.
+COMPACTION RULE: if your context is compacted during this turn, your first command afterwards reads this block back from audit.md, then RV116's and RV115's blocks above it, not the plan or a transcript.
+
+VERIFIED STATE (review, 2026-12-25; each fact checked at its source)
+- HEAD = origin/dev = 928b1fbbe6f4d78d9d99503c40397952f1737253.
+- Uncommitted: 17 modified files, plus 0007_trace_data.sql, 0008_attribution_submit_spans.sql and plane-role.test.ts, which are new. pnpm-lock.yaml has no diff.
+- The compose.yaml diff is exactly the four {env}-db-plane-password entries.
+- 0007's grants match Infra §5's table. 0008's two constraints are 0004's and 0005's checks with submitSpans added, and 0008 grants nothing.
+- CG-TD-B5 holds. Your probe on soorma-db-test (PostgreSQL 18.6) shows pg_read_all_data holding SELECT and pg_write_all_data holding INSERT, UPDATE and DELETE on a table with every grant revoked. That gives the 12 rows of the red test, which comes from the wording of RV116 step 3 (the review's error).
+- Your trace_settings.set_by foreign key to attribution_records is accepted. It enforces business-logic-model.md §3's "set-by reference pointing to its attribution record".
+
+HUMAN DECISION: CG-TD-B5 A
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Record CG-TD-B5's answer, as the decision line gives it, in the plan's §7 and in audit.md. Amend G2.1's note to match it.
+3. Apply the answer test-first. With A:
+   - the "no other role" loop also skips the predefined pg_ roles;
+   - a new assertion requires that no role is a member of pg_read_all_data or pg_write_all_data, read from pg_auth_members.
+   Show the new membership assertion failing first, against a control: in the test, grant one throwaway test role membership in pg_read_all_data, and show the assertion catches it. Then remove that grant and show it green.
+   If the line as sent says B, implement B the same way, test-first, and stop if B needs a judgment the answer doesn't give.
+4. Finish G2.4 (E-6 to E-8 green) and confirm every G2 test passes. Tick G2.4 on disk.
+5. G2.7, the gate, into a new folder /tmp/gen-69e9931b/g2/gate-1/ (mkdir -p first), exactly as RV115 step 6 gives it:
+   - §4 steps 1 to 13;
+   - step 14: S2, S3, S4 and S1;
+   - step 15: stack:init, stack:up, stack:smoke;
+   - step 16 in CI's order: down -v, stack:up, build, test:e2e;
+   - step 17: down -v.
+   TC-AR-059's timeout alone is environment. Any other red step is fixed, never rerun until it passes. If the fix is not in the plan, add it as a step first, and stop if it changes an earlier unit's file beyond §3.
+6. Commit, push and watch CI as RV115 steps 7 and 8 say, then write the records and commit and push them.
+7. Stop and report, with RV115's report list. Do not start G3.
+
+RULES AND WHERE THEY COME FROM
+- RV115's rules, network list and reads, and RV116's allowed writes, hold unchanged. Both blocks are in audit.md; read them there.
+- Review: a scratch object in the throwaway test database is fine. Describe it as written, not as "read-only". Nothing against the stack's databases except through the gate's own steps.
+- Workflow (code-generation.md, via plan §3): a change to an earlier unit's file or assertion beyond §3 and RV116 is a stop.
+- Human: test-first, red then green. Every command runs in the foreground with Bash timeout 600000. Commit messages go inline, say "for #64", never a closing keyword, and end with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Review: prefer one Edit tool call per change for test and source edits, not a scripted replace.
+- Review: if the design is silent or contradictory on a case, stop and ask with a recommendation. Never shape code or tests to avoid a check. A refused command is a stop, never retried in another form (hazard 4). Every timestamp, SHA and run ID is copied from the command that produced it (hazard 27).
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict.
+
+OUT OF BOUNDS: G3 and later code; any compose.yaml change beyond RV116's four entries; earlier units' files or assertions beyond §3's G2 rows; contract changes; any services/*/Dockerfile; package changes; loosening a lint or type rule; rerunning a red check; opening a PR, merging, tagging; settings, rulesets, alerts; CI workflow changes; rewriting record entries; editing the slice brief, any PRD, or any other repository."
+**AI Response**: "Block recorded as received (step 1). Decision line: HUMAN DECISION: CG-TD-B5 A. Next: record the answer in the plan's section 7 and G2.1's note, then apply it test-first with the membership control."
+**Context**: Construction, U4 trace-data, G2. Reviewer block RV117 received.
+
+---
+
+## Construction — G2, CG-TD-B5 answer recorded
+**Timestamp**: 2026-12-25T19:51:58Z
+**User Input**: "HUMAN DECISION: CG-TD-B5 A"
+**AI Response**: "CG-TD-B5 A recorded in the plan's section 7; G2.1's note amended: the 'no other role' loop also skips PostgreSQL's predefined pg_ roles, and a second assertion requires that no role is a member of pg_read_all_data or pg_write_all_data (pg_auth_members), shown red first against a control membership on a throwaway role in the test server, then green."
+**Context**: Construction, U4 trace-data, G2.1.
+
+---
+
+## Construction — G2 committed, pushed, CI green (RV117)
+**Timestamp**: 2026-12-25T20:15:23Z
+**User Input**: "(none since RV117; acting on RV117 steps 3 to 6)"
+**AI Response**: "CG-TD-B5 A applied test-first: the 'no other role' loop skips PostgreSQL's predefined pg_ roles; a new assertion requires no member of pg_read_all_data or pg_write_all_data (pg_auth_members). Red against a control (a throwaway role, soorma_control_a52c69e6, created on the test server, made a member of pg_read_all_data, caught by the assertion, then dropped; /tmp/gen-69e9931b/g2/runs/b5-red.txt); the control removed from the test: green (runs/b5-green.txt: env-store, attribution, deploy, 26 files, 219 passed). G2.4 ticked. Gate G2.7 into /tmp/gen-69e9931b/g2/gate-1/: the first run red at step 6, format:check (Prettier's layout of my own G2 lines in harness/database.ts and plane-role.test.ts); fixed as plan step G2.6a, added before the fix, layout only; the gate then ran again from step 1 (gate-1/run-2/): steps 1 to 13 exit 0 (2170 passed, 33 skipped; audit: no known vulnerabilities), step 14 S1 to S4 built with CI's checks, all exit 0; step 15 stack:init, stack:up, stack:smoke exit 0; step 16 down -v, stack:up, build, test:e2e exit 0 (28 passed, 1 skipped); step 17 down -v exit 0. Closing-keyword check on the message, as written and joined: no hit. Committed on dev as 4a700bb63086eeb7497dd061f1fab7c2effdfe06 (20 paths), message inline, 'for #64', trailer Co-Authored-By: Claude Opus 5.5. Pushed (928b1fb..4a700bb); after a fetch origin/dev = 4a700bb63086eeb7497dd061f1fab7c2effdfe06, git status --short empty. Dev CI run 51841173889: success. Jobs: Build, check, and test: success; Changed files (does the image job run?): success; Images, image secret scans, stack smoke test, and the S1-stopped demonstration: success; SBOM for main's commit: skipped; Dependency review: skipped. Plan: G2.1 to G2.7 and G2.6a ticked; aidlc-state.md updated (G2 committed, G3 not started). Network, logged before each ran (/tmp/gen-69e9931b/g2/network.log): 19:55:00Z and 19:57:07Z pnpm install --frozen-lockfile (npm registry); 20:00:35Z pnpm audit; 20:00:46Z docker build S1 to S4 (image registries); 20:08:00Z git push origin dev; 20:08:03Z git fetch origin; 20:08:08Z gh run list --commit 4a700bb; 20:08:13Z gh run watch 51841173889; 20:15:00Z gh run view 51841173889. Next: commit and push these records, watch that run, stop. G3 not started."
+**Context**: Construction, U4 trace-data, G2.7 complete.
+
+---
+
+## Construction — G3 (RV118, reviewer block received)
+**Timestamp**: 2026-12-25T20:25:19Z
+**User Input**: "soorma-core M2, RV118: U4 G3, packages/trace (judge, identity, ingest, read, facts), through its CI, then stop
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first and copy its output; then append at the bottom with cat >> and a quoted heredoc (<<'EOF').
+COMPACTION RULE: if your context is compacted during this turn, your first command afterwards reads this block back from audit.md, not from the plan or a transcript.
+
+VERIFIED STATE (review, 2026-12-25; each fact checked at its source)
+- origin/dev = HEAD = 0b0719c0ad6db7e3d924c2df571b105f84285885. The tree is clean.
+- G2 is 4a700bb63086eeb7497dd061f1fab7c2effdfe06 (20 paths). CI run 51841173889 success, images and e2e included.
+- Records commit 0b0719c: CI run 51842119149 success, with the images job skipped.
+- Both commit messages carry the trailer. closing_keywords.py finds no hit. pnpm-lock.yaml has no diff since 928b1fb.
+- CG-TD-B5 A is in plane-role.test.ts:250 and :273-284. Its red against the control role soorma_control_a52c69e6 is in your transcript.
+- Your turn-117 choices are accepted: the whole gate rerun after G2.6a, and the pg_ prefix match. Your open points are accepted: log 0b0719c's CI first, and log stack image pulls as network calls from G4 on.
+- Every workspace package has a reference in the root tsconfig.build.json (lines 5-71) and a row in README.md's Packages table (around line 189). Plan G3's table lists neither for packages/trace.
+- tools/checks/code.ts:22-36 (sourceProjects) walks packages/*/tsconfig.json, so the code checks reach packages/trace with no list edit.
+- Pacing is the human's earlier decision CG-TD-A1 A: stop after each group.
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Append the audit entry for 0b0719c's CI run 51842119149 (success), copying the run ID from gh run view output.
+3. Read the whole of G3 before writing any code:
+   - the plan's G3 (G3.1 to G3.7 and G3.6a) and §4;
+   - BR-TD-05 to 22, 25 to 27, 30, 33 and 34;
+   - NFR-TD-07, 10 and 13; DO-9;
+   - G3's TCs and L1 rows, and I1, I3, I4;
+   - U2's answered questions on what G3 consumes: SC-FD-A2 B, A3 A, A9 A, A10 B, A17 A, A20 A; SC-NFR-Q3 G, Q7 A, Q10 A; CG-SC-A5 A (the fixture judge), CG-SC-A6 A.
+   Collect every open point (a silent or contradictory design case, a plan step that can't be built as written, a needed change to an earlier unit's file). If there are any, stop once before code, most critical first, each with your recommendation, reasoning and sources.
+4. Lay out packages/trace like packages/attribution:
+   - package.json with private, "license": "FSL-1.1-ALv2", and the source/types/default exports;
+   - tsconfig.json and tsconfig.build.json, which references ../../contract/tsconfig.span.json (CG-TD-B1 A);
+   - the FSL-1.1-ALv2 SPDX header on every new file.
+   The review foresees by kind two composition-only additions to earlier files: one root tsconfig.build.json reference to ./packages/trace/tsconfig.build.json, and one README.md Packages-table row for trace. Make them if your reading confirms the convention, and list each in your report. Any other change outside the G3 table is a stop.
+5. Lock file (plan §4 step 1 for G3, CG-TD-A5 A): run pnpm install once, then show the pnpm-lock.yaml diff. It must hold only an importers entry for packages/trace naming versions already in the lock file, with no packages: or snapshots: change. Anything else is a stop: no reverting, no retrying.
+6. Build G3.1 to G3.6a test-first, in the plan's order. Show each red run's failing assertion, then green. Tick each box on disk as its step is done. The review's points for these tests:
+   - Every expected set (bounds, reasons, fixture outcomes) comes from bounds.json, U2's fixtures and the shared reason module, never from packages/trace's own code (review-checks 13).
+   - The edge tests the plan names must run against the real store under db:test: 513 items with the last one malformed; the content budget at Bc and Bc + 1; the parallel race on one identity (NFR-TD-07); the fixed statement count.
+   - Add one test that drops and errors log by pointer only: no content value, attribute value, body, credential or cursor in any log line (BR-TD-31; plan Standing rules).
+   - G3.6a runs sql.ts's real statements as soorma_env_plane, using the harness's ENV_PLANE.
+7. G3.7, the gate, into a new folder /tmp/gen-69e9931b/g3/gate-1/ (mkdir -p first): §4 steps 1 to 13, each a command of its own, with its exit code reported (step 12 with the test database as §4 gives it). Steps 14 to 17 don't run in G3 (CG-TD-A2). Any red step is fixed, never rerun until it passes. If the fix is not in the plan, add it as a step first.
+8. Commit G3 on dev. The message goes inline (heredoc to git commit -F -), says "for #64", and ends with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+   - Run your closing-keyword check first.
+   - Push. After a fetch, confirm origin/dev equals the commit and git status --short is empty.
+   - Watch the CI run in the foreground (gh run watch <id> --repo soorma-ai/soorma-core --exit-status; on a timeout, the same watch once more).
+   - Any red result is a stop.
+9. Once CI is green, write the records:
+   - tick G3.7 [x] in the plan on disk;
+   - update aidlc-state.md;
+   - append the result to audit.md;
+   - commit and push the records, and watch that run.
+10. Stop and report. Do not start G4.
+
+THE REPORT AT THIS STOP
+- Files changed, one line each, with the two root additions marked if made.
+- How each G3 BR and NFR row was implemented, with any departure.
+- The tests mapped to their TC IDs.
+- Each red run's failing assertion.
+- The lock-file diff, shown.
+- Each gate step's exit code, and the test counts.
+- Commit SHAs; origin/dev after a fetch; every CI run ID with each job's conclusion.
+- git status --short.
+- G3's plan checkboxes as they are on disk.
+- The audit entries added, each with its timestamp.
+- Anything you decided without asking. Every open point, most critical first, each with your own recommendation, reasoning and sources, marked as yours.
+
+RULES AND WHERE THEY COME FROM
+- Workflow (CLAUDE.md, Plan-Level Checkbox Enforcement; Prompts Logging): tick checkboxes in the same step as the work; audit.md is appended to only, with timestamps copied from date -u.
+- Workflow (CLAUDE.md, L1 Domain Coverage Gate): G3's L1 rows need explicit implementation and verification targets.
+- Workflow and plan (Standing rules): any build-time question is classified under prd-gap-classification.md before it is resolved. A specification gap or a contract-backed question is a stop. PRDs are read only with git show <tag>:<path> at their recorded tags.
+- Workflow (code-generation.md, via plan §3): a change to an earlier unit's file or assertion is a stop, except the two composition-only additions in step 4.
+- Human (CG-TD-A5 A; NFR-TD-16): add, remove or upgrade no registry package. Ajv 8.20.0 is already in the tree.
+- Human: test-first, red then green. Every command runs in the foreground with Bash timeout 600000; no background tasks. Commit messages go inline, never in a /tmp message file. Any command that reads stdin with nothing piped to it gets < /dev/null.
+- Review: if the design is silent or contradictory on a case, stop and ask with a recommendation; never pick an answer. A wrong step in the approved plan is a stop, not an edit.
+- Review: never shape code or tests to avoid a check. A red check is fixed, never rerun until it passes. A failing CI run is a stop.
+- Review: a refused command is a stop, never retried in another form, even where the refusal invites another way (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+- Review: every timestamp, SHA and run ID is copied from the output of the command that produced it (hazard 27).
+- Review: prefer one Edit or Write tool call per change, not a scripted replace. Any heredoc is quoted.
+- Review: no git stash, reset, checkout of files, rebase, amend or force-push.
+- Review: Docker only for the test database (db:test, db:test:stop). No image build or stack command in G3.
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict; don't silently follow either side.
+
+Network (log each call before it runs; a scratch log copied into audit.md is fine):
+- git fetch and git push to origin (soorma-ai/soorma-core);
+- gh run list, gh run view and gh run watch for soorma-ai/soorma-core;
+- the npm registry, for pnpm install and pnpm audit.
+Reads: the soorma-core working tree, and PRDs only by git show <tag>:<path>; /tmp/gen-69e9931b/ (your scratch folder; the reviewer's is separate). Never ~/.claude, memory files included, and never any transcript.
+Allowed writes:
+- packages/trace/ (new);
+- pnpm-lock.yaml, for the importers entry only;
+- the root tsconfig.build.json and README.md, for the one addition each in step 4;
+- the plan;
+- aidlc-docs/platform/m2-self-learning-loop/audit.md and aidlc-state.md;
+- /tmp/gen-69e9931b/.
+
+OUT OF BOUNDS: G4 and later (services/plane-gateway, P9, tenancy, compose.yaml, ci.yml, Dockerfiles); changes to contract/, packages/env-store, packages/attribution or any other earlier package; loosening a lint or type rule; package changes; image builds and stack commands; rerunning a red check; opening a PR, merging, tagging; settings, rulesets, alerts; CI workflow changes; rewriting record entries; editing the slice brief, any PRD, or any other repository."
+**AI Response**: "Block recorded as received (step 1). Next: the audit entry for 0b0719c's CI run, then read all of G3 before any code."
+**Context**: Construction, U4 trace-data, G3 (packages/trace). Reviewer block RV118 received.
+
+---
+
+## Construction — G2 records commit CI result (RV118 step 2)
+**Timestamp**: 2026-12-25T20:25:51Z
+**User Input**: "(none; RV118 step 2)"
+**AI Response**: "Records commit 0b0719c0ad6db7e3d924c2df571b105f84285885: dev CI run 51842119149 success (gh run view). Jobs: Build, check, and test: success; Changed files (does the image job run?): success; Dependency review: skipped; SBOM for main's commit: skipped; Images, image secret scans, stack smoke test, and the S1-stopped demonstration: skipped (no deployable file changed). Network: gh run view 51842119149, logged in /tmp/gen-69e9931b/g3/network.log before it ran."
+**Context**: Construction, U4 trace-data, G2 records closed out.
+
+---
+
+## Construction — G3 read-through: stop before code (RV118 step 3)
+**Timestamp**: 2026-12-25T20:31:36Z
+**User Input**: "(none; RV118 step 3: read all of G3, collect every open point, stop once before code)"
+**AI Response**: "G3 read: the plan's G3 (G3.1 to G3.7, G3.6a), section 4 and the standing rules; business-rules.md BR-TD-01 to 35 (in full) and Departures; NFR-TD-07, 10, 13; DO-9 (BR-TD-09, NFR-TD-13); G3's TCs (titles, and TC-TD-003, 004, 024, 026 in full); the L1 rows and I1, I3, I4 (plan section 1); U2's answers as audit.md records them (SC-FD-A2 B, A3 A, A9 A, A10 B, A17 A, A20 A; SC-NFR-Q3 G, Q7 A, Q10 A; CG-SC-A5 A, A6 A); contract/span-contract/v1 (bounds.json, structure.json, the schema's definitions, span-contract.md sections Kinds, Platform calls, Continuation, Events, Structure and content, Sampling, Item judgement, Bounds); contract/span/reasons.ts; the contract check's fixture judge and validator; service-kit's contract-validator; @soorma/jcs's exports; S4's raw-JSON self-check; OBS @ prd-observability-v1.2 prd.md, read with git show at its tag, for the environment stamp. Each question classified under prd-gap-classification.md: all four technology, none a specification gap or contract-backed. Stopped before code with four questions in the plan's section 7: CG-TD-C1 (blocking: the judge needs yaml 2.9.1, already in the lock file, to load components.openapi.yaml the way the contract's validator does, so the shared reason table's schema paths match; G3's table lists it not; recommended A, add it, importers only); CG-TD-C2 (v1's platform-call operation IDs are not published as data; recommended A, the operation IDs with x-soorma-since at most 0.2.0, less submitSpans); CG-TD-C3 (soorma.environment's value; recommended A, the environment identifier alone); CG-TD-C4 (rootSubmittingInstance with two parentless items; recommended A, the earliest recorded). No file outside the records changed; no pnpm install run."
+**Context**: Construction, U4 trace-data, G3 before G3.1. Awaiting CG-TD-C1 to C4.
+
+---
+
+## Construction — G3 (RV119, reviewer block received)
+**Timestamp**: 2026-12-25T20:40:17Z
+**User Input**: "soorma-core M2, RV119: CG-TD-C1 to C4 answered; build G3 (packages/trace) through its CI, then stop
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first and copy its output; then append at the bottom with cat >> and a quoted heredoc (<<'EOF'). Quote the decision line in your reply.
+COMPACTION RULE: if your context is compacted during this turn, your first command afterwards reads this block back from audit.md, then RV118's block above it, not the plan or a transcript.
+
+VERIFIED STATE (review, 2026-12-25; each fact checked at its source)
+- HEAD = origin/dev = 0b0719c0ad6db7e3d924c2df571b105f84285885. Only audit.md is modified.
+- CG-TD-C1 holds: contract/scripts/validator.ts:102-112 parses components.openapi.yaml; yaml 2.9.1 is in pnpm-lock.yaml (:1799); DEPENDENCIES.md:37 has its row.
+- DEPENDENCIES.md:36-37 (ajv, yaml) list each package that uses them. tools/checks/register.ts:13-24 checks names only, so the gate passes either way, but the rows go stale without packages/trace.
+- CG-TD-C2 holds: span-contract.md:80-90 writes out only the fixed names, plus "the client contract operation's operationId".
+- CG-TD-C3 holds: plane-gateway.openapi.yaml:306-315 and span-contract.md:220 fix seven stamps, soorma.environment as one stringValue, its value unstated.
+- CG-TD-C4: BR-TD-30 assumes one parentless root; OBS v1.2 doesn't define two. prd-eval-v1.0's offline binding needs "the trace rooted in a span the binding instance submitted" (eval prd.md:370, :966, :1185; the human's P4 decision), and it reads rootSubmittingInstance.
+  - The review's reasoning against A: a recipient learns the trace identifier from the delivered context (OBS prd.md:350). A root span ends, so exports, last (the review's inference from OpenTelemetry, not tested). So a recipient's parentless span could be recorded first and take the root.
+  - B returns "absent", which BR-TD-30 already allows, and Eval refuses: it fails closed.
+- Your turn-118 choices are accepted: the one-item judging, the sponsor lookup passed in by S5, one clock time per transaction, array statements, the keys-first read, the cursor digest, decimal strings for intValue stamps.
+- parseRawNumbers in place of JSON.rawJSON is a departure from the plan's G3 read.ts row (JSON.rawJSON takes only primitive JSON text).
+
+HUMAN DECISION: CG-TD-C1 A; CG-TD-C2 A; CG-TD-C3 A; CG-TD-C4 B
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Record each answer by its ID in the plan's §7 and in audit.md. Amend the plan before any code, as the answers on the decision line direct, and list each amendment in your report. With the prefilled answers:
+   - C1 A: the G3 table gains yaml 2.9.1 (importers only, as CG-TD-A5).
+   - C2 A: the recognition list rule goes in §6 as a decision, with a seam note: the rule is to be written into span-contract.md §Platform calls at its next change.
+   - C3 A: the environment identifier alone.
+   - C4 B: rootSubmittingInstance is absent when more than one parentless item of the trace is recorded. Add a G3.6 test: two parentless items from two instances give no rootSubmittingInstance.
+   - Record the parseRawNumbers departure at G3's read.ts row.
+   If the line as sent differs, follow it, and stop if it needs a judgment the answer doesn't give.
+3. In your report, answer the review's reasoning on C4 with your own view and sources, marked as yours. If you find it wrong, say so: the human may revisit C4 before G6's PR.
+4. Then RV118 steps 4 to 10 unchanged: the layout (with the root tsconfig.build.json reference and the README Packages row), the lock file, G3.1 to G3.6a test-first, the gate into /tmp/gen-69e9931b/g3/gate-1/, the commit, CI, records, and the stop.
+   - Add packages/trace to DEPENDENCIES.md's ajv and yaml rows: the Used by column, and the development or runtime column as its use is. List the change in your report.
+
+RULES AND WHERE THEY COME FROM
+- RV118's rules, network list, reads and report list hold unchanged. RV118's block is in audit.md; read it there.
+- Allowed writes: RV118's list, plus DEPENDENCIES.md for the two row changes in step 4.
+- Workflow and plan (Standing rules): any further build-time question is classified under prd-gap-classification.md before it is resolved. A specification gap or a contract-backed question is a stop.
+- Human: test-first, red then green. Every command runs in the foreground with Bash timeout 600000. Commit messages go inline, say "for #64", never a closing keyword, and end with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Review: if the design is silent or contradictory on a case, stop and ask with a recommendation; never pick an answer. Never shape code or tests to avoid a check. A refused command is a stop, never retried in another form (hazard 4). Every timestamp, SHA and run ID is copied from the command that produced it (hazard 27).
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict.
+
+OUT OF BOUNDS: RV118's list unchanged. In particular: no contract change (C2's seam note goes in the plan only), G4 and later, earlier packages' code, image builds and stack commands, opening a PR, merging, tagging."
+**AI Response**: "Block recorded as received (step 1). Decision line: HUMAN DECISION: CG-TD-C1 A; CG-TD-C2 A; CG-TD-C3 A; CG-TD-C4 B. Next: record the answers in the plan's section 7 and here, amend the plan, then build G3."
+**Context**: Construction, U4 trace-data, G3. Reviewer block RV119 received.
+
+---
+
+## Construction — G3, CG-TD-C1 to C4 answers recorded; plan amended
+**Timestamp**: 2026-12-25T20:41:09Z
+**User Input**: "HUMAN DECISION: CG-TD-C1 A; CG-TD-C2 A; CG-TD-C3 A; CG-TD-C4 B"
+**AI Response**: "Answers recorded by ID in the plan's section 7. Plan amended before any code: (1) C1 A: G3's package row gains yaml 2.9.1, importers only (CG-TD-A5). (2) C2 A: section 6 decision 9, the platform-call list rule (the four names plus every operationId with x-soorma-since at most 0.2.0, less submitSpans), with the seam note that the rule is to be written into span-contract.md section Platform calls at its next change. (3) C3 A: G3's stamp.ts row: soorma.environment is the environment identifier alone. (4) C4 B: G3's facts.ts row: rootSubmittingInstance absent when more than one parentless item of the trace is recorded; G3.6 gains the test (two parentless items from two instances: no rootSubmittingInstance). (5) G3's read.ts row records the parseRawNumbers departure (JSON.rawJSON takes only primitive JSON text). The decision line matches the prefilled answers."
+**Context**: Construction, U4 trace-data, G3 before the layout.
+
+---
+
+## Construction — G3 built and gated; commit held for CG-TD-C5 and C6 (RV119 steps 4 to 7)
+**Timestamp**: 2026-12-25T21:24:26Z
+**User Input**: "(none: RV119's steps continued)"
+**AI Response**: "Layout as RV118 step 4: packages/trace (package.json, tsconfig.json, tsconfig.build.json referencing ../../contract/tsconfig.span.json), plus two composition additions: the root tsconfig.build.json reference and README.md's Packages row. DEPENDENCIES.md: packages/trace added to the ajv and yaml rows' Used by and runtime columns, the rest of the table realigned by Prettier (padding only). Lock file: one pnpm install, whose diff is only the packages/trace importers entry (five workspace links, ajv 8.20.0, yaml 2.9.1), with no packages: or snapshots: change. G3.1 to G3.6a built test-first and ticked. Red runs: each new test file first failed at import (no source yet); the settings unreadable-threshold test failed on its assertion (the promise resolved instead of rejecting); four failures were the generator's own test mistakes, each fixed in the test: fixture 40's per-item kinds, a two-value AnyValue (type under SC-NFR-Q8 A), the drop order, and a missing-attribute helper. packages/trace: 9 test files, 267 tests, green. Gate-1 (/tmp/gen-69e9931b/g3/gate-1/), section 4 steps 1 to 13: every step exit 0. Step 12: 162 files passed, 10 skipped; 2437 tests passed, 33 skipped (G2's gate was 153 and 10, 2170 and 33: the difference is packages/trace's 9 files and 267 tests). Step 13: no known vulnerabilities. Step 1b compares the lock after --frozen-lockfile with the copy taken after the one install, because HEAD lacks the new importers entry. Network calls logged in /tmp/gen-69e9931b/g3/network.log: 20:42:45Z pnpm install; 21:19:18Z pnpm install --frozen-lockfile; 21:22:56Z pnpm audit. G3.7 not ticked; no commit, no push, no records commit. Open points added to the plan's section 7, most critical first. (1) CG-TD-C5, contract-backed, blocking: which recognised kind an item matching two recognitions is recorded with (two keys, or a key and a platform call's kind and name). Built to fail closed (JudgeError) as a placeholder. Recommendation A: the first in SC section Kinds' order, with a seam note for span-contract.md. (2) CG-TD-C6, blocking: TC-TD-017's 'U2's maximum-size fixture' is not a file; TC-SC-009 measures the item analytically (16,273,652 bytes). Recommendation A: build it in test support from the schema and bounds.json, assert its size equals U2's number, and submit it through ingest. (3) CG-TD-C7, not blocking G3: a drop warning's pointer carries a submitter-chosen member name of unbounded length. Recommendation A: S5's logger in G4 writes tokens over 128 characters as their length. Decided without asking (technology), to report: an unmapped Ajv error throws JudgeError (fail closed); a content value with no RFC 8785 form is type; an unknown capture value is treated as drop_content (contentStateOf); a stored threshold that is not a SamplingThreshold is UnavailableError (BR-TD-19); parent_span_id absent or empty is stored null; an absent resource or scope is recorded as {} (TraceItem requires both); drops are logged after the commit; within-submission drops are de-duplicated by pointer; the platform list holds 'subscribe {destination}' as 'subscribe ' plus at least one character; read.ts passes window bounds to the store as text, so microseconds survive; JudgeError propagates from ingest for S5 (G4) to map."
+**Context**: Construction, U4 trace-data, G3. Stop before the commit: two blocking open points.
+
+---
+
+## Construction — G3 (RV120, reviewer block received)
+**Timestamp**: 2026-12-25T22:18:26Z
+**User Input**: "soorma-core M2, RV120: CG-TD-C5 to C7 answered; finish G3 (C5 and C6 test-first, gate-2, commit, CI), then stop
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first and copy its output; then append at the bottom with cat >> and a quoted heredoc (<<'EOF'). Quote the decision line in your reply.
+COMPACTION RULE: if your context is compacted during this turn, your first command afterwards reads this block back from audit.md, then RV119's and RV118's blocks above it, not the plan or a transcript.
+
+VERIFIED STATE (review, 2026-12-25; each fact checked at its source)
+- HEAD = origin/dev = 0b0719c0ad6db7e3d924c2df571b105f84285885. Nothing is committed.
+- Uncommitted: packages/trace/ (27 new files), plus DEPENDENCIES.md, README.md, tsconfig.build.json, pnpm-lock.yaml and audit.md.
+- The pnpm-lock.yaml diff is one importers entry for packages/trace: five workspace links, ajv 8.20.0, yaml 2.9.1. No packages: or snapshots: change.
+- The DEPENDENCIES.md word diff is four packages/trace additions (ajv and yaml rows, Used by and runtime columns). Every new non-JSON file carries the FSL header; the JSON files can't, as in packages/attribution.
+- After your 20:47 compaction you re-read RV119 and RV118 from audit.md first, as the rule says.
+- CG-TD-C5 holds: span-contract.md:53-61 lets two kinds match (two keys, or a key plus a platform call's kind and name), and no source picks one.
+- CG-TD-C6 holds: no maximum-size fixture exists. TC-SC-009's 16,273,652 is computed (span-contract.test.ts:532).
+- CG-TD-C7: you explained it to the human at 22:07 and withdrew A, since a short secret in a name is under 128 characters. Your regex middle option (^[a-z][A-Za-z0-9]{0,63}$) also admits hex and base62 tokens, the usual shape of a secret. span-contract.md §Departures pins OTLP 1.12.0's proto at 0373fe874d44dc914aff4d7e9bc1e064d4a10a50 and names entityRefs and Span.type as members v1 doesn't define.
+- Your turn-119 choices are accepted: fail-closed defaults, {} for an absent resource or scope, window bounds as text. The file-name departures are accepted: facts.ts, not eval-facts.ts; drops in judge.ts, not normalize.ts; contract.ts added.
+- New-file reds were import failures. The tests in this round must go red on an assertion.
+
+CG-TD-C7 E (the review's, after your 22:07 analysis): S5's logger (G4, security-log.ts) writes an undefined member's own name in a drop pointer as its length (for example <undefined, 17 chars>), unless the name is a field name in the OTLP 1.12.0 proto at the contract's pin (0373fe87), which is written as it is. Names v1 defines, and array indexes, are written as they are. packages/trace's DropWarning is unchanged.
+
+HUMAN DECISION: CG-TD-C5 A; CG-TD-C6 A; CG-TD-C7 E
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Record each answer by its ID in the plan's §7, with E added to C7's options as defined above, and in audit.md. Amend the plan before any code, and list each amendment in your report:
+   - C5: the answer at G3.1, and a seam note in §6: the rule is to be written into span-contract.md §Kinds at its next change.
+   - C6: the builder step at G3.5.
+   - C7: the rule recorded for G4's security-log.ts. The allowed field-name list is to be taken from the pinned proto, as a fixed list the review can check, never typed from memory. G4's tests are a secret-shaped name written as a length, a 10 MB name written as a length, and entityRefs written as it is.
+   - The file-name departures at G3's table.
+   If the line as sent differs, follow it, and stop if it needs a judgment the answer doesn't give.
+3. C5, test-first: write the G3.1 test for an item matching two kinds (your subscribe plus gen_ai chat example, and gen_ai plus messaging). Show it red on an assertion against the current code (JudgeError is thrown, not the expected kind). Then change recognise to the answer and show it green.
+4. C6, test-first: write TC-TD-017 with the builder in packages/trace/test/support.ts.
+   - Its size assertion takes 16,273,652 from U2's measure, never from the builder (review-checks 13).
+   - Show a red on an assertion first: the size assertion against a builder that is not yet complete, or the ingest assertion before the item is accepted. Report which.
+   - Then green: accepted 1 and recorded.
+5. Nothing for C7 is built in G3. If you find E wrong, say so in your report, with your reasoning and sources, marked as yours.
+6. G3.7, gate-2, into /tmp/gen-69e9931b/g3/gate-2/ (mkdir -p first): §4 steps 1 to 13, each a command of its own, with its exit code reported, using step 1b as you ran it at gate-1. No steps 14 to 17 (CG-TD-A2).
+7. Commit G3, then push, watch CI, write the records, commit and push them, and stop, as RV118 steps 8 to 10 say. Do not start G4.
+
+RULES AND WHERE THEY COME FROM
+- RV118's rules, network list, reads and report list, and RV119's allowed writes (DEPENDENCIES.md for the two rows), hold unchanged. Both blocks are in audit.md; read them there.
+- Workflow and plan (Standing rules): any further build-time question is classified under prd-gap-classification.md before it is resolved. A specification gap or a contract-backed question is a stop.
+- Human: test-first, red on an assertion, then green. Every command runs in the foreground with Bash timeout 600000. Commit messages go inline, say "for #64", never a closing keyword, and end with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Review: if the design is silent or contradictory on a case, stop and ask with a recommendation; never pick an answer. Never shape code or tests to avoid a check. A red check is fixed, never rerun until it passes. A refused command is a stop, never retried in another form (hazard 4). Every timestamp, SHA and run ID is copied from the command that produced it (hazard 27).
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict.
+
+OUT OF BOUNDS: RV118's list unchanged. In particular: no contract change (C5's and C2's rules go in the plan only), G4 and later (C7 is G4's), earlier packages' code, image builds and stack commands, opening a PR, merging, tagging."
+**AI Response**: "Block recorded as received (step 1). Decision line: HUMAN DECISION: CG-TD-C5 A; CG-TD-C6 A; CG-TD-C7 E. Next: record the answers in the plan's section 7 and here, amend the plan, then C5 and C6 test-first."
+**Context**: Construction, U4 trace-data, G3. Reviewer block RV120 received.
+
+---
+
+## Construction — G3, CG-TD-C5 to C7 answers recorded; plan amended
+**Timestamp**: 2026-12-25T22:19:38Z
+**User Input**: "HUMAN DECISION: CG-TD-C5 A; CG-TD-C6 A; CG-TD-C7 E"
+**AI Response**: "Answers recorded by ID in the plan's section 7; C7 gains option E as RV120 defines it, and the generator's withdrawal of A (22:07) is noted there. Plan amended before any code: (1) C5 A at G3.1, which is reopened (unticked) until its test is red then green; section 6 decision 10 with the seam note that the rule is to be written into span-contract.md section Kinds at its next change, no contract change in U4. (2) C6 A at G3.5, reopened (unticked): the maximum-size item builder in packages/trace/test/support.ts, its size asserted against TC-SC-009's 16,273,652 (contract/test/span-contract.test.ts:532), never the builder's own figure, then submitted alone, accepted 1 and recorded. (3) C7 E recorded below G4's file table for security-log.ts: the allowed field-name list taken from the pinned proto (0373fe87) as a fixed list the review can check, never typed from memory; G4's tests a secret-shaped name, a 10 MB name, and entityRefs. Nothing for C7 in G3. (4) The file-name departures at G3's table (facts.ts row; a new contract.ts row naming the drops in judge.ts) and as section 6 decision 11."
+**Context**: Construction, U4 trace-data, G3, before C5 and C6's code.
+
+---
+
+## Construction — G3 committed, pushed, CI green (RV120)
+**Timestamp**: 2026-12-25T22:38:39Z
+**User Input**: "(none: RV120's steps continued)"
+**AI Response**: "C5 A test-first: three G3.1 tests (a CLIENT span named subscribe that is also a chat model call: model_call; a tool call that is also a publish: tool_call; a delivery processing that is also a platform call: delivery_processing). Red on an assertion against the placeholder: 'expected [Function] to not throw an error but JudgeError: an item matches 2 recogni... was thrown', all three; green after recognise takes the first kind in SC section Kinds' order (195 judge tests). C6 A test-first: TC-TD-017 with maximumSizeRequest() in test/support.ts, built from the schema and the components document as U2's measureFloor measures it; its size asserted against U2's 16,273,652 (contract/test/span-contract.test.ts:532), never the builder's count. The first run threw 'no longest value for Span at Span.parentSpanId' (an Error, not an assertion; fixed by finding the longest fixed-form value by its definition's pattern); then red on the size assertion, 'expected 26720685 to be 16273652', with the builder not yet selecting content keys by cap; green once it did (accepted 1, recorded). packages/trace: 9 files, 271 tests. Nothing built for C7 (G4). Gate-2 (/tmp/gen-69e9931b/g3/gate-2/), section 4 steps 1 to 13, step 1b as at gate-1: every step exit 0; step 12: 162 files passed, 10 skipped; 2441 tests passed, 33 skipped; step 13: no known vulnerabilities. Closing-keyword check on the message as written and joined on one line: exit 0, both. Committed on dev as b50db6a487a596788255e72a9663324f9dd7eb17 (32 paths); pushed; after a fetch origin/dev = b50db6a487a596788255e72a9663324f9dd7eb17 and git status --short empty. CI run 51857908762: success (Build, check, and test: success; Changed files: success; Images, image secret scans, stack smoke test, and the S1-stopped demonstration: success; Dependency review and SBOM for main's commit: skipped). Records: G3.7 ticked in the plan; aidlc-state.md updated (G3 committed, G4 next)."
+**Context**: Construction, U4 trace-data, G3 complete. Records commit next; then stop, G4 not started.
+
+---
+
+## Construction — G4 (RV121, reviewer block received)
+**Timestamp**: 2026-12-25T22:56:45Z
+**User Input**: "soorma-core M2, RV121: U4 G4, S5 services/plane-gateway with P9, its image and CI (DO-3), through its CI, then stop
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first and copy its output; then append at the bottom with cat >> and a quoted heredoc (<<'EOF'). Quote the decision line in your reply.
+COMPACTION RULE: if your context is compacted during this turn, your first command afterwards reads this block back from audit.md, not from the plan or a transcript.
+
+VERIFIED STATE (review, 2026-12-25; each fact checked at its source)
+- origin/dev = HEAD = afcefa10a8dfc6625abd16a4bb505ec77e0495ee. The tree is clean.
+- G3 is b50db6a487a596788255e72a9663324f9dd7eb17. CI run 51857908762 success, images included. Records afcefa1: CI run 51858751448 success.
+- Both commit messages carry the trailer. closing_keywords.py finds no hit.
+- Your G3 choices are accepted: the third C5 case, and typed longest values checked against the schema.
+- On your C7 notes:
+  - ProtoJSON parsers accept original proto names (protojson.md:257-258, your round-75 scratch copy).
+  - OTLP says "Original field names are not valid to use as keys for JSON objects" (opentelemetry-proto docs/specification.md, round-75 copy :475-476).
+  - Listing both forms is still harmless.
+- These four files exist at 0373fe874d44dc914aff4d7e9bc1e064d4a10a50 (review, gh api contents): opentelemetry/proto/trace/v1/trace.proto, common/v1/common.proto, resource/v1/resource.proto, collector/trace/v1/trace_service.proto.
+- .github/dependabot.yml:44-48: the docker entry lists only S1 to S4's directories. base-image-pin.test.ts requires one pin across DOCKERFILES, and E-13 adds S5 to that list. Without S5's directory, the first grouped base-image bump fails that test.
+- A new service also appears in the root tsconfig.build.json, in README.md's services table (:47) and service links (:221), and in DEPENDENCIES.md's Used by column for each registry package it uses (the @nestjs/* rows, :39-44). Plan G4's table lists none of these.
+- ci.yml's required job names (ruleset 26326736) are "Build, check, and test" and "Images, image secret scans, stack smoke test, and the S1-stopped demonstration" (ci.yml:33, :177-183).
+- Pacing is the human's earlier decision CG-TD-A1 A: stop after each group.
+
+RV121-Q1: A) add /services/plane-gateway to dependabot.yml's docker directories in G4; B) leave it for the human's own Dependabot work.
+HUMAN DECISION: RV121-Q1 A
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Append the audit entry for afcefa1's CI run 51858751448 (success), copying the run ID from gh run view output.
+3. Read the whole of G4 before writing any code:
+   - the plan's G4, its CG-TD-C7 E note, §3 (E-12, E-13) and §4;
+   - BR-TD-01 to 04, 19, 23, 24, 28, 29, 31, 32;
+   - NFR-TD-01 to 05 and 17;
+   - Infra D-ID-TD-01 to 22, as G4 uses them (§4 the seal ring, §6 tenancy, §8 hardening, §15 CI);
+   - shared-infrastructure.md §2;
+   - G4's TCs and L1 rows, and I1 to I5;
+   - S4's service (services/event-ingest) as the precedent.
+   Collect every open point. If there are any, stop once before code, most critical first, each with your recommendation, reasoning and sources.
+4. Foreseen by kind (the review's), each listed in your report:
+   - one root tsconfig.build.json reference to services/plane-gateway;
+   - S5's README.md services-table row and its service link;
+   - services/plane-gateway added to the DEPENDENCIES.md Used by column (and the runtime column) of each registry package S5 uses;
+   - base-image-pin.test.ts, beyond E-13's DOCKERFILES entry: only title and comment text that counts the services ("four", "S1 to S4"), changed to match;
+   - with RV121-Q1 A, one line in .github/dependabot.yml: /services/plane-gateway in the docker entry's directories.
+   Any other change to an earlier unit's file beyond §3's G4 rows is a stop.
+5. Lock file (plan §4 step 1 for G4, CG-TD-A5 A): run pnpm install once, then show the pnpm-lock.yaml diff. It must hold only an importers entry for services/plane-gateway, with versions already in the lock file. Anything else is a stop.
+6. CG-TD-C7 E's list:
+   - Fetch the four proto files above at 0373fe87, logging each call before it runs, into /tmp/gen-69e9931b/g4/proto/. Show each file's git blob SHA (gh api returns it) in your report.
+   - Write the allowed names into security-log.ts as a fixed list, each field's JSON name and its original proto name, with a comment citing the four files and the pin.
+   - The review will check the list against those files.
+   - The three tests the plan names (a secret-shaped name written as a length, a 10 MB name written as a length, entityRefs written as it is) go red on an assertion first.
+7. Build G4.1 to G4.6 test-first, in the plan's order. Show each red run's failing assertion, then green. Tick each box on disk as its step is done. The review's points:
+   - JudgeError from packages/trace maps to an internal-error response with no reason and nothing recorded, and its log line carries no item text. Test it.
+   - G4.1's sharing exception is security: test every case shared-infrastructure §2 lists, accepted and refused, and re-run the refusal sweep over packages/config/test, reporting each test's single cause.
+   - G4.2's verify-only check goes red against a fixture that calls seal, first.
+8. G4.7, the gate, into /tmp/gen-69e9931b/g4/gate-1/ (mkdir -p first):
+   - §4 steps 1 to 13;
+   - step 14: all five images, with S5's checks as CI runs them, and the S5 build red first without the contract/tsconfig.span.json and contract/span/ COPY lines (TS6053), then green;
+   - step 15: stack:init, stack:up, stack:smoke (S5 is not in compose until G5);
+   - step 16 in CI's order: down -v, stack:up, build, test:e2e;
+   - step 17: down -v.
+   Log each image pull during steps 14 to 16 as a network call (your open point from G2). TC-AR-059's timeout alone is environment. Any other red step is fixed, never rerun until it passes.
+9. ci.yml: S5's steps go inside the existing image-and-stack job, and E-12 widens S3's and S4's --forbid lists. Rename no job and no required check (hazard 12). DO-3 is discharged only when CI's image job runs green with both lists.
+10. Commit, push, watch CI, write the records, commit and push them, as RV118 steps 8 and 9 say. Then stop. Do not start G5.
+
+THE REPORT AT THIS STOP
+- RV118's report list.
+- Also: the four proto blob SHAs, the allowed-name list's size, and the lock-file diff, shown.
+
+RULES AND WHERE THEY COME FROM
+- RV118's rules hold unchanged, except that this round runs Docker and the stack as CG-TD-A2 A allows for G4, under §4's conditions. RV118's block is in audit.md; read it there.
+- Workflow and plan (Standing rules): any build-time question is classified under prd-gap-classification.md before it is resolved. A specification gap or a contract-backed question is a stop.
+- Human (plan approval, CG-TD-A3 A and §3): E-12 and E-13 are class 1. Any other earlier assertion that changes is a stop.
+- Human: test-first, red on an assertion, then green. Every command runs in the foreground with Bash timeout 600000; no background tasks. Commit messages go inline, say "for #64", never a closing keyword, and end with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Review: if the design is silent or contradictory on a case, stop and ask with a recommendation; never pick an answer. A wrong step in the approved plan is a stop, not an edit.
+- Review: never shape code or tests to avoid a check. A red check is fixed, never rerun until it passes. A failing CI run is a stop.
+- Review: a refused command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+- Review: every timestamp, SHA and run ID is copied from the command that produced it (hazard 27).
+- Review: one Edit or Write call per change, not a scripted replace. Any heredoc is quoted. No git stash, reset, checkout of files, rebase, amend or force-push. Never end a process by PID or signal.
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict.
+
+Network (log each call before it runs; a scratch log copied into audit.md is fine):
+- git fetch and git push to origin (soorma-ai/soorma-core);
+- gh run list, gh run view and gh run watch for soorma-ai/soorma-core;
+- gh api GET repos/open-telemetry/opentelemetry-proto/contents/<path>?ref=0373fe874d44dc914aff4d7e9bc1e064d4a10a50, for the four files only;
+- the npm registry, for pnpm install and pnpm audit;
+- the image registries docker build and stack:up pull from.
+Reads: the soorma-core working tree, and PRDs only by git show <tag>:<path>; /tmp/gen-69e9931b/ (your scratch folder; the reviewer's is separate). Never ~/.claude, memory files included, and never any transcript.
+Allowed writes:
+- services/plane-gateway/ (new) and packages/config/test/plane-gateway.test.ts (new);
+- packages/config/src/tenancy.ts and deploy/local/config/tenancy.yaml;
+- .github/workflows/ci.yml, as step 9 says;
+- deploy/test/base-image-pin.test.ts, as E-13 and step 4 say;
+- pnpm-lock.yaml, for the importers entry only;
+- the step-4 additions: root tsconfig.build.json, README.md, DEPENDENCIES.md, and .github/dependabot.yml (one line, with RV121-Q1 A);
+- the plan; aidlc-docs/platform/m2-self-learning-loop/audit.md and aidlc-state.md;
+- /tmp/gen-69e9931b/;
+- git-ignored files stack:init writes.
+
+OUT OF BOUNDS: G5 and later (compose.yaml, stack-certs.ts, smoke.ts, s1-outage.ts, monitoring, S5 in the stack, E-14 to E-21); changes to packages/trace, contract/ or any earlier package beyond the rows above; loosening a lint or type rule; registry package changes; renaming a CI job; rerunning a red check; opening a PR, merging, tagging; repository settings, rulesets and alerts; rewriting record entries; editing the slice brief, any PRD, or any other repository."
+**AI Response**: "Block recorded as received (step 1). Decision line: HUMAN DECISION: RV121-Q1 A. Next: the audit entry for afcefa1's CI run, then read all of G4 before any code."
+**Context**: Construction, U4 trace-data, G4 (S5 services/plane-gateway, P9, image, CI). Reviewer block RV121 received.
+
+---
+
+## Construction — G3 records commit CI (RV121 step 2)
+**Timestamp**: 2026-12-25T22:59:02Z
+**User Input**: "(none; RV121 step 2)"
+**AI Response**: "gh run view 51858751448 --repo soorma-ai/soorma-core: databaseId 51858751448, headSha afcefa10a8dfc6625abd16a4bb505ec77e0495ee, status completed, conclusion success. Jobs: Changed files (does the image job run?) success; Build, check, and test success; Images, image secret scans, stack smoke test, and the S1-stopped demonstration skipped; Dependency review skipped; SBOM for main's commit skipped."
+**Context**: Construction, U4 trace-data, the G3 records commit afcefa1's dev CI run.
+
+---
+
+## Construction — G4 stop before code (RV121 step 3)
+**Timestamp**: 2026-12-25T23:06:05Z
+**User Input**: "(none; RV121 step 3: read all of G4, collect every open point, and stop once before code if there are any)"
+**AI Response**: "I read the plan's G4 (with the CG-TD-C7 E note, §3 E-12 and E-13, and §4), BR-TD-01 to 35, NFR-TD-01 to 05 and 17, Infra D-ID-TD-01 to 22 (§3 to §8, §12, §15, §16), shared-infrastructure.md §1 to §3, G4's TCs, S4's service, P3's admission, P9's tenancy.ts, and S5's contract. I found six open points and added them to plan §7 as CG-TD-D1 to D6, most critical first, each with my recommendation:
+- D1: S5 'verifies and never seals' (shared-infrastructure.md:19; Infra :116 to :119), but P3's admit, the one entry point S5 must use, seals at step 10 (admission.ts:359 to :374). TC-AE-039 forbids any service importing @soorma/envelope (structure.test.ts:55 to :57). Recommend A: admit unchanged, the departure recorded, the verify-only test asserting what S5's sources can be held to.
+- D2: readTraces' step 6 for its optional body members can't be expressed by P3's Body Form (admission.ts:97 to :101). Recommend B: extend P3's Body Form now (a new block).
+- D3: packages/config/schema/tenancy.schema.json and packages/config/src/index.ts are not in G4's rows. Recommend A: add both.
+- D4: lone surrogate, TC-TD-015 against BR-TD-09. Recommend A: raw is 400 whole; escaped inside an item is type; escaped outside any item is 400.
+- D5: the sharing exception, role-matched or not. Recommend A: role-matched.
+- D6: the cursor check falls after authority. Recommend A: as built.
+No code was written. Nothing was fetched but gh run view 51858751448. The proto fetch, pnpm install and the build are not started."
+**Context**: Construction, U4 trace-data, G4. Stopped before code under RV121 step 3.
+
+---
+
+## Construction — G4 (RV122, reviewer block received)
+**Timestamp**: 2026-12-25T23:32:02Z
+**User Input**: "soorma-core M2, RV122: CG-TD-D1 to D6 answered; build G4 (S5, P9, P3's body form, image, CI) through its CI, then stop
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first and copy its output; then append at the bottom with cat >> and a QUOTED heredoc (<<'EOF'): put the copied timestamp into the text by hand, never a $variable. Quote the decision line in your reply.
+COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards reads this block back from audit.md, then RV121's block above it. You missed this after the 22:58 compaction last round; don't skip it.
+
+VERIFIED STATE (review, 2026-12-25; each fact checked at its source)
+- HEAD = origin/dev = afcefa10a8dfc6625abd16a4bb505ec77e0495ee. Only audit.md is modified.
+- D1 holds:
+  - TC-AE-039 (packages/authority/test/structure.test.ts:56-57) forbids any service importing @soorma/envelope;
+  - admit verifies the inbound seal (packages/authority/src/admission.ts:317) and seals at step 10 (:359-374);
+  - so Infra §4's test wording (:115-119) can't be built.
+- D2 holds:
+  - BodyForm (admission.ts:96-101) has required members only;
+  - its users are services/event-ingest/src/edge/edge-handlers.ts:83 and :89, and packages/authority/test/body-form.test.ts.
+- D4 holds: BR-TD-03 (business-rules.md:25) says a lone surrogate "in any string" is refused whole; BR-TD-09 (:36, TD-Q2 A) makes one in an item `type`; TC-TD-015 follows BR-TD-03.
+- The seal ring is HMAC-SHA-256 (Infra §4, packages/envelope/src/seal.ts:8-10). Verifying and sealing need the same key, so D1 A changes no residual risk.
+- Everything in RV121's verified state still holds (the four proto files at 0373fe87, dependabot.yml:44-48, the root lists, the required job names). RV121-Q1 A stands.
+
+HUMAN DECISION: CG-TD-D1 A; CG-TD-D2 B; CG-TD-D3 A; CG-TD-D4 A; CG-TD-D5 A; CG-TD-D6 A
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Record each answer by its ID in the plan's §7 and in audit.md. Amend the plan before any code, as the answers on the decision line direct, and list each amendment in your report. With the prefilled answers:
+   - D1 A:
+     - amend G4.2's verify-only test to: S5's sources never import @soorma/envelope, never call seal( or createSealer, and never read the admitted seal;
+     - add a pointer note at Infra §4 and shared-infrastructure.md:19 saying the bound is now proven on S5's own code, and that P3's seal-on-admit is carried with TD-ID-Q2 D to hosting;
+     - record the seam: the sealer S5 passes to admit is where verification can call S4 at hosting.
+   - D2 B: a new G4 step, before G4.3, for packages/authority (below).
+   - D3 A: the G4 table gains packages/config/schema/tenancy.schema.json and packages/config/src/index.ts, additions only.
+   - D4 A: pointer notes at BR-TD-03 and TC-TD-015.
+   - D5 A, D6 A: recorded in §6.
+   If the line as sent differs, follow it, and stop if it needs a judgment the answer doesn't give.
+3. D2 B, test-first, in packages/authority:
+   - Extend BodyForm so a member can be optional, and so the caller can pass a body validator, a function S5 supplies. P3 gains no new dependency (TC-AE-039 still holds).
+   - New tests go in a new or existing packages/authority test file, red on an assertion first.
+   - body-form.test.ts, the other P3 tests and S4's tests pass unedited, which shows S4's forms behave as before. Any edit to an existing assertion in them is a stop.
+   - Only admission.ts and index.ts change in packages/authority/src; index.ts gets additions only.
+   - Then confirm whether contract/ defines the cursor's form (a pattern on Cursor). Report it: with D6 A, a malformed cursor string is refused at step 6 only if the contract constrains its form.
+4. Then RV121 steps 4 to 10, with these additions to RV121's allowed writes:
+   - packages/authority/src/admission.ts and index.ts, and packages/authority/test/ (new tests only), for step 3;
+   - packages/config/schema/tenancy.schema.json and packages/config/src/index.ts (additions only).
+   Everything else in RV121 holds: the root lists, dependabot.yml's one line, the four proto files fetched at the pin with their blob SHAs, the C7 E list, test-first everywhere, the gate with all five images and the stack, ci.yml with no job renamed, the commit, CI, the records, the stop.
+
+RULES AND WHERE THEY COME FROM
+- RV121's rules, network list, reads, report list and out of bounds hold, changed only by step 4's additions. RV121's block is in audit.md; read it there.
+- Review: every heredoc is quoted (<<'EOF'), with values typed into the text from command output. Never expand a variable in a heredoc.
+- Workflow (code-generation.md, via plan §3): a change to an earlier unit's file or assertion beyond §3, RV121 and this block is a stop.
+- Workflow and plan (Standing rules): any further build-time question is classified under prd-gap-classification.md before it is resolved. A specification gap or a contract-backed question is a stop.
+- Human: test-first, red on an assertion, then green. Every command runs in the foreground with Bash timeout 600000. Commit messages go inline, say "for #64", never a closing keyword, and end with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Review: if the design is silent or contradictory on a case, stop and ask with a recommendation; never pick an answer. Never shape code or tests to avoid a check. A red check is fixed, never rerun until it passes. A refused command is a stop, never retried in another form (hazard 4). Every timestamp, SHA and run ID is copied from the command that produced it (hazard 27).
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict.
+
+OUT OF BOUNDS: RV121's list, plus: any change to packages/envelope; any change to P3 beyond step 3's extension; editing an existing assertion in packages/authority or services/event-ingest tests."
+**AI Response**: "Block recorded as received (step 1). Decision line: HUMAN DECISION: CG-TD-D1 A; CG-TD-D2 B; CG-TD-D3 A; CG-TD-D4 A; CG-TD-D5 A; CG-TD-D6 A. Next: record each answer, amend the plan, then P3's Body Form test-first."
+**Context**: Construction, U4 trace-data, G4. Reviewer block RV122 received.
+
+---
+
+## Construction — G4 answers recorded and plan amended (RV122 step 2)
+**Timestamp**: 2026-12-25T23:33:57Z
+**User Input**: "(RV122 decision line) HUMAN DECISION: CG-TD-D1 A; CG-TD-D2 B; CG-TD-D3 A; CG-TD-D4 A; CG-TD-D5 A; CG-TD-D6 A"
+**AI Response**: "Answers recorded by ID:
+- CG-TD-D1: A. Applied at G4.2: S5's sources never import @soorma/envelope, never call seal( or createSealer, and never read the admitted seal. Pointer notes added at Infra §4 and shared-infrastructure.md §1 (Bound). The seam is recorded as plan §6 decision 12.
+- CG-TD-D2: B. Added as new step G4.2a (P3's Body Form: optional members and a caller-supplied body validator in step 6). Recorded as §3 row E-22 and in G4's table.
+- CG-TD-D3: A. G4's table gains packages/config/schema/tenancy.schema.json and packages/config/src/index.ts, additions only.
+- CG-TD-D4: A. Pointer notes added at BR-TD-03 (below the first table of business-rules.md) and TC-TD-015 (test-specs-narrative.md).
+- CG-TD-D5: A. Recorded as plan §6 decision 13 (role-matched).
+- CG-TD-D6: A. Recorded as plan §6 decision 14 (the cursor is checked after admission).
+Plan §7 D1 to D6 are marked Answered, each with its [Answer] line."
+**Context**: Construction, U4 trace-data, G4. Plan amended before any code.
+
+---
+
+## Construction — G4 stop: the push of aacc69e was refused (RV121 step 10)
+**Timestamp**: 2026-12-26T00:31:15Z
+**User Input**: "(none; RV121 step 10: commit, push, watch CI)"
+**AI Response**: "G4.1 to G4.6 were built test-first and the gate (§4 steps 1 to 17) passed into /tmp/gen-69e9931b/g4/gate-1/. The commit aacc69ee78eab7de798053f84ed91e232011eab3 is on local dev, one ahead of origin/dev. git push origin dev was refused by the remote: '! [remote rejected] dev -> dev (push declined due to repository rule violations)'. Under hazard 4 a refused command is a stop, and it was not retried. No CI has run for aacc69e. G4.7 is not ticked; aidlc-state.md is not updated; these records are uncommitted."
+**Context**: Construction, U4 trace-data, G4. Stopped at the push.
+
+---
+
+## Construction — G4 (RV123, reviewer block received)
+**Timestamp**: 2026-12-26T02:18:29Z
+**User Input**: "soorma-core M2, RV123: G4's refused push: placeholder secrets, the isolation red, then push once, CI, records, and stop
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first, then append with cat >> and a QUOTED heredoc (<<'EOF'), the timestamp typed into the text from that output, never a $variable. Quote the decision line in your reply.
+COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards, before any other read or write, reads this block back from audit.md, then RV122's and RV121's above it. You missed this twice running.
+
+VERIFIED STATE (review, 2026-12-26; each fact checked at its source)
+- HEAD = aacc69ee78eab7de798053f84ed91e232011eab3, one local commit ahead of origin/dev = afcefa10a8dfc6625abd16a4bb505ec77e0495ee. It was never pushed. audit.md is uncommitted.
+- No repository ruleset applies to dev (gh api repos/soorma-ai/soorma-core/rules/branches/dev returns []). Ruleset 26326736 targets the default branch only. The repository's secret_scanning_push_protection setting is disabled. The repository is public.
+- aacc69e holds two provider-format test strings:
+  - services/plane-gateway/test/drop-pointer.test.ts:16, a Stripe live key shape (sk_live_...);
+  - services/plane-gateway/test/logs.test.ts:29, an Anthropic key shape (sk-ant-api03-...).
+  The review's inference: GitHub push protection for the pusher on a public repository refused the push. It is unproven, since the rejection's full text was not kept. A scan of the diff found no other token format.
+- The four proto blob SHAs you report match the review's reading at 0373fe87.
+- TC-TD-011's RV109 construction note says 400 human_only_permission. contract/conventions/errors.md:24 defines that code for a registration whose standing set holds a human-only permission. An agent calling an operation that needs one is refused forbidden by P3 (TC-AE-026). Your test asserts P3's answer.
+- The isolation test's identity-count assertion was never seen red (your report).
+- .github/dependabot.yml's comment above the docker directories still says four service Dockerfiles, S1 to S4.
+
+RV123-Q1: A) accept G4's reds-by-mutation as its test-first evidence, add the isolation red (step 3), strict red-then-green from G5; B) rebuild G4's tests test-first.
+RV123-Q2: A) amend TC-TD-011's construction note with a marked pointer note: 403 forbidden, internal reason human_only_permission (errors.md:24; TC-AE-026); B) leave it.
+HUMAN DECISION: RV123-Q1 A; RV123-Q2 A
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Placeholders. In the two files above, replace each provider-format string with a placeholder that matches no provider's token format and has no provider prefix (sk_, sk-, ghp_, AKIA, xox and so on):
+   - for the logs test, a value such as PLACEHOLDER-SECRET-not-a-real-token-0123456789;
+   - for the drop-pointer test, a name such as "Authorization: Bearer PLACEHOLDER-not-a-real-token".
+   Keep each test's purpose (secret-shaped text never reaches a log). Run both test files green, then grep the whole working tree, aidlc-docs excluded, for the provider prefixes above, and report the grep.
+3. The isolation red, per RV123-Q1 A:
+   - temporarily remove the environment constraint from one read path in packages/trace or S5;
+   - run the isolation test, and show the identity-count assertion itself failing (copy its failing line);
+   - restore the code, show it green, and report git diff of that file as empty against aacc69e.
+   With B on the line instead, stop and report.
+4. Edit the dependabot.yml comment's count and its S1-to-S4 text to match five services, comment text only. With RV123-Q2 A, add the TC-TD-011 pointer note, marked with the round and decision.
+5. Gate: §4 steps 1 to 13 into /tmp/gen-69e9931b/g4/gate-2/, each a command of its own, with its exit code reported. Steps 14 to 17 are not rerun if, and only if, the files changed since aacc69e are only test files, the dependabot comment, the test case's note and the records: list them to show it. If anything else changed, run steps 14 to 17 too.
+6. Rewrite the unpushed commit. This is the review's one exception to the no-amend rule: aacc69e never left this machine, and a push scans every commit in it.
+   - Stage the changes, then git commit --amend -F - with the same message, inline, trailer kept.
+   - Show git log --oneline origin/dev..HEAD (exactly one commit) and the new SHA.
+   - Then grep the new commit's full diff against afcefa1 for the provider prefixes, and report zero hits.
+7. Push once: git push origin dev 2>&1 | tee /tmp/gen-69e9931b/g4/push-2.txt, with set -o pipefail and the exit code reported. This one retry is the review's decision (hazard 4). If it is refused again, stop and report the whole file. Don't retry, and don't change anything else.
+8. On success: confirm origin/dev equals HEAD after a fetch, and watch CI in the foreground (gh run watch <id> --repo soorma-ai/soorma-core --exit-status; on a timeout, the same watch once more). Any red result is a stop. DO-3 is discharged when the image job is green.
+9. Records, as RV118 step 9 says: tick G4.7, update aidlc-state.md, append the result, commit and push the records, and watch that run. Then stop. Do not start G5.
+
+THE REPORT AT THIS STOP
+- RV118's report list, plus:
+  - the placeholder grep;
+  - the isolation red's failing line;
+  - the push output;
+  - the old and new G4 SHAs.
+
+RULES AND WHERE THEY COME FROM
+- RV121's and RV122's rules, network list (the proto fetch is done; no further gh api to opentelemetry-proto), reads and out of bounds hold, except as this block changes them. Both blocks are in audit.md.
+- Review (block-clauses.md, Boundaries): no real secret appears anywhere, and hostile test content is a placeholder. That now means no provider prefix or format.
+- Review: the amend in step 6 is allowed for aacc69e only. No other amend, rebase, reset or force-push. A push that is refused is a stop.
+- Human: test-first, red on an assertion, then green; from G5, strict order, never a red made by breaking finished code (RV123-Q1 A). Every command runs in the foreground with Bash timeout 600000. Commit messages go inline, say "for #64", never a closing keyword, and end with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Review: every heredoc is quoted. One Edit or Write call per change. Every timestamp, SHA and run ID is copied from the command that produced it (hazard 27).
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict.
+
+Allowed writes: the two test files; the one read path for step 3's temporary change, restored; .github/dependabot.yml's comment; TC-TD-011's note in test-specs-narrative.md; the plan, audit.md, aidlc-state.md; /tmp/gen-69e9931b/.
+
+OUT OF BOUNDS: any other code change; G5 and later; repository settings, rulesets, alerts and push-protection bypasses; retrying a refused push; opening a PR, merging, tagging; editing the slice brief, any PRD, or any other repository."
+**AI Response**: "Block recorded as received (step 1). Decision line: HUMAN DECISION: RV123-Q1 A; RV123-Q2 A. Next: the placeholders, the isolation red, the dependabot comment and the TC-TD-011 note, then gate-2, the amend, one push, CI and the records."
+**Context**: Construction, U4 trace-data, G4. Reviewer block RV123 received.
+
+---
+
+## Construction — G4 stop at RV123 step 3 (the isolation red, as written, cannot be shown)
+**Timestamp**: 2026-12-26T02:22:01Z
+**User Input**: "(none; RV123 steps 2 to 4)"
+**AI Response**: "Step 2 done: drop-pointer.test.ts and logs.test.ts hold placeholders with no provider prefix; both files green (11/11). git grep for sk_|sk-|ghp_|AKIA|xox outside aidlc-docs finds 3 lines, all in packages/trace/test/judge.test.ts:308, 309, 318 ('sk-secret-0000', 'sk-secret-1111', 'sk-secret'), G3's test, already on origin, outside RV123's allowed writes: not edited. Step 4 done: dependabot.yml's comment says five, S1 to S5 (comment only); TC-TD-011's pointer note added, marked G4, RV123-Q2 A. Step 3 stopped: no read-path change can fail the identity-count assertion. identitiesOf counts rows ingest writes; the only identity read, recordedForIdentities (packages/trace/src/sql.ts:41-49), runs only on an insert conflict, and E2 has none (the primary key holds the environment). A write-path change fails the test's earlier lines first (r2's counts at :78, the item counts at :80-81), since items reference identities. Asked the review with a recommendation. Nothing committed, nothing pushed."
+**Context**: Construction, U4 trace-data, G4. Stopped at RV123 step 3.
+
+---
+
+## Construction — G4 (RV124, reviewer block received)
+**Timestamp**: 2026-12-26T02:26:10Z
+**User Input**: "soorma-core M2, RV124: the isolation red on the read path, then gate-2, rewrite, push once, CI, records, and stop
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first, then append with cat >> and a QUOTED heredoc (<<'EOF'), the timestamp typed into the text from that output. Quote the decision line in your reply.
+COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards reads this block back from audit.md, then RV123's above it.
+
+VERIFIED STATE (review, 2026-12-26; each fact checked at its source)
+- HEAD = aacc69ee78eab7de798053f84ed91e232011eab3, unpushed.
+- Uncommitted: drop-pointer.test.ts and logs.test.ts (placeholders), .github/dependabot.yml (comment only), test-specs-narrative.md (TC-TD-011 note), audit.md.
+- git grep for sk_|sk-|ghp_|AKIA|xox outside aidlc-docs finds only packages/trace/test/judge.test.ts:308, :309, :318.
+- Your step-3 analysis holds: identity counts (isolation.test.ts:84-88) can't go red first without a test edit. RV123 step 3 aimed at the wrong assertion (the review's error).
+- I1's leak assertions are isolation.test.ts:96-102 (E's read returns only E's agent) and :112 (E2's read of an E-only trace returns []). The read-by-trace query constrains on environment = $3 at packages/trace/src/sql.ts:60. The identity key per environment is proven by G2's 0007 key test (row 1a).
+
+RV124-Q1: A) merge isolation.test.ts's count lines and break the write path (yours); B) no red, record the gap; C) break the read path at sql.ts:60 and show :96 and :112 fail (the review's).
+RV124-Q2: A) rename judge.test.ts's 'sk-secret-...' strings to 'PLACEHOLDER-secret-...' (and the not.toContain needle to match) in this commit; B) leave them.
+HUMAN DECISION: RV124-Q1 C; RV124-Q2 A
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Record both answers by ID in the plan and audit.md.
+3. With RV124-Q1 C:
+   - temporarily remove "AND environment = $3" from the query at packages/trace/src/sql.ts:60;
+   - run isolation.test.ts and copy the failing lines at :96 (or :99) and :112;
+   - restore the line, run it green, and show git diff aacc69e -- packages/trace/src/sql.ts empty.
+   With A or B on the line, do that instead, and for A list the exact test edit.
+4. With RV124-Q2 A, make the three-line rename in packages/trace/test/judge.test.ts (one Edit per line), run judge.test.ts green, and repeat the prefix grep, expecting zero hits outside aidlc-docs.
+5. Then RV123 steps 5 to 9 unchanged: gate-2 (steps 1 to 13; 14 to 17 only if a non-test, non-comment file changed, listed to show it), the one amend of aacc69e, the single tee'd push, CI, records, stop. Do not start G5.
+
+RULES AND WHERE THEY COME FROM
+- RV123's rules, report list and out of bounds hold. Allowed writes add packages/packages/trace/src/sql.ts for the temporary change only (restored, diff empty) and packages/trace/test/judge.test.ts for step 4.
+- Review: a refused command is a stop, never retried in another form (hazard 4); the one push in RV123 step 7 is the review's decision.
+- Human: test-first; from G5, strict red-then-green (RV123-Q1 A). Every command runs in the foreground with Bash timeout 600000. Commit messages go inline, say "for #64", never a closing keyword, and end with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict.
+
+OUT OF BOUNDS: RV123's list; any change to isolation.test.ts with RV124-Q1 C."
+**AI Response**: "Block recorded as received (step 1). Decision line: HUMAN DECISION: RV124-Q1 C; RV124-Q2 A. Next: record both answers in the plan, then the read-path red, the judge.test.ts rename, gate-2, the amend, one push, CI and the records."
+**Context**: Construction, U4 trace-data, G4. Reviewer block RV124 received.
+
+---
+
+## Construction — G4 stop at RV124 step 3 (the read-path red did not fail the leak assertions)
+**Timestamp**: 2026-12-26T02:29:22Z
+**User Input**: "(none; RV124 steps 2 to 4)"
+**AI Response**: "Step 2 done: RV123-Q1, RV123-Q2, RV124-Q1 and RV124-Q2 recorded by ID in plan §7. Step 3: 'AND environment = $3' removed from readKeysByTrace (packages/trace/src/sql.ts:60). isolation.test.ts: 3 failed, 6 passed, each failing at its status line, not at :96 or :112: ':94:34 expected 503 to be 200', ':111:30 expected 503 to be 200', ':128:30 expected 503 to be 200' (Problem unavailable). Inferred cause: $3 is then referenced nowhere in the statement, so PostgreSQL cannot type it and refuses the statement, which S5 answers as unavailable. Even with $3 typed, readItems (sql.ts:82-90) re-reads the page by (trace, span) with environment = $3, so no item of another environment would be returned. The line was restored: git diff aacc69e -- packages/trace/src/sql.ts is empty, isolation.test.ts green 9/9. Step 4 done: judge.test.ts:308, 309, 318 renamed to PLACEHOLDER-secret-..., judge.test.ts green 195/195; git grep for sk_|sk-|ghp_|AKIA|xox outside aidlc-docs finds nothing. Stopped before gate-2, asking the review. Nothing committed, nothing pushed."
+**Context**: Construction, U4 trace-data, G4. Stopped at RV124 step 3.
+
+---
+
+## Construction — G4 (RV125, reviewer block received)
+**Timestamp**: 2026-12-26T02:31:58Z
+**User Input**: "soorma-core M2, RV125: the leak red with both read constraints lifted, then gate-2, rewrite, push once, CI, records, and stop
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first, then append with cat >> and a QUOTED heredoc (<<'EOF'), the timestamp typed into the text from that output. Quote the decision line in your reply.
+COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards reads this block back from audit.md, then RV124's and RV123's above it.
+
+VERIFIED STATE (review, 2026-12-26; each fact checked at its source)
+- HEAD = aacc69ee78eab7de798053f84ed91e232011eab3, unpushed. git diff aacc69e -- packages/trace/src is empty.
+- Uncommitted: .github/dependabot.yml (comment), drop-pointer.test.ts, logs.test.ts, packages/trace/test/judge.test.ts, test-specs-narrative.md (TC-TD-011 note), audit.md.
+- The prefix grep (sk_|sk-|ghp_|AKIA|xox, outside aidlc-docs) finds nothing.
+- Your step-3 reasons hold:
+  - in readKeysByTrace (packages/trace/src/sql.ts:56-64), $3 appears only in the clause removed, so the statement is refused (503 at isolation.test.ts:94, :111, :128);
+  - readItems (:84-90) re-constrains on environment = $3.
+  - RV124's predicted red was the review's error. Its allowed path "packages/packages/trace/src/sql.ts" was a typo for packages/trace/src/sql.ts.
+
+RV125-Q1: A) temporarily replace "environment = $3" with "$3::text IS NOT NULL" in both readKeysByTrace (:60) and readItems (:87); B) accept the 503 red as the evidence.
+HUMAN DECISION: RV125-Q1 A
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Record RV125-Q1 by ID in the plan and audit.md.
+3. With A:
+   - make the two temporary replacements;
+   - run isolation.test.ts and copy the failing lines;
+   - restore both, run it 9/9 green, and show git diff aacc69e -- packages/trace/src/sql.ts empty.
+   If :96 (or :99) and :112 fail, that is the evidence. If they don't, record exactly what failed (or that nothing did) as the evidence, and continue without stopping: the human has accepted that outcome in this round. With B on the line, record the 503 red and continue.
+4. Then RV123 steps 5 to 9 unchanged:
+   - gate-2 (steps 1 to 13, into /tmp/gen-69e9931b/g4/gate-2/; steps 14 to 17 only if a file other than tests, the comment, the note and the records changed);
+   - the one amend of aacc69e (same message, inline, trailer kept), with git log --oneline origin/dev..HEAD showing one commit and the new diff's prefix grep showing zero hits;
+   - the single push, tee'd to /tmp/gen-69e9931b/g4/push-2.txt under set -o pipefail. If it is refused, stop and report the whole file;
+   - CI watched in the foreground; any red result is a stop;
+   - the records committed and pushed, and their run watched;
+   - then stop. Do not start G5.
+
+RULES AND WHERE THEY COME FROM
+- RV123's and RV124's rules, report list and out of bounds hold. Allowed writes: RV124's, with the path packages/trace/src/sql.ts (temporary changes only, restored, diff empty).
+- Review: a refused command is a stop, never retried in another form (hazard 4). The one push is the review's decision.
+- Human: test-first; from G5, strict red-then-green (RV123-Q1 A). Every command runs in the foreground with Bash timeout 600000. Commit messages go inline, say "for #64", never a closing keyword, and end with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict.
+
+OUT OF BOUNDS: RV123's list; any change to isolation.test.ts; any lasting change to packages/trace/src."
+**AI Response**: "Block recorded as received (step 1). Decision line: HUMAN DECISION: RV125-Q1 A. Next: record RV125-Q1 in the plan, the leak red with both read constraints lifted, gate-2, the amend, one push, CI and the records."
+**Context**: Construction, U4 trace-data, G4. Reviewer block RV125 received.
+
+---
+
+## Construction — G4 complete: committed, pushed, CI green (RV125 steps 2 to 4)
+**Timestamp**: 2026-12-26T02:45:55Z
+**User Input**: "(none; RV125 steps 2 to 4)"
+**AI Response**: "RV125-Q1 A recorded in plan §7. The leak red: 'environment = $3' replaced by '$3::text IS NOT NULL' in readKeysByTrace and readItems (packages/trace/src/sql.ts). A first run had only readItems changed (the first Edit matched two statements and did not apply): 1 failed, 8 passed, isolation.test.ts:96:85 'expected [ …(2) ] to deeply equal [ Array(1) ]' (E2's agent in E's read). With both changed: 2 failed, 7 passed: isolation.test.ts:96:85 'expected [ …(3) ] to deeply equal [ Array(1) ]' and isolation.test.ts:112:26 'expected [ { …(3) } ] to deeply equal []'. Both restored: git diff aacc69e -- packages/trace/src/sql.ts empty (0 bytes); isolation.test.ts green 9/9. Gate-2 (/tmp/gen-69e9931b/g4/gate-2/), each step its own command: 1a install 0, 1b lockfile unchanged 0, check:deps 0, check:workflows 0, build 0, lint 0, format:check 0, check:code 0, check:secrets 0, check:breached 0, check:generated 0, check:contract 0, pnpm test 0 (2591 passed, 33 skipped), audit 0. Steps 14 to 17 not rerun: the files changed since aacc69e were .github/dependabot.yml (comment), audit.md, test-specs-narrative.md (TC-TD-011 note), packages/trace/test/judge.test.ts, services/plane-gateway/test/drop-pointer.test.ts and logs.test.ts. aacc69e amended once (RV123 step 6), same message: 30766cd5f1ad15cb17d794429bbd7f852f79f955; git log --oneline origin/dev..HEAD showed one commit. The new diff against afcefa1: no added line outside aidlc-docs holds sk_|sk-|ghp_|AKIA|xox, and no added line anywhere holds a full token format; 8 added lines in audit.md (the recorded reviewer blocks and entries) name the prefixes as text, and 3 removed lines are judge.test.ts's old strings. The push (/tmp/gen-69e9931b/g4/push-2.txt): 'afcefa1..30766cd  dev -> dev', exit 0. After a fetch, origin/dev = HEAD = 30766cd5f1ad15cb17d794429bbd7f852f79f955. CI run 51885146494 (headSha 30766cd5f1ad15cb17d794429bbd7f852f79f955): success; Build, check, and test success; Images, image secret scans, stack smoke test, and the S1-stopped demonstration success, S5's four steps included; Changed files success; Dependency review and SBOM skipped. DO-3 discharged. G4.7 ticked; aidlc-state.md updated."
+**Context**: Construction, U4 trace-data, G4 complete. Records commit next, then the stop.
+
+---
+
+## Construction — G5 (RV126, reviewer block received)
+**Timestamp**: 2026-12-26T02:53:10Z
+**User Input**: "soorma-core M2, RV126: U4 G5, S5 in the local stack (compose, secrets, certificate, smoke, Case 5, monitoring, docs, memory), through its CI, then stop
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first, then append with cat >> and a QUOTED heredoc (<<'EOF'), the timestamp typed into the text from that output. Quote the decision line, if any, in your reply.
+COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards, before any other read or write, reads this block back from audit.md.
+
+VERIFIED STATE (review, 2026-12-26; each fact checked at its source)
+- origin/dev = HEAD = 7686cdb1e8671ab61a25925b5e1374cbc5f201f8. The tree is clean.
+- G4 is 30766cd5f1ad15cb17d794429bbd7f852f79f955. CI run 51885146494 success, with the images job and S5's steps. DO-3 is discharged. Records 7686cdb: CI run 51885977469 success, with images skipped.
+- git grep for sk_|sk-|ghp_|AKIA|xox on origin/dev, outside aidlc-docs, finds nothing.
+- The leak red showed at isolation.test.ts:96 and :112; packages/trace/src is unchanged.
+- The review fetched the four proto files at 0373fe87: 45 fields, 73 names. security-log.ts's list holds all 73.
+- Your reading of RV123's prefix grep (scoped outside aidlc-docs) is accepted.
+- Pacing is the human's earlier decision CG-TD-A1 A: stop after each group. Test-first from G5 is strict red-then-green (human, RV123-Q1 A).
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Append the audit entry for 7686cdb's CI run 51885977469 (success), copying the run ID from gh run view output.
+3. Read the whole of G5 before writing any code:
+   - the plan's G5, §3 (E-14 to E-20, with E-14 and E-15 class 3 as CG-TD-A3 A approved) and §4;
+   - Infra §3, §7 to §14 and D-ID-TD-01 to 18, 21, 22;
+   - deployment-architecture.md;
+   - shared-infrastructure.md;
+   - S4's stack wiring as the precedent (compose, env.sh, stack-certs.ts, smoke.ts, s1-outage.ts, monitoring, its README Operations and docs test).
+   Collect every open point. If there are any, stop once before code, most critical first, each with your recommendation, reasoning and sources.
+4. Check before code (the review's, from G2's CG-TD-B2): every secret env.sh's new plane-gateway line copies must be listed in that environment's {env}-secrets-init and declared under compose's secrets (compose-model.test.ts:185-186). Name each in your report.
+5. Build G5.1 to G5.5 strictly test-first, in the plan's order:
+   - each new test written first and shown failing on an assertion against the code before the change;
+   - then the change, then green;
+   - never a red made by breaking finished code.
+   Tick each box on disk as its step is done. E-14 to E-18 are made only as §3 words them. Any other earlier assertion that changes is a stop.
+   - G5.4: the smoke section and Case 5 go red against a stack without S5, as the plan says.
+6. G5.6, memory (CG-TD-A6; D-ID-TD-10): measure memory.peak for each phase on the stack and record it. A peak above 691 MiB is a stop for the human; never raise the limit.
+7. G5.7, the gate, into /tmp/gen-69e9931b/g5/gate-1/ (mkdir -p first): §4 steps 1 to 17 with all five images, the S5 smoke section and Case 5. Each step is a command of its own, with its exit code reported. Log every image pull as a network call. TC-AR-059's timeout alone is environment. Any other red step is fixed, never rerun until it passes.
+8. Commit G5, then push once, tee'd to /tmp/gen-69e9931b/g5/push.txt under set -o pipefail (a refusal is a stop: report the whole file). Then watch CI in the foreground. Then write the records (G5.7 ticked, aidlc-state.md, audit.md), commit, push and watch them. Then stop. Do not start G6.
+
+THE REPORT AT THIS STOP
+- Files changed, one line each.
+- How each G5 design row was implemented, with any departure.
+- The tests mapped to their TC IDs, and each changed earlier assertion with its E number and class, before and after.
+- Each red run's failing assertion.
+- Each gate step's exit code, the smoke results and the e2e counts.
+- The memory peaks per phase.
+- Commit SHAs; origin/dev after a fetch; every CI run ID with each job's conclusion.
+- git status --short. The plan checkboxes on disk. The audit entries added, with timestamps.
+- Anything you decided without asking. Every open point, most critical first, each with your own recommendation, reasoning and sources, marked as yours.
+
+RULES AND WHERE THEY COME FROM
+- Workflow (CLAUDE.md, Plan-Level Checkbox Enforcement; Prompts Logging): tick checkboxes in the same step as the work; audit.md is appended to only, with timestamps copied from date -u.
+- Workflow and plan (Standing rules): any build-time question is classified under prd-gap-classification.md before it is resolved. A specification gap or a contract-backed question is a stop.
+- Workflow (code-generation.md, via plan §3): a change to an earlier unit's file or assertion beyond §3's G5 rows is a stop.
+- Human (CG-TD-A2 A): Docker, images, the stack and e2e run under §4's conditions. Only G5's images, the test database and the stack's own containers and volumes; nothing pruned; never end a process by PID or signal.
+- Human: test-first, strict (RV123-Q1 A). Every command runs in the foreground with Bash timeout 600000; no background tasks. Commit messages go inline, say "for #64", never a closing keyword, and end with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Review (block-clauses.md, Boundaries): no real secret anywhere; hostile test content is a placeholder with no provider prefix or format.
+- Review: if the design is silent or contradictory on a case, stop and ask with a recommendation; never pick an answer. Never shape code or tests to avoid a check. A red check is fixed, never rerun until it passes. A failing CI run is a stop.
+- Review: a refused command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+- Review: every timestamp, SHA and run ID is copied from the command that produced it (hazard 27). Every heredoc is quoted. One Edit or Write call per change. No git stash, reset, checkout of files, rebase, amend or force-push.
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict.
+
+Network (log each call before it runs):
+- git fetch and git push to origin (soorma-ai/soorma-core);
+- gh run list, gh run view and gh run watch for soorma-ai/soorma-core;
+- the npm registry, for pnpm install --frozen-lockfile and pnpm audit;
+- the image registries docker build and stack:up pull from.
+Reads: the soorma-core working tree, and PRDs only by git show <tag>:<path>; /tmp/gen-69e9931b/ (your scratch folder; the reviewer's is separate). Never ~/.claude, memory files included, and never any transcript.
+Allowed writes:
+- the files in G5's table, and the new tests it names;
+- §3's E-14 to E-20 as worded;
+- README.md's S5 row, changing "Not yet in the local stack" as G5 makes it true;
+- the plan; aidlc-docs/platform/m2-self-learning-loop/audit.md and aidlc-state.md;
+- /tmp/gen-69e9931b/;
+- git-ignored files stack:init writes.
+
+OUT OF BOUNDS: G6 (trace-data e2e, E-21, the code summary, the code PR); packages/trace and services/plane-gateway source beyond the README's Operations section; contract changes; P3 or P9 changes; package changes; raising mem_limit; loosening a lint or type rule; rerunning a red check; renaming a CI job; opening a PR, merging, tagging; repository settings, rulesets and alerts; rewriting record entries; editing the slice brief, any PRD, or any other repository."
+**AI Response**: "Block recorded as received (step 1). No decision line in this block. Next: the audit entry for 7686cdb's CI run 51885977469, then read all of G5 before any code."
+**Context**: Construction, U4 trace-data, G5 (S5 in the local stack). Reviewer block RV126 received.
+
+---
+
+## Construction — G4 records commit CI (RV126 step 2)
+**Timestamp**: 2026-12-26T02:53:41Z
+**User Input**: "(none; RV126 step 2)"
+**AI Response**: "gh run view 51885977469 --repo soorma-ai/soorma-core: databaseId 51885977469, headSha 7686cdb1e8671ab61a25925b5e1374cbc5f201f8, status completed, conclusion success. Jobs: Build, check, and test success; Changed files (does the image job run?) success; SBOM for main's commit skipped; Dependency review skipped; Images, image secret scans, stack smoke test, and the S1-stopped demonstration skipped."
+**Context**: Construction, U4 trace-data, the G4 records commit 7686cdb's dev CI run.
+
+---
+
+## Construction — G5 stop before code (RV126 step 3)
+**Timestamp**: 2026-12-26T02:58:11Z
+**User Input**: "(none; RV126 steps 3 and 4: read all of G5, collect every open point, and stop once before code if there are any; the secrets check)"
+**AI Response**: "I read the plan's G5, §3 (E-14 to E-20) and §4; Infra §1 (D-ID-TD-01 to 22), §2, §3, §7 to §15; deployment-architecture.md; shared-infrastructure.md; and S4's stack wiring: compose.yaml, env.sh, stack-certs.ts, stack-init.ts, stack-client.ts, smoke.ts, s1-outage.ts, alerts.yaml, dashboard.yaml, the compose-model, event-ingest, data-gateway, monitoring, event-ingest-monitoring, event-ingest-docs and stack-init-ingest tests, S4's README Operations, and e2e/agent-registration.test.ts's backup lists. Step 4's check: env.sh's new plane-gateway line copies five secrets. stack-ca-cert, {env}-db-plane-password, {env}-agent-verify-key-1 and {env}-seal-key-1 are already listed on {env}-secrets-init and declared under compose's secrets. {env}-plane-gateway-tls is in neither yet, and G5.1 adds it to both (compose-model.test.ts:186 requires it). I found nine open points, added to plan §7 as CG-TD-E1 to E9, most critical first, each with my recommendation: E1 the scripts' client for S5 (stack-client.ts not in G5's table; call fixes 0.1.0 and no headers); E2 Case 5's agents (Infra §10's seeding helpers against Case 4's precedent); E3 E-17 too narrow (monitoring.test.ts's union at :43); E4 smoke check 10 extends check 7 (E-19 says no existing check changes); E5 the root package.json script line for stack:plane-memory; E6 dashboard.yaml with no panel designed; E7 throttle.refused's codes against the shared rule unchanged; E8 E-16's line list omits compose-model.test.ts:122-148; E9 S4's README seal rotation names S4 alone. All classified technology; none is a specification gap or contract-backed. No code was written."
+**Context**: Construction, U4 trace-data, G5. Stopped before code under RV126 step 3.
+
+---
+
+## Construction — G5 (RV127, reviewer block received)
+**Timestamp**: 2026-12-26T03:03:22Z
+**User Input**: "soorma-core M2, RV127: CG-TD-E1 to E9 answered; build G5 (S5 in the local stack) through its CI, then stop
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first, then append with cat >> and a QUOTED heredoc (<<'EOF'), the timestamp typed into the text from that output. Quote the decision line in your reply.
+COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards, before any other read or write, reads this block back from audit.md, then RV126's above it.
+
+VERIFIED STATE (review, 2026-12-26; each fact checked at its source)
+- HEAD = origin/dev = 7686cdb1e8671ab61a25925b5e1374cbc5f201f8. Only audit.md is modified.
+- Your step-4 table holds: {env}-plane-gateway-tls is the only one of S5's five secrets not yet listed and declared in compose.
+- E1 holds: deploy/local/scripts/stack-client.ts:50-59 (call takes no headers) and :151-154 (draft() is 0.1.0).
+- E3 holds: deploy/test/monitoring.test.ts:43 builds the union the check at :52-63 compares against.
+- E7 holds: deploy/monitoring/alerts.yaml:131-136, the throttle-refused rule, has no codes filter. Its description names only S2.
+- Pacing is the human's earlier decision CG-TD-A1 A. Test-first is strict (human, RV123-Q1 A).
+
+HUMAN DECISION: CG-TD-E1 A; CG-TD-E2 A; CG-TD-E3 A; CG-TD-E4 A; CG-TD-E5 A; CG-TD-E6 A; CG-TD-E7 A; CG-TD-E8 A; CG-TD-E9 A
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Record each answer by its ID in the plan's §7 and in audit.md. Amend the plan before any code, as the answers on the decision line direct, and list each amendment in your report. With the prefilled answers:
+   - E1: a new §3 row for stack-client.ts (an optional headers setting on call, additive; PLANE_GATEWAY ports, submitSpansAt, readTracesAt, a 0.2.0 draft). Existing calls are unchanged.
+   - E2: Case 5 seeds as Case 4 does, with a pointer note at Infra §10.
+   - E3: E-17 widened to monitoring.test.ts:43 and the :52 title, class 1.
+   - E4: E-19 amended: the existing smoke log scan (smoke.ts:297-316) gains S5's two containers and S5's seen values, class 1.
+   - E5: one script line in the root package.json, with no dependency change.
+   - E6: the dashboard.yaml row dropped from G5's table, recorded as a departure.
+   - E7: alerts.yaml's throttle-refused rule unfiltered, with a comment naming S5's four codes; its description may name S5 beside S2 and S4. The new monitoring test asserts there's no codes filter and that S5 emits each code.
+   - E8: E-16's line list corrected to include compose-model.test.ts:122-148.
+   - E9: one sentence in services/event-ingest/README.md's seal-rotation steps. TC-ET-087's assertions still pass unedited.
+   If the line as sent differs, follow it, and stop if it needs a judgment the answer doesn't give.
+3. Then RV126 steps 5 to 8 unchanged:
+   - G5.1 to G5.5 strictly test-first (each new test red on an assertion against the code before the change, never a red made by breaking finished code);
+   - G5.6 memory (a peak above 691 MiB is a stop for the human; the limit is never raised);
+   - G5.7's gate with all five images, the stack, S5's smoke section and Case 5, into /tmp/gen-69e9931b/g5/gate-1/;
+   - the commit, one tee'd push, CI, the records, and the stop. Do not start G6.
+
+RULES AND WHERE THEY COME FROM
+- RV126's rules, network list, reads, report list and out of bounds hold, changed only by this block's additions. RV126's block is in audit.md; read it there.
+- Allowed writes add, for the answers above:
+  - deploy/local/scripts/stack-client.ts (additive);
+  - the root package.json (one script line);
+  - deploy/test/monitoring.test.ts (:43 and the :52 title);
+  - smoke.ts's existing log scan;
+  - compose-model.test.ts:122-148;
+  - services/event-ingest/README.md (one sentence).
+- Human: test-first, strict. Every command runs in the foreground with Bash timeout 600000. Commit messages go inline, say "for #64", never a closing keyword, and end with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Review: if the design is silent or contradictory on a case, stop and ask with a recommendation; never pick an answer. Never shape code or tests to avoid a check. A refused command is a stop, never retried in another form (hazard 4). Every timestamp, SHA and run ID is copied from the command that produced it (hazard 27).
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict.
+
+OUT OF BOUNDS: RV126's list; any dependency change in package.json; editing TC-ET-087's assertions; the dashboard."
+**AI Response**: "Block recorded as received (step 1). Decision line: HUMAN DECISION: CG-TD-E1 A; CG-TD-E2 A; CG-TD-E3 A; CG-TD-E4 A; CG-TD-E5 A; CG-TD-E6 A; CG-TD-E7 A; CG-TD-E8 A; CG-TD-E9 A. Next: record each answer and amend the plan, then G5.1 to G5.7."
+**Context**: Construction, U4 trace-data, G5. Reviewer block RV127 received.
+
+---
+
+## Construction — G5 answers recorded and plan amended (RV127 step 2)
+**Timestamp**: 2026-12-26T03:04:33Z
+**User Input**: "(RV127 decision line) HUMAN DECISION: CG-TD-E1 A; CG-TD-E2 A; CG-TD-E3 A; CG-TD-E4 A; CG-TD-E5 A; CG-TD-E6 A; CG-TD-E7 A; CG-TD-E8 A; CG-TD-E9 A"
+**AI Response**: "Answers recorded by ID in plan §7:
+- CG-TD-E1: A. New §3 row E-23: deploy/local/scripts/stack-client.ts, additive (call's optional headers; PLANE_GATEWAY; submitSpansAt, readTracesAt, a 0.2.0 draft); G5's table gains the row.
+- CG-TD-E2: A. Case 5 seeds as Case 4 does; pointer note at Infra §10.
+- CG-TD-E3: A. E-17 widened to monitoring.test.ts:43 and the :52 title, class 1.
+- CG-TD-E4: A. E-19 amended: the existing log scan (smoke.ts:297-316) gains S5's two containers and S5's seen values, class 1.
+- CG-TD-E5: A. G5's table gains the root package.json row: one scripts line, stack:plane-memory, no dependency change.
+- CG-TD-E6: A. dashboard.yaml dropped from G5's table, recorded there as a departure.
+- CG-TD-E7: A. G5's alerts.yaml row: the throttle-refused rule unfiltered, a comment naming S5's four codes, its description naming S5 beside S2 and S4.
+- CG-TD-E8: A. E-16's line list gains compose-model.test.ts:122-148.
+- CG-TD-E9: A. G5's table gains services/event-ingest/README.md: one sentence in the seal-rotation steps; TC-ET-087 unedited."
+**Context**: Construction, U4 trace-data, G5. Plan amended before any code.
+
+---
+
+## Construction — G5.1 green; stop before G5.2 on CG-TD-E10 (RV127 step 3)
+**Timestamp**: 2026-12-26T03:10:47Z
+**User Input**: "(none; RV127 step 3, continuing)"
+**AI Response**: "G5.1 done test-first. Red: /tmp/gen-69e9931b/g5/runs/g5.1-red-3.txt, with 26 failed and 43 passed across five files, every failure an AssertionError against the compose before the change. Change: compose.yaml (a *plane-gateway anchor; e-plane-gateway, which builds the image, and e2-plane-gateway; {env}-plane-gateway-tls on each {env}-secrets-init and under the top-level secrets; the header and network comments); env.sh (Infra §3's plane-gateway copy line, and the db comment); stack-certs.ts (S5's leaf for each environment); stack-init.ts (a header bullet). Green: g5.1-green-1.txt, 69 of 69 in the five files; the whole of deploy/test, 139 of 139 in 20 files (g5.1-deploy-all.txt). G5.1 ticked. Stopped before G5.2's test: Infra §13 gives traces.read_denied's rule no groupBy, and the schema requires one. Raised as CG-TD-E10 in plan §7 (Awaiting Answer; classified as technology; the generator recommends A, by code). Nothing committed."
+**Context**: Construction, U4 trace-data, G5.1 complete; G5.2 blocked on CG-TD-E10.
+
+---
+
+## Construction — G5 (RV128, reviewer block received)
+**Timestamp**: 2026-12-26T03:15:10Z
+**User Input**: "soorma-core M2, RV128: CG-TD-E10 answered; finish G5 (G5.2 to G5.7) through its CI, then stop
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first, then append with cat >> and a QUOTED heredoc (<<'EOF'), the timestamp typed into the text from that output. Quote the decision line in your reply.
+COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards reads this block back from audit.md, then RV127's and RV126's above it. You did this right last round.
+
+VERIFIED STATE (review, 2026-12-26; each fact checked at its source)
+- HEAD = origin/dev = 7686cdb1e8671ab61a25925b5e1374cbc5f201f8.
+- Uncommitted: compose.yaml, env.sh, stack-certs.ts, stack-init.ts, compose-model.test.ts, data-gateway.test.ts, event-ingest.test.ts, the Infra §10 pointer note, audit.md; new deploy/test/plane-gateway.test.ts and stack-init-plane.test.ts.
+- G5.1 is done: red-3 is 26 failed on assertions, then green 69/69, and all deploy tests 139/139. G5.1 is ticked on disk.
+- E10 holds:
+  - Infra §13 (infrastructure-design.md:327-329) gives traces.read_denied "at 20 in 5 minutes" with no grouping;
+  - alerts.schema.json:27 requires groupBy, and :31 allows none, pseudonym, environment, code and agent;
+  - S4's burst rules ingest-refused-burst and envelope-refused-burst (alerts.yaml:233-242) are grouped by code.
+- Your choices are accepted: the stack-init.ts header line, and the env.sh comment wording.
+
+CG-TD-E10: A) by code; B) by environment; C) by agent; D) by pseudonym; E) none (every read refusal counted together; the review's addition).
+HUMAN DECISION: CG-TD-E10 A
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Record CG-TD-E10's answer by ID in the plan's §7 and in audit.md, with a pointer note at Infra §13.
+3. Continue RV127 step 3 from G5.2:
+   - G5.2 to G5.5 strictly test-first (each new test red on an assertion against the code before the change, never a red made by breaking finished code);
+   - G5.6 memory (a peak above 691 MiB is a stop for the human; the limit is never raised);
+   - G5.7's gate with all five images, the stack, S5's smoke section and Case 5, into /tmp/gen-69e9931b/g5/gate-1/;
+   - the commit, one tee'd push, CI, the records, and the stop.
+   Do not start G6.
+4. If another design silence of the same kind turns up, still stop and ask, with a recommendation. A precedent you can cite (as S4's rules here) goes into the recommendation, not into a choice made without asking.
+
+RULES AND WHERE THEY COME FROM
+- RV126's and RV127's rules, network list, reads, allowed writes, report list and out of bounds hold. Both blocks are in audit.md; read them there.
+- Human: test-first, strict (RV123-Q1 A). Every command runs in the foreground with Bash timeout 600000. Commit messages go inline, say "for #64", never a closing keyword, and end with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Review: if the design is silent or contradictory on a case, stop and ask with a recommendation; never pick an answer. Never shape code or tests to avoid a check. A refused command is a stop, never retried in another form (hazard 4). Every timestamp, SHA and run ID is copied from the command that produced it (hazard 27).
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict.
+
+OUT OF BOUNDS: RV126's and RV127's lists."
+**AI Response**: "Block recorded as received (step 1). Decision line: HUMAN DECISION: CG-TD-E10 A. Next: record E10 in plan §7, audit.md and a pointer note at Infra §13, then G5.2 to G5.7."
+**Context**: Construction, U4 trace-data, G5. Reviewer block RV128 received.
+
+---
+
+## Construction — CG-TD-E10 answer recorded (RV128 step 2)
+**Timestamp**: 2026-12-26T03:15:32Z
+**User Input**: "(none; RV128 step 2)"
+**AI Response**: "CG-TD-E10: A (by code), from RV128's decision line. Recorded in plan §7, with its status set to Answered and the classification kept as technology. Pointer note added at the end of Infra §13: the traces.read_denied rule is grouped by code, as spans.refused and S4's burst rules are. Next: G5.2, red first."
+**Context**: Construction, U4 trace-data, G5.2.
+
+---
+
+## Construction — stop before G5.2's test on CG-TD-E11 and E12 (RV128 step 4)
+**Timestamp**: 2026-12-26T03:17:30Z
+**User Input**: "(none; RV128 steps 3 and 4)"
+**AI Response**: "Before writing G5.2's test, found two more design silences of E10's kind (RV128 step 4), raised in plan §7 as Awaiting Answer and classified as technology. CG-TD-E11: S5's two new rules have no severity or ID in Infra §13, P-12 or D-ID-TD-16; alerts.schema.json:27 requires both. The generator recommends A: both warning, IDs spans-refused-burst and traces-read-denied-burst. CG-TD-E12: Infra §13 is silent on spans.dropped, and S4's envelope-refused-burst (alerts.yaml:240-245) also counts S5's envelope.refused under a description naming only publishes and subscribes. The generator recommends A or B (B also corrects that description, an edit to an S4 rule only the human can allow), and leans to B. Also checked, with no further silence found: G5.3's Infra §12, and G5.4's §5, §9 and §10. No G5.2 code or test written. Nothing committed."
+**Context**: Construction, U4 trace-data, G5.2 blocked on CG-TD-E11 and E12.
+
+---
+
+## Construction — G5 (RV129, reviewer block received)
+**Timestamp**: 2026-12-26T03:26:08Z
+**User Input**: "soorma-core M2, RV129: CG-TD-E11 and E12 answered; finish G5 (G5.2 to G5.7) through its CI, then stop
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first, then append with cat >> and a QUOTED heredoc (<<'EOF'), the timestamp typed into the text from that output. Quote the decision line in your reply.
+COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards reads this block back from audit.md, then RV128's, RV127's and RV126's above it.
+
+VERIFIED STATE (review, 2026-12-26; each fact checked at its source)
+- HEAD = origin/dev = 7686cdb1e8671ab61a25925b5e1374cbc5f201f8, with the same 11 uncommitted paths as at your RV127 stop. G5.1 is ticked.
+- E11 holds: S4's four rules are all warning (deploy/monitoring/alerts.yaml:219-245). critical appears four times, none for a refused agent.
+- E12 holds: envelope-refused-burst (:240-245) has no codes filter, so it counts S5's envelope.refused too. Its description names only publishes and subscribes.
+- You read Infra §5, §9, §10 and §12 and found no further gaps.
+- RV128 step 4 ("stop on any same-kind silence") cost a round on cosmetic rows. That was the review's rule, and this block replaces it.
+
+CG-TD-E11: A) both warning, ids spans-refused-burst and traces-read-denied-burst; B) warning and critical; C) both info.
+CG-TD-E12: A) no spans.dropped rule, S4's rule and description unchanged; B) as A, plus envelope-refused-burst's description also names S5's submissions and reads (one line, rule unchanged); C) a new spans-dropped-burst rule.
+HUMAN DECISION: CG-TD-E11 A; CG-TD-E12 B
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Record both answers by ID in the plan's §7 and in audit.md, with pointer notes at Infra §13.
+3. Authorized by precedent from here on (replacing RV128 step 4): an alert rule's id, description text, or a severity matching S4's equivalent rule, where the design is silent, follows S4's rules in alerts.yaml. List each one in your report. A silence on anything else (an event, a threshold, a grouping, a code, a test's expected value, a security or isolation behaviour) is still a stop, with a recommendation.
+4. Continue from G5.2, as RV127 step 3 says:
+   - G5.2 to G5.5 strictly test-first;
+   - G5.6 memory (a peak above 691 MiB is a stop for the human; the limit is never raised);
+   - G5.7's gate with all five images, the stack, S5's smoke section and Case 5, into /tmp/gen-69e9931b/g5/gate-1/;
+   - the commit, one tee'd push, CI, the records, and the stop.
+   Do not start G6.
+
+RULES AND WHERE THEY COME FROM
+- RV126's, RV127's and RV128's rules, network list, reads, allowed writes, report list and out of bounds hold, changed only by this block. Allowed writes add deploy/monitoring/alerts.yaml's envelope-refused-burst description line (E12 B).
+- Human: test-first, strict (RV123-Q1 A). Every command runs in the foreground with Bash timeout 600000. Commit messages go inline, say "for #64", never a closing keyword, and end with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Review: if the design is silent or contradictory on a case not covered by step 3, stop and ask with a recommendation. Never shape code or tests to avoid a check. A refused command is a stop, never retried in another form (hazard 4). Every timestamp, SHA and run ID is copied from the command that produced it (hazard 27).
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict.
+
+OUT OF BOUNDS: RV126's and RV127's lists; any change to an S4 rule beyond E12 B's description line."
+**AI Response**: "Block recorded as received (step 1). Decision line: HUMAN DECISION: CG-TD-E11 A; CG-TD-E12 B. Next: record both answers in plan §7, audit.md and pointer notes at Infra §13, then G5.2 to G5.7."
+**Context**: Construction, U4 trace-data, G5. Reviewer block RV129 received.
+
+---
+
+## Construction — CG-TD-E11 and E12 answers recorded (RV129 step 2)
+**Timestamp**: 2026-12-26T03:26:33Z
+**User Input**: "(none; RV129 step 2)"
+**AI Response**: "Both answers taken from RV129's decision line. CG-TD-E11: A (both rules warning, IDs spans-refused-burst and traces-read-denied-burst). CG-TD-E12: B (no spans.dropped rule; envelope-refused-burst's description also names S5's submissions and reads, the rule otherwise unchanged). Recorded in plan §7 with status Answered, and in the alerts.yaml row of G5's table. Pointer notes added at the end of Infra §13. Next: G5.2, red first."
+**Context**: Construction, U4 trace-data, G5.2.
+
+---
+
+## Construction — G5.2 to G5.6 done; gate-1 red at step 12; stop on CG-TD-E13 and E14 (RV129 step 4)
+**Timestamp**: 2026-12-26T03:53:45Z
+**User Input**: "(none; RV129 step 4, continuing)"
+**AI Response**: "G5.2: plane-gateway-monitoring.test.ts and E-17 first. Red (g5.2-red-1): 4 failed, 17 passed, every failure an assertion. Then alerts.yaml: S5's four new events; spans-refused-burst and traces-read-denied-burst (20 in 5 minutes, by code, warning); throttle-refused's comment naming S5's four codes and its description naming S5 (E7 A); envelope-refused-burst's description (E12 B). Green: 21/21. Precedent under RV129 step 3: the two rule descriptions follow S4's burst rules' wording. G5.3: plane-gateway-docs.test.ts first. Red (g5.3-red-1): 7 failed, 5 passed (TC-ET-087 unedited and passing). Then S5's README ## Operations and the one sentence in S4's README (E9 A). Green: 18/18 (green-1 failed on the README's own wording, which was fixed in the README). G5.4: stack-client.ts additions (E-23), smoke section 13 with the log scan extended (E-19), and s1-outage.ts Case 5 (E-20). Red against a stack without S5: Case 5 failed 4 checks (44 ok); smoke on a fresh stack failed only check 1 for each environment (2 failed, 106 ok). An earlier smoke run on the outage stack failed 39 checks, because smoke must not follow the outage script (its own first authentication); kept as g54-red/stack-smoke.txt and not counted as evidence. Green: smoke 133 ok, 0 failed; outage 50 ok, 0 failed. G5.5: E-18. Root README S5 row: 8448 / 8449. G5.6: plane-memory.ts and the stack:plane-memory script line; peaks 99.2 MiB idle, 642.0 MiB with the worst-shape body, 656.3 MiB after the reads; under 691 MiB. G5.2 to G5.6 ticked. Gate-1 (/tmp/gen-69e9931b/g5/gate-1/): steps 1 to 11 exit 0, the lockfile unchanged; step 12 pnpm test exit 1, one failure: packages/env-store/test/plane-role.test.ts:552-556 (G2's) expected [ 'db', 'plane-gateway' ] to deeply equal [ 'db' ]. That's an earlier assertion beyond §3's G5 rows, a stop. Steps 13 to 17 not run. Raised CG-TD-E13 (generator recommends A: a new E-24 row, class 3) and CG-TD-E14 (S5's README Running it sentence, outside the allowed writes; generator recommends A) in plan §7. Nothing committed."
+**Context**: Construction, U4 trace-data, G5.7 blocked on CG-TD-E13 and E14.
+
+---
+
+## Construction — G5 (RV130, reviewer block received)
+**Timestamp**: 2026-12-26T07:35:56Z
+**User Input**: "soorma-core M2, RV130: CG-TD-E13 and E14 answered; make both edits, run gate-2 from step 1, commit G5, push, CI, records, then stop
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first, then append with cat >> and a QUOTED heredoc (<<'EOF'), the timestamp typed into the text from that output. Quote the decision line in your reply.
+COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards reads this block back from audit.md, then RV129's, RV128's and RV127's above it.
+
+VERIFIED STATE (review, 2026-12-26; each fact checked at its source)
+- HEAD = origin/dev = 7686cdb1e8671ab61a25925b5e1374cbc5f201f8, with 24 uncommitted paths (19 modified, 5 new) and no containers running.
+- Gate-1 (/tmp/gen-69e9931b/g5/gate-1/exit-codes-01-13.txt): steps 1a to 11 exit 0; step 12 pnpm test exit 1, 1 failed | 2623 passed | 33 skipped. The one failure is packages/env-store/test/plane-role.test.ts:552-556, because env.sh:71-72 now also copies $env-db-plane-password into plane-gateway/.
+- Outside aidlc-docs/, the only other stale "S5 not yet in the stack" text is services/plane-gateway/README.md:24-25.
+- compose.yaml: e-plane-gateway on 127.0.0.1:8448 (:539, :558) and e2-plane-gateway on 127.0.0.1:8449 (:776, :791).
+- G5.6 memory (g56/plane-memory-1.txt): idle 99.2 MiB, phase 2 642.0 MiB, phase 3 656.3 MiB, under 691 MiB. Phase 2's 59 typical exports all got 503 because the body held the whole byte budget, so the code summary (G6) must say so beside the figures.
+
+CG-TD-E13: A) new §3 row E-24 (class 3): the expected value becomes ['db', 'plane-gateway'] and the title matches; B) as A, and the test also checks the plane-gateway/ copy line word for word.
+CG-TD-E14: A) replace the README's one stale sentence (:24-25) with one saying S5 runs in the local stack as e-plane-gateway and e2-plane-gateway on 127.0.0.1:8448 and 8449; B) leave it for G6.
+HUMAN DECISION: CG-TD-E13 A; CG-TD-E14 A
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Record both answers by ID in the plan's §7 and in audit.md. Add §3 row E-24 (G5; packages/env-store/test/plane-role.test.ts:552-556; class 3, value replaced; CG-TD-E13 A).
+3. E-24: make the test edit. Gate-1's step 12 failure is its red; cite /tmp/gen-69e9931b/g5/gate-1/12-test.txt. Then show it green by running env-store's suite with the test database (db:test, run, db:test:stop), and report the counts.
+4. E14: replace the README sentence. The rest of the paragraph stays as it is. This is a docs-only sentence and needs no new test (the review's judgement); list it in your report. Run plane-gateway-docs.test.ts and prettier --check on the README.
+5. Gate-2, plan §4 steps 1 to 17 from the start, into /tmp/gen-69e9931b/g5/gate-2/, split so each command fits the 600000 ms timeout (as gate-1's scripts are). Run all five images, the stack, smoke with S5's section, stack:outage with Case 5, and step 16 in ci.yml's order. If any step fails, stop and report; nothing is committed past a failing gate. Only TC-AR-059's local timeout counts as environment.
+6. Tick G5.7. Make one commit of exactly the G5 paths: the 24 above plus this round's edits, and nothing else (git status before and after). Use an inline commit message (heredoc to git commit -F -) that says "for #64". Run closing_keywords on it if you have it; otherwise grep for close/fix/resolve forms before the reference.
+7. Push once, tee'd to /tmp/gen-69e9931b/g5/commit/. Watch CI in the foreground until both required jobs finish: "Build, check, and test" and "Images, image secret scans, stack smoke test, and the S1-stopped demonstration". A failing CI run is a stop.
+8. The records (aidlc-state.md, audit.md) go in a second commit and push, as for G1 to G4. Watch its CI the same way.
+9. Stop and report: both commit SHAs (from git rev-parse), the push output, both CI run IDs and conclusions, each job's name and conclusion, gate-2's exit codes, E-24's green counts, and anything decided without asking. Do not start G6.
+
+RULES AND WHERE THEY COME FROM
+- These hold, changed only by this block: RV126's to RV129's rules, network list, reads, allowed writes, report list and out of bounds, plus RV129 step 3's precedent authorization for cosmetic alert rows. Allowed writes add plane-role.test.ts:552-556 (E-24), services/plane-gateway/README.md:24-25 (E14), and the plan's §3 and §7.
+- Human: test-first, strict (RV123-Q1 A). Every command runs in the foreground with Bash timeout 600000; a CI watch that times out gets one more watch. Commit messages go inline, say "for #64", never use a closing keyword, and end with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Review:
+  - if the design is silent or contradictory on a case not covered by RV129 step 3, stop and ask, with a recommendation;
+  - a change to earlier approved work's code or tests that this block does not name is a stop;
+  - never shape code or tests to avoid a check; a red check is fixed, never rerun until it passes;
+  - a refused command is a stop, never retried in another form (hazard 4); a network timeout gets one logged retry, then a stop;
+  - every timestamp, SHA and run ID is copied from the command that produced it (hazard 27);
+  - no real secret anywhere; hostile test content is a placeholder with no provider prefix or format; never run a command that prints a credential.
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict.
+
+OUT OF BOUNDS: RV126's and RV127's lists; G6; merging, tagging, opening a PR, settings, rulesets, alerts; ~/.claude, memory files included, and any transcript; raising S5's mem_limit; any change to an S4 rule."
+**AI Response**: "Block recorded as received (step 1). Decision line: HUMAN DECISION: CG-TD-E13 A; CG-TD-E14 A. Next: record both answers and E-24, make the two edits, gate-2, commit, push, CI, records, stop."
+**Context**: Construction, U4 trace-data, G5. Reviewer block RV130 received.
+
+---
+
+## Construction — CG-TD-E13 and E14 answers recorded (RV130 step 2)
+**Timestamp**: 2026-12-26T07:36:28Z
+**User Input**: "(none; RV130 step 2)"
+**AI Response**: "Both answers taken from RV130's decision line. CG-TD-E13: A. §3 row E-24 added: packages/env-store/test/plane-role.test.ts:552-556, class 3, value replaced; its red is gate-1 step 12 (/tmp/gen-69e9931b/g5/gate-1/12-test.txt). CG-TD-E14: A. S5's README sentence at :24-25 is replaced, with no new test. Both recorded in plan §7 with status Answered. Next: the two edits, then gate-2."
+**Context**: Construction, U4 trace-data, G5.7.
+
+---
+
+## Construction — G5 complete: committed, pushed, CI green (RV130 steps 3 to 8)
+**Timestamp**: 2026-12-26T08:01:50Z
+**User Input**: "(none; RV130 steps 3 to 8)"
+**AI Response**: "E-24: the expected value in plane-role.test.ts:552-556 becomes ['db', 'plane-gateway'], with the title to match. Its red is gate-1 step 12 (/tmp/gen-69e9931b/g5/gate-1/12-test.txt). Green: env-store's suite with the test database, 5 files, 77 tests passed (/tmp/gen-69e9931b/g5/e24/). E14: S5's README :24-25 sentence replaced; docs only, no new test; plane-gateway-docs.test.ts 7/7; prettier clean. Gate-2 (/tmp/gen-69e9931b/g5/gate-2/), every step exit 0. Steps 1a to 13: the lockfile unchanged; pnpm test 176 files passed and 10 skipped, 2624 tests passed and 33 skipped; audit exit 0. Step 14: all five images built and checked; S3, S4 and S5 ship no migrations; S4's and S5's rawJSON self-checks pass, and so do their negatives. Step 15: stack:init, stack:up, smoke 133 ok and 0 failed; a fresh stack, then outage 50 ok and 0 failed (Case 5); a fresh stack, then stack:plane-memory 7 ok and 0 failed (peaks 101.9, 642.0 and 642.0 MiB). Step 16: a fresh stack, build, test:e2e with 4 files passed and 1 skipped, 28 tests passed and 1 skipped. Step 17: down -v exit 0. G5.7 ticked. Commit b2e988d2342778a92714c607d6517eb6fa688a3a holds exactly the 25 G5 paths; the tree was clean after it. Closing-keyword check clean, both as written and joined. Pushed once: 7686cdb..b2e988d dev -> dev (/tmp/gen-69e9931b/g5/commit/push.txt). Dev CI run 51918179450 concluded success. Jobs: Changed files success; Build, check, and test success; Images, image secret scans, stack smoke test, and the S1-stopped demonstration success; Dependency review and SBOM for main's commit skipped. aidlc-state.md updated. These records follow in a second commit. G6 not started."
+**Context**: Construction, U4 trace-data, G5 complete.
+
+---
+
+## Construction — G6 (RV131, reviewer block received)
+**Timestamp**: 2026-12-26T08:13:17Z
+**User Input**: "soorma-core M2, RV131: G5 verified green; build G6 (e2e, E-21, code summary, records), open the code PR dev to main, wait for its checks, then stop at the completion message
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first, then append with cat >> and a QUOTED heredoc (<<'EOF'), the timestamp typed into the text from that output.
+COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards reads this block back from audit.md, then RV130's, RV129's and RV127's above it.
+
+VERIFIED STATE (review, 2026-12-26; each fact checked at its source)
+- origin/dev = HEAD = 045ad3157fe4fa1517b5a6ea6b3ca6cd61f9c9ec, and the tree is clean. G5's code is b2e988d2342778a92714c607d6517eb6fa688a3a (25 files): CI run 51918179450 success, both required jobs success. The records are 045ad31: CI run 51919067290 success, images skipped (records only).
+- Both messages say "for #64" and carry the trailer once; closing_keywords.py exits 0 on both. Gate-2's exit codes are all 0, steps 1 to 17.
+- origin/dev contains origin/main (9e403320bdf90302e0bda7321f0a94ddb13b0d86). No open PR is from dev; the open PRs are all Dependabot's.
+- The plan's §7 still marks CG-TD-C5, C6 and C7 "Awaiting Answer" (:835, :871, :906), although RV120 answered them (C5 A, C6 A, C7 E; §6 and audit.md hold the answers).
+- aidlc-state.md lists DO-5, DO-6, DO-8, DO-9 and DO-11 as Open, each with U4 trace-data as the unit that discharges it.
+- Memory peaks: G5.6 run 99.2 / 642.0 / 656.3 MiB; gate-2 run 101.9 / 642.0 / 642.0 MiB. In phase 2, the 59 typical exports all got 503 while the 16 MiB body held the byte budget.
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Read G6 in the plan (§2 G6, §3 E-21, §4, §5) and pr-checkpoint §5A in full first. Collect every open point and stop once, most critical first, with a recommendation for each, before writing any code.
+3. G6.1: e2e/trace-data.test.ts, test-first. Show it red on the stack without the step's fixtures, with its failing assertions reported, then green. It covers TC-TD-001, 003, 006, 010, 018, 023, 028 and 029, with one trace id in E and in E2 (I1).
+4. G6.2: E-21 as §3 words it (class 2), test-first: show the new assertions red before the seeding, then green. TC-AR-059's local timeout alone counts as environment; CI gates it.
+5. G6.3: construction/trace-data/code/code-summary.md, in the shape of identity-control's summary. It holds:
+   - the groups with their code and records commits, each SHA from git log;
+   - the memory figures of both runs, with the phase-2 503 note and that phase 3 varies by run;
+   - the packaging table (I8), the tenant-name grep (I9) and the I10 statement;
+   - E-1 to E-24 with their classes;
+   - the L1 and invariant matrices, with any Missing row a stop (L1 Domain Coverage Gate);
+   - the QA forward links.
+   Also in G6.3:
+   - Mark C5 to C7 Answered in §7.
+   - For each DO listed above (and DO-3, already discharged in G4), discharge it in aidlc-state.md, citing evidence (test, file:line, commit), or stop and say why it is not discharged.
+6. G6.4: gate, plan §4, steps 1 to 17 into /tmp/gen-69e9931b/g6/gate/, split to fit the timeout as in gate-2. Then one commit (inline message, "for #64", the trailer), one tee'd push, and a CI watch until both required jobs finish. A failing gate or CI run is a stop.
+7. G6.5: open the code PR under pr-checkpoint §5A.1, as for U3's PR 83.
+   - Use gh pr create --base main --head dev --body-file, with the body in /tmp/gen-69e9931b/g6/pr/. The body lists the unit, the groups with their commits, and §3's changes with their classes.
+   - Before opening it, run closing_keywords.py on the title, the body and every commit message in origin/main..origin/dev, as written and joined; report the count and the exit codes.
+   - After opening it, report the PR number and URL from the command's output, and show closingIssuesReferences.
+8. Wait for every check on the PR (§5A.3), in the foreground. Record the Code PR entry under ## PR Checkpoint State (§5A.4).
+   - If recording that needs a commit, push it, then wait for the checks again on the new head.
+   - Report the final head SHA and every check's name and conclusion on it, with mergeStateStatus.
+9. Present Code Generation's standardized 2-option completion message (code-generation.md), with the PR link, the check results and closingIssuesReferences. Then stop. Never merge.
+
+RULES AND WHERE THEY COME FROM
+- These hold, changed only by this block: RV126's to RV130's rules, network list, reads and report list. The network list adds gh pr create, gh pr view and gh pr checks for this PR.
+- Allowed writes are G6's files in plan §2, E-21's lines, code-summary.md, aidlc-state.md, audit.md, and the plan.
+- Workflow:
+  - pr-checkpoint §5A: the session opens the code PR and never merges it; a CI-infrastructure failure may be rerun once its cause is recorded, and any other red check is fixed, never rerun until it passes (code-generation.md Step 12a).
+  - The L1 Domain Coverage Gate (CLAUDE.md): Code Generation's completion is blocked on any Missing row.
+  - Content validation: closing keywords.
+- Human: test-first, strict (RV123-Q1 A). The pace is to stop after each group (CG-TD-A1 A). Every command runs in the foreground with Bash timeout 600000, and a CI watch that times out gets one more watch. Commit messages go inline, say "for #64", never use a closing keyword, and end with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Review:
+  - where the design is silent or contradictory, stop and ask, with a recommendation;
+  - a change to earlier approved work's code or tests that §3 does not name is a stop;
+  - never shape code or tests to avoid a check;
+  - a refused command is a stop, never retried in another form (hazard 4); a network timeout gets one logged retry, then a stop;
+  - every timestamp, SHA, run ID and PR number is copied from the output of the command that produced it (hazard 27);
+  - no real secret anywhere; hostile test content is a placeholder with no provider prefix or format; never run a command that prints a credential;
+  - list anything decided without asking.
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict.
+
+OUT OF BOUNDS: merging, tagging, settings, rulesets and alerts; closing or editing any other PR (Dependabot's included); ~/.claude, memory files included, and any transcript; raising S5's mem_limit; any change to an S4 rule; work past the completion message (U5)."
+**AI Response**: "Block recorded as received (step 1). No decision line in this block. Next: read G6 in the plan (§2, §3 E-21, §4, §5) and pr-checkpoint §5A in full, then stop once on any open points before code."
+**Context**: Construction, U4 trace-data, G6. Reviewer block RV131 received.
+
+---
+
+## Construction — G6 read; stop before code on CG-TD-F1 and F2 (RV131 step 2)
+**Timestamp**: 2026-12-26T08:16:18Z
+**User Input**: "(none; RV131 step 2)"
+**AI Response**: "Read G6 (plan §2 G6, §3 E-21, §4, §5), pr-checkpoint §1 (Code PR), §3A and §5A, the eight TC specs G6.1 covers, the e2e support helpers, and restore.test.ts. Open points, raised in plan §7 as Awaiting Answer and classified as technology: CG-TD-F1 (the most critical): plan §3's E-21 names e2e/agent-registration.test.ts, but Infra §11 (D-ID-TD-14) and M1 U5's NP-AR-09 (1) (nfr-design-patterns.md:242) put the round trip in pnpm db:test, which is packages/env-store/test/restore.test.ts. The generator recommends A: E-21 in restore.test.ts, with the seed, TABLES and an S5 privilege check after the restore, class 2, and §3 corrected. CG-TD-F2: what 'red on the stack without the step's fixtures' means. The generator recommends A: the e2e written whole and run on the full stack before its own seeded fixtures, failing on assertions (401 or 403); nothing finished is changed. Checked, no stop: DO-5 (rules.ts:477, rules-m2.test.ts:48), DO-6 and DO-8 (BR-TD-03, refusals.test.ts:77, :175), DO-9 (judge.test.ts:150, :156; ingest.test.ts:256) and DO-11 (spans.md, span-contract.md:531, :643) each have evidence to cite at G6.3. No code written; nothing committed."
+**Context**: Construction, U4 trace-data, G6 blocked on CG-TD-F1 and F2.
+
+---
+
+## Construction — G6 (RV132, reviewer block received)
+**Timestamp**: 2026-12-26T08:19:50Z
+**User Input**: "soorma-core M2, RV132: CG-TD-F1 and F2 answered; build G6 as RV131 says, with E-21 in restore.test.ts, then open the code PR and stop at the completion message
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first, then append with cat >> and a QUOTED heredoc (<<'EOF'), the timestamp typed into the text from that output. Quote the decision line in your reply.
+COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards reads this block back from audit.md, then RV131's, RV130's and RV127's above it.
+
+VERIFIED STATE (review, 2026-12-26; each fact checked at its source)
+- HEAD = origin/dev = 045ad3157fe4fa1517b5a6ea6b3ca6cd61f9c9ec. Only audit.md is modified. No G6 code is written.
+- Infra §11 has two items:
+  - U5's backup e2e (e2e/agent-registration.test.ts) gains only the stop, rm and up lists. That is E-18, done in G5 as b2e988d.
+  - NP-AR-09 (1)'s round trip (pnpm db:test) gains trace identities, items and one settings row in the seed and the comparison; S5's role's privilege test is re-run against the restored database.
+- M1's NP-AR-09 (1) (m1-walking-skeleton/.../agent-registration/nfr-design/nfr-design-patterns.md:242) is the db:test round trip. Its step 5 re-runs the privilege tests "parameterised by connection" against B. In code it is packages/env-store/test/restore.test.ts: seed() :90, TABLES :139, checkPrivileges :156, run at :270.
+- So plan §3's E-21 row and G6's table, which name TC-AR-059, are wrong against the approved design.
+
+CG-TD-F1: A) E-21 in restore.test.ts as Infra §11 says (the seed, TABLES, S5's privilege checks as soorma_env_plane on B; class 2), with §3's E-21 row and G6's table corrected; B) E-21 as §3 words it, in TC-AR-059; C) both.
+CG-TD-F2: A) write the whole e2e, run it on the full stack before its own set-up code exists (registrations, grants, revocation rows, Deliveries), so it fails on its 401/403 assertions; then add the set-up and show it green; B) run it on a stack without the two S5 services.
+HUMAN DECISION: CG-TD-F1 A; CG-TD-F2 A
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Record both answers by ID in the plan's §7 and in audit.md. Correct §3's E-21 row and G6's table under F1 A, citing Infra §11 and this block.
+3. G6.1 under F2 A: e2e/trace-data.test.ts, red with its failing assertions reported, then green. It covers TC-TD-001, 003, 006, 010, 018, 023, 028 and 029, with one trace id in E and in E2 (I1).
+4. G6.2, E-21 under F1 A, test-first: the new comparison and privilege assertions shown red before the seed gains the trace rows, then green.
+   - Re-run S5's privilege test against B by connection, as NP-AR-09 (1) step 5 does for U4's and U5's tests.
+   - If that needs G2's plane-role.test.ts checks moved into a shared helper, do it with every plane-role.test.ts assertion unchanged, shown by that suite passing unedited, and add it as a §3 row with its class.
+   - Any other change to an earlier test is a stop.
+5. G6.3 to G6.5, and the completion message, as RV131 steps 5 to 9 say:
+   - the code summary;
+   - C5 to C7 marked Answered in §7;
+   - the DOs discharged with your evidence (DO-5, 6, 8, 9, 11; DO-3 from G4);
+   - the gate into /tmp/gen-69e9931b/g6/gate/;
+   - one code commit, one tee'd push, CI on both required jobs;
+   - the code PR dev to main with --body-file, every closing-keyword check, and closingIssuesReferences shown;
+   - every check on the PR's final head waited for, and the Code PR entry recorded (§5A.4);
+   - Code Generation's 2-option completion message. Then stop.
+6. Report: the F1 and F2 records, the red and green counts for G6.1 and G6.2, gate exit codes, every SHA, run ID and the PR number from their commands' output, the final head's checks by name with mergeStateStatus, and anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- RV131's rules, network list, reads, allowed writes and out of bounds hold, changed only by this block. Allowed writes add packages/env-store/test/restore.test.ts (E-21), and a shared helper only under step 4's conditions.
+- Workflow:
+  - pr-checkpoint §5A: the session opens the code PR and never merges it;
+  - code-generation.md Step 12a: a red check is fixed, never rerun until it passes;
+  - L1 Domain Coverage Gate: a Missing row blocks completion;
+  - content validation: closing keywords.
+- Human: test-first, strict (RV123-Q1 A); stop after each group (CG-TD-A1 A). Every command runs in the foreground with Bash timeout 600000. Commit messages go inline, say "for #64", never use a closing keyword, and end with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Review:
+  - where the design is silent or contradictory, stop and ask, with a recommendation;
+  - never shape code or tests to avoid a check;
+  - a refused command is a stop, never retried in another form (hazard 4); a network timeout gets one logged retry, then a stop;
+  - every timestamp, SHA, run ID and PR number is copied from its command's output (hazard 27);
+  - no real secret anywhere; hostile test content is a placeholder with no provider prefix or format; never run a command that prints a credential.
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict.
+
+OUT OF BOUNDS: merging, tagging, settings, rulesets and alerts; closing or editing any other PR; ~/.claude, memory files included, and any transcript; raising S5's mem_limit; any change to an S4 rule; work past the completion message (U5)."
+**AI Response**: "Block recorded as received (step 1). Decision line: HUMAN DECISION: CG-TD-F1 A; CG-TD-F2 A. Next: record both answers, correct §3's E-21 row and G6's table, then G6.1 to G6.5."
+**Context**: Construction, U4 trace-data, G6. Reviewer block RV132 received.
+
+---
+
+## Construction — CG-TD-F1 and F2 answers recorded (RV132 step 2)
+**Timestamp**: 2026-12-26T08:20:30Z
+**User Input**: "(none; RV132 step 2)"
+**AI Response**: "Both answers taken from RV132's decision line. CG-TD-F1: A. Plan §3's E-21 row corrected to packages/env-store/test/restore.test.ts (NP-AR-09 (1), Infra §11): the seed gains a trace identity, two items and one trace_settings row; TABLES gains the three trace tables; S5's privilege checks run against B by connection; class 2. G6's table corrected the same way; e2e/agent-registration.test.ts keeps only E-18. CG-TD-F2: A. Both recorded in plan §7 with status Answered. Next: G6.1, red first."
+**Context**: Construction, U4 trace-data, G6.
+
+---
+
+## Construction — G6 (RV132 steps 3 and 4: G6.1 and G6.2, red then green)
+**Timestamp**: 2026-12-26T08:32:00Z
+**User Input**: "(none; RV132 steps 3 and 4)"
+**AI Response**: "G6.1 (CG-TD-F2 A): e2e/trace-data.test.ts written whole, TC-TD-001, 003, 006, 010, 018, 023, 028 and 029, one trace id in E and E2 (I1). Red-1 on the full stack with no set-up code: TC-TD-028 and 029 failed on TypeErrors (the Deliveries undefined), not assertions, so a `toBeDefined()` assertion was added before each Delivery's use and the run repeated. Red-2: 7 failed, 2 passed, every failure an assertion (e.g. `expected 401 to be 200`; `the Delivery R received at E's S4: expected undefined to be defined`). TC-TD-018 and 006 passed in red, vacuously: their refusals hold for an empty credential too. Green after the set-up: 9/9. G6.2 (CG-TD-F1 A): E-21 in packages/env-store/test/restore.test.ts: seed() gains two trace identities, their two items, a configuration attribution record and one trace_settings row; TABLES gains the three trace tables; a counts assertion ([2, 2, 1]) precedes the comparison; a local checkPlanePrivileges re-runs S5's role's privileges as soorma_env_plane against B by connection, following the file's own checkPrivileges precedent, so no shared helper was moved and plane-role.test.ts is unedited. Red: 1 failed, 26 passed, `expected [ +0, +0, +0 ] to deeply equal [ 2, 2, 1 ]` (the first failing assertion; the privilege checks after the restore were not reached in red). Green: 2 files, 27 tests (restore.test.ts and plane-role.test.ts, unedited). Plan §7: CG-TD-C5 A, C6 A and C7 E marked Answered (RV120, audit 2026-12-25T22:18:26Z); §3's E-21 row reworded to two identities and their two items. Compaction deviation: RV132's compaction rule asks the first command after compaction to read the four blocks back; the first command instead made the §7 and §3 plan edits above, then the blocks (RV132, RV131, RV130, RV127) were read back before any other step."
+**Context**: Construction, U4 trace-data, G6.1 and G6.2 complete.
+
+---
+
+## Construction — G6 (RV131 steps 5 and 6: G6.3, the code summary; G6.4, the gate)
+**Timestamp**: 2026-12-26T08:54:10Z
+**User Input**: "(none; RV131 steps 5 and 6, as RV132 step 5 directs)"
+**AI Response**: "G6.3: `construction/trace-data/code/code-summary.md` written in identity-control's shape (the groups with code and records commits and CI runs; the memory figures of three runs with the phase-2 503 note and that phase 3 varies by run; the packaging table (I8), the tenant-name grep (I9) and the I10 statement; E-1 to E-24 with their classes; the QA forward links). L1 matrix: Verified 23 (1a to 1e, 2 to 17, 20, 21), N/A 2 (18, 19), Missing 0, so the L1 Domain Coverage Gate holds. Invariant matrix: I1 to I10 Implemented, I11 N/A, Missing 0. aidlc-state.md: DO-5 (rules.ts:477; rules-m2.test.ts:46; G1 91fa8ee), DO-6 (BR-TD-02 step 1, BR-TD-03; refusals.test.ts:77, :175; G4 30766cd), DO-8 (TD-Q1 A, BR-TD-03; refusals.test.ts:235; G4), DO-9 (BR-TD-09; judge.test.ts:150, :156, :170; ingest.test.ts:256; G3 b50db6a) and DO-11 (spans.md:31 to :35, span-contract.md:531, :643; E-3, E-4; G1) discharged with that evidence; DO-3 was discharged at G4. Plan §7: CG-TD-C5 A, C6 A and C7 E marked Answered (RV120). G6.4 gate into /tmp/gen-69e9931b/g6/gate/: steps 1a to 13 exit 0 (176 files passed, 11 skipped; 2624 tests passed, 42 skipped; audit clean; lockfile unchanged); step 14, all five images and their checks, exit 0; step 15 (init, up, smoke; a fresh stack for the outage, Case 5; a fresh stack for memory) exit 0, S5's peaks 101.8, 643.7 and 643.7 MiB, under 691 MiB; step 16 (down -v, up, build) exit 0, test:e2e exit 1: only TC-AR-059 failed, TestTimeoutError at 30540 ms against 30000 ms, which plan §4 counts as environment with CI's image job gating it (it passed within the limit at G5's gate-2); 36 passed, 1 skipped, e2e/trace-data.test.ts's 9 passed; step 17 down -v exit 0. Next: one commit, one tee'd push, CI on both required jobs."
+**Context**: Construction, U4 trace-data, G6.3 done; G6.4 gate run.
+
+---
+
+## Construction — G6 (RV131 steps 6 to 8: commit, CI, the code PR, its checks)
+**Timestamp**: 2026-12-26T09:12:41Z
+**User Input**: "(none; RV131 steps 6 to 8, as RV132 step 5 directs)"
+**AI Response**: "G6 committed as 2186bf0c802f901adc952eaf161f9bf4a7850ca2 (7 paths: e2e/trace-data.test.ts, restore.test.ts, code-summary.md, the two matrices, aidlc-state.md, audit.md); commit message inline, for #64, closing_keywords.py exit 0 as written and joined. Pushed once (045ad31..2186bf0, tee'd to /tmp/gen-69e9931b/g6/commit/push.txt). Dev CI run 51924632051 success: Build, check, and test success; Images, image secret scans, stack smoke test, and the S1-stopped demonstration success (TC-AR-059 green there). Code PR (pr-checkpoint §5A.1): branch dev to main (WP-Q2 A; origin/main 9e40332 an ancestor of origin/dev 2186bf0); title, body and the 13 commits in origin/main..origin/dev checked with closing_keywords.py, as written and joined, exit 0 each; opened with gh pr create --body-file: https://github.com/soorma-ai/soorma-core/pull/86, created 2026-12-26T09:04:08Z, closingIssuesReferences []. gh pr checks --watch exit 0 on 2186bf0: PR CI run 51925626113 (four jobs pass, SBOM skipping), push run 51924632051, cla-assistant run 51925626295 pass; mergeStateStatus CLEAN. The Code PR entry recorded under ## PR Checkpoint State (§5A.4); this records commit moves the head, and its checks are waited for again."
+**Context**: Construction, U4 trace-data, G6.4 and G6.5.
+
+---
+
+## Construction — G6 (RV131 step 8: the final head's checks; RV131 step 9: the completion message)
+**Timestamp**: 2026-12-26T09:21:47Z
+**User Input**: "(none; RV131 steps 8 and 9)"
+**AI Response**: "Records commit 0df47ca261a86a451726f67187656ed1b08e6ae7 (aidlc-state.md's Code PR — trace-data entry, audit.md), message inline, for #64, closing_keywords.py exit 0 as written and joined; pushed once (2186bf0..0df47ca). PR 86's head is 0df47ca. gh pr checks 86 --watch exit 0 on it: PR CI run 51926616485 (pull_request) success: Build, check, and test pass; Changed files pass; Dependency review pass; Images, image secret scans, stack smoke test, and the S1-stopped demonstration pass; SBOM for main's commit skipping. Push CI run 51926612493 (push) success: Build, check, and test pass; Changed files pass; Images, Dependency review and SBOM skipping (records only). CLA Assistant run 51926614859 (pull_request_target) success. mergeStateStatus CLEAN; closingIssuesReferences []; state OPEN. This entry is uncommitted: it rides the next records commit. Code Generation's completion message presented next; the session stops there and never merges."
+**Context**: Construction, U4 trace-data, G6.5 done; Code Generation completion message.
+
+---
+
+## Construction — U4 trace-data Code Generation (RV133, reviewer block received)
+**Timestamp**: 2026-12-26T17:32:43Z
+**User Input**: "soorma-core M2, RV133: U4 trace-data Code Generation approved; record it, refresh PR 86's commit table, wait for its checks on the new head, then stop
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first, then append with cat >> and a QUOTED heredoc (<<'EOF'), the timestamp typed into the text from that output. Quote the decision line in your reply.
+COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards, before any edit, reads this block back from audit.md. Last turn the first command after a compaction was an edit; that is not to happen again.
+
+VERIFIED STATE (review, 2026-12-26; each fact checked at its source)
+- PR soorma-ai/soorma-core#86 (dev to main): OPEN; base main at 9e403320bdf90302e0bda7321f0a94ddb13b0d86, which is origin/main; head 0df47ca261a86a451726f67187656ed1b08e6ae7 = origin/dev; mergeStateStatus CLEAN; closingIssuesReferences [].
+- On 0df47ca: PR run 51926616485 success, with both required jobs success; push run 51926612493 success; cla-assistant success.
+- origin/main..origin/dev holds 14 commits. Each carries the Co-Authored-By trailer once, and closing_keywords.py exits 0 on the title, the body and all 14 messages.
+- The only local change is audit.md, which holds your entry for the final head's checks.
+- PR 86's body lists G6 as 2186bf0 only. It does not list 0df47ca or this round's records commit.
+- The human answered Code Generation's completion question for U4 trace-data in a structured question: "Continue to Next Stage".
+
+HUMAN DECISION: Continue to Next Stage
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Record the approval as your workflow records a stage's approval (code-generation.md; CLAUDE.md "Log user's response in audit.md"):
+   - mark aidlc-state.md's U4 Code Generation line APPROVED, with the audit timestamp, in the form U3 identity-control's line uses;
+   - the Code PR entry keeps Merged as "—" until the merge is seen (pr-checkpoint §5A.4);
+   - tick G6's remaining plan boxes.
+   Do not mark U5 started.
+3. Commit the records: audit.md and aidlc-state.md, and nothing else (git status before and after). The message goes inline, says "for #64", has no closing keyword, and ends with the trailer. Push once, tee'd to /tmp/gen-69e9931b/g6/.
+4. Refresh PR 86's body so the commit table also lists 0df47ca and the new records commit, each SHA from git rev-parse.
+   - Write the body to /tmp/gen-69e9931b/g6/pr/body-2.md.
+   - Run closing_keywords.py on it and on the new commit's message, as written and joined.
+   - Then: gh pr edit 86 --repo soorma-ai/soorma-core --body-file /tmp/gen-69e9931b/g6/pr/body-2.md. Show closingIssuesReferences afterwards.
+5. Wait in the foreground for every check on PR 86's new head (pr-checkpoint §5A.3). A red check is a stop, never rerun until it passes (code-generation.md Step 12a).
+6. Stop and report:
+   - the records commit SHA and the push output;
+   - the PR's new head SHA, every check's name and conclusion on that head with its run IDs, mergeStateStatus and closingIssuesReferences;
+   - the closing-keyword exit codes;
+   - anything decided without asking.
+   Do not start U5 and do not merge; the merge is the human's, asked by the review.
+
+RULES AND WHERE THEY COME FROM
+- Workflow: pr-checkpoint §5A.2, the session never merges the code PR; §5A.4, MERGED is recorded only when the host shows it; content validation, closing keywords; CLAUDE.md, every user input logged in audit.md.
+- Human: every command runs in the foreground with Bash timeout 600000, and a CI watch that times out gets one more watch. Commit messages go inline, say "for #64", never use a closing keyword, and end with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Review:
+  - a refused command is a stop, never retried in another form (hazard 4); a network timeout gets one logged retry, then a stop;
+  - every timestamp, SHA, run ID and PR state is copied from its command's output (hazard 27);
+  - never run a command that prints a credential.
+- Network list: git fetch and git push to origin; gh pr view, gh pr edit and gh pr checks for PR 86; gh run view and gh run watch for its runs.
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict.
+
+OUT OF BOUNDS: merging, tagging, settings, rulesets and alerts; any code or test change; closing or editing any other PR; ~/.claude, memory files included, and any transcript; U5 trace-control."
+**AI Response**: "Block recorded as received (step 1). Decision line: HUMAN DECISION: Continue to Next Stage. U4 trace-data Code Generation APPROVED 2026-12-26T17:32:43Z (RV133). Next: record the approval in aidlc-state.md and tick G6's plan boxes, commit the records, push, refresh PR 86's body, wait for its checks, stop."
+**Context**: Construction, U4 trace-data, Code Generation approval received.
+
+---

@@ -99,6 +99,8 @@ describe('TC-AC-076: migrations 0003 and 0004 apply after 0001 and 0002, which a
         '0004_attribution_envelope_free',
         '0005_attribution_envelope_bearing',
         '0006_event_ingest_role',
+        '0007_trace_data',
+        '0008_attribution_submit_spans',
       ]);
     } finally {
       await su.end();

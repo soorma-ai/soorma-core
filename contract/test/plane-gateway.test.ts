@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// S5 plane-gateway's surface document, created empty by M2 U1 wire-contract, and
+// S5 plane-gateway's surface document, created empty by M2 U1 wire-contract (U4 adds its first two operations), and
 // the one-face rule over every surface document: TC-WC-004, 014; BR-WC2-10;
 // NFR-WC2-09 (as amended by CG-WC-A5 A).
 import { existsSync, readFileSync } from 'node:fs';
@@ -17,7 +17,7 @@ type Json = Record<string, any>;
 const PATH = 'plane-gateway.openapi.yaml';
 const COMPONENTS_REF = 'conventions/components.openapi.yaml#/components/securitySchemes/';
 
-describe('TC-WC-004: the plane-gateway surface document exists, empty, with the agent credential', () => {
+describe("TC-WC-004: the plane-gateway surface document exists, with U4's two operations and the agent credential", () => {
   const text = existsSync(join(contractRoot, PATH))
     ? readFileSync(join(contractRoot, PATH), 'utf8')
     : '';
@@ -30,8 +30,13 @@ describe('TC-WC-004: the plane-gateway surface document exists, empty, with the 
     expect(doc.info?.license).toEqual({ name: 'Apache 2.0', identifier: 'Apache-2.0' });
   });
 
-  it('has no operation yet: U4, U7 and U9 add them', () => {
-    expect(doc.paths).toEqual({});
+  // M2 U4 (CG-TD-A3 A, E-1): U4 adds submitSpans and readTraces; U7 and U9 add theirs.
+  it("holds exactly U4's two operations, each a POST: submitSpans and readTraces", () => {
+    expect(Object.keys((doc.paths ?? {}) as Json).sort()).toEqual(['/spans', '/trace-reads']);
+    for (const path of ['/spans', '/trace-reads'])
+      expect(Object.keys(doc.paths[path] as Json)).toEqual(['post']);
+    expect(doc.paths['/spans'].post.operationId).toBe('submitSpans');
+    expect(doc.paths['/trace-reads'].post.operationId).toBe('readTraces');
   });
 
   it('names only agentCredential, by reference to the shared components', () => {

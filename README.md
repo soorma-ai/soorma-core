@@ -45,6 +45,7 @@ other.
 | [S2 `control-gateway`](services/control-gateway/README.md) | Environment, control  | Humans       | Environment credentials from an S1 sign-in; grants to humans; registering logical agents; issuing their registration secrets | `8442` / `8443`          |
 | [S3 `data-gateway`](services/data-gateway/README.md)       | Environment, data     | Agents       | Exchanging a registration secret for a short-lived agent credential (bootstrap), and renewing it                             | `8444` / `8445`          |
 | [S4 `event-ingest`](services/event-ingest/README.md)       | Environment, data     | Agents       | Publishing an event, and subscribing to an environment's events over a server-sent event stream                              | `8446` / `8447`          |
+| [S5 `plane-gateway`](services/plane-gateway/README.md)     | Environment, data     | Agents       | Submitting spans (OTLP JSON), and reading an environment's trace items under `trace:read`                                    | `8448` / `8449`          |
 
 Every edge serves TLS 1.3 on the host's loopback, with a certificate from a local CA that
 `pnpm stack:init` creates. Each service's README covers its operations, configuration, secrets,
@@ -204,6 +205,7 @@ gives each one's set-up, and M1's figures.
 | [`authority`](packages/authority/README.md)             | S2, S4                       | Effective authority and origin, computed in one place; the envelope admission entry point                                                                                       |
 | [`policy-decision`](packages/policy-decision/README.md) | S2, S4                       | The policy-decision seam's default implementation: literal containment, deny by default                                                                                         |
 | [`jcs`](packages/jcs/README.md)                         | S2, S4                       | RFC 8785 canonical JSON, the one implementation in the repository                                                                                                               |
+| `trace`                                                 | S5                           | Trace data: span submission's judgement, sampling, capture, stamps and identity rule in one transaction; the agent's read; Eval's trace facts                                   |
 
 ## Documentation map
 
@@ -217,7 +219,8 @@ gives each one's set-up, and M1's figures.
   everything an agent-side client must do, collected in one place. Read it before writing a client
   in any language
 - Each service's README: [S1](services/org-gateway/README.md), [S2](services/control-gateway/README.md),
-  [S3](services/data-gateway/README.md), [S4](services/event-ingest/README.md)
+  [S3](services/data-gateway/README.md), [S4](services/event-ingest/README.md),
+  [S5](services/plane-gateway/README.md)
 
 **How M1 was designed and verified**
 

@@ -304,6 +304,51 @@ components:
         opaque string: send it back unchanged.
       type: string
 
+    # The trace settings (M2 U4 trace-data, DO-7; BR-TD-22), shared so the
+    # settings' record (S2, U5) and span submission's response (S5) use one
+    # definition.
+    SamplingThreshold:
+      description: >-
+        A sampling threshold, as span contract v1 §Sampling writes it: 1 to 14
+        lowercase hex digits, right-padded with zeros to 14 and read as a 56-bit
+        integer T. A trace is kept iff the last 14 hex digits of its identifier,
+        read the same way, are at least T. "0" keeps every trace.
+      type: string
+      minLength: 1
+      maxLength: 14
+      pattern: '^[0-9a-f]{1,14}$'
+    CaptureValue:
+      description: >-
+        The capture setting: keep_content records content; drop_content removes
+        every content member at ingest, by the structure list, and keeps
+        structure. An open set: tolerate values you do not know.
+      anyOf:
+        - enum:
+            - keep_content
+            - drop_content
+        - type: string
+    Settings:
+      description: >-
+        The settings in effect in the environment (received side). Open to
+        unknown fields. With no setting recorded, the built-in defaults:
+        threshold "0" and keep_content.
+      type: object
+      additionalProperties: true
+      required:
+        - sampling
+        - capture
+      properties:
+        sampling:
+          type: object
+          additionalProperties: true
+          required:
+            - threshold
+          properties:
+            threshold:
+              $ref: '#/components/schemas/SamplingThreshold'
+        capture:
+          $ref: '#/components/schemas/CaptureValue'
+
   parameters:
     SoormaContractVersion:
       name: Soorma-Contract-Version
