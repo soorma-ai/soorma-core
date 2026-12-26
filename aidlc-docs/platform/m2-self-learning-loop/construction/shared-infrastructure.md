@@ -60,3 +60,18 @@ or changes the local stack records it here:
 
 Expected next (`unit-of-work-dependency.md`): U5 adds S2's grants on the trace tables; U7 and U9 add S5's grants
 on Memory's and Eval's tables and their operations' budgets on S5.
+
+## 5. U5 `trace-control`: S2's Trace Operations and the Pin Table
+
+From U5's Infrastructure Design (`trace-control/infrastructure-design/infrastructure-design.md`, D-ID-TC-01 to 13;
+TC-ID-Q1 B, Q2 A, Q3 A, RV141). No M1 rule is amended.
+
+| Rule | U5's settlement |
+|---|---|
+| **Runtime** | No new deployable. S2 (`{env}-control-gateway`) serves `setTraceSettings`, `readTraceSettings` and the human's `readTraces`, and carries `packages/trace` |
+| **Limits** | S2 serves trace reads with **4 read permits inside its 64 request permits**, a 1 s wait; the settings write has a **5 s deadline** (NFR-TC-02, 06) |
+| **Hardening** | **S2 keeps `mem_limit: 256m`**, measured at U5's Code Generation; a peak above 230.4 MiB (90 %) stops for the human; the limit is never raised. S2's human read passes stored JSON through as text, never parsing and re-serialising items (D-ID-TC-05, 06) |
+| **Stores** | `0009`: `trace_settings.changed`; **`trace_pins`, granted to no role**; **S2's role `soorma_env_app` gains `SELECT, INSERT` on `trace_settings` and `SELECT` on `trace_items`**, no `UPDATE`, `DELETE` or `TRUNCATE`. Each caller of `pin` and `release` (U6 to U9) grants its own role the pin access it calls, in its own migration (TC-Q2 B) |
+| **Images** | S2's image gains `packages/trace`, the contract files its closure reads and `contract/plane-gateway.openapi.yaml`; S2's `--forbid @soorma/org-identity` is unchanged |
+| **Monitoring** | Each face keeps its own events (M2-NFR-08): S2's human-read denial is `traces.human_read_denied`, distinct from S5's `traces.read_denied`; S2's trace events are grouped by pseudonym or environment, never mixed with an agent's |
+| **Smoke** | S2's trace checks join the "S5 in E and E2" section; its one write sets the values already in effect |

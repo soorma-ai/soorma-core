@@ -12909,3 +12909,816 @@ OUT OF BOUNDS: merging, tagging, settings, rulesets and alerts; any code or test
 **Context**: Construction, U4 trace-data, Code Generation approval received.
 
 ---
+
+## Construction — U4 merged; U5 trace-control start (RV134, reviewer block received)
+**Timestamp**: 2026-12-26T17:46:08Z
+**User Input**: "soorma-core M2, RV134: PR 86 merged as 910aaaf; sync dev, record the merge, then begin U5 trace-control up to its first stop
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first, then append with cat >> and a QUOTED heredoc (<<'EOF'), the timestamp typed into the text from that output.
+COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards, before any edit, reads this block back from audit.md.
+
+VERIFIED STATE (review, 2026-12-26; each fact checked at its source)
+- The review merged soorma-ai/soorma-core#86 on the human's confirmation: MERGED at 2026-12-26T17:44:21Z as 910aaaf65b417e4e5637eb3f388dab74e6789585 (parents 9e403320 and bccd85e7). origin/main = 910aaaf. Its tree 3c00c3325e140ae0733d2ade49addbbe0ec0ed41 equals bccd85e's, the tree CI tested.
+- closingIssuesReferences was []. Issue #64 is still OPEN.
+- origin/dev = bccd85e71b39ab530fb67e8cfd29aeb674f0b984. Before this block's step 1 the tree is clean.
+- U5 trace-control's unit ticket is soorma-core#65, a sub-issue of #64 (aidlc-state.md, unit tickets table).
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Sync (the review's; hazard 16): git fetch origin; git merge --ff-only origin/main on dev; git push origin dev. If the fast-forward fails, stop and report; never a merge commit. Report git rev-parse HEAD origin/dev origin/main afterwards. All three must be 910aaaf.
+3. Record the merge (pr-checkpoint §5A.4, "MERGED is recorded only when the host shows it"):
+   - Check it yourself first with gh pr view 86 --repo soorma-ai/soorma-core --json state,mergeCommit,mergedAt, and copy the values from that output.
+   - Set the Code PR — trace-data entry to Status MERGED, Merged with the merge commit and time, and add it to U4's Code Generation line in U3's form.
+   - Commit audit.md and aidlc-state.md only, with an inline message that says "for #64" (U5 is for #65), no closing keyword, and the trailer. Push once and watch its push CI in the foreground. Report the SHA and run ID.
+4. Begin U5 trace-control as your workflow says (CLAUDE.md, Per-Unit Loop):
+   - Unit Initialization: load the enabled extensions' rules and log it.
+   - The L1 Domain Coverage Gate for U5.
+   - Then the first stage your stage list gives U5. Write its Part 1 plan and its questions (question-format-guide.md), with your recommendation and reasoning on each, marked as yours.
+   Read U5's scope in full first (units, requirements, the PRD sections at their tags, U4's code summary, and U4's seams U5 consumes: trace_settings and setSettings, DO-7). Collect every open point and stop once, most critical first.
+5. Stop and report:
+   - the sync output and the records commit with its CI;
+   - the stage U5 starts with, and why it runs or is skipped (per your stage list);
+   - the plan's path;
+   - each question with your recommendation;
+   - any gap classified under prd-gap-classification.md;
+   - anything decided without asking.
+   Write no U5 code.
+
+RULES AND WHERE THEY COME FROM
+- Workflow:
+  - CLAUDE.md Per-Unit Loop, Unit Initialization and the L1 Domain Coverage Gate;
+  - question-format-guide.md, where every answer is logged in audit.md by question ID;
+  - prd-gap-classification.md, where a specification gap is raised, never decided;
+  - pr-checkpoint §5A.4;
+  - content validation, closing keywords.
+- Human: every command runs in the foreground with Bash timeout 600000, and a CI watch that times out gets one more watch. Commit messages go inline, say "for #N", never use a closing keyword, and end with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Review:
+  - where a design or PRD is silent or contradictory, stop and ask, with a recommendation; never pick an answer;
+  - a change to earlier approved work's code or tests is a stop;
+  - a refused command is a stop, never retried in another form (hazard 4); a network timeout gets one logged retry, then a stop;
+  - every timestamp, SHA, run ID and PR state is copied from its command's output (hazard 27);
+  - never run a command that prints a credential;
+  - list anything decided without asking.
+- Network list: git fetch and git push to origin; gh pr view 86; gh run view and gh run watch for the records push; gh issue view for #64 and #65; reads of soorma-prd at the tags aidlc-state.md records.
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict.
+
+OUT OF BOUNDS: merging, tagging, settings, rulesets and alerts; closing, editing or commenting on any issue or PR; any code or test change; edits to soorma-prd; ~/.claude, memory files included, and any transcript; U5 code, and any U5 stage past its first plan's questions."
+**AI Response**: "Block recorded as received (step 1). No decision line in this block. Next: sync dev to origin/main by fast-forward, record PR 86's merge from gh pr view, commit and push the records, then U5's Unit Initialization, L1 gate and first stage's Part 1 plan and questions, and stop."
+**Context**: Construction, U4 merged; U5 trace-control starting.
+
+---
+
+## Construction — U4 trace-data code PR merged; dev synced (RV134 steps 2 and 3)
+**Timestamp**: 2026-12-26T17:47:01Z
+**User Input**: "(none; RV134 steps 2 and 3)"
+**AI Response**: "Sync: git fetch origin; git merge --ff-only origin/main (Updating bccd85e..910aaaf, Fast-forward); git push origin dev (bccd85e..910aaaf). HEAD, origin/dev and origin/main are 910aaaf65b417e4e5637eb3f388dab74e6789585. gh pr view 86: state MERGED, mergeCommit 910aaaf65b417e4e5637eb3f388dab74e6789585, mergedAt 2026-12-26T17:44:21Z. aidlc-state.md: Code PR — trace-data set to MERGED with the merge commit and time; U4's Code Generation line and the status line record the merge in U3's form."
+**Context**: Construction, U4 trace-data complete; pr-checkpoint §5A.4.
+
+---
+
+## Construction — U5 trace-control Unit Initialization (RV134 step 4)
+**Timestamp**: 2026-12-26T17:51:44Z
+**User Input**: "(none; RV134 step 4)"
+**AI Response**: "Unit Initialization: loaded extension rules for [security-baseline (local-only), soorma-platform-invariants, pr-checkpoint, qa-test-cases (happy-path-negative), tickets] (unit: trace-control). prd-gap-classification.md and question-format-guide.md loaded (## PRD Intake exists). U5's unit ticket is soorma-core#65, a sub-issue of #60, depending on #64."
+**Context**: Construction, U5 trace-control, Unit Initialization.
+
+---
+
+## Construction — U5 trace-control L1 Domain Coverage Gate (RV134 step 4)
+**Timestamp**: 2026-12-26T17:56:56Z
+**User Input**: "(none; RV134 step 4)"
+**AI Response**: "L1 Domain Coverage Gate for U5 trace-control. Sources, each read at its tag with git show: OBS @ prd-observability-v1.2 (fbf7be3): §7a Capture Setting (prd.md:739 to :755), Sampling Setting (:782 to :794), Citation Pin (:719 to :738), Trace Item (:613 to :718, as the human's read renders it), the Structure/Content Line (:756 to :781); FR-009, FR-010, FR-013, FR-016, FR-018, FR-022, FR-023 (:382 to :516); §6 Isolation Assertions (:579 to :595); §8 Permissions and §8a (:1150 to :1257); §8b Laundering Access and Entry Points (:1322 to :1380); §10 Operations, Failure Modes, NFR Profile, State Transitions (:1502 to :1569); PF @ prd-platform-foundations-v1.4 §8b (the human-only class) and FR-025 (attribution). 14 rows: covered 12 (each with a Functional Design target named in the plan), non-applicable 2 (row 13, the §10 NFR profile, is NFR Requirements'; row 14, retention, expiry, removal, derived health, trace:read-sponsored, is Out in M2, with its seams), missing 0. No specification gap and no contract-backed question found; the open points are technology or a design departure, raised as TC-Q1 to TC-Q9 in the plan. DO-7 found already met by U4 G1 (91fa8ee: SamplingThreshold at contract/conventions/components.openapi.yaml:310, referenced by Settings) while its register row still reads Accepted as proposed (TC-Q9)."
+**Context**: Construction, U5 trace-control, L1 Domain Coverage Gate.
+
+---
+
+## Construction — U5 trace-control Functional Design Part 1 (RV134 step 4; stop)
+**Timestamp**: 2026-12-26T17:59:24Z
+**User Input**: "(none; RV134 steps 4 and 5)"
+**AI Response**: "U5's first stage is Functional Design (the stage list gives every unit Functional Design first; aidlc-state.md, Execution Plan Summary). Part 1 plan written: construction/working/trace-control-functional-design-plan.md (git-ignored), with the unit context, U4's seams as merged at 910aaaf, the 14 L1 rows, the invariant rows, steps B1 to B7, and nine questions, each with the generator's recommendation and reasoning, marked as the generator's. Most critical first: TC-Q1 who may read the settings (OBS §8a :1211 and §10 :1517 allow trace:configure, trace:read or trace:read-sponsored; services.md:59 and contract-design.md:95 say trace:configure only) — recommended A, follow the PRD; TC-Q2 which roles get the pin record and in which unit (AD-Q3 A's wording against SECURITY-06) — recommended B, each caller's unit grants its role; TC-Q3 the human's read through U4's readItems — recommended A, generalise the reader (a foreseen change to U4's code); TC-Q4 who set each setting — recommended A, a changed column on trace_settings, U4's ingest read unchanged; TC-Q5 the stated effective time — recommended A, default now, a past time refused, future accepted, the read shows scheduled changes; TC-Q6 the pin record — recommended A, ancestors derived by parent links, pin all-or-nothing answering absent; TC-Q7 S2's three wire shapes — recommended A; TC-Q8 later stages — recommended A, NFR Requirements and Infrastructure Design EXECUTE, NFR Design SKIP; TC-Q9 DO-7's stale register row — recommended A, mark it discharged by U4 G1 91fa8ee. Each question classified under prd-gap-classification.md: technology, workflow, records, or (TC-Q1) a departure of approved design from a clear PRD; no specification gap and no contract-backed question. No U5 code written. Stopped for the answers."
+**Context**: Construction, U5 trace-control, Functional Design Part 1; awaiting TC-Q1 to TC-Q9.
+
+---
+
+## Construction — U5 trace-control Functional Design (RV135, reviewer block received)
+**Timestamp**: 2026-12-26T19:12:16Z
+**User Input**: "soorma-core M2, RV135: U5 trace-control Functional Design TC-Q1 to TC-Q9 answered; write Part 2 and stop at its completion message
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first, then append with cat >> and a QUOTED heredoc (<<'EOF'), the timestamp typed into the text from that output. Quote the decision line in your reply.
+COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards, before any edit, reads this block back from audit.md.
+
+VERIFIED STATE (review, 2026-12-26; each fact checked at its source)
+- origin/main = 910aaaf65b417e4e5637eb3f388dab74e6789585. origin/dev = HEAD = 16690e2662628b866165f5487fdb2d6d2d76b522, the merge records: push CI run 51984889980 success.
+- Only aidlc-state.md and audit.md are modified (U5's start records).
+- The plan construction/working/trace-control-functional-design-plan.md holds TC-Q1 to TC-Q9 at lines 106 to 337, each Awaiting Answer.
+- TC-Q1: OBS at prd-observability-v1.2 (prd.md, "Read this plane's settings") allows trace:configure, trace:read or trace:read-sponsored, and §10 says "any of the read or configure permissions". The approved services.md:59 and contract-design.md:95 say trace:configure only.
+- TC-Q2: unit-of-work-dependency.md:95 (AD-Q3 A) says "in the migration of the unit that holds the path"; :89 lists U5's grants as "S2's grants on the trace store".
+- TC-Q9: SamplingThreshold is at contract/conventions/components.openapi.yaml:310, added by U4 G1 91fa8ee.
+- The options for each question are as written in the plan; the review read all nine.
+
+HUMAN DECISION: TC-Q1 A; TC-Q2 B; TC-Q3 A; TC-Q4 A; TC-Q5 A; TC-Q6 A; TC-Q7 A; TC-Q8 A; TC-Q9 A
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Write each answer after its [Answer]: tag in the plan, set each question's Status to Answered, and log each by ID in audit.md (question-format-guide.md).
+   - Under TC-Q9 A, mark DO-7 Discharged in aidlc-state.md, with 91fa8ee and components.openapi.yaml:310 as evidence.
+   - Under TC-Q8 A, set U5's stage list in aidlc-state.md.
+3. Run the answers through the plan for any new ambiguity (functional-design.md). An answer that raises a new open point is a stop, with a recommendation. Collect all such points, then stop once.
+4. Part 2: generate U5's Functional Design artifacts as functional-design.md says, at construction/trace-control/functional-design/. They include:
+   - TC-Q1 A's pointer notes on services.md:59 and contract-design.md:95, which ride U5's design PR;
+   - TC-Q3 A's change to U4's readItems, listed as a foreseen code change to U4, with U4's read tests to pass unedited;
+   - TC-Q4 A's new column, in a new migration after 0008;
+   - TC-Q2 B's grants: U5 grants soorma_env_app only what U5's own S2 operations call;
+   - L1 traceability for every applicable row, with implementation and verification targets (L1 Domain Coverage Gate);
+   - the extension compliance summary.
+   Any PRD-backed question is classified under prd-gap-classification.md before it is resolved.
+5. Present Functional Design's standardized 2-option completion message (functional-design.md) and stop. Report:
+   - each artifact's path;
+   - the L1 counts;
+   - the extension compliance per rule;
+   - any gap classified;
+   - anything decided without asking.
+   Commit nothing unless your workflow requires it at this stage. If it does, commit with an inline message, "for #65", the trailer, one push and its CI, and report the SHA and run ID.
+
+RULES AND WHERE THEY COME FROM
+- Workflow:
+  - CLAUDE.md, Functional Design, with its 2-option completion message only;
+  - the L1 Domain Coverage Gate, where a Missing row blocks completion;
+  - prd-gap-classification.md, where a specification gap is raised, never decided;
+  - question-format-guide.md;
+  - content validation (Mermaid, ASCII, closing keywords).
+- Human: every command runs in the foreground with Bash timeout 600000. Commit messages go inline, say "for #N", never use a closing keyword, and end with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Review:
+  - where the design or PRD is silent or contradictory, stop and ask, with a recommendation; never pick an answer;
+  - read the whole stage first and stop once;
+  - a change to earlier approved work beyond TC-Q3 A's readItems and TC-Q1 A's pointer notes is a stop;
+  - a refused command is a stop, never retried in another form (hazard 4); a network timeout gets one logged retry, then a stop;
+  - every timestamp, SHA and run ID is copied from its command's output (hazard 27);
+  - list anything decided without asking.
+- Network list: git fetch and git push to origin; gh run view, gh run list and gh run watch for this round's push; reads of soorma-prd at the tags aidlc-state.md records.
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict.
+
+OUT OF BOUNDS: any code, test or migration file (design only); merging, tagging, settings, rulesets and alerts; opening, closing, editing or commenting on any issue or PR; edits to soorma-prd; ~/.claude, memory files included, and any transcript; any U5 stage after Functional Design."
+**AI Response**: "Block recorded as received (step 1). Decision line: HUMAN DECISION: TC-Q1 A; TC-Q2 B; TC-Q3 A; TC-Q4 A; TC-Q5 A; TC-Q6 A; TC-Q7 A; TC-Q8 A; TC-Q9 A. Next: record each answer in the plan and audit.md, DO-7 and U5's stage list in aidlc-state.md, check the answers for new ambiguity, then Part 2 and the completion message."
+**Context**: Construction, U5 trace-control, Functional Design answers received.
+
+---
+
+## Construction — U5 trace-control Functional Design: Answers Recorded (RV135 step 2)
+**Timestamp**: 2026-12-26T19:13:27Z
+**User Input**: "HUMAN DECISION: TC-Q1 A; TC-Q2 B; TC-Q3 A; TC-Q4 A; TC-Q5 A; TC-Q6 A; TC-Q7 A; TC-Q8 A; TC-Q9 A"
+**AI Response**: "**Answers Recorded** (construction/working/trace-control-functional-design-plan.md):
+- TC-Q1 — Who may read the settings (readTraceSettings): A — follow the PRD: a human holding trace:configure or trace:read in E reads the settings; pointer notes on services.md:59 and contract-design.md:95 ride U5's design PR
+- TC-Q2 — Which database roles get the pin record, and in which unit's migration: B — U5's migration creates the pin table and grants S2 only what U5's own S2 operations call; each caller's unit grants its role the pin access it calls (U6 S2 release, U7 S5 pin, U8 S2 pin, U9 S5 pin), testing its real statements as its role; U5's pin tests run as the table owner
+- TC-Q3 — How the human's read reuses U4's readItems: A — generalise readItems' reader to an agent with its envelope's facts or a human with the environment credential presented; one code path; U4's read tests pass unedited; listed as a code change to U4
+- TC-Q4 — Recording who set each setting, and when: A — keep U4's one-row history; a new migration adds a changed column to trace_settings; the read reports, per setting, the latest row at or before now that changed it; U4's settingsInEffect and its tests unchanged
+- TC-Q5 — The stated time a change is effective from: A — effectiveFrom optional, default S2's time at the write; an earlier stated time refused malformed_request at /effectiveFrom; a future time accepted; a second change at the same effective from refused condition_not_met; the read returns the settings in effect now and the scheduled changes
+- TC-Q6 — The pin record, its ancestors, and pin's answers: A — a pin row (environment, cited span, citing record, pinned at, released at); ancestors derived by parent links within (E, trace), stopping at a parent not recorded in E; pin in the caller's transaction, all spans recorded in E or absent with nothing created; a repeat a no-op; release releases every held pin of the citing record; a store failure unavailable
+- TC-Q7 — The wire shapes of S2's three operations: A — setTraceSettings POST /trace-settings closed body, at least one setting, closed enumerations, 200 with the settings view; readTraceSettings GET /trace-settings, the view with current, scheduled and setBy (the attribution record and the human, null for a default); readTraces (human) POST /trace-reads, S5's selection, cursor and limit with no draft
+- TC-Q8 — The stages after Functional Design: A — NFR Requirements EXECUTE; NFR Design SKIP; Infrastructure Design EXECUTE; then QA enrichment, the Construction Design PR gate, Code Generation
+- TC-Q9 — DO-7's register row: A — DO-7 Discharged by U4's Code Generation G1 91fa8ee, components.openapi.yaml:310
+Each question's Status set to Answered; the file header All Answered. aidlc-state.md: DO-7 Discharged with that evidence; U5's stage list set under TC-Q8 A."
+**Context**: Construction, U5 trace-control, Functional Design answers recorded.
+
+---
+
+## Construction — U5 trace-control Functional Design: open points from the answers (RV135 step 3; stop)
+**Timestamp**: 2026-12-26T19:16:16Z
+**User Input**: "(none; RV135 step 3)"
+**AI Response**: "The answers were run through the plan against U4's code as merged at 910aaaf. Three new open points, added to the plan as TC-Q10 to TC-Q12, each Awaiting Answer with the generator's recommendation, marked as the generator's. TC-Q10 (from TC-Q4 A with TC-Q5 A): a change scheduled before one already scheduled leaves the later row's carried value stale, so it would undo the earlier change at its start, and two concurrent changes can carry stale values the same way; recommended A, a change's effective from must be later than every change recorded in E, refused condition_not_met otherwise, writes serialised per environment by a transaction-scoped lock, the history insert-only. TC-Q11 (TC-Q4 A's premise): U4's code writes no trace_settings row, but four U4 test sites insert rows as the owner without the new column (plane-role.test.ts:443; restore.test.ts:172; packages/trace/test/store.ts:69; services/plane-gateway/test/flows.test.ts:76), so a required column with no default would fail them; recommended A, NOT NULL with the default both settings, U4's tests unedited. TC-Q12: the new migration and TC-Q2 B's grants reach earlier tests (plane-role.test.ts:237, the no-other-role check, class 3; the migration lists in plane-role.test.ts:134 to :150, ingest-role.test.ts:57 to :72, store.test.ts:116 to :122, agent-credentials.test.ts:95 to :101, class 1); recommended A, recorded in business-rules.md as foreseen changes for approval at Code Generation Part 1. Each classified technology or workflow under prd-gap-classification.md; no specification gap, no contract-backed question. Part 2 not written; stopped once, as RV135 step 3 directs."
+**Context**: Construction, U5 trace-control, Functional Design; awaiting TC-Q10 to TC-Q12.
+
+---
+
+## Construction — U5 trace-control Functional Design (RV136, reviewer block received)
+**Timestamp**: 2026-12-26T19:39:08Z
+**User Input**: "soorma-core M2, RV136: U5 Functional Design TC-Q10 to TC-Q12 answered; write Part 2 and stop at its completion message
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first, then append with cat >> and a QUOTED heredoc (<<'EOF'), the timestamp typed into the text from that output. Quote the decision line in your reply.
+COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards is the read-back of this block from audit.md, before git status or any other command or edit. Last turn the first command after a compaction was git status; that is not to happen again.
+
+VERIFIED STATE (review, 2026-12-26; each fact checked at its source)
+- HEAD = origin/dev = 16690e2662628b866165f5487fdb2d6d2d76b522. Only aidlc-state.md and audit.md are modified. Nothing is pushed.
+- The plan construction/working/trace-control-functional-design-plan.md:
+  - TC-Q1 to TC-Q9 answered (RV135, audit 2026-12-26T19:12:16Z);
+  - TC-Q10 to TC-Q12 in §4 (lines 340 to 433), Awaiting Answer, with options as written there; the review read them in full.
+- plane-role.test.ts:237 ("no other role gets anything on the trace tables at U4") would fail once soorma_env_app is granted access. ingest-role.test.ts:72 holds toHaveLength(8).
+
+HUMAN DECISION: TC-Q10 A; TC-Q11 A; TC-Q12 A
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Write each answer after its [Answer]: tag, set each Status to Answered, and log each by ID in audit.md (question-format-guide.md). Update aidlc-state.md's U5 Functional Design line and status line.
+3. Run the three answers through the plan for any new ambiguity. A new open point is a stop, with a recommendation. Collect all of them, then stop once.
+4. Part 2: generate U5's Functional Design artifacts at construction/trace-control/functional-design/ as functional-design.md says, applying TC-Q1 to TC-Q12. They include:
+   - TC-Q12 A's foreseen changes to U4's tests in business-rules.md, each with its class and design item, for approval at Code Generation Part 1;
+   - TC-Q3 A's readItems change as a foreseen code change to U4;
+   - TC-Q1 A's pointer notes on services.md:59 and contract-design.md:95;
+   - the items you listed as decided without asking (the readItems agent form unchanged, the tagged human cursor, the cycle guard, the pin foreign key, the attribution records, the null defaults);
+   - L1 traceability for every applicable row, with implementation and verification targets (L1 Domain Coverage Gate);
+   - the extension compliance summary.
+   Any PRD-backed question is classified under prd-gap-classification.md before it is resolved.
+5. Present Functional Design's standardized 2-option completion message (functional-design.md) and stop. Report:
+   - each artifact's path;
+   - the L1 counts;
+   - the extension compliance per rule;
+   - any gap classified;
+   - anything decided without asking.
+   Commit nothing unless your workflow requires it at this stage. If it does, commit with an inline message, "for #65", the trailer, one push and its CI, and report the SHA and run ID.
+
+RULES AND WHERE THEY COME FROM
+- Workflow:
+  - CLAUDE.md, Functional Design, with its 2-option completion message only;
+  - the L1 Domain Coverage Gate, where a Missing row blocks completion;
+  - prd-gap-classification.md;
+  - question-format-guide.md;
+  - content validation (Mermaid, ASCII, closing keywords).
+- Human: every command runs in the foreground with Bash timeout 600000. Commit messages go inline, say "for #N", never use a closing keyword, and end with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Review:
+  - where the design or PRD is silent or contradictory, stop and ask, with a recommendation; never pick an answer;
+  - read the whole stage first and stop once;
+  - a change to earlier approved work beyond TC-Q3 A's readItems, TC-Q1 A's pointer notes and TC-Q12 A's listed tests (listed, not yet made) is a stop;
+  - scripted edits anchor on unique, line-anchored text and assert the count before writing (hazard 14; last turn two scripts misfired);
+  - a refused command is a stop, never retried in another form (hazard 4); a network timeout gets one logged retry, then a stop;
+  - every timestamp, SHA and run ID is copied from its command's output (hazard 27);
+  - list anything decided without asking.
+- Network list: git fetch and git push to origin; gh run list, gh run view and gh run watch for this round's push; reads of soorma-prd at the tags aidlc-state.md records.
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict.
+
+OUT OF BOUNDS: any code, test or migration file (design only); merging, tagging, settings, rulesets and alerts; opening, closing, editing or commenting on any issue or PR; edits to soorma-prd; ~/.claude, memory files included, and any transcript; any U5 stage after Functional Design."
+**AI Response**: "Recorded the block as received. Next: write TC-Q10 to TC-Q12's answers, check them for new open points, then Part 2."
+**Context**: Construction, U5 trace-control, Functional Design. RV136 received; decision TC-Q10 A, TC-Q11 A, TC-Q12 A.
+
+---
+
+## Construction — U5 trace-control Functional Design (RV136, Answers Recorded)
+**Timestamp**: 2026-12-26T19:39:59Z
+**User Input**: "HUMAN DECISION: TC-Q10 A; TC-Q11 A; TC-Q12 A" (RV136, recorded at 2026-12-26T19:39:08Z)
+**AI Response**: "Wrote each answer after its [Answer]: tag in construction/working/trace-control-functional-design-plan.md, Status Answered, plan header Answered.
+- TC-Q10: A. A settings change's effective from must be later than every change recorded in E; a stated time at or before the latest recorded effective from is refused with condition_not_met, nothing written. Writes serialised per environment by a transaction-scoped lock keyed on E. trace_settings stays insert-only; S2 gets no UPDATE. No cancel or reorder of a scheduled change in M2.
+- TC-Q11: A. The new changed column is NOT NULL with the default both settings; U4's four test sites that insert rows as the owner pass unedited; U5's write always states which settings it changes, and a test asserts it.
+- TC-Q12: A. The earlier tests the new migration and S2's grants reach (plane-role.test.ts:237 class 3; the migration lists in plane-role.test.ts:134-150, ingest-role.test.ts:57-72, store.test.ts:116-122, agent-credentials.test.ts:95-101 class 1; plane-role.test.ts:176 and :193 expected unchanged) are recorded in business-rules.md as foreseen changes to U4's tests, for approval at Code Generation Part 1. Functional Design changes no test."
+**Context**: Construction, U5 trace-control, Functional Design. Question answers by ID (question-format-guide.md).
+
+---
+
+## Construction — U5 trace-control Functional Design (RV136, open points found; stopped before Part 2)
+**Timestamp**: 2026-12-26T19:46:07Z
+**User Input**: (none; RV136 steps 3 and 4)
+**AI Response**: "Step 3: TC-Q10 A, TC-Q11 A and TC-Q12 A raise no new open point of their own. While reading what Part 2 must state, two conflicts with earlier answers were found; review rule 'where the design or PRD is silent or contradictory, stop and ask'. Both added to the plan's new section 5, Awaiting Answer; Part 2 not written.
+- TC-Q13: OBS @ prd-observability-v1.2 section 7a gives Effective from 'Set by: Platform' (prd.md:748; :791; :805) and section 10 lists each set operation's inputs as the value only (:1514 to :1516); TC-Q5 A takes an optional human-stated effectiveFrom, future accepted. Class: not a gap (the PRD is determinate); TC-Q5 A departs from it. Options: A follow the PRD (platform sets it at S2's time, no effectiveFrom member, no scheduled list; TC-Q10 A's rule kept), recommended; B keep TC-Q5 A as a recorded divergence; C raise a specification gap against soorma-prd.
+- TC-Q14: contract-design.md:94 and :95 give both settings operations the response 'The Settings' (components.openapi.yaml:330, capture a string); TC-Q7 A's view nests capture as an object with its own setBy. A note on contract-design.md:94 is outside RV136's allowance. Options: A keep TC-Q7 A's view as a new schema in control-gateway.openapi.yaml with pointer notes on contract-design.md:94 and :95, recommended; B make the view a Settings; C record the difference in business-rules.md only.
+Checked, no open point: human attribution fits attribution_records (0001 human-actor CHECK; 0008's constraints pass actor_kind human); trace:configure and trace:read accepted (packages/registry/src/accepted.ts) and trace:configure human-only (packages/authority/src/human-only.ts:18); S2 can reference S5's trace read schemas across files (checkRefs); restore.test.ts asserts no S2 privilege on trace tables and compares only its listed tables. No specification gap classified; no contract-backed question."
+**Context**: Construction, U5 trace-control, Functional Design. Stopped once, with recommendations, before Part 2.
+
+---
+
+## Construction — U5 trace-control Functional Design (RV137, reviewer block received)
+**Timestamp**: 2026-12-26T20:12:20Z
+**User Input**: "soorma-core M2, RV137: U5 Functional Design TC-Q13 and TC-Q14 answered; write Part 2 and stop at its completion message
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first, then append with cat >> and a QUOTED heredoc (<<'EOF'), the timestamp typed into the text from that output, and the block's text unescaped, word for word. Quote the decision line in your reply.
+COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards is the read-back of this block from audit.md, before git status or any other command or edit.
+
+VERIFIED STATE (review, 2026-12-26; each fact checked at its source)
+- HEAD = origin/dev = 16690e2662628b866165f5487fdb2d6d2d76b522. Only aidlc-state.md and audit.md are modified. audit.md against HEAD has 197 lines added and 0 removed.
+- The plan's §5 holds TC-Q13 and TC-Q14, Awaiting Answer, with options as written there.
+- OBS at prd-observability-v1.2:
+  - §7a gives "Effective from ... Set by: Platform" for the capture, sampling and retention settings (prd.md:748, :791, :805);
+  - §10's set rows give the inputs as the value only (:1514 to :1516);
+  - FR-018 (:467) reads "effective from a stated time" and does not say who states it.
+- contract-design.md:94 lists setTraceSettings' input as "Sampling setting and/or capture setting, effective from"; :94 and :95 answer "The Settings". components.openapi.yaml:330's Settings holds capture as a plain CaptureValue.
+
+HUMAN DECISION: TC-Q13 A; TC-Q14 A
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Write each answer after its [Answer]: tag, set each Status to Answered, and log each by ID in audit.md. Update aidlc-state.md's U5 lines.
+   Record in the plan, beside TC-Q5 and TC-Q7, that TC-Q13 A revises them:
+   - TC-Q5: no stated time, no future scheduling, and no refusal of a past time;
+   - TC-Q7: no effectiveFrom member in the request, and no scheduled list in the read.
+   Correct TC-Q11 C's "six" to "four".
+3. Run TC-Q13 A and TC-Q14 A through the plan and every earlier answer. A new open point is a stop, with a recommendation. Collect all of them, then stop once.
+   - For TC-Q10 A in particular, say what remains of it under platform-set times: the per-environment serialisation, and the ordering rule as it now reads.
+4. Part 2: generate U5's Functional Design artifacts at construction/trace-control/functional-design/ as functional-design.md says, applying TC-Q1 to TC-Q14. They include:
+   - TC-Q1 A's pointer notes on services.md:59 and contract-design.md:95;
+   - TC-Q13 A's and TC-Q14 A's pointer notes on contract-design.md:94 (no effectiveFrom input; the new view) and :95 (the new view);
+   - TC-Q3 A's readItems change, as a foreseen code change to U4;
+   - TC-Q12 A's foreseen U4 test changes, each with its class;
+   - the decisions you listed as taken without asking;
+   - L1 traceability for every applicable row, with implementation and verification targets;
+   - the extension compliance summary.
+   Any PRD-backed question is classified under prd-gap-classification.md before it is resolved.
+5. Present Functional Design's standardized 2-option completion message (functional-design.md) and stop. Report:
+   - each artifact's path;
+   - the L1 counts;
+   - the extension compliance per rule;
+   - any gap classified;
+   - anything decided without asking.
+   Commit nothing unless your workflow requires it at this stage. If it does, commit with an inline message, "for #65", the trailer, one push and its CI, and report the SHA and run ID.
+
+RULES AND WHERE THEY COME FROM
+- Workflow:
+  - CLAUDE.md, Functional Design, with its 2-option completion message only;
+  - the L1 Domain Coverage Gate;
+  - prd-gap-classification.md;
+  - question-format-guide.md;
+  - audit.md is appended, never rewritten (CLAUDE.md, audit log);
+  - content validation (Mermaid, ASCII, closing keywords).
+- Human: every command runs in the foreground with Bash timeout 600000. Commit messages go inline, say "for #N", never use a closing keyword, and end with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Review:
+  - where the design or PRD is silent or contradictory, stop and ask, with a recommendation; never pick an answer;
+  - read the whole stage first and stop once;
+  - a change to earlier approved work beyond the pointer notes, TC-Q3 A's readItems and TC-Q12 A's listed tests (listed, not yet made) is a stop;
+  - scripted edits anchor on unique, line-anchored text and assert the count before writing (hazard 14);
+  - a refused command is a stop, never retried in another form (hazard 4); a network timeout gets one logged retry, then a stop;
+  - every timestamp, SHA and run ID is copied from its command's output (hazard 27);
+  - list anything decided without asking.
+- Network list: git fetch and git push to origin; gh run list, gh run view and gh run watch for this round's push; reads of soorma-prd at the tags aidlc-state.md records.
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict.
+
+OUT OF BOUNDS: any code, test or migration file (design only); merging, tagging, settings, rulesets and alerts; opening, closing, editing or commenting on any issue or PR; edits to soorma-prd; ~/.claude, memory files included, and any transcript; any U5 stage after Functional Design."
+**AI Response**: "Recorded the block as received. Next: write TC-Q13 and TC-Q14's answers and the revision notes, check for new open points, then Part 2."
+**Context**: Construction, U5 trace-control, Functional Design. RV137 received; decision TC-Q13 A, TC-Q14 A.
+
+---
+
+## Construction — U5 trace-control Functional Design (RV137, Answers Recorded)
+**Timestamp**: 2026-12-26T20:18:47Z
+**User Input**: "HUMAN DECISION: TC-Q13 A; TC-Q14 A" (RV137, recorded at 2026-12-26T20:12:20Z)
+**AI Response**: "Wrote each answer after its [Answer]: tag in construction/working/trace-control-functional-design-plan.md, Status Answered, plan header Answered.
+- TC-Q13: A. The platform sets effective from, S2's time at the write; the request has no effectiveFrom member (sent, unknown_field); nothing is scheduled; the read's view has no scheduled list. Revises TC-Q5 A (no stated time, no future scheduling, no refusal of a past time) and TC-Q7 A (no effectiveFrom member in the request, no scheduled list in the read); both revisions recorded beside TC-Q5 and TC-Q7 in the plan. TC-Q10 A as it now reads recorded beside TC-Q10.
+- TC-Q14: A. The settings view is a new schema in contract/control-gateway.openapi.yaml; Settings (components.openapi.yaml:330) stays span submission's; pointer notes on contract-design.md:94 and :95.
+Also: TC-Q11 C's 'six' corrected to 'four'; the plan's own L1 row 7 cite corrected from §10 :1519 to :1521."
+**Context**: Construction, U5 trace-control, Functional Design. Question answers by ID (question-format-guide.md).
+
+---
+
+## Construction — U5 trace-control Functional Design (RV137, Part 2 written; completion message)
+**Timestamp**: 2026-12-26T20:18:47Z
+**User Input**: (none; RV137 steps 3 to 5)
+**AI Response**: "Step 3: TC-Q13 A and TC-Q14 A run through the plan and every earlier answer: no new open point. TC-Q10 A under platform-set times: writes serialised per environment by a transaction-scoped lock keyed on E; S2's time, read under the lock, must be later than every effective from recorded in E, else condition_not_met (now only a clock that went back or a same-instant change). TC-Q4 A, TC-Q11 A unchanged (no future rows); TC-Q2 B, TC-Q3 A, TC-Q6 A unaffected.
+Part 2 written at construction/trace-control/functional-design/: business-rules.md (BR-TC-01 to 30; foreseen changes F-1 readItems' reader union, F-2 the changed column in 0009; foreseen test changes T-1 class 3, T-2 to T-5 class 1; misuse; departures 1 to 7), business-logic-model.md (flows; security compliance per clause, no blocking finding), domain-entities.md, l1-coverage-matrix.md (14 rows: covered 12, N/A 2, missing 0), invariant-coverage-matrix.md (I1 to I10 Covered, I11 N/A, missing 0). Pointer notes on inception/application-design/services.md:59 (TC-Q1 A) and contract-design.md:94 (TC-Q13 A, TC-Q14 A) and :95 (TC-Q14 A, TC-Q1 A). Closing-keyword check clean on each file, as written and joined; diagram blocks ASCII only; no Mermaid. No specification gap classified; no contract-backed question. Nothing committed (no workflow requirement at this stage).
+Approval prompt presented: Functional Design's 2-option completion message (Request Changes / Continue to Next Stage), next stage NFR Requirements."
+**Context**: Construction, U5 trace-control, Functional Design. Awaiting approval.
+
+---
+
+## Construction — U5 trace-control Functional Design approval (RV138, reviewer block received)
+**Timestamp**: 2026-12-26T20:29:28Z
+**User Input**: "soorma-core M2, RV138: U5 Functional Design approved; add two pointer notes, record and commit, then write NFR Requirements' plan and stop at its questions
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first, then append with cat >> and a QUOTED heredoc (<<'EOF'), the timestamp typed into the text from that output, and the block's text unescaped, word for word. Quote the decision line in your reply.
+COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards is the read-back of this block from audit.md, before any other command or edit.
+
+VERIFIED STATE (review, 2026-12-26; each fact checked at its source)
+- HEAD = origin/dev = 16690e2662628b866165f5487fdb2d6d2d76b522.
+- Uncommitted: aidlc-state.md, audit.md, inception/application-design/services.md, contract-design.md, and the new construction/trace-control/functional-design/ (5 files, 381 lines).
+- The pointer notes on services.md:59 and contract-design.md:94 and :95 only append italic text.
+- inception/application-design/component-methods.md:71 reads setSettings(E, human, change, effectiveFrom), and :75 reads pin(E, spans[], citingRecord) / release(E, citingRecord) answering "ok | failed". BR-TC-03 (no effective time in the request) and BR-TC-19 (pin answers pinned or absent) depart from both, and neither line has a pointer note.
+- The human answered Functional Design's completion question for U5 in a structured question: "Continue to Next Stage". That question named the two pointer notes as done before the approval, and BR-TC-10's query-string refusal as included.
+
+HUMAN DECISION: Continue to Next Stage
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Append italic pointer notes, in the form of the existing ones, citing their BR and answer:
+   - on component-methods.md:71: the effective time is the platform's, with no effectiveFrom input (TC-Q13 A; BR-TC-03, 07);
+   - on component-methods.md:75: pin answers pinned or absent, and release is internal (TC-Q6 A; BR-TC-19 onward).
+   Change nothing else in that file. Show the diff.
+3. Record the approval as your workflow records a stage's approval (functional-design.md; CLAUDE.md): U5's Functional Design line APPROVED, with the audit timestamp and "Continue to Next Stage", in U4's form, and the status line.
+4. Commit only the paths listed in the verified state, plus component-methods.md and this round's records (git status before and after).
+   - Use an inline message that says "for #65", has no closing keyword, and ends with the trailer.
+   - Run closing_keywords.py on the message, as written and joined, before committing.
+   - Push once, tee'd. Watch its push CI in the foreground.
+   - Report the SHA, the run ID and each job's conclusion.
+5. NFR Requirements for U5 (TC-Q8 A: EXECUTE), as nfr-requirements.md says:
+   - run Unit Initialization's extension load if this is a new session context;
+   - read U5's scope in full, including OBS §10's NFR profile and M2-NFR rows;
+   - write the Part 1 plan and its questions (question-format-guide.md), each with your recommendation and reasoning, marked as yours.
+   One open item belongs here from Functional Design: whether restore.test.ts covers the pin table.
+   Collect every open point and stop once, most critical first.
+6. Stop and report:
+   - the pointer-note diff;
+   - the commit and its CI;
+   - the NFR plan's path;
+   - each question with your recommendation;
+   - any gap classified;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Workflow:
+  - CLAUDE.md, Functional Design approval and NFR Requirements;
+  - question-format-guide.md;
+  - prd-gap-classification.md;
+  - audit.md is appended, never rewritten;
+  - content validation, closing keywords.
+- Human: every command runs in the foreground with Bash timeout 600000, and a CI watch that times out gets one more watch. Commit messages go inline, say "for #N", never use a closing keyword, and end with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Review:
+  - where the design or PRD is silent or contradictory, stop and ask, with a recommendation;
+  - read the whole stage first and stop once;
+  - a change to earlier approved work beyond step 2's two notes is a stop;
+  - scripted edits anchor on unique, line-anchored text and assert the count (hazard 14);
+  - a refused command is a stop, never retried in another form (hazard 4); a network timeout gets one logged retry, then a stop;
+  - every timestamp, SHA and run ID is copied from its command's output (hazard 27);
+  - list anything decided without asking.
+- Network list: git fetch and git push to origin; gh run list, gh run view and gh run watch for this round's push; reads of soorma-prd at the tags aidlc-state.md records.
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict.
+
+OUT OF BOUNDS: any code, test or migration file; merging, tagging, settings, rulesets and alerts; opening, closing, editing or commenting on any issue or PR; edits to soorma-prd; ~/.claude, memory files included, and any transcript; NFR Requirements past its Part 1 questions."
+**AI Response**: "Recorded the block as received. Functional Design for U5 approved: Continue to Next Stage."
+**Context**: Construction, U5 trace-control, Functional Design approval (functional-design.md Step 9). Next: two pointer notes, records, commit, NFR Requirements Part 1.
+
+---
+
+## Construction — U5 trace-control Functional Design (RV138, Approval Recorded)
+**Timestamp**: 2026-12-26T20:30:27Z
+**User Input**: "HUMAN DECISION: Continue to Next Stage" (RV138, recorded at 2026-12-26T20:29:28Z)
+**AI Response**: "Functional Design for U5 trace-control APPROVED (Continue to Next Stage). Pointer notes appended, italic text only, on inception/application-design/component-methods.md:71 (TC-Q13 A; BR-TC-03, 07: no effectiveFrom input, the effective time the platform's) and :75 (TC-Q6 A; BR-TC-19 to 24: pin answers pinned or absent and throws unavailable; release internal). aidlc-state.md: U5's Functional Design line [x] APPROVED 2026-12-26T20:29:28Z; status line updated. Next: commit the records, then NFR Requirements Part 1."
+**Context**: Construction, U5 trace-control, Functional Design approval (functional-design.md Step 9).
+
+---
+
+## Construction — U5 trace-control Functional Design (RV138, Records Committed)
+**Timestamp**: 2026-12-26T20:38:11Z
+**User Input**: (none; RV138 step 4)
+**AI Response**: "Committed f2cde0c46934e817e94a16fb95403c1e4f53c618 ('aidlc(m2): U5 trace-control Functional Design approved, for #65'; message checked with closing_keywords.py as written and joined, exit 0 both): aidlc-state.md, audit.md, inception/application-design/services.md, contract-design.md, component-methods.md, construction/trace-control/functional-design/ (5 files); 10 files, 761 insertions, 7 deletions. Pushed once to origin dev (16690e2..f2cde0c). Push CI run 52004569589: success (Build, check, and test: success; Changed files: success; Dependency review, SBOM for main's commit, Images: skipped). U5's Functional Design line now cites the commit and run (uncommitted, next records commit)."
+**Context**: Construction, U5 trace-control, Functional Design records.
+
+---
+
+## Construction — U5 trace-control Unit Initialization (resumed context, RV138)
+**Timestamp**: 2026-12-26T20:38:11Z
+**User Input**: (none; RV138 step 5)
+**AI Response**: "Unit Initialization: loaded extension rules for [security-baseline, soorma-platform-invariants, pr-checkpoint, qa-test-cases, tickets] (unit: trace-control), at 2026-12-26T20:35:40Z, because this session's context was compacted; prd-gap-classification.md active."
+**Context**: Construction, U5 trace-control, Unit Initialization (per-session safety net).
+
+---
+
+## Construction — U5 trace-control NFR Requirements (RV138, Part 1 plan and questions)
+**Timestamp**: 2026-12-26T20:38:11Z
+**User Input**: (none; RV138 step 5)
+**AI Response**: "Plan written: construction/working/trace-control-nfr-requirements-plan.md (git-ignored). Seeded from OBS §10 NFR Profile @ prd-observability-v1.2 (prd.md:1535 to :1543), control face only. Decided in design, recorded: D-1 read-your-writes (one store, the view read in the write's transaction); D-2 pins before expiry (a seam, expiry Out); D-3 settings operations under S2's throttle and 16 KiB bound; D-4 the human read's body about 6 KiB, within 16 KiB; D-5 the write lock's wait bounded by the 5 s statement timeout; D-6 no new dependency. Questions, each classified technology under prd-gap-classification.md Step 1, Awaiting Answer:
+- TC-NFR-Q1: the bounded interval: U4's NFR-TD-12 says zero, which no longer holds under TC-Q13 A (the write's window from S2's clock read to its commit, plus the S2-S5 clock offset, zero on the local stack). Recommended A: a 5 s write deadline, the time read as late as possible, p95 write duration measured and reported, and a pointer note on U4's NFR-TD-12.
+- TC-NFR-Q2: durability and restore.test.ts (the item carried from Functional Design). Recommended A: extend restore.test.ts with the pin table, S2's grants and a single-setting row, as foreseen test change T-6, class 1, for approval at Code Generation Part 1.
+- TC-NFR-Q3: the human read: recommended A: 4 read permits on S2, 1 s wait, U4's page bounds, a p95 first-page target of 1 s measured and reported.
+- TC-NFR-Q4: the pin path: recommended A: fixed statements per call, sorted inserts, no count bound in U5; callers bound citations.
+No specification gap; no contract-backed question. Stopped at the questions."
+**Context**: Construction, U5 trace-control, NFR Requirements Part 1. Awaiting answers.
+
+---
+
+## Construction — U5 trace-control NFR Requirements (RV139, reviewer block received)
+**Timestamp**: 2026-12-26T21:04:34Z
+**User Input**: "soorma-core M2, RV139: U5 NFR Requirements TC-NFR-Q1 to Q4 and RV139-Q1 answered; write Part 2 and stop at its completion message
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first, then append with cat >> and a QUOTED heredoc (<<'EOF'), the timestamp typed into the text from that output, and the block's text unescaped, word for word. Quote the decision line in your reply.
+COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards is the read-back of this block from audit.md, before any other command or edit.
+
+VERIFIED STATE (review, 2026-12-26; each fact checked at its source)
+- HEAD = origin/dev = f2cde0c46934e817e94a16fb95403c1e4f53c618, U5's Functional Design approval: 10 files, push CI run 52004569589 success. Only aidlc-state.md and audit.md are uncommitted.
+- The plan construction/working/trace-control-nfr-requirements-plan.md holds TC-NFR-Q1 to Q4 at lines 88 to 183, Awaiting Answer, with options as written there.
+- U4's NFR-TD-12 (construction/trace-data/nfr-requirements/nfr-requirements.md:74) says the interval M2-NFR-02 asks of ingest is "zero".
+- Each S2 runs at mem_limit: 256m (deploy/local/compose.yaml:106).
+- business-rules.md's "departure 4" says no pointer note was added to component-methods.md:71, but f2cde0c added one.
+
+RV139-Q1 (the review's): under TC-NFR-Q3 A, is S2's peak memory measured on the local stack with four concurrent maximum-page human trace reads, against its 256m limit, as U4 did for S5 (D-ID-TD-10)? A) yes: recorded as an NFR, measured at Code Generation, a peak above 90 % of the limit is a stop for the human, and the limit is never raised; B) no measurement.
+
+HUMAN DECISION: TC-NFR-Q1 A; TC-NFR-Q2 A; TC-NFR-Q3 A; TC-NFR-Q4 A; RV139-Q1 A
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Write each answer after its [Answer]: tag, set each Status to Answered, and log each by ID in audit.md, RV139-Q1 included. Add RV139-Q1 to the plan as answered.
+3. Fix business-rules.md's "departure 4" so it says the note is on component-methods.md:71 (f2cde0c). Change nothing else in that file. Show the diff.
+4. Run the answers through the plan. A new open point is a stop, with a recommendation. Collect all of them, then stop once.
+5. Part 2: generate U5's NFR Requirements artifacts at construction/trace-control/nfr-requirements/ as nfr-requirements.md says. They include:
+   - TC-NFR-Q1 A's pointer note on U4's NFR-TD-12;
+   - TC-NFR-Q2 A's T-6 as a foreseen test change, class 1;
+   - RV139-Q1 A's measurement as an NFR with its stop;
+   - D-1 to D-6;
+   - the extension compliance summary.
+   Any PRD-backed question is classified under prd-gap-classification.md before it is resolved.
+6. Commit only this round's changes (git status before and after), if your workflow requires a commit at this stage. Use an inline message, "for #65", no closing keyword, closing_keywords.py run first, and the trailer. Push once, watch its CI in the foreground, and report the SHA, the run ID and each job's conclusion.
+7. Present NFR Requirements' standardized 2-option completion message (nfr-requirements.md) and stop. Report:
+   - each artifact's path;
+   - the extension compliance per rule;
+   - any gap classified;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Workflow:
+  - CLAUDE.md, NFR Requirements, with its 2-option completion message only;
+  - question-format-guide.md;
+  - prd-gap-classification.md;
+  - audit.md is appended, never rewritten;
+  - content validation, closing keywords.
+- Human: every command runs in the foreground with Bash timeout 600000, and a CI watch that times out gets one more watch. Commit messages go inline, say "for #N", never use a closing keyword, and end with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Review:
+  - where the design or PRD is silent or contradictory, stop and ask, with a recommendation;
+  - read the whole stage first and stop once;
+  - a change to earlier approved work beyond step 3's phrase and TC-NFR-Q1 A's pointer note is a stop;
+  - scripted edits anchor on unique, line-anchored text and assert the count (hazard 14);
+  - a refused command is a stop, never retried in another form (hazard 4); a network timeout gets one logged retry, then a stop;
+  - every timestamp, SHA and run ID is copied from its command's output (hazard 27);
+  - list anything decided without asking.
+- Network list: git fetch and git push to origin; gh run list, gh run view and gh run watch for this round's push; reads of soorma-prd at the tags aidlc-state.md records.
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict.
+
+OUT OF BOUNDS: any code, test or migration file; merging, tagging, settings, rulesets and alerts; opening, closing, editing or commenting on any issue or PR; edits to soorma-prd; ~/.claude, memory files included, and any transcript; any U5 stage after NFR Requirements."
+**AI Response**: "Recorded the block as received. Next: write the answers, fix departure 4's phrase, check for new open points, then Part 2."
+**Context**: Construction, U5 trace-control, NFR Requirements. RV139 received; decision TC-NFR-Q1 A, TC-NFR-Q2 A, TC-NFR-Q3 A, TC-NFR-Q4 A, RV139-Q1 A.
+
+---
+
+## Construction — U5 trace-control NFR Requirements (RV139, Answers Recorded)
+**Timestamp**: 2026-12-26T21:07:24Z
+**User Input**: "HUMAN DECISION: TC-NFR-Q1 A; TC-NFR-Q2 A; TC-NFR-Q3 A; TC-NFR-Q4 A; RV139-Q1 A" (RV139, recorded at 2026-12-26T21:04:34Z)
+**AI Response**: "Wrote each answer after its [Answer]: tag in construction/working/trace-control-nfr-requirements-plan.md, Status Answered, file status Answered; RV139-Q1 added to the plan as asked by the review, answered.
+- TC-NFR-Q1: A. The bounded interval is the settings write's window, from S2's clock read (as late as it can: under the lock, after the latest row, before the record and the row) to its commit, within a 5 s write deadline, plus the S2 to S5 clock offset, zero on the local stack; p95 write duration measured and reported; a pointer note on U4's NFR-TD-12.
+- TC-NFR-Q2: A. restore.test.ts extended (the pin table, a single-setting row, S2's grants), foreseen test change T-6, class 1, for approval at Code Generation Part 1.
+- TC-NFR-Q3: A. 4 read permits on S2 inside its 64, a 1 s wait, then 503; U4's page bounds; p95 first page 1 s, measured and reported.
+- TC-NFR-Q4: A. Fixed statements per pin call, rows sorted by (trace, span); no count bound in U5; callers bound citations.
+- RV139-Q1: A. S2's peak memory measured on the local stack with four concurrent maximum-page human reads against its 256m limit, at Code Generation; a peak above 90 % (230.4 MiB) is a stop for the human; the limit is never raised."
+**Context**: Construction, U5 trace-control, NFR Requirements. Question answers by ID (question-format-guide.md).
+
+---
+
+## Construction — U5 trace-control NFR Requirements (RV139, Part 2 written; completion message)
+**Timestamp**: 2026-12-26T21:07:24Z
+**User Input**: (none; RV139 steps 3 to 7)
+**AI Response**: "Step 3: business-rules.md departure 4's phrase 'no note added there.' replaced by 'its pointer note is on component-methods.md:71 (f2cde0c).'; nothing else changed. Step 4: the answers raise no new open point. Step 5: construction/trace-control/nfr-requirements/nfr-requirements.md (NFR-TC-01 to 15; build-time questions TC-NFR-B1 to B3, each technology; security compliance per clause, no finding; invariants unchanged, no finding; L1 re-check covered 12, N/A 2, missing 0) and tech-stack-decisions.md (T-TC-01 to 10, no new dependency). Pointer note appended, italic, on construction/trace-data/nfr-requirements/nfr-requirements.md:74 (NFR-TD-12). TC-NFR-B1: RV139-Q1 A's workload read as both of U4's phases (four oversized single items, then four maximum pages). Closing-keyword check clean on each file, as written and joined. Commit next (the plan's N7, as U4's), then the completion message: NFR Requirements' 2-option message (Request Changes / Continue to Next Stage), next stage Infrastructure Design (TC-Q8 A: NFR Design SKIP)."
+**Context**: Construction, U5 trace-control, NFR Requirements Part 2.
+
+---
+
+## Construction — U5 trace-control NFR Requirements (RV139, Committed; approval prompt)
+**Timestamp**: 2026-12-26T21:12:09Z
+**User Input**: (none; RV139 steps 6 and 7)
+**AI Response**: "Committed 00606c69b911e6dc8ce4435546903951dd3f3645 ('aidlc(m2): U5 trace-control NFR Requirements, for #65'; message checked with closing_keywords.py as written and joined, exit 0 both): 6 files, 280 insertions, 5 deletions. Pushed once to origin dev (f2cde0c..00606c6). Push CI run 52008876674: success (Changed files: success; Build, check, and test: success; Dependency review, SBOM for main's commit, Images: skipped). aidlc-state.md's NFR line now cites the commit and run (uncommitted, next records commit). Approval prompt presented: NFR Requirements' 2-option completion message (Request Changes / Continue to Next Stage), next stage Infrastructure Design."
+**Context**: Construction, U5 trace-control, NFR Requirements. Awaiting approval.
+
+---
+
+## Construction — U5 trace-control NFR Requirements approval (RV140, reviewer block received)
+**Timestamp**: 2026-12-26T21:57:48Z
+**User Input**: "soorma-core M2, RV140: U5 NFR Requirements approved; record and commit, then write Infrastructure Design's plan and stop at its questions
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first, then append with cat >> and a QUOTED heredoc (<<'EOF'), the timestamp typed into the text from that output, and the block's text unescaped, word for word. Quote the decision line in your reply.
+COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards is the read-back of this block from audit.md, before any other command or edit.
+
+VERIFIED STATE (review, 2026-12-26; each fact checked at its source)
+- HEAD = origin/dev = 00606c69b911e6dc8ce4435546903951dd3f3645, U5's NFR Requirements: 6 files, push CI run 52008876674 success. Only aidlc-state.md and audit.md are uncommitted.
+- The NFR-TD-12 pointer note on construction/trace-data/nfr-requirements/nfr-requirements.md:74 only appends italic text.
+- The human answered NFR Requirements' completion question for U5 in a structured question: "Continue to Next Stage".
+- U5's stage list (TC-Q8 A): NFR Design SKIP; Infrastructure Design EXECUTE; then QA enrichment, the Construction Design PR gate, and Code Generation.
+
+HUMAN DECISION: Continue to Next Stage
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Record the approval as your workflow records a stage's approval (nfr-requirements.md; CLAUDE.md): U5's NFR Requirements line APPROVED, with the audit timestamp and "Continue to Next Stage", in U4's form. Mark NFR Design SKIPPED with TC-Q8 A as its reason, if it is not already.
+3. Commit aidlc-state.md and audit.md only (git status before and after).
+   - Use an inline message that says "for #65", has no closing keyword (closing_keywords.py first), and ends with the trailer.
+   - Push once, tee'd. Watch its push CI in the foreground.
+   - Report the SHA, the run ID and each job's conclusion.
+4. Infrastructure Design for U5, as infrastructure-design.md says:
+   - read U5's Functional Design and NFR Requirements, and U4's Infrastructure Design for the patterns U5 extends;
+   - cover migration 0009 (the pin table, trace_settings' changed column, and S2's grants under TC-Q2 B), the monitoring and alerts for S2's three new operations, S2's 256m limit against NFR-TC-08, and S2's README;
+   - write the Part 1 plan and its questions (question-format-guide.md), each with your recommendation and reasoning, marked as yours.
+   Collect every open point and stop once, most critical first.
+5. Stop and report:
+   - the commit and its CI;
+   - the plan's path;
+   - each question with your recommendation;
+   - any gap classified;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Workflow:
+  - CLAUDE.md, NFR Requirements approval and Infrastructure Design;
+  - question-format-guide.md;
+  - prd-gap-classification.md;
+  - audit.md is appended, never rewritten;
+  - content validation, closing keywords.
+- Human: every command runs in the foreground with Bash timeout 600000, and a CI watch that times out gets one more watch. Commit messages go inline, say "for #N", never use a closing keyword, and end with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Review:
+  - where the design or PRD is silent or contradictory, stop and ask, with a recommendation;
+  - read the whole stage first and stop once;
+  - a change to earlier approved work is a stop;
+  - scripted edits anchor on unique, line-anchored text and assert the count (hazard 14);
+  - a refused command is a stop, never retried in another form (hazard 4); a network timeout gets one logged retry, then a stop;
+  - every timestamp, SHA and run ID is copied from its command's output (hazard 27);
+  - list anything decided without asking.
+- Network list: git fetch and git push to origin; gh run list, gh run view and gh run watch for this round's push; reads of soorma-prd at the tags aidlc-state.md records.
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict.
+
+OUT OF BOUNDS: any code, test, migration or deploy file; merging, tagging, settings, rulesets and alerts; opening, closing, editing or commenting on any issue or PR; edits to soorma-prd; ~/.claude, memory files included, and any transcript; Infrastructure Design past its Part 1 questions."
+**AI Response**: "Recorded the block as received. NFR Requirements for U5 approved: Continue to Next Stage."
+**Context**: Construction, U5 trace-control, NFR Requirements approval (nfr-requirements.md Step 9). Next: records, commit, Infrastructure Design Part 1.
+
+---
+
+## Construction — U5 trace-control NFR Requirements (RV140, Approval Recorded)
+**Timestamp**: 2026-12-26T21:58:23Z
+**User Input**: "HUMAN DECISION: Continue to Next Stage" (RV140, recorded at 2026-12-26T21:57:48Z)
+**AI Response**: "NFR Requirements for U5 trace-control APPROVED (Continue to Next Stage). aidlc-state.md: U5's NFR Requirements line [x] APPROVED 2026-12-26T21:57:48Z, citing commit 00606c6 and CI run 52008876674 success; NFR Design SKIP confirmed (TC-Q8 A: M1's patterns, as U4); status line updated. Next: commit the records, then Infrastructure Design Part 1."
+**Context**: Construction, U5 trace-control, NFR Requirements approval (nfr-requirements.md Step 9).
+
+---
+
+## Construction — U5 trace-control NFR Requirements (RV140, Records Committed)
+**Timestamp**: 2026-12-26T22:06:47Z
+**User Input**: (none; RV140 step 3)
+**AI Response**: "Committed b557875276f9f58b9f48fec71f096693be0e205b ('aidlc(m2): U5 trace-control NFR Requirements approved, for #65'; message checked with closing_keywords.py as written and joined, exit 0 both): aidlc-state.md and audit.md only, 2 files, 78 insertions, 3 deletions. Pushed once to origin dev (00606c6..b557875). Push CI run 52014726267: success (Changed files: success; Build, check, and test: success; Dependency review, SBOM for main's commit, Images: skipped)."
+**Context**: Construction, U5 trace-control, NFR Requirements records.
+
+---
+
+## Construction — U5 trace-control Infrastructure Design (RV140, Part 1 plan and questions)
+**Timestamp**: 2026-12-26T22:06:47Z
+**User Input**: (none; RV140 step 4)
+**AI Response**: "Plan written: construction/working/trace-control-infrastructure-design-plan.md (git-ignored). Read: U5's Functional Design and NFR Requirements; U4's Infrastructure Design; S2's Dockerfile, compose service, README, start-up check (synchronous_commit asserted, main.ts:88 to :90), CI image check (forbids only @soorma/org-identity, ci.yml:222); the monitoring files and their tests; the env-store privilege tests. Decided, recorded: D-1 S2 keeps mem_limit 256m (RV139-Q1 A), my estimate about 192 MiB worst (75 %); D-2 no stack:outage case; D-3 no CI job change. Proposals P-01 to P-10 (0009's changed column and trace_pins, S2's grants, 0009 tests, S2's image, S2's memory script, smoke, README and docs test, monitoring tests, shared-infrastructure.md). Questions, each technology under prd-gap-classification.md Step 1, Awaiting Answer:
+- TC-ID-Q1: S2's traces.read_denied shares S5's event; U4's plane-gateway-monitoring.test.ts:62 to :69 pins S5's overlap exactly. Recommended B: a distinct S2 event traces.human_read_denied with a pseudonym rule, a pointer note on BR-TC-28, U4's rule and tests unchanged (M2-NFR-08).
+- TC-ID-Q2: S2's other events. Recommended A: trace_settings.refused (forbidden) by pseudonym 1 in 15; trace_settings.read_denied by pseudonym 5 in 15; no rule for trace_settings.set; throttle.refused gains reads and deadline; a panel per event.
+- TC-ID-Q3: accept P-01 to P-10. Recommended A (P-07's smoke writes the values already in effect).
+No specification gap; no contract-backed question. Stopped at the questions."
+**Context**: Construction, U5 trace-control, Infrastructure Design Part 1. Awaiting answers.
+
+---
+
+## Construction — U5 trace-control Infrastructure Design (RV141, reviewer block received)
+**Timestamp**: 2026-12-26T22:11:37Z
+**User Input**: "soorma-core M2, RV141: U5 Infrastructure Design TC-ID-Q1 to Q3 answered; write Part 2 and stop at its completion message
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first, then append with cat >> and a QUOTED heredoc (<<'EOF'), the timestamp typed into the text from that output, and the block's text unescaped, word for word. Quote the decision line in your reply.
+COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards is the read-back of this block from audit.md, before any other command or edit.
+
+VERIFIED STATE (review, 2026-12-26; each fact checked at its source)
+- HEAD = origin/dev = b557875276f9f58b9f48fec71f096693be0e205b, U5's NFR approval records: push CI run 52014726267 success. Only aidlc-state.md and audit.md are uncommitted.
+- The plan construction/working/trace-control-infrastructure-design-plan.md holds TC-ID-Q1 (:71), Q2 (:103) and Q3 (:129), Awaiting Answer, with options as written there.
+- deploy/test/plane-gateway-monitoring.test.ts:62-69 pins S5's overlap with S1 to S4 at exactly envelope.refused, store.unavailable and throttle.refused.
+- M2-NFR-08 (inception/requirements/requirements.md:538) gives the data and control faces separate surfaces, each with its own NFR configuration.
+
+HUMAN DECISION: TC-ID-Q1 B; TC-ID-Q2 A; TC-ID-Q3 A
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Write each answer after its [Answer]: tag, set each Status to Answered, and log each by ID in audit.md.
+3. Run the answers through the plan. A new open point is a stop, with a recommendation. Collect all of them, then stop once.
+4. Part 2: generate U5's Infrastructure Design artifacts at construction/trace-control/infrastructure-design/ as infrastructure-design.md says, applying P-01 to P-10 and the three answers. They include:
+   - TC-ID-Q1 B's pointer note on BR-TC-28;
+   - every earlier test the infrastructure changes touch, listed as foreseen with its class, for Code Generation Part 1;
+   - the extension compliance summary.
+   The review's two items also go in:
+   a) State as a design constraint, beside D-1, that S2's human read passes stored JSON through as text: no parse and re-serialise of items. Cite the generator's estimate of about 192 MiB at worst against NFR-TC-08's 230.4 MiB stop.
+   b) Confirm, with ci.yml's line numbers, that e2e runs on a fresh stack after smoke, so P-07's write-back row cannot reach an e2e assumption about defaults. If it can, stop and say so.
+5. Commit only this round's changes (git status before and after). Use an inline message, "for #65", no closing keyword (closing_keywords.py first), and the trailer. Push once, watch its CI in the foreground, and report the SHA, the run ID and each job's conclusion.
+6. Present Infrastructure Design's standardized 2-option completion message (infrastructure-design.md) and stop. Report:
+   - each artifact's path;
+   - the foreseen test changes with their classes;
+   - the extension compliance per rule;
+   - item b's evidence;
+   - any gap classified;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Workflow:
+  - CLAUDE.md, Infrastructure Design, with its 2-option completion message only;
+  - question-format-guide.md;
+  - prd-gap-classification.md;
+  - audit.md is appended, never rewritten;
+  - content validation, closing keywords.
+- Human: every command runs in the foreground with Bash timeout 600000, and a CI watch that times out gets one more watch. Commit messages go inline, say "for #N", never use a closing keyword, and end with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Review:
+  - where the design or PRD is silent or contradictory, stop and ask, with a recommendation;
+  - read the whole stage first and stop once;
+  - a change to earlier approved work beyond TC-ID-Q1 B's pointer note is a stop;
+  - scripted edits anchor on unique, line-anchored text and assert the count (hazard 14);
+  - a refused command is a stop, never retried in another form (hazard 4); a network timeout gets one logged retry, then a stop;
+  - every timestamp, SHA and run ID is copied from its command's output (hazard 27);
+  - list anything decided without asking.
+- Network list: git fetch and git push to origin; gh run list, gh run view and gh run watch for this round's push; reads of soorma-prd at the tags aidlc-state.md records.
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict.
+
+OUT OF BOUNDS: any code, test, migration, deploy or CI file (design only); merging, tagging, settings, rulesets and alerts; opening, closing, editing or commenting on any issue or PR; edits to soorma-prd; ~/.claude, memory files included, and any transcript; any U5 stage after Infrastructure Design."
+**AI Response**: "Recorded the block as received. Next: write the answers, check for new open points and item b, then Part 2."
+**Context**: Construction, U5 trace-control, Infrastructure Design. RV141 received; decision TC-ID-Q1 B, TC-ID-Q2 A, TC-ID-Q3 A.
+
+---
+
+## Construction — U5 trace-control Infrastructure Design (RV141, Answers Recorded)
+**Timestamp**: 2026-12-26T22:15:27Z
+**User Input**: "HUMAN DECISION: TC-ID-Q1 B; TC-ID-Q2 A; TC-ID-Q3 A" (RV141, recorded at 2026-12-26T22:11:37Z)
+**AI Response**: "Wrote each answer after its [Answer]: tag in construction/working/trace-control-infrastructure-design-plan.md, Status Answered, file status Answered.
+- TC-ID-Q1: B. S2's human-read denial is the distinct event traces.human_read_denied, with traces-human-read-denied-repeated (by pseudonym, 5 in 15 minutes) and a panel by environment; BR-TC-28 gets a pointer note; S5's rule and U4's tests unchanged.
+- TC-ID-Q2: A. trace_settings.refused (code forbidden) by pseudonym 1 in 15; trace_settings.read_denied by pseudonym 5 in 15; no rule for trace_settings.set; throttle.refused's new codes counted by the shared rule; a panel per event by environment.
+- TC-ID-Q3: A. Proposals P-01 to P-10 accepted as written, P-07's smoke write-back included."
+**Context**: Construction, U5 trace-control, Infrastructure Design. Question answers by ID (question-format-guide.md).
+
+---
+
+## Construction — U5 trace-control Infrastructure Design (RV141, Part 2 written)
+**Timestamp**: 2026-12-26T22:15:27Z
+**User Input**: (none; RV141 steps 3 to 6)
+**AI Response**: "Step 3: no new open point. TC-ID-B1: the shared throttle-refused rule has no code filter (CG-TD-E7 A; plane-gateway-monitoring.test.ts:103), so S2's codes are counted with no edit; its description and comment unchanged, as TC-ID-Q2 A's 'unchanged otherwise' says. TC-ID-B2: S2's logs.test.ts pins its event list (:188 to :212) and each event's emission (:157), so T-7 and T-8, class 1. TC-ID-B3 (the review's item b): CI starts the stack (ci.yml:294 to :295), runs smoke (:297 to :298), restarts from empty volumes with down -v (:302 to :305), and again for e2e (:312 to :315), then runs e2e (:322 to :323), so smoke's write-back row cannot reach e2e. The review's item a recorded as design constraint D-ID-TC-06 beside D-ID-TC-05, citing the estimate of about 192 MiB at worst against 230.4 MiB. Part 2: construction/trace-control/infrastructure-design/infrastructure-design.md (D-ID-TC-01 to 13; security and invariant compliance, no finding), deployment-architecture.md; construction/shared-infrastructure.md gains §5; pointer note appended, italic, on functional-design/business-rules.md BR-TC-28. Foreseen test changes T-1 class 3; T-2 to T-10 class 1. Closing-keyword check clean on each file, as written and joined; the diagram ASCII only. Commit next, then the completion message: Infrastructure Design's 2-option message, next stage QA enrichment (qa-test-cases §2.6)."
+**Context**: Construction, U5 trace-control, Infrastructure Design Part 2.
+
+---
+
+## Construction — U5 trace-control Infrastructure Design (RV141, Committed; approval prompt)
+**Timestamp**: 2026-12-26T22:19:28Z
+**User Input**: (none; RV141 steps 5 and 6)
+**AI Response**: "Committed 925a7efb52b2005adec60e27b434c30b4f468fa1 ('aidlc(m2): U5 trace-control Infrastructure Design, for #65'; message checked with closing_keywords.py as written and joined, exit 0 both): 6 files, 470 insertions, 3 deletions. Pushed once to origin dev (b557875..925a7ef). Push CI run 52016771929: success (Changed files: success; Build, check, and test: success; SBOM for main's commit, Dependency review, Images: skipped). aidlc-state.md's Infrastructure Design line now cites the commit and run (uncommitted, next records commit). Approval prompt presented: Infrastructure Design's 2-option completion message (Request Changes / Continue to Next Stage), next stage QA enrichment (qa-test-cases §2.6), then the Construction Design PR gate."
+**Context**: Construction, U5 trace-control, Infrastructure Design. Awaiting approval.
+
+---
+
+## Construction — U5 trace-control Infrastructure Design approval, QA enrichment, Construction Design PR (RV142, reviewer block received)
+**Timestamp**: 2026-12-26T22:24:06Z
+**User Input**: "soorma-core M2, RV142: U5 Infrastructure Design approved; record and commit, run QA enrichment, open the Construction Design PR, and stop at its gate
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first, then append with cat >> and a QUOTED heredoc (<<'EOF'), the timestamp typed into the text from that output, and the block's text unescaped, word for word. Quote the decision line in your reply.
+COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards is the read-back of this block from audit.md, before any other command or edit.
+
+VERIFIED STATE (review, 2026-12-26; each fact checked at its source)
+- HEAD = origin/dev = 925a7efb52b2005adec60e27b434c30b4f468fa1, U5's Infrastructure Design: 6 files, push CI run 52016771929 success. Only aidlc-state.md and audit.md are uncommitted.
+- In .github/workflows/ci.yml's image job, smoke runs on a stack that is then restarted from empty volumes before the outage demonstration, and again ("for e2e") before the build and test:e2e.
+- deploy/monitoring/alerts.yaml:139-144: throttle-refused has no codes filter. Its description still names only S2's limit on concurrent calls to S1. It is carried to Code Generation as a description update under RV129 step 3's precedent (as U4's E7 A did for S5), not changed now.
+- The human answered Infrastructure Design's completion question for U5 in a structured question: "Continue to Next Stage".
+- origin/main = 910aaaf65b417e4e5637eb3f388dab74e6789585, an ancestor of origin/dev.
+
+HUMAN DECISION: Continue to Next Stage
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Record the approval as your workflow records a stage's approval (infrastructure-design.md; CLAUDE.md): U5's Infrastructure Design line APPROVED, with the audit timestamp and "Continue to Next Stage", in U4's form.
+   Record the throttle-refused description item as carried to Code Generation.
+3. QA enrichment for U5, as qa-test-cases.md Section 2 says (§2.3 gate, §2.5 sources, §2.6 ordering, §2.8 to §2.12 outputs, IDs stable, new IDs per §2.10, the enrichment delta).
+   - Announce it as its own step.
+   - A spec the design leaves open is a stop, with a recommendation; collect all such points and stop once.
+4. Commit this round's changes (git status before and after).
+   - Use an inline message, "for #65", no closing keyword (closing_keywords.py first), and the trailer.
+   - Push once, watch its CI in the foreground, and report the SHA, the run ID and each job's conclusion.
+5. The Construction Design PR gate for U5, as pr-checkpoint.md says. Under RV8-Q1 A, you open the PR with gh pr create --body-file, dev to main, as U4's design PR 85 was:
+   - Confirm origin/main is an ancestor of origin/dev.
+   - Run closing_keywords.py on the title, the body and every commit message in origin/main..origin/dev, as written and joined.
+   - Open the PR, then report its number and URL from the command's output.
+   - Show closingIssuesReferences.
+   - Wait in the foreground for every check on its head. A red check is a stop.
+   - Record the PR under ## PR Checkpoint State as your workflow says.
+   - If recording it needs a commit, push it and wait for the checks again on the new head.
+6. Stop at the gate and report:
+   - the enrichment's outputs and delta;
+   - every SHA, run ID, and the PR number;
+   - the final head and each check's name and conclusion on it;
+   - mergeStateStatus and closingIssuesReferences;
+   - anything decided without asking.
+   Never merge; approving and merging the design PR are the human's.
+
+RULES AND WHERE THEY COME FROM
+- Workflow:
+  - qa-test-cases.md Section 2;
+  - pr-checkpoint.md, Construction Design Gate, with RV8-Q1 A (the generator opens design PRs);
+  - CLAUDE.md, Infrastructure Design approval;
+  - audit.md is appended, never rewritten;
+  - content validation, closing keywords, "for #N".
+- Human: every command runs in the foreground with Bash timeout 600000, and a CI watch that times out gets one more watch. Commit messages go inline, say "for #N", never use a closing keyword, and end with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Review:
+  - where the design or PRD is silent or contradictory, stop and ask, with a recommendation;
+  - a change to earlier approved work is a stop;
+  - scripted edits anchor on unique, line-anchored text and assert the count (hazard 14);
+  - a refused command is a stop, never retried in another form (hazard 4); a network timeout gets one logged retry, then a stop;
+  - every timestamp, SHA, run ID and PR number is copied from its command's output (hazard 27);
+  - list anything decided without asking.
+- Network list: git fetch and git push to origin; gh pr create, gh pr view and gh pr checks for the new design PR; gh run list, gh run view and gh run watch for this round's runs; reads of soorma-prd at the tags aidlc-state.md records.
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict.
+
+OUT OF BOUNDS: any code, test, migration, deploy or CI file; merging, tagging, settings, rulesets and alerts; closing, editing or commenting on any other issue or PR; edits to soorma-prd; ~/.claude, memory files included, and any transcript; Code Generation."
+**AI Response**: "Block recorded first. Proceeding: record U5 Infrastructure Design approval, QA enrichment, commit and push, open the Construction Design PR, stop at its gate."
+**Context**: Construction, U5 trace-control; Infrastructure Design approved (Continue to Next Stage); next stages QA enrichment and the Construction Design PR gate.
+
+---
+
+## Construction — U5 trace-control Infrastructure Design Approved (RV142)
+**Timestamp**: 2026-12-26T22:30:49Z
+**User Input**: "HUMAN DECISION: Continue to Next Stage"
+**AI Response**: "U5's Infrastructure Design recorded APPROVED 2026-12-26T22:24:06Z (RV142, Continue to Next Stage; commit 925a7ef, CI run 52016771929 success) in aidlc-state.md, in U4's form. Carried to Code Generation: the shared throttle-refused rule's description (deploy/monitoring/alerts.yaml:139 to :144), which names only S2's limit on concurrent calls to S1, is updated to name S2's new refusal codes too, under RV129 step 3's precedent (as U4's CG-TD-E7 A did for S5); the rule has no code filter and is not changed now (TC-ID-B1)."
+**Context**: Construction, U5 trace-control, Infrastructure Design approval; the RV142 block is the entry above, timestamp 2026-12-26T22:24:06Z.
+
+---
+
+## Construction — U5 trace-control QA Enrichment (qa-test-cases Section 2, RV142)
+**Timestamp**: 2026-12-26T22:30:49Z
+**User Input**: "(none; RV142 step 3)"
+**AI Response**: "QA enrichment for trace-control, announced as its own step (2.6). Gates: qa-test-cases Enabled (2.2); both inception spec files present (2.3); no enrichment-delta.md before this pass (2.4). Sources (2.5): construction/trace-control/functional-design/, nfr-requirements/ and infrastructure-design/ only; NFR Design skipped (TC-Q8 A). Ordering (2.6): after Infrastructure Design's approval, before the Construction Design PR gate and Code Generation. Outputs (2.8): test-specs-narrative.md and test-case-index.md updated in place; enrichment-delta.md created (git-ignored). TC-TC-001 to 013 refined in place, each with a Construction detail paragraph and construction references, IDs and forward links unchanged (2.9, 2.11). TC-TC-014 to 030 added, continuing the series, forward-linked to construction/trace-control/code/ (2.10, 2.11). 30 cases: 13 happy path, 17 negative. Not added, outside happy-path-negative scope: NFR-TC-01, 02, 04 to 09, 12; BR-TC-07's concurrent writes; BR-TC-08, 12's attribution failure; D-ID-TC-01 and 08 to 11's migration, monitoring, smoke and docs tests. No point the design leaves open; no specification gap; nothing contract-backed. Decided without asking: TC-TC-008's registration refusal code cites U3's BR-IC-04, 07 as a cross-reference (U5's design names the rule, not the code); TC-TC-002's dropped count read per item from BR-TD-14 (the inception text says unsampled roots); TC-TC-019 runs at the package level with an injected clock; example values (threshold 8, the citing references (memory, X) and (eval, Y)) chosen for the cases."
+**Context**: Construction, U5 trace-control, QA enrichment complete; next the Construction Design PR gate.
+
+---
+
+## Construction — U5 trace-control Construction Design PR Gate Opened (pr-checkpoint §5, RV142)
+**Timestamp**: 2026-12-26T22:42:27Z
+**User Input**: "(none; RV142 step 5)"
+**AI Response**: "Construction Design PR gate for trace-control. Trigger (§1): pr-checkpoint Enabled; Functional Design, NFR Requirements and Infrastructure Design approved, NFR Design skipped (TC-Q8 A); QA enrichment done; Code Generation not begun; no APPROVED entry for this unit. §5.1: functional-design/ holds five files. §5.2: NFR Requirements present, NFR Design N/A, Infrastructure Design present. Branch (§3): dev, as WP-Q2 A and RV142 step 5 set it. git fetch origin: origin/main 910aaaf65b417e4e5637eb3f388dab74e6789585, origin/dev 02d5873e7c421ddd218883ce7c951808c9682671; origin/main is an ancestor of origin/dev. closing_keywords.py exit 0, as written and joined, on the title, the body and each of the 6 commit messages in origin/main..origin/dev (02d5873, 925a7ef, b557875, 00606c6, f2cde0c, 16690e2). Instructions file construction/working/trace-control-design-pr-checkpoint-instructions.md (git-ignored). PR opened by the generator under RV8-Q1 A: https://github.com/soorma-ai/soorma-core/pull/90, created 2026-12-26T22:37:29Z, base main, head dev at 02d5873, 18 files all under aidlc-docs/, closingIssuesReferences []. Checks on 02d5873: PR CI run 52019229743 (Build, check, and test; Changed files; Dependency review: pass; Images and SBOM: skipping), push CI run 52018536362 (success), cla-assistant run 52019230113 (pass); mergeStateStatus CLEAN. Recorded under ## PR Checkpoint State as PENDING; this record's commit moves the head, and its checks are waited for and reported. Not merged: approving and merging the design PR are the human's."
+**Context**: Construction, U5 trace-control, Construction Design PR gate PENDING (PR 90).
+
+---
