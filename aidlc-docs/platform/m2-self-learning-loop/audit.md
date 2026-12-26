@@ -13450,3 +13450,78 @@ OUT OF BOUNDS: any code, test or migration file; merging, tagging, settings, rul
 **Context**: Construction, U5 trace-control, NFR Requirements Part 2.
 
 ---
+
+## Construction — U5 trace-control NFR Requirements (RV139, Committed; approval prompt)
+**Timestamp**: 2026-12-26T21:12:09Z
+**User Input**: (none; RV139 steps 6 and 7)
+**AI Response**: "Committed 00606c69b911e6dc8ce4435546903951dd3f3645 ('aidlc(m2): U5 trace-control NFR Requirements, for #65'; message checked with closing_keywords.py as written and joined, exit 0 both): 6 files, 280 insertions, 5 deletions. Pushed once to origin dev (f2cde0c..00606c6). Push CI run 52008876674: success (Changed files: success; Build, check, and test: success; Dependency review, SBOM for main's commit, Images: skipped). aidlc-state.md's NFR line now cites the commit and run (uncommitted, next records commit). Approval prompt presented: NFR Requirements' 2-option completion message (Request Changes / Continue to Next Stage), next stage Infrastructure Design."
+**Context**: Construction, U5 trace-control, NFR Requirements. Awaiting approval.
+
+---
+
+## Construction — U5 trace-control NFR Requirements approval (RV140, reviewer block received)
+**Timestamp**: 2026-12-26T21:57:48Z
+**User Input**: "soorma-core M2, RV140: U5 NFR Requirements approved; record and commit, then write Infrastructure Design's plan and stop at its questions
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first, then append with cat >> and a QUOTED heredoc (<<'EOF'), the timestamp typed into the text from that output, and the block's text unescaped, word for word. Quote the decision line in your reply.
+COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards is the read-back of this block from audit.md, before any other command or edit.
+
+VERIFIED STATE (review, 2026-12-26; each fact checked at its source)
+- HEAD = origin/dev = 00606c69b911e6dc8ce4435546903951dd3f3645, U5's NFR Requirements: 6 files, push CI run 52008876674 success. Only aidlc-state.md and audit.md are uncommitted.
+- The NFR-TD-12 pointer note on construction/trace-data/nfr-requirements/nfr-requirements.md:74 only appends italic text.
+- The human answered NFR Requirements' completion question for U5 in a structured question: "Continue to Next Stage".
+- U5's stage list (TC-Q8 A): NFR Design SKIP; Infrastructure Design EXECUTE; then QA enrichment, the Construction Design PR gate, and Code Generation.
+
+HUMAN DECISION: Continue to Next Stage
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Record the approval as your workflow records a stage's approval (nfr-requirements.md; CLAUDE.md): U5's NFR Requirements line APPROVED, with the audit timestamp and "Continue to Next Stage", in U4's form. Mark NFR Design SKIPPED with TC-Q8 A as its reason, if it is not already.
+3. Commit aidlc-state.md and audit.md only (git status before and after).
+   - Use an inline message that says "for #65", has no closing keyword (closing_keywords.py first), and ends with the trailer.
+   - Push once, tee'd. Watch its push CI in the foreground.
+   - Report the SHA, the run ID and each job's conclusion.
+4. Infrastructure Design for U5, as infrastructure-design.md says:
+   - read U5's Functional Design and NFR Requirements, and U4's Infrastructure Design for the patterns U5 extends;
+   - cover migration 0009 (the pin table, trace_settings' changed column, and S2's grants under TC-Q2 B), the monitoring and alerts for S2's three new operations, S2's 256m limit against NFR-TC-08, and S2's README;
+   - write the Part 1 plan and its questions (question-format-guide.md), each with your recommendation and reasoning, marked as yours.
+   Collect every open point and stop once, most critical first.
+5. Stop and report:
+   - the commit and its CI;
+   - the plan's path;
+   - each question with your recommendation;
+   - any gap classified;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Workflow:
+  - CLAUDE.md, NFR Requirements approval and Infrastructure Design;
+  - question-format-guide.md;
+  - prd-gap-classification.md;
+  - audit.md is appended, never rewritten;
+  - content validation, closing keywords.
+- Human: every command runs in the foreground with Bash timeout 600000, and a CI watch that times out gets one more watch. Commit messages go inline, say "for #N", never use a closing keyword, and end with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Review:
+  - where the design or PRD is silent or contradictory, stop and ask, with a recommendation;
+  - read the whole stage first and stop once;
+  - a change to earlier approved work is a stop;
+  - scripted edits anchor on unique, line-anchored text and assert the count (hazard 14);
+  - a refused command is a stop, never retried in another form (hazard 4); a network timeout gets one logged retry, then a stop;
+  - every timestamp, SHA and run ID is copied from its command's output (hazard 27);
+  - list anything decided without asking.
+- Network list: git fetch and git push to origin; gh run list, gh run view and gh run watch for this round's push; reads of soorma-prd at the tags aidlc-state.md records.
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict.
+
+OUT OF BOUNDS: any code, test, migration or deploy file; merging, tagging, settings, rulesets and alerts; opening, closing, editing or commenting on any issue or PR; edits to soorma-prd; ~/.claude, memory files included, and any transcript; Infrastructure Design past its Part 1 questions."
+**AI Response**: "Recorded the block as received. NFR Requirements for U5 approved: Continue to Next Stage."
+**Context**: Construction, U5 trace-control, NFR Requirements approval (nfr-requirements.md Step 9). Next: records, commit, Infrastructure Design Part 1.
+
+---
+
+## Construction — U5 trace-control NFR Requirements (RV140, Approval Recorded)
+**Timestamp**: 2026-12-26T21:58:23Z
+**User Input**: "HUMAN DECISION: Continue to Next Stage" (RV140, recorded at 2026-12-26T21:57:48Z)
+**AI Response**: "NFR Requirements for U5 trace-control APPROVED (Continue to Next Stage). aidlc-state.md: U5's NFR Requirements line [x] APPROVED 2026-12-26T21:57:48Z, citing commit 00606c6 and CI run 52008876674 success; NFR Design SKIP confirmed (TC-Q8 A: M1's patterns, as U4); status line updated. Next: commit the records, then Infrastructure Design Part 1."
+**Context**: Construction, U5 trace-control, NFR Requirements approval (nfr-requirements.md Step 9).
+
+---
