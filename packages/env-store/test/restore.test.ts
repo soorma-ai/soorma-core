@@ -8,7 +8,9 @@
 // A seeded store is dumped as the migrator, in custom format, to a temporary
 // path; restored as the migrator into an EMPTY database; compared; then the
 // migration runner must apply nothing, and the app role's privileges must be
-// exactly as granted, so a dump that loses the GRANTs fails. The archive
+// exactly as granted, so a dump that loses the GRANTs fails. Since M2 U4
+// (E-21; Infra §11; CG-TD-F1 A), the seed and the comparison hold the trace
+// tables, and S5's role's privileges are re-run against the restored store. The archive
 // validity check (PGDMP, then a full read; D-CG-AR-20) is applied to the dump,
 // and to two damaged copies. Both
 // databases and the temporary path are removed whatever the outcome.
@@ -87,6 +89,11 @@ const readArchive =
       }).status ?? 1,
     );
 
+/** The seeded trace and its two spans (E-21). */
+const TRACE = '4bf92f3577b34da6a3ce929d0e0e4736';
+const SPAN_A = '00f067aa0ba902b7';
+const SPAN_B = '00f067aa0ba902b8';
+
 async function seed(db: TestEnvDatabase): Promise<void> {
   const m = await db.migrator();
   try {
@@ -131,6 +138,42 @@ async function seed(db: TestEnvDatabase): Promise<void> {
          'environmentCredential', 'c1', 'registration', 'a')`,
       env,
     );
+    // M2 U4 (E-21; Infra §11): two identities, their two items, and one settings row
+    // whose set-by is a configuration record.
+    for (const span of [SPAN_A, SPAN_B]) {
+      await m.query(
+        `INSERT INTO trace_identities (organization, project, environment, trace_id, span_id,
+           recorded_at)
+         VALUES ($1, $2, $3, $4, $5, now())`,
+        [...env, TRACE, span],
+      );
+      await m.query(
+        `INSERT INTO trace_items (organization, project, environment, trace_id, span_id,
+           parent_span_id, name, kind, start_time_unix_nano, end_time_unix_nano, status_code,
+           recognised_kind, logical_agent, instance, item_class, content_state, recorded_at,
+           span_contract_version, item)
+         VALUES ($1, $2, $3, $4, $5, NULL, 'step', 1, 1, 2, 0, 'unrecognised', 'a', 'i-1',
+           'asserted', 'captured', now(), '1', $6)`,
+        [
+          ...env,
+          TRACE,
+          span,
+          JSON.stringify({ resource: {}, scope: {}, span: { traceId: TRACE, spanId: span } }),
+        ],
+      );
+    }
+    await m.query(
+      `INSERT INTO attribution_records (id, recorded_at, organization, project, environment,
+         operation, actor_kind)
+       VALUES ('r2', now(), $1, $2, $3, 'setSettings', 'configuration')`,
+      env,
+    );
+    await m.query(
+      `INSERT INTO trace_settings (organization, project, environment, effective_from,
+         sampling_threshold, capture_value, set_by)
+       VALUES ($1, $2, $3, now(), '8', 'drop_content', 'r2')`,
+      env,
+    );
   } finally {
     await m.end();
   }
@@ -143,6 +186,10 @@ const TABLES: Record<string, string> = {
   registration_secrets: 'id',
   attribution_records: 'id',
   schema_migrations: '1',
+  // M2 U4 (E-21): the trace tables.
+  trace_identities: 'trace_id, span_id',
+  trace_items: 'trace_id, span_id',
+  trace_settings: 'effective_from',
 };
 
 async function contents(client: pg.Client): Promise<Record<string, unknown[]>> {
@@ -173,6 +220,58 @@ async function checkPrivileges(app: pg.Client): Promise<void> {
     await app.query(`SELECT count(*) FROM ${table}`);
   await app.query(`SELECT count(*) FROM registration_secrets`);
   await app.query(`UPDATE credentials SET state = 'live' WHERE id = 'none'`);
+}
+
+/**
+ * M2 U4 (E-21; Infra §5, §11; TC-TD-030): S5's role's privileges, against any
+ * store. Its reads and writes succeed (without changing a row), and reads the
+ * seeded items; rewriting, removing, writing settings, and reading what is not
+ * granted are refused.
+ */
+async function checkPlanePrivileges(plane: pg.Client, trace: string): Promise<void> {
+  const denied = [
+    `UPDATE trace_items SET name = 'x'`,
+    `DELETE FROM trace_items`,
+    `DELETE FROM trace_identities`,
+    `UPDATE trace_identities SET recorded_at = now()`,
+    `INSERT INTO trace_settings (organization, project, environment, effective_from,
+       sampling_threshold, capture_value, set_by)
+     VALUES ('o1', 'p1', 'e', now(), '0', 'keep_content', 'r')`,
+    `SELECT * FROM grants`,
+    `SELECT * FROM agent_credentials`,
+    `SELECT * FROM registration_secrets`,
+    `SELECT * FROM schema_migrations`,
+    `SELECT ceiling_snapshot FROM registrations`,
+    `SELECT * FROM attribution_records`,
+    `TRUNCATE trace_items`,
+  ];
+  for (const statement of denied)
+    await expect(plane.query(statement), statement).rejects.toMatchObject({ code: '42501' });
+  for (const table of [
+    'trace_identities',
+    'trace_items',
+    'trace_settings',
+    'credential_revocations',
+    'agent_revocations',
+  ])
+    await plane.query(`SELECT count(*) FROM ${table}`);
+  await plane.query(
+    `SELECT organization, project, environment, agent, autonomy_declared,
+       re_broadening_declaration, standing_permissions, sponsor FROM registrations`,
+  );
+  await plane.query('INSERT INTO trace_identities SELECT * FROM trace_identities WHERE false');
+  await plane.query('INSERT INTO trace_items SELECT * FROM trace_items WHERE false');
+  const insert = await plane.query(
+    "SELECT has_table_privilege(current_user, 'attribution_records', 'INSERT') AS ok",
+  );
+  expect(insert.rows).toEqual([{ ok: true }]);
+  // S5's read: the seeded items, by trace, in the restored store.
+  const items = await plane.query(
+    `SELECT span_id FROM trace_items WHERE organization = 'o1' AND project = 'p1'
+       AND environment = 'e' AND trace_id = $1 ORDER BY recorded_at, trace_id, span_id`,
+    [trace],
+  );
+  expect(items.rows.map((r: { span_id: string }) => r.span_id)).toEqual([SPAN_A, SPAN_B]);
 }
 
 describe('TC-AR-058, 060: an environment store survives a backup and restore', () => {
@@ -250,6 +349,13 @@ describe('TC-AR-058, 060: an environment store survives a backup and restore', (
       const sa = await a.superuser();
       const sb = await b.superuser();
       try {
+        // M2 U4 (E-21): the seed holds two identities, their two items, and one settings row.
+        const seeded = await contents(sa);
+        expect(
+          [seeded.trace_identities, seeded.trace_items, seeded.trace_settings].map(
+            (t) => t?.length,
+          ),
+        ).toEqual([2, 2, 1]);
         expect(await contents(sb)).toEqual(await contents(sa));
       } finally {
         await sa.end();
@@ -270,6 +376,14 @@ describe('TC-AR-058, 060: an environment store survives a backup and restore', (
         await checkPrivileges(app);
       } finally {
         await app.end();
+      }
+
+      // M2 U4 (E-21): S5's role's privileges, re-run against the restored store.
+      const plane = await b.plane();
+      try {
+        await checkPlanePrivileges(plane, TRACE);
+      } finally {
+        await plane.end();
       }
     } finally {
       if (pass)

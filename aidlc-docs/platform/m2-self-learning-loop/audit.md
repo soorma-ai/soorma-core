@@ -12684,3 +12684,159 @@ OUT OF BOUNDS: RV126's and RV127's lists; G6; merging, tagging, opening a PR, se
 **Context**: Construction, U4 trace-data, G5 complete.
 
 ---
+
+## Construction — G6 (RV131, reviewer block received)
+**Timestamp**: 2026-12-26T08:13:17Z
+**User Input**: "soorma-core M2, RV131: G5 verified green; build G6 (e2e, E-21, code summary, records), open the code PR dev to main, wait for its checks, then stop at the completion message
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first, then append with cat >> and a QUOTED heredoc (<<'EOF'), the timestamp typed into the text from that output.
+COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards reads this block back from audit.md, then RV130's, RV129's and RV127's above it.
+
+VERIFIED STATE (review, 2026-12-26; each fact checked at its source)
+- origin/dev = HEAD = 045ad3157fe4fa1517b5a6ea6b3ca6cd61f9c9ec, and the tree is clean. G5's code is b2e988d2342778a92714c607d6517eb6fa688a3a (25 files): CI run 51918179450 success, both required jobs success. The records are 045ad31: CI run 51919067290 success, images skipped (records only).
+- Both messages say "for #64" and carry the trailer once; closing_keywords.py exits 0 on both. Gate-2's exit codes are all 0, steps 1 to 17.
+- origin/dev contains origin/main (9e403320bdf90302e0bda7321f0a94ddb13b0d86). No open PR is from dev; the open PRs are all Dependabot's.
+- The plan's §7 still marks CG-TD-C5, C6 and C7 "Awaiting Answer" (:835, :871, :906), although RV120 answered them (C5 A, C6 A, C7 E; §6 and audit.md hold the answers).
+- aidlc-state.md lists DO-5, DO-6, DO-8, DO-9 and DO-11 as Open, each with U4 trace-data as the unit that discharges it.
+- Memory peaks: G5.6 run 99.2 / 642.0 / 656.3 MiB; gate-2 run 101.9 / 642.0 / 642.0 MiB. In phase 2, the 59 typical exports all got 503 while the 16 MiB body held the byte budget.
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Read G6 in the plan (§2 G6, §3 E-21, §4, §5) and pr-checkpoint §5A in full first. Collect every open point and stop once, most critical first, with a recommendation for each, before writing any code.
+3. G6.1: e2e/trace-data.test.ts, test-first. Show it red on the stack without the step's fixtures, with its failing assertions reported, then green. It covers TC-TD-001, 003, 006, 010, 018, 023, 028 and 029, with one trace id in E and in E2 (I1).
+4. G6.2: E-21 as §3 words it (class 2), test-first: show the new assertions red before the seeding, then green. TC-AR-059's local timeout alone counts as environment; CI gates it.
+5. G6.3: construction/trace-data/code/code-summary.md, in the shape of identity-control's summary. It holds:
+   - the groups with their code and records commits, each SHA from git log;
+   - the memory figures of both runs, with the phase-2 503 note and that phase 3 varies by run;
+   - the packaging table (I8), the tenant-name grep (I9) and the I10 statement;
+   - E-1 to E-24 with their classes;
+   - the L1 and invariant matrices, with any Missing row a stop (L1 Domain Coverage Gate);
+   - the QA forward links.
+   Also in G6.3:
+   - Mark C5 to C7 Answered in §7.
+   - For each DO listed above (and DO-3, already discharged in G4), discharge it in aidlc-state.md, citing evidence (test, file:line, commit), or stop and say why it is not discharged.
+6. G6.4: gate, plan §4, steps 1 to 17 into /tmp/gen-69e9931b/g6/gate/, split to fit the timeout as in gate-2. Then one commit (inline message, "for #64", the trailer), one tee'd push, and a CI watch until both required jobs finish. A failing gate or CI run is a stop.
+7. G6.5: open the code PR under pr-checkpoint §5A.1, as for U3's PR 83.
+   - Use gh pr create --base main --head dev --body-file, with the body in /tmp/gen-69e9931b/g6/pr/. The body lists the unit, the groups with their commits, and §3's changes with their classes.
+   - Before opening it, run closing_keywords.py on the title, the body and every commit message in origin/main..origin/dev, as written and joined; report the count and the exit codes.
+   - After opening it, report the PR number and URL from the command's output, and show closingIssuesReferences.
+8. Wait for every check on the PR (§5A.3), in the foreground. Record the Code PR entry under ## PR Checkpoint State (§5A.4).
+   - If recording that needs a commit, push it, then wait for the checks again on the new head.
+   - Report the final head SHA and every check's name and conclusion on it, with mergeStateStatus.
+9. Present Code Generation's standardized 2-option completion message (code-generation.md), with the PR link, the check results and closingIssuesReferences. Then stop. Never merge.
+
+RULES AND WHERE THEY COME FROM
+- These hold, changed only by this block: RV126's to RV130's rules, network list, reads and report list. The network list adds gh pr create, gh pr view and gh pr checks for this PR.
+- Allowed writes are G6's files in plan §2, E-21's lines, code-summary.md, aidlc-state.md, audit.md, and the plan.
+- Workflow:
+  - pr-checkpoint §5A: the session opens the code PR and never merges it; a CI-infrastructure failure may be rerun once its cause is recorded, and any other red check is fixed, never rerun until it passes (code-generation.md Step 12a).
+  - The L1 Domain Coverage Gate (CLAUDE.md): Code Generation's completion is blocked on any Missing row.
+  - Content validation: closing keywords.
+- Human: test-first, strict (RV123-Q1 A). The pace is to stop after each group (CG-TD-A1 A). Every command runs in the foreground with Bash timeout 600000, and a CI watch that times out gets one more watch. Commit messages go inline, say "for #64", never use a closing keyword, and end with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Review:
+  - where the design is silent or contradictory, stop and ask, with a recommendation;
+  - a change to earlier approved work's code or tests that §3 does not name is a stop;
+  - never shape code or tests to avoid a check;
+  - a refused command is a stop, never retried in another form (hazard 4); a network timeout gets one logged retry, then a stop;
+  - every timestamp, SHA, run ID and PR number is copied from the output of the command that produced it (hazard 27);
+  - no real secret anywhere; hostile test content is a placeholder with no provider prefix or format; never run a command that prints a credential;
+  - list anything decided without asking.
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict.
+
+OUT OF BOUNDS: merging, tagging, settings, rulesets and alerts; closing or editing any other PR (Dependabot's included); ~/.claude, memory files included, and any transcript; raising S5's mem_limit; any change to an S4 rule; work past the completion message (U5)."
+**AI Response**: "Block recorded as received (step 1). No decision line in this block. Next: read G6 in the plan (§2, §3 E-21, §4, §5) and pr-checkpoint §5A in full, then stop once on any open points before code."
+**Context**: Construction, U4 trace-data, G6. Reviewer block RV131 received.
+
+---
+
+## Construction — G6 read; stop before code on CG-TD-F1 and F2 (RV131 step 2)
+**Timestamp**: 2026-12-26T08:16:18Z
+**User Input**: "(none; RV131 step 2)"
+**AI Response**: "Read G6 (plan §2 G6, §3 E-21, §4, §5), pr-checkpoint §1 (Code PR), §3A and §5A, the eight TC specs G6.1 covers, the e2e support helpers, and restore.test.ts. Open points, raised in plan §7 as Awaiting Answer and classified as technology: CG-TD-F1 (the most critical): plan §3's E-21 names e2e/agent-registration.test.ts, but Infra §11 (D-ID-TD-14) and M1 U5's NP-AR-09 (1) (nfr-design-patterns.md:242) put the round trip in pnpm db:test, which is packages/env-store/test/restore.test.ts. The generator recommends A: E-21 in restore.test.ts, with the seed, TABLES and an S5 privilege check after the restore, class 2, and §3 corrected. CG-TD-F2: what 'red on the stack without the step's fixtures' means. The generator recommends A: the e2e written whole and run on the full stack before its own seeded fixtures, failing on assertions (401 or 403); nothing finished is changed. Checked, no stop: DO-5 (rules.ts:477, rules-m2.test.ts:48), DO-6 and DO-8 (BR-TD-03, refusals.test.ts:77, :175), DO-9 (judge.test.ts:150, :156; ingest.test.ts:256) and DO-11 (spans.md, span-contract.md:531, :643) each have evidence to cite at G6.3. No code written; nothing committed."
+**Context**: Construction, U4 trace-data, G6 blocked on CG-TD-F1 and F2.
+
+---
+
+## Construction — G6 (RV132, reviewer block received)
+**Timestamp**: 2026-12-26T08:19:50Z
+**User Input**: "soorma-core M2, RV132: CG-TD-F1 and F2 answered; build G6 as RV131 says, with E-21 in restore.test.ts, then open the code PR and stop at the completion message
+
+STEP 1, first, before any read or fetch: append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Run date -u +"%Y-%m-%dT%H:%M:%SZ" first, then append with cat >> and a QUOTED heredoc (<<'EOF'), the timestamp typed into the text from that output. Quote the decision line in your reply.
+COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards reads this block back from audit.md, then RV131's, RV130's and RV127's above it.
+
+VERIFIED STATE (review, 2026-12-26; each fact checked at its source)
+- HEAD = origin/dev = 045ad3157fe4fa1517b5a6ea6b3ca6cd61f9c9ec. Only audit.md is modified. No G6 code is written.
+- Infra §11 has two items:
+  - U5's backup e2e (e2e/agent-registration.test.ts) gains only the stop, rm and up lists. That is E-18, done in G5 as b2e988d.
+  - NP-AR-09 (1)'s round trip (pnpm db:test) gains trace identities, items and one settings row in the seed and the comparison; S5's role's privilege test is re-run against the restored database.
+- M1's NP-AR-09 (1) (m1-walking-skeleton/.../agent-registration/nfr-design/nfr-design-patterns.md:242) is the db:test round trip. Its step 5 re-runs the privilege tests "parameterised by connection" against B. In code it is packages/env-store/test/restore.test.ts: seed() :90, TABLES :139, checkPrivileges :156, run at :270.
+- So plan §3's E-21 row and G6's table, which name TC-AR-059, are wrong against the approved design.
+
+CG-TD-F1: A) E-21 in restore.test.ts as Infra §11 says (the seed, TABLES, S5's privilege checks as soorma_env_plane on B; class 2), with §3's E-21 row and G6's table corrected; B) E-21 as §3 words it, in TC-AR-059; C) both.
+CG-TD-F2: A) write the whole e2e, run it on the full stack before its own set-up code exists (registrations, grants, revocation rows, Deliveries), so it fails on its 401/403 assertions; then add the set-up and show it green; B) run it on a stack without the two S5 services.
+HUMAN DECISION: CG-TD-F1 A; CG-TD-F2 A
+
+STEPS
+1. (Step 1 above: record the block.)
+2. Record both answers by ID in the plan's §7 and in audit.md. Correct §3's E-21 row and G6's table under F1 A, citing Infra §11 and this block.
+3. G6.1 under F2 A: e2e/trace-data.test.ts, red with its failing assertions reported, then green. It covers TC-TD-001, 003, 006, 010, 018, 023, 028 and 029, with one trace id in E and in E2 (I1).
+4. G6.2, E-21 under F1 A, test-first: the new comparison and privilege assertions shown red before the seed gains the trace rows, then green.
+   - Re-run S5's privilege test against B by connection, as NP-AR-09 (1) step 5 does for U4's and U5's tests.
+   - If that needs G2's plane-role.test.ts checks moved into a shared helper, do it with every plane-role.test.ts assertion unchanged, shown by that suite passing unedited, and add it as a §3 row with its class.
+   - Any other change to an earlier test is a stop.
+5. G6.3 to G6.5, and the completion message, as RV131 steps 5 to 9 say:
+   - the code summary;
+   - C5 to C7 marked Answered in §7;
+   - the DOs discharged with your evidence (DO-5, 6, 8, 9, 11; DO-3 from G4);
+   - the gate into /tmp/gen-69e9931b/g6/gate/;
+   - one code commit, one tee'd push, CI on both required jobs;
+   - the code PR dev to main with --body-file, every closing-keyword check, and closingIssuesReferences shown;
+   - every check on the PR's final head waited for, and the Code PR entry recorded (§5A.4);
+   - Code Generation's 2-option completion message. Then stop.
+6. Report: the F1 and F2 records, the red and green counts for G6.1 and G6.2, gate exit codes, every SHA, run ID and the PR number from their commands' output, the final head's checks by name with mergeStateStatus, and anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- RV131's rules, network list, reads, allowed writes and out of bounds hold, changed only by this block. Allowed writes add packages/env-store/test/restore.test.ts (E-21), and a shared helper only under step 4's conditions.
+- Workflow:
+  - pr-checkpoint §5A: the session opens the code PR and never merges it;
+  - code-generation.md Step 12a: a red check is fixed, never rerun until it passes;
+  - L1 Domain Coverage Gate: a Missing row blocks completion;
+  - content validation: closing keywords.
+- Human: test-first, strict (RV123-Q1 A); stop after each group (CG-TD-A1 A). Every command runs in the foreground with Bash timeout 600000. Commit messages go inline, say "for #64", never use a closing keyword, and end with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Review:
+  - where the design is silent or contradictory, stop and ask, with a recommendation;
+  - never shape code or tests to avoid a check;
+  - a refused command is a stop, never retried in another form (hazard 4); a network timeout gets one logged retry, then a stop;
+  - every timestamp, SHA, run ID and PR number is copied from its command's output (hazard 27);
+  - no real secret anywhere; hostile test content is a placeholder with no provider prefix or format; never run a command that prints a credential.
+- Precedence: where this block conflicts with your workflow rules, the rules win, except for the human's earlier decisions RV8-Q1 and QA-Q2 A. Stop and report any conflict.
+
+OUT OF BOUNDS: merging, tagging, settings, rulesets and alerts; closing or editing any other PR; ~/.claude, memory files included, and any transcript; raising S5's mem_limit; any change to an S4 rule; work past the completion message (U5)."
+**AI Response**: "Block recorded as received (step 1). Decision line: HUMAN DECISION: CG-TD-F1 A; CG-TD-F2 A. Next: record both answers, correct §3's E-21 row and G6's table, then G6.1 to G6.5."
+**Context**: Construction, U4 trace-data, G6. Reviewer block RV132 received.
+
+---
+
+## Construction — CG-TD-F1 and F2 answers recorded (RV132 step 2)
+**Timestamp**: 2026-12-26T08:20:30Z
+**User Input**: "(none; RV132 step 2)"
+**AI Response**: "Both answers taken from RV132's decision line. CG-TD-F1: A. Plan §3's E-21 row corrected to packages/env-store/test/restore.test.ts (NP-AR-09 (1), Infra §11): the seed gains a trace identity, two items and one trace_settings row; TABLES gains the three trace tables; S5's privilege checks run against B by connection; class 2. G6's table corrected the same way; e2e/agent-registration.test.ts keeps only E-18. CG-TD-F2: A. Both recorded in plan §7 with status Answered. Next: G6.1, red first."
+**Context**: Construction, U4 trace-data, G6.
+
+---
+
+## Construction — G6 (RV132 steps 3 and 4: G6.1 and G6.2, red then green)
+**Timestamp**: 2026-12-26T08:32:00Z
+**User Input**: "(none; RV132 steps 3 and 4)"
+**AI Response**: "G6.1 (CG-TD-F2 A): e2e/trace-data.test.ts written whole, TC-TD-001, 003, 006, 010, 018, 023, 028 and 029, one trace id in E and E2 (I1). Red-1 on the full stack with no set-up code: TC-TD-028 and 029 failed on TypeErrors (the Deliveries undefined), not assertions, so a `toBeDefined()` assertion was added before each Delivery's use and the run repeated. Red-2: 7 failed, 2 passed, every failure an assertion (e.g. `expected 401 to be 200`; `the Delivery R received at E's S4: expected undefined to be defined`). TC-TD-018 and 006 passed in red, vacuously: their refusals hold for an empty credential too. Green after the set-up: 9/9. G6.2 (CG-TD-F1 A): E-21 in packages/env-store/test/restore.test.ts: seed() gains two trace identities, their two items, a configuration attribution record and one trace_settings row; TABLES gains the three trace tables; a counts assertion ([2, 2, 1]) precedes the comparison; a local checkPlanePrivileges re-runs S5's role's privileges as soorma_env_plane against B by connection, following the file's own checkPrivileges precedent, so no shared helper was moved and plane-role.test.ts is unedited. Red: 1 failed, 26 passed, `expected [ +0, +0, +0 ] to deeply equal [ 2, 2, 1 ]` (the first failing assertion; the privilege checks after the restore were not reached in red). Green: 2 files, 27 tests (restore.test.ts and plane-role.test.ts, unedited). Plan §7: CG-TD-C5 A, C6 A and C7 E marked Answered (RV120, audit 2026-12-25T22:18:26Z); §3's E-21 row reworded to two identities and their two items. Compaction deviation: RV132's compaction rule asks the first command after compaction to read the four blocks back; the first command instead made the §7 and §3 plan edits above, then the blocks (RV132, RV131, RV130, RV127) were read back before any other step."
+**Context**: Construction, U4 trace-data, G6.1 and G6.2 complete.
+
+---
+
+## Construction — G6 (RV131 steps 5 and 6: G6.3, the code summary; G6.4, the gate)
+**Timestamp**: 2026-12-26T08:54:10Z
+**User Input**: "(none; RV131 steps 5 and 6, as RV132 step 5 directs)"
+**AI Response**: "G6.3: `construction/trace-data/code/code-summary.md` written in identity-control's shape (the groups with code and records commits and CI runs; the memory figures of three runs with the phase-2 503 note and that phase 3 varies by run; the packaging table (I8), the tenant-name grep (I9) and the I10 statement; E-1 to E-24 with their classes; the QA forward links). L1 matrix: Verified 23 (1a to 1e, 2 to 17, 20, 21), N/A 2 (18, 19), Missing 0, so the L1 Domain Coverage Gate holds. Invariant matrix: I1 to I10 Implemented, I11 N/A, Missing 0. aidlc-state.md: DO-5 (rules.ts:477; rules-m2.test.ts:46; G1 91fa8ee), DO-6 (BR-TD-02 step 1, BR-TD-03; refusals.test.ts:77, :175; G4 30766cd), DO-8 (TD-Q1 A, BR-TD-03; refusals.test.ts:235; G4), DO-9 (BR-TD-09; judge.test.ts:150, :156, :170; ingest.test.ts:256; G3 b50db6a) and DO-11 (spans.md:31 to :35, span-contract.md:531, :643; E-3, E-4; G1) discharged with that evidence; DO-3 was discharged at G4. Plan §7: CG-TD-C5 A, C6 A and C7 E marked Answered (RV120). G6.4 gate into /tmp/gen-69e9931b/g6/gate/: steps 1a to 13 exit 0 (176 files passed, 11 skipped; 2624 tests passed, 42 skipped; audit clean; lockfile unchanged); step 14, all five images and their checks, exit 0; step 15 (init, up, smoke; a fresh stack for the outage, Case 5; a fresh stack for memory) exit 0, S5's peaks 101.8, 643.7 and 643.7 MiB, under 691 MiB; step 16 (down -v, up, build) exit 0, test:e2e exit 1: only TC-AR-059 failed, TestTimeoutError at 30540 ms against 30000 ms, which plan §4 counts as environment with CI's image job gating it (it passed within the limit at G5's gate-2); 36 passed, 1 skipped, e2e/trace-data.test.ts's 9 passed; step 17 down -v exit 0. Next: one commit, one tee'd push, CI on both required jobs."
+**Context**: Construction, U4 trace-data, G6.3 done; G6.4 gate run.
+
+---
