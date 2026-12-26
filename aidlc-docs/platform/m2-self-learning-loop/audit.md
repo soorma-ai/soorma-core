@@ -12676,3 +12676,11 @@ OUT OF BOUNDS: RV126's and RV127's lists; G6; merging, tagging, opening a PR, se
 **Context**: Construction, U4 trace-data, G5.7.
 
 ---
+
+## Construction — G5 complete: committed, pushed, CI green (RV130 steps 3 to 8)
+**Timestamp**: 2026-12-26T08:01:50Z
+**User Input**: "(none; RV130 steps 3 to 8)"
+**AI Response**: "E-24: the expected value in plane-role.test.ts:552-556 becomes ['db', 'plane-gateway'], with the title to match. Its red is gate-1 step 12 (/tmp/gen-69e9931b/g5/gate-1/12-test.txt). Green: env-store's suite with the test database, 5 files, 77 tests passed (/tmp/gen-69e9931b/g5/e24/). E14: S5's README :24-25 sentence replaced; docs only, no new test; plane-gateway-docs.test.ts 7/7; prettier clean. Gate-2 (/tmp/gen-69e9931b/g5/gate-2/), every step exit 0. Steps 1a to 13: the lockfile unchanged; pnpm test 176 files passed and 10 skipped, 2624 tests passed and 33 skipped; audit exit 0. Step 14: all five images built and checked; S3, S4 and S5 ship no migrations; S4's and S5's rawJSON self-checks pass, and so do their negatives. Step 15: stack:init, stack:up, smoke 133 ok and 0 failed; a fresh stack, then outage 50 ok and 0 failed (Case 5); a fresh stack, then stack:plane-memory 7 ok and 0 failed (peaks 101.9, 642.0 and 642.0 MiB). Step 16: a fresh stack, build, test:e2e with 4 files passed and 1 skipped, 28 tests passed and 1 skipped. Step 17: down -v exit 0. G5.7 ticked. Commit b2e988d2342778a92714c607d6517eb6fa688a3a holds exactly the 25 G5 paths; the tree was clean after it. Closing-keyword check clean, both as written and joined. Pushed once: 7686cdb..b2e988d dev -> dev (/tmp/gen-69e9931b/g5/commit/push.txt). Dev CI run 51918179450 concluded success. Jobs: Changed files success; Build, check, and test success; Images, image secret scans, stack smoke test, and the S1-stopped demonstration success; Dependency review and SBOM for main's commit skipped. aidlc-state.md updated. These records follow in a second commit. G6 not started."
+**Context**: Construction, U4 trace-data, G5 complete.
+
+---
