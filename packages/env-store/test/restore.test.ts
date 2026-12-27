@@ -174,6 +174,28 @@ async function seed(db: TestEnvDatabase): Promise<void> {
        VALUES ($1, $2, $3, now(), '8', 'drop_content', 'r2')`,
       env,
     );
+    // M2 U5 (Infra §2, §3; plan §3 T-6): a single-setting row (changed {capture})
+    // and its record, and one held and one released pin.
+    await m.query(
+      `INSERT INTO attribution_records (id, recorded_at, request_id, organization, project,
+         environment, operation, actor_kind, principal, credential_kind, credential_id)
+       VALUES ('r3', now(), 'q3', $1, $2, $3, 'setTraceSettings', 'human', 'h@example.com',
+         'environmentCredential', 'c1')`,
+      env,
+    );
+    await m.query(
+      `INSERT INTO trace_settings (organization, project, environment, effective_from,
+         sampling_threshold, capture_value, set_by, changed)
+       VALUES ($1, $2, $3, now() + interval '1 second', '8', 'keep_content', 'r3', '{capture}')`,
+      env,
+    );
+    await m.query(
+      `INSERT INTO trace_pins (id, organization, project, environment, trace_id, span_id,
+         citing_plane, citing_id, pinned_at, released_at)
+       VALUES ('pin1', $1, $2, $3, $4, $5, 'memory', 'm1', now(), NULL),
+              ('pin2', $1, $2, $3, $4, $6, 'eval', 'v1', now(), now() + interval '1 second')`,
+      [...env, TRACE, SPAN_A, SPAN_B],
+    );
   } finally {
     await m.end();
   }
@@ -190,6 +212,8 @@ const TABLES: Record<string, string> = {
   trace_identities: 'trace_id, span_id',
   trace_items: 'trace_id, span_id',
   trace_settings: 'effective_from',
+  // M2 U5 (Infra §3): the pin table.
+  trace_pins: 'id',
 };
 
 async function contents(client: pg.Client): Promise<Record<string, unknown[]>> {
@@ -213,6 +237,17 @@ async function checkPrivileges(app: pg.Client): Promise<void> {
     `DELETE FROM registrations`,
     `UPDATE registration_secrets SET issuer = 'x'`,
     `DELETE FROM registration_secrets`,
+    // M2 U5 (Infra §4; D-ID-TC-02, 03): no UPDATE or DELETE on S2's two trace
+    // tables, and nothing on the pin table.
+    `UPDATE trace_settings SET capture_value = 'x'`,
+    `DELETE FROM trace_settings`,
+    `UPDATE trace_items SET name = 'x'`,
+    `DELETE FROM trace_items`,
+    `SELECT * FROM trace_pins`,
+    `INSERT INTO trace_pins (id) VALUES ('x')`,
+    `UPDATE trace_pins SET citing_id = 'x'`,
+    `DELETE FROM trace_pins`,
+    `TRUNCATE trace_pins`,
   ];
   for (const statement of denied)
     await expect(app.query(statement), statement).rejects.toMatchObject({ code: '42501' });
@@ -220,6 +255,11 @@ async function checkPrivileges(app: pg.Client): Promise<void> {
     await app.query(`SELECT count(*) FROM ${table}`);
   await app.query(`SELECT count(*) FROM registration_secrets`);
   await app.query(`UPDATE credentials SET state = 'live' WHERE id = 'none'`);
+  // M2 U5 (Infra §4): S2's SELECT and INSERT on trace_settings and SELECT on
+  // trace_items succeed (the insert a stand-in, writing no row).
+  await app.query(`SELECT count(*) FROM trace_settings`);
+  await app.query(`SELECT count(*) FROM trace_items`);
+  await app.query('INSERT INTO trace_settings SELECT * FROM trace_settings WHERE false');
 }
 
 /**
@@ -349,13 +389,17 @@ describe('TC-AR-058, 060: an environment store survives a backup and restore', (
       const sa = await a.superuser();
       const sb = await b.superuser();
       try {
-        // M2 U4 (E-21): the seed holds two identities, their two items, and one settings row.
+        // M2 U4 (E-21): the seed holds two identities, their two items, and one settings row;
+        // M2 U5 (plan §3 T-6): a second settings row, and two pins.
         const seeded = await contents(sa);
         expect(
-          [seeded.trace_identities, seeded.trace_items, seeded.trace_settings].map(
-            (t) => t?.length,
-          ),
-        ).toEqual([2, 2, 1]);
+          [
+            seeded.trace_identities,
+            seeded.trace_items,
+            seeded.trace_settings,
+            seeded.trace_pins,
+          ].map((t) => t?.length),
+        ).toEqual([2, 2, 2, 2]);
         expect(await contents(sb)).toEqual(await contents(sa));
       } finally {
         await sa.end();

@@ -14246,3 +14246,259 @@ OUT OF BOUNDS: G2 and later groups; removing or stopping any container or image 
 **Context**: Construction, U5 trace-control, Code Generation Part 2 G1, gate passed.
 
 ---
+
+## Construction — U5 trace-control G1: Committed, Pushed, CI Green; Stop for Review (RV149)
+**Timestamp**: 2026-12-27T06:47:09Z
+**User Input**: "(RV149 steps 5 to 7)"
+**AI Response**: "Commit 1ffecf16c2bc8b5281da26938097818d3946c824 on dev (33 files changed, 1536 insertions, 32 deletions; G1's code, tests, fixtures, generated files and the records), message checked with closing_keywords.py as written and joined (exit 0 both), says for #65, names gates 3 and 4's unexplained failures, the c960ddd baseline and the passing rerun, ends with the Co-Authored-By trailer. git push origin dev: c960ddd..1ffecf1. Push CI run 52068838621 (event push, headSha 1ffecf16c2bc8b5281da26938097818d3946c824): gh run watch 52068838621 --exit-status exit 0; conclusion success. Jobs: 'Build, check, and test' success; 'Changed files (does the image job run?)' success; 'Images, image secret scans, stack smoke test, and the S1-stopped demonstration' success; 'SBOM for main's commit' skipped; 'Dependency review' skipped. G1 done; stopping for review (RV143-Q1 A). This entry is uncommitted (one push this round); it goes in with the next commit."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G1 complete.
+
+---
+
+## Correction — Timestamp of the Entry Above (RV149)
+**Timestamp**: 2026-12-27T06:34:26Z
+**User Input**: "(none: a correction by the generator)"
+**AI Response**: "The entry above, 'Committed, Pushed, CI Green; Stop for Review (RV149)', carries Timestamp 2026-12-27T06:47:09Z, which I typed wrongly: I ran date in parallel with the append and did not copy its output. The date command run for it printed 2026-12-27T06:34:20Z; that is the entry's correct timestamp. The entry is left as written (audit.md is append-only)."
+**Context**: Construction, U5 trace-control; hazard 27.
+
+---
+
+## Construction — U5 trace-control Code Generation Part 2 G2: Migration 0009 (RV150, reviewer block received)
+**Timestamp**: 2026-12-27T06:44:01Z
+**User Input**: "soorma-core M2, RV150: U5 G1 committed as 1ffecf1 and green; build G2 (migration 0009) test-first, gate, commit and stop
+
+VERIFIED STATE (review, 2026-12-27; each fact checked at its source)
+- origin/dev = HEAD = 1ffecf16c2bc8b5281da26938097818d3946c824 (G1, the contract), on origin/dev; git diff --stat c960ddd..1ffecf1: 33 files, 1536 insertions, 32 deletions. Its message carries the Co-Authored-By trailer and "for #65"; the closing-keyword checker finds none.
+- Push CI run 52068838621 on 1ffecf1: success. Build, check, and test success; Changed files success; Images, image secret scans, stack smoke test, and the S1-stopped demonstration success; SBOM for main's commit and Dependency review skipped.
+- The review read S2's added operations in the diff: GET and POST on /trace-settings (readTraceSettings, setTraceSettings), POST on /trace-reads (readTraces), each listing 400, 401, 403, 413, 500, 503 (and 409 on setTraceSettings); the request bodies closed, TraceSettingsView open (received side).
+- git status shows only aidlc-docs/platform/m2-self-learning-loop/audit.md modified (your CI-result entry and its timestamp correction); git worktree list shows only the main worktree.
+- Your audit timestamp slip (06:47:09Z typed, date printed 06:34:20Z) is corrected by your appended entry; no further action.
+
+STEPS
+1. First, before any read or fetch: run date -u +"%Y-%m-%dT%H:%M:%SZ" as a command of its own, then append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input, with cat >> and a QUOTED heredoc (<<'EOF'), the timestamp copied from that output, the text unescaped, word for word. Quote the decision line in your reply if the block has one (this one has none: G2 runs under the approved plan and RV143-Q1 A's pacing).
+   COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards is the read-back of this block from audit.md, before any other command or edit.
+2. Unit Initialization and the L1 gate as your workflow requires at a session's or group's start where it applies; report the counts.
+3. G2 as plan section 2 words it (G2.1 to G2.4): read the whole group first and collect every open point; stop once, most critical first, with your recommendation on each, before any change, if there are any.
+4. Test-first: G2.1's and G2.2's new tests shown failing before 0009 exists, each with its failing assertion (a refusal checked by its constraint or error code, not by a missing table alone where the plan names the constraint), then passing with 0009. T-1 to T-6 as section 3 words them, each red first where it adds an assertion; T-1 is class 3 (CG-TC-A2 A), T-6 class 1; each reported as a before/after diff with its class. 0007 and 0008 are not edited (F-2). A difference from section 3 when made is a stop.
+5. G2.4's refusal sweep over packages/env-store/test; report what it found.
+6. The pre-commit gate in CI's order (plan section 4, steps 1 to 17 with 15a; images S1 to S5), split into steps that each fit the command timeout. Every removal names a literal target (RV149-Q1 A). Any failure is a stop; report it, do not rerun.
+7. Commit G2 and its records (including the uncommitted audit.md entries); each message ends with "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>", says "for #65", and uses no closing keyword. Push once.
+8. Wait for the push CI run in the foreground with a single plain watch command (gh run watch <run id> --exit-status, Bash timeout 600000), with no sleep before it and nothing chained in front; on a timeout, one more of the same watch. A failing CI run is a stop.
+9. Stop and report: the red and green evidence per test, the T-1 to T-6 diffs, the 0009 file's grants as written, the sweep's result, each gate step's result, the commit SHAs, the CI run ID and each job's conclusion by exact name, git diff --stat 1ffecf1..HEAD, git status, and anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Pacing: stop after each group (the human's, RV143-Q1 A). The memory measurement is at the end of G4 (the human's, RV144-Q1 A).
+- Where the design is silent or contradictory on a case, stop and ask with your recommendation; never pick an answer. Read the whole group first, collect every open point, stop once, most critical first (the review's).
+- A wrong step in the approved plan is a stop, not an edit; a change to an earlier unit's code or tests is a stop unless section 3 of the approved plan names it (code-generation.md, Changes to an Earlier Unit's Tests).
+- Grants are exactly Infra section 4's: soorma_env_app gains SELECT, INSERT on trace_settings and SELECT on trace_items; trace_pins is granted to no role; nothing else (the approved design, D-ID-TC-02, 03; TC-Q2 B).
+- Never shape code or tests to avoid a check; a red check is fixed, never rerun until it passes; a failing CI run is a stop (the review's).
+- A refused command is a stop, never retried in another form (the review's; hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+- Every timestamp, SHA, run ID and duration is copied from the output of the command that produced it, never typed; date runs as a command of its own, never in parallel with another (the review's; hazard 27).
+- Every command runs in the foreground, never as a background task (the review's).
+- audit.md is append-only, at the bottom (your workflow's Prompts Logging Requirements).
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files included, and never any transcript (the review's).
+- "for #N", never a closing keyword, in commits (your workflow's content-validation.md, Closing Keywords).
+- Precedence: where this block conflicts with your rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS: G3 and later groups; editing 0007 or 0008; removing or stopping any container or image you did not create in this gate; opening an issue or a PR; merging, tagging; repository settings, rulesets, branch protection; changes to earlier units' code or tests beyond section 3; any change to approved design text."
+**AI Response**: "Block recorded first. Proceeding: Unit Initialization and the L1 gate check, read the whole of G2 and collect open points, then G2 test-first, the sweep, the gate, commit, push, CI, and stop."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G2.
+
+---
+
+## Construction — U5 trace-control G2: Unit Initialization, L1 gate, open-point review (RV150 steps 2, 3)
+**Timestamp**: 2026-12-27T06:48:37Z
+**User Input**: "(none; RV150 steps 2 and 3)"
+**AI Response**: "Unit Initialization: loaded extension rules for [security-baseline, soorma-platform-invariants, pr-checkpoint, qa-test-cases, tickets] (unit: trace-control); prd-gap-classification.md active. L1 Domain Coverage Gate re-checked for G2: 14 rows, Covered 12, N/A 2, Missing 0 (matrix unchanged since f2cde0c). G2 read whole before any change (plan section 2 G2.1 to G2.4, section 3 T-1 to T-6, Infra sections 2 to 4, 0001, 0007, 0008, the five env-store test files, the harness, the other trace_settings writers in packages/trace/test/store.ts and services/plane-gateway/test/flows.test.ts, which name their columns so the default applies). No open point needing a stop. Decided without asking, to be reported: constraint and index names for trace_pins follow 0007's convention (trace_pins_pkey, trace_pins_item_fkey, trace_pins_citing_plane, trace_pins_citing_id, trace_pins_released_at, trace_pins_held, trace_pins_held_by_trace); the new test file also checks the citing_plane and citing_id CHECKs, which Infra section 3 designs but G2.1's list does not name; T-6's added settings row's record is a human setTraceSettings record; ingest-role.test.ts's lines are one earlier than section 3 cites (title :56, not :57), same three edits."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G2.
+
+---
+
+## Construction — U5 trace-control G2: gate-1 step 16 failed, stop (CG-TC-C5)
+**Timestamp**: 2026-12-27T07:19:46Z
+**User Input**: "(none; RV150 step 6: Any failure is a stop; report it, do not rerun.)"
+**AI Response**: "G2 built test-first. Red before 0009 (packages/env-store/test): 21 failed, 72 passed; one new it (UPDATE, DELETE, TRUNCATE on trace_settings and trace_items refused) passed, as those refusals already held. A control run against a skeleton 0009 (columns only, no constraints, default or indexes, over-granted; never committed) failed 18, each on its own constraint, default, index or 42501 check. Green with the real 0009: 93 of 93. Refusal sweep: no earlier test with two causes; no change. Gate-1: steps 1 to 15a passed (step 12: 2669 passed, 42 skipped, 82.21 s; images S1 to S5 built and scanned, S3 to S5 hold no migrations, S4 and S5 rawJSON self-checks passed). Step 16: pnpm test:e2e exit 1, one test, e2e/agent-registration.test.ts:382 TC-AR-059, 056, 060, TestTimeoutError at 31311 ms against the 30000 ms bound; no assertion failed. Not rerun. Step 17 not run; the stack is left up. Nothing committed. Question CG-TC-C5 is in the plan's section 9 with options A (one timed rerun of step 16), B (a baseline on 1ffecf1), C (commit, CI decides); recommendation A."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G2, pre-commit gate. Awaiting the human's answer to CG-TC-C5.
+
+---
+
+## Construction — U5 trace-control G2: CG-TC-C5 answered, step 16 rerun (RV151, reviewer block received)
+**Timestamp**: 2026-12-27T19:39:27Z
+**User Input**: "soorma-core M2, RV151: U5 G2 (0009) built and green but for one e2e timeout; CG-TC-C5 A (rerun step 16 once, timed), then commit G2 or stop
+
+VERIFIED STATE (review, 2026-12-27; each fact checked at its source)
+- HEAD = origin/dev = 1ffecf16c2bc8b5281da26938097818d3946c824; nothing of G2 is committed.
+- git status shows modified audit.md and packages/env-store/test/{agent-credentials,ingest-role,plane-role,restore,store}.test.ts, and untracked packages/env-store/migrations/0009_trace_control.sql and packages/env-store/test/trace-control.test.ts.
+- The review read 0009's grants: REVOKE ALL ON trace_pins FROM PUBLIC; GRANT SELECT, INSERT ON trace_settings TO soorma_env_app; GRANT SELECT ON trace_items TO soorma_env_app; nothing else (D-ID-TC-02, 03).
+- Your compaction read-back came first this time (the RV150 block, audit.md, 2026-12-27T06:44:01Z).
+- Your gate-1 (logs in /tmp/gen-69e9931b/u5/g2/gate-1/): steps 1 to 15a passed; step 16 failed only TC-AR-059, 056, 060 (e2e/agent-registration.test.ts:382), TestTimeoutError at 31311 ms against vitest.config.js:16's 30000 ms, with no assertion failing first; step 17 not run, so the local stack (soorma-local-*) is still up.
+- The human answered a structured question: CG-TC-C5 "A, rerun once, timed".
+- Meaning of the answer, as the question put it: rerun step 16 once on G2 and report each test's time. If it passes: record gate-1 as an unexplained timeout and record TC-AR-059's time (a later item in aidlc-state.md if it took over 27 s, 90 % of its limit); then run step 17, commit, push, and CI decides. If it fails again: stop, then run B (step 16 on 1ffecf1 from a /tmp worktree with its own images, compared with G2) and stop with the comparison.
+
+HUMAN DECISION: CG-TC-C5 A
+
+STEPS
+1. First, before any read or fetch: run date -u +"%Y-%m-%dT%H:%M:%SZ" as a command of its own, then append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input, with cat >> and a QUOTED heredoc (<<'EOF'), the timestamp copied from that output, the text unescaped, word for word. Quote the decision line in your reply.
+   COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards is the read-back of this block from audit.md, before any other command or edit.
+2. Record CG-TC-C5's [Answer]: in plan section 9 and log it in audit.md by its ID.
+3. Step 16 once, as section 4 words it (down -v, stack:up, build, pnpm test:e2e), in the foreground, with a reporter that gives each test's duration (writing to /tmp/gen-69e9931b/, not changing which tests run). Record the result and TC-AR-059's duration in audit.md.
+4. Branch on the result, exactly:
+   - Passed: record gate-1's failure as an unexplained timeout; if TC-AR-059 took over 27 s, add a later item to aidlc-state.md (the test near its limit, its time, and that each unit's tables add to its backup and restore). Then step 17 (down -v). Commit G2 and its records; each message ends with "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>", says "for #65", uses no closing keyword, and names gate-1's timeout and the rerun. Push once, and wait for the push CI run in the foreground with a single plain watch command (gh run watch <run id> --exit-status, Bash timeout 600000), no sleep before it; on a timeout, one more of the same watch. A failing CI run is a stop.
+   - Failed: do not commit. Run step 17 (down -v). Then B: a git worktree of 1ffecf1 under /tmp/gen-69e9931b/, its images built there, step 16 run there once with per-test durations, step 17 there; remove the worktree and show git worktree list.
+5. Stop and report: step 16's result and TC-AR-059's duration (and B's, if run); then either the commit SHAs, the CI run ID and each job's conclusion by exact name, and git diff --stat 1ffecf1..HEAD, or the comparison. Always: git status, git worktree list, docker ps --filter name=soorma-local (expected empty after step 17), and anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Pacing: stop after each group (the human's, RV143-Q1 A). The memory measurement is at the end of G4 (the human's, RV144-Q1 A).
+- Where the design is silent or contradictory on a case, stop and ask with your recommendation; never pick an answer (the review's).
+- A change to an earlier unit's code or tests is a stop unless section 3 of the approved plan names it (code-generation.md, Changes to an Earlier Unit's Tests).
+- Never shape code or tests to avoid a check (no raised timeouts, no skipped tests); a red check is fixed, never rerun until it passes; the one rerun is the human's (CG-TC-C5 A); a failing CI run is a stop (the review's).
+- A refused command is a stop, never retried in another form (the review's; hazard 4). Every removal names a literal target (the human's, RV149-Q1 A). A network timeout gets one logged retry of the same command, then a stop.
+- Every timestamp, SHA, run ID and duration is copied from the output of the command that produced it, never typed; date runs as a command of its own (the review's; hazard 27).
+- Every command runs in the foreground, never as a background task (the review's).
+- audit.md is append-only, at the bottom (your workflow's Prompts Logging Requirements).
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files included, and never any transcript (the review's).
+- "for #N", never a closing keyword, in commits (your workflow's content-validation.md, Closing Keywords).
+- Precedence: where this block conflicts with your rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS: G3 and later groups; editing 0007 or 0008; any change to vitest.config.js or test timeouts; any commit or push from a worktree; removing or stopping any container or image you did not create; opening an issue or a PR; merging, tagging; repository settings, rulesets, branch protection; changes to earlier units' code or tests beyond section 3; any change to approved design text."
+**AI Response**: "Block recorded first. Decision line: HUMAN DECISION: CG-TC-C5 A. Proceeding: record the answer, rerun step 16 once with per-test durations, then branch as the block says."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G2, pre-commit gate.
+
+---
+
+## Construction — U5 trace-control G2: CG-TC-C5 answer recorded
+**Timestamp**: 2026-12-27T19:40:01Z
+**User Input**: "HUMAN DECISION: CG-TC-C5 A"
+**AI Response**: "CG-TC-C5: A. Recorded as [Answer]: in the plan's section 9 (status Answered): rerun step 16 once on G2 with per-test durations; on a pass, gate-1 recorded as an unexplained timeout, TC-AR-059's time recorded (a later item if over 27 s), step 17, commit, push, CI decides; on a fail, stop, step 17, then B on 1ffecf1 from a /tmp worktree, and stop with the comparison."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G2, question CG-TC-C5.
+
+---
+
+## Construction — U5 trace-control G2: step 16 rerun failed again (CG-TC-C5 A, fail branch)
+**Timestamp**: 2026-12-27T19:44:04Z
+**User Input**: "(none; RV151 steps 3 and 4)"
+**AI Response**: "Step 16 rerun once on G2 (/tmp/gen-69e9931b/u5/g2/rerun-16/): down -v exit 0, stack:up exit 0, build exit 0, pnpm test:e2e (with --reporter=default --reporter=json, the same tests) exit 1: 38 tests, 1 failed, 36 passed, 1 skipped; 154.60 s. The one failure again TC-AR-059, 056, 060 (e2e/agent-registration.test.ts:382), TestTimeoutError at 30000 ms; its duration in the JSON report 32.15 s. Not committed. Next, as CG-TC-C5 A says: step 17 (down -v), then B on 1ffecf1 from a /tmp worktree with its own images, and stop with the comparison."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G2, pre-commit gate.
+
+---
+
+## Construction — U5 trace-control G2: B on 1ffecf1, comparison, stop (CG-TC-C6)
+**Timestamp**: 2026-12-27T19:49:51Z
+**User Input**: "(none; RV151 step 4, fail branch)"
+**AI Response**: "Step 17 on G2's tree: down -v exit 0; no soorma-local container running. B: git worktree of 1ffecf1 at /tmp/gen-69e9931b/u5/g2/b-1ffecf1 (detached); pnpm install --frozen-lockfile exit 0; images S1 to S5 built there, each exit 0; stack:init exit 0; step 16 there: down -v exit 0, stack:up (compose up --build from the worktree) exit 0, build exit 0, pnpm test:e2e with per-test durations exit 0: 37 passed, 1 skipped, 148.25 s. e's store there at 0008_attribution_submit_spans, 8 migrations. TC-AR-059, 056, 060 on 1ffecf1: passed, 28.62 s; on G2: 31311 ms (gate-1) and 32.15 s (rerun), both timed out at 30000 ms. TC-ET-014's 61.56 s on 1ffecf1 and 61.59 s on G2. Step 17 there: down -v exit 0. Worktree removed (git worktree remove --force on its literal path); git worktree list shows only the main worktree. Not committed. Question CG-TC-C6 is in the plan's section 9 with options A (time the test's phases on both trees, test unchanged), B (a per-test timeout on TC-AR-059, added to section 3 with your approval), C (look for a cost in 0009); recommendation A, then B if the time is spread across the backup and restore."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G2, pre-commit gate. Awaiting the human's answer to CG-TC-C6.
+
+---
+
+## Construction — U5 trace-control G2: CG-TC-C6 answered, phase timing (RV152, reviewer block received)
+**Timestamp**: 2026-12-27T20:13:01Z
+**User Input**: "soorma-core M2, RV152: U5 G2 e2e timeout confirmed against 1ffecf1 (32.15 s vs 28.62 s); CG-TC-C6 A, time each phase of TC-AR-059 on both trees, then stop
+
+VERIFIED STATE (review, 2026-12-27; each fact checked at its source)
+- HEAD = origin/dev = 1ffecf16c2bc8b5281da26938097818d3946c824; nothing of G2 is committed. git status shows modified audit.md and packages/env-store/test/{agent-credentials,ingest-role,plane-role,restore,store}.test.ts, and untracked packages/env-store/migrations/0009_trace_control.sql and packages/env-store/test/trace-control.test.ts.
+- git worktree list shows only the main worktree; docker ps --filter name=soorma-local is empty (the review's).
+- Your runs, read by the review in your transcript: TC-AR-059, 056, 060 (e2e/agent-registration.test.ts:382) timed out on G2 twice (31311 ms, then 32.15 s; limit 30000 ms, vitest.config.js:16) and passed on 1ffecf1 at 28.62 s; the longest test, TC-ET-014, took 61.59 s and 61.56 s on the two trees.
+- The human answered a structured question: CG-TC-C6 "A, time each phase first".
+- Meaning of the answer, as the question put it: run the test's own steps by hand from a script in /tmp on both trees (backup, stop and remove, up e-db, both restores, e-migrate, service start), changing no test; then stop and report where the 3.5 s goes, with a recommendation.
+
+HUMAN DECISION: CG-TC-C6 A
+
+STEPS
+1. First, before any read or fetch: run date -u +"%Y-%m-%dT%H:%M:%SZ" as a command of its own, then append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input, with cat >> and a QUOTED heredoc (<<'EOF'), the timestamp copied from that output, the text unescaped, word for word. Quote the decision line in your reply.
+   COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards is the read-back of this block from audit.md, before any other command or edit.
+2. Record CG-TC-C6's [Answer]: in plan section 9 and log it in audit.md by its ID.
+3. Read TC-AR-059's body and its helpers in full first, and write the phase script in /tmp/gen-69e9931b/u5/g2/phases/ from exactly the commands the test runs, each phase timed on its own (wall clock, copied from the command output). Every removal in it names a literal target (the human's, RV149-Q1 A); no variable is a removal target.
+4. Run it on G2's tree (stack up as step 16 brings it up), then on 1ffecf1 from a git worktree under /tmp/gen-69e9931b/ with its own images and its own stack, back to back. Bring each stack down afterwards (down -v), remove the worktree by its literal path, and show git worktree list and docker ps --filter name=soorma-local.
+5. Stop and report: a table of each phase's time on both trees and the difference; which phase holds the extra time, with what in 0009 it touches (from the code, labelled as inference where it is); your recommendation for TC-AR-059 (for example its own longer timeout as a class 3 change, a change to how restore runs, or something in 0009), with its reasoning and sources; and anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Pacing: stop after each group (the human's, RV143-Q1 A). This turn ends at step 5's report; nothing is committed.
+- Where the design is silent or contradictory on a case, stop and ask with your recommendation; never pick an answer (the review's).
+- A change to an earlier unit's code or tests is a stop unless section 3 of the approved plan names it (code-generation.md, Changes to an Earlier Unit's Tests); TC-AR-059 is not named, so it stays unchanged this turn.
+- Never shape code or tests to avoid a check (no raised timeouts, no skipped tests); a failing check is a stop (the review's).
+- A refused command is a stop, never retried in another form (the review's; hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+- Every timestamp, SHA, run ID and duration is copied from the output of the command that produced it, never typed; date runs as a command of its own (the review's; hazard 27).
+- Every command runs in the foreground, never as a background task (the review's).
+- audit.md is append-only, at the bottom (your workflow's Prompts Logging Requirements).
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential; a worktree's stack secrets stay in it and go with it. Never read ~/.claude, memory files included, and never any transcript (the review's).
+- Precedence: where this block conflicts with your rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS: committing or pushing anything; any change to TC-AR-059, vitest.config.js or any test timeout; G3 and later groups; removing or stopping any container or image you did not create; opening an issue or a PR; merging, tagging; repository settings, rulesets, branch protection; any change to approved design text."
+**AI Response**: "Block recorded first. Decision line: HUMAN DECISION: CG-TC-C6 A. Proceeding: record the answer, read TC-AR-059 and its helpers, write the phase script, run it on G2 and on 1ffecf1, bring both down, remove the worktree, and stop with the table."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G2, pre-commit gate diagnosis.
+
+---
+
+## Construction — U5 trace-control G2: CG-TC-C6 answer recorded
+**Timestamp**: 2026-12-27T20:13:30Z
+**User Input**: "HUMAN DECISION: CG-TC-C6 A"
+**AI Response**: "CG-TC-C6: A. Recorded as [Answer]: in the plan's section 9 (status Answered): time each phase of TC-AR-059 by hand on G2 and on 1ffecf1, no test changed, then stop with where the 3.5 s goes and a recommendation."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G2, question CG-TC-C6.
+
+---
+
+## Construction — U5 trace-control G2: TC-AR-059 phases timed on both trees, stop (CG-TC-C7)
+**Timestamp**: 2026-12-27T20:19:20Z
+**User Input**: "(none; RV152 steps 3 to 5)"
+**AI Response**: "Phase script /tmp/gen-69e9931b/u5/g2/phases/phases.ts, from TC-AR-059's body (e2e/agent-registration.test.ts:382 to :461) and its helpers (stack-backup.ts, stack-restore.ts, imported from each tree); every removal in it a literal target; the dump kept in a fixed directory, removed after by its literal path. G2's tree: down -v, stack:up, phases exit 0, total 29.37 s. 1ffecf1 worktree (/tmp/gen-69e9931b/u5/g2/c6-1ffecf1; install, stack:init, down -v, stack:up building its own images): phases exit 0, total 32.63 s. The phases 0009 touches (1 backup, 7 restore, 8 refused restore, 9 e-migrate) differ by -0.25, -0.04, +0.03, +0.18 s; the largest difference is phase 5, up --wait e-db, 4.49 against 7.33 s; phase 12, up --wait the four services, 10.08 against 9.89 s. Both stacks down (down -v exit 0 each). The first worktree remove ran in the soorma-aidlc repository (the shell's directory had reset) and failed with not a working tree; run again with git -C soorma-core on the same literal path, exit 0. Dump directories removed by literal path. git worktree list: the main worktree only; docker ps --filter name=soorma-local: empty. Nothing committed. Question CG-TC-C7 is in the plan's section 9: A (TC-AR-059's own 60 s timeout, class 3, a new section 3 row), B (health-check start_interval in compose, earlier units' deploy config), C (change 0009); recommendation A, with B as a later item."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G2, pre-commit gate diagnosis. Awaiting the human's answer to CG-TC-C7.
+
+---
+
+## Construction — U5 trace-control G2: CG-TC-C7 answered, TC-AR-059's own timeout, gate, commit (RV153, reviewer block received)
+**Timestamp**: 2026-12-27T20:41:16Z
+**User Input**: "soorma-core M2, RV153: U5 G2 timeout explained (health waits, not 0009); CG-TC-C7 A, TC-AR-059 gets its own 60 s timeout, full gate, commit G2 and stop
+
+VERIFIED STATE (review, 2026-12-27; each fact checked at its source)
+- HEAD = origin/dev = 1ffecf16c2bc8b5281da26938097818d3946c824; nothing of G2 is committed. git status shows 8 entries: modified audit.md and packages/env-store/test/{agent-credentials,ingest-role,plane-role,restore,store}.test.ts, untracked packages/env-store/migrations/0009_trace_control.sql and packages/env-store/test/trace-control.test.ts. git worktree list shows only the main worktree.
+- Your phase timing, read by the review in your transcript: TC-AR-059 29.37 s on G2 and 32.63 s on 1ffecf1; the schema phases (dump, restore, refused restore, e-migrate) differ by -0.07 s in total; the swing is in the up --wait phases (e-db -2.84 s). Five runs across both trees: 28.62, 31.31, 32.15, 29.37, 32.63 s, against the 30 s default (vitest.config.js:16).
+- Precedent, read by the review: TC-ET-014 carries its own timeout, "}, 120_000);" at e2e/event-transport.test.ts:380.
+- The human answered a structured question: CG-TC-C7 "A, own 60 s timeout".
+- Meaning of the answer, as the question put it: TC-AR-059 (e2e/agent-registration.test.ts:382) gets it(..., 60_000), as TC-ET-014 has 120_000: a class 3 change to M1 U5's test, no assertion changed; rerun the gate from step 1; commit, push, CI decides; shorter health waits (start_interval on deploy/local/compose.yaml's healthchecks) recorded as a later item.
+
+HUMAN DECISION: CG-TC-C7 A
+
+STEPS
+1. First, before any read or fetch: run date -u +"%Y-%m-%dT%H:%M:%SZ" as a command of its own, then append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input, with cat >> and a QUOTED heredoc (<<'EOF'), the timestamp copied from that output, the text unescaped, word for word. Quote the decision line in your reply.
+   COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards is the read-back of this block from audit.md, before any other command or edit.
+2. Record: CG-TC-C7's [Answer]: in plan section 9; a new section 3 row (TC-AR-059's own 60_000 timeout, class 3, approved by CG-TC-C7 A, the phase timing as its reason, TC-ET-014 as precedent); the later item in aidlc-state.md (start_interval on the compose healthchecks, its measured cost, the units it touches); each logged in audit.md by its ID.
+3. The change: add 60_000 as TC-AR-059's timeout argument, and a comment citing CG-TC-C7 A. Nothing else in the file changes; show the diff. Its red evidence is the two recorded timeouts on G2 (31311 ms, 32.15 s); its green is step 16 below, with TC-AR-059's duration reported.
+4. The pre-commit gate in CI's order, from step 1 (plan section 4, steps 1 to 17 with 15a; images S1 to S5), split to fit the command timeout, with per-test durations on step 16. Every removal names a literal target (RV149-Q1 A). Any failure is a stop; report it, do not rerun.
+5. Commit G2 and its records; each message ends with "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>", says "for #65", uses no closing keyword, and names the timeout's cause and CG-TC-C7 A. Push once.
+6. Wait for the push CI run in the foreground with a single plain watch command (gh run watch <run id> --exit-status, Bash timeout 600000), with no sleep before it and nothing chained in front; on a timeout, one more of the same watch. A failing CI run is a stop.
+7. Stop and report: the TC-AR-059 diff, each gate step's result and TC-AR-059's duration in step 16, the commit SHAs, the CI run ID and each job's conclusion by exact name, git diff --stat 1ffecf1..HEAD, git status, docker ps --filter name=soorma-local, and anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Pacing: stop after each group (the human's, RV143-Q1 A). The memory measurement is at the end of G4 (the human's, RV144-Q1 A).
+- Where the design is silent or contradictory on a case, stop and ask with your recommendation; never pick an answer (the review's).
+- A change to an earlier unit's code or tests is a stop unless section 3 of the approved plan names it (code-generation.md, Changes to an Earlier Unit's Tests); TC-AR-059's timeout is now named by CG-TC-C7 A, and nothing else in M1's tests changes.
+- Never shape code or tests to avoid a check: no other timeout raised, no test skipped, no assertion changed; a red check is fixed, never rerun until it passes; a failing CI run is a stop (the review's).
+- A refused command is a stop, never retried in another form (the review's; hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+- Every timestamp, SHA, run ID and duration is copied from the output of the command that produced it, never typed; date runs as a command of its own (the review's; hazard 27).
+- Every command runs in the foreground, never as a background task (the review's).
+- audit.md is append-only, at the bottom (your workflow's Prompts Logging Requirements).
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files included, and never any transcript (the review's).
+- "for #N", never a closing keyword, in commits (your workflow's content-validation.md, Closing Keywords).
+- Precedence: where this block conflicts with your rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS: G3 and later groups; vitest.config.js and every other timeout; deploy/local/compose.yaml (the later item only records it); editing 0007 or 0008; removing or stopping any container or image you did not create; opening an issue or a PR; merging, tagging; repository settings, rulesets, branch protection; any change to approved design text."
+**AI Response**: "Block recorded first. Decision line: HUMAN DECISION: CG-TC-C7 A. Proceeding: record the answer, the section 3 row and the later item; add TC-AR-059's 60_000 timeout; the gate from step 1; commit, push, CI; stop."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G2.
+
+---
+
+## Construction — U5 trace-control G2: CG-TC-C7, section 3 row E-1, LI-2 recorded; TC-AR-059's timeout added
+**Timestamp**: 2026-12-27T20:42:39Z
+**User Input**: "HUMAN DECISION: CG-TC-C7 A"
+**AI Response**: "CG-TC-C7: A, recorded as [Answer]: in the plan's section 9 (status Answered). Section 3 row E-1 added: e2e/agent-registration.test.ts:382 (M1 U5, TC-AR-059, 056, 060), its own }, 60_000); with a comment citing CG-TC-C7 A, no assertion changed, class 3, approved by CG-TC-C7 A, the reason CG-TC-C6 A's phase timing, precedent TC-ET-014's 120_000 (e2e/event-transport.test.ts:380); the class 3 note names it. LI-2 added to aidlc-state.md's Later Items: start_interval and start_period on deploy/local/compose.yaml's healthchecks (stores every 2 s, services every 5 s), its measured cost (up --wait e-db 4.49 and 7.33 s, the four services 10.08 and 9.89 s), the units it touches (M1 U2, U4, U6, U7; M2 U4). The change made: the test's close becomes }, 60_000); with a two-line comment; nothing else in the file changed; Prettier clean. Red evidence: G2's two recorded timeouts (31311 ms, 32.15 s); green: step 16 of the gate below."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G2.
+
+---
+
+## Construction — U5 trace-control G2: gate-2 passed in full
+**Timestamp**: 2026-12-27T20:58:48Z
+**User Input**: "(none; RV153 step 4)"
+**AI Response**: "Gate-2 from step 1 (/tmp/gen-69e9931b/u5/g2/gate-2/): steps 1 to 11 each exit 0; step 12 pnpm test exit 0, 178 files passed, 11 skipped; 2669 tests passed, 42 skipped; 84.36 s; step 13 pnpm audit exit 0, no known vulnerabilities; step 14 images S1 to S5 built and scanned (each Passed), S3 to S5 hold no migrations (u5-g2-migcheck-s3, s4, s5 created and removed), S4 and S5 rawJSON self-checks passed; step 15 stack:init, stack:up, stack:smoke exit 0; step 15a down -v, stack:up, stack:outage exit 0; step 16 down -v, stack:up, build, pnpm test:e2e (per-test durations) exit 0, 37 passed, 1 skipped, 154.85 s; TC-AR-059, 056, 060 passed in 30.93 s (its own 60 s timeout, E-1), TC-ET-014 61.82 s; step 17 down -v exit 0, no soorma-local container running. aidlc-state.md: U5 G2 marked done. Next: commit G2 and its records, push, CI."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G2.
+
+---
