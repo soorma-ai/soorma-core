@@ -50,6 +50,9 @@ export const requestSide: readonly string[] = [
   'control-gateway.openapi.yaml#/components/schemas/RegistrationRequest',
   'control-gateway.openapi.yaml#/components/schemas/RegistrationSecretRequest',
   'control-gateway.openapi.yaml#/components/schemas/RegisterHumanRequest',
+  // M2 U5 (S-2): the trace settings change and the human's trace read.
+  'control-gateway.openapi.yaml#/components/schemas/SetTraceSettingsRequest',
+  'control-gateway.openapi.yaml#/components/schemas/HumanTraceReadRequest',
   'data-gateway.openapi.yaml#/components/schemas/BootstrapRequest',
   'data-gateway.openapi.yaml#/components/schemas/BootstrapMaterial',
   'event-ingest.openapi.yaml#/components/schemas/PublishRequest',
@@ -121,6 +124,8 @@ export const receivedSide: readonly string[] = [
   'control-gateway.openapi.yaml#/components/schemas/Registration',
   'control-gateway.openapi.yaml#/components/schemas/RegistrationSecret',
   'control-gateway.openapi.yaml#/components/schemas/RegisteredHuman',
+  // M2 U5 (S-2): the settings view.
+  'control-gateway.openapi.yaml#/components/schemas/TraceSettingsView',
   'data-gateway.openapi.yaml#/components/schemas/AgentCredential',
   'data-gateway.openapi.yaml#/components/schemas/EnvironmentReference',
   'event-ingest.openapi.yaml#/components/schemas/StreamEnd',

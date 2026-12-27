@@ -1,0 +1,6 @@
+{
+  "current": {
+    "sampling": { "threshold": "0", "effectiveFrom": null, "setBy": null },
+    "capture": { "value": "keep_content", "effectiveFrom": null, "setBy": null }
+  }
+}

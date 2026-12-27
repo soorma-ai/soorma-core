@@ -154,10 +154,13 @@ components:
         conditions you do not know. A plain string until the first operation
         added a value, principal_exists (registerHuman, M2 U3: the principal
         already exists in the organization); it then took the open-enumeration
-        shape (a compatible change).
+        shape (a compatible change). settings_not_later (setTraceSettings, M2
+        U5): the platform's time at the change is not later than every change
+        already recorded in the environment.
       anyOf:
         - enum:
             - principal_exists
+            - settings_not_later
         - type: string
 
     # Identifier definitions, for request inputs only (BR-ID-01 to 06). Wherever
