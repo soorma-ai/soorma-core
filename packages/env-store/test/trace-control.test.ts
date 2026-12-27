@@ -273,9 +273,9 @@ describe('TC-TC-028: S2’s role on the trace tables (Infra §4; D-ID-TC-02, 03;
     `TRUNCATE ${table}`,
   ];
 
-  it('as soorma_env_app: SELECT and INSERT on trace_settings and SELECT on trace_items succeed (stand-ins until G3)', async () => {
-    // Stand-ins for G3's statements: the reads, and a settings write with its
-    // record, in one transaction rolled back.
+  it('as soorma_env_app: SELECT and INSERT on trace_settings and SELECT on trace_items succeed (stand-ins; packages/trace/test/control-grants.test.ts runs the real statements)', async () => {
+    // Stand-ins for G3's statements (CG-TC-D4 A: kept, as U4's): the reads, and a
+    // settings write with its record, in one transaction rolled back.
     await app.query('SELECT count(*) FROM trace_settings');
     await app.query('SELECT count(*) FROM trace_items');
     await app.query('BEGIN');

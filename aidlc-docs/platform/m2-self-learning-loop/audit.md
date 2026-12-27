@@ -14502,3 +14502,173 @@ OUT OF BOUNDS: G3 and later groups; vitest.config.js and every other timeout; de
 **Context**: Construction, U5 trace-control, Code Generation Part 2 G2.
 
 ---
+
+## Construction — U5 trace-control G2: committed, pushed, CI green; stop for review
+**Timestamp**: 2026-12-27T21:07:34Z
+**User Input**: "(none; RV153 steps 5 to 7)"
+**AI Response**: "G2 committed as 6c41f3f9726ce311cc2271517206e88b873c833d (10 files, 698 insertions, 14 deletions against 1ffecf1); message checked for closing keywords as written and joined (exit 0 both), says for #65, names the timeout's cause and CG-TC-C7 A, ends with the Co-Authored-By trailer. Pushed 1ffecf1..6c41f3f to origin/dev. Push CI run 52170641994: success. Jobs: Build, check, and test success; Changed files (does the image job run?) success; SBOM for main's commit skipped; Dependency review skipped; Images, image secret scans, stack smoke test, and the S1-stopped demonstration success. The watch's output was too large and was saved by the harness under ~/.claude, which was not read; the conclusion was read with gh run view. Plan G2.5 marked done. This entry is uncommitted and goes with the next group's commit. Stopping for review (RV143-Q1 A)."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G2 complete.
+
+---
+
+## Construction — U5 trace-control Code Generation Part 2 G3: packages/trace (RV154, reviewer block received)
+**Timestamp**: 2026-12-27T22:09:04Z
+**User Input**: "soorma-core M2, RV154: U5 G2 committed as 6c41f3f and green; build G3 (packages/trace: settings, F-1 human reader, pins, reach) test-first, gate, commit and stop
+
+VERIFIED STATE (review, 2026-12-27; each fact checked at its source)
+- origin/dev = HEAD = 6c41f3f9726ce311cc2271517206e88b873c833d (G2, migration 0009), on origin/dev; git diff --stat 1ffecf1..6c41f3f: 10 files, 698 insertions, 14 deletions. Its message carries the Co-Authored-By trailer; the closing-keyword checker finds none. e2e/agent-registration.test.ts changes only by "}, 60_000);" and a two-line comment (E-1, CG-TC-C7 A).
+- Push CI run 52170641994 on 6c41f3f: success. Build, check, and test success; Changed files success; Images, image secret scans, stack smoke test, and the S1-stopped demonstration success; SBOM for main's commit and Dependency review skipped.
+- git status shows only aidlc-docs/platform/m2-self-learning-loop/audit.md modified (your CI-result entry).
+- You did not read the harness's overflow file under ~/.claude; correct.
+
+STEPS
+1. First, before any read or fetch: run date -u +"%Y-%m-%dT%H:%M:%SZ" as a command of its own, then append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input, with cat >> and a QUOTED heredoc (<<'EOF'), the timestamp copied from that output, the text unescaped, word for word. This block has no decision line: G3 runs under the approved plan and RV143-Q1 A's pacing.
+   COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards is the read-back of this block from audit.md, before any other command or edit.
+2. Unit Initialization and the L1 gate where your workflow requires them; report the counts.
+3. G3 as plan section 2 words it (G3.1 to G3.5): read the whole group first, including U4's read.ts, settings.ts, sql.ts and their tests, and collect every open point; if there are any, stop once, most critical first, with your recommendation on each, before any change.
+4. Test-first: each G3 step's tests shown failing before the code with their failing assertions, then passing. For G3.2 (F-1, foreseen in section 3): U4's read.test.ts and services/plane-gateway/test/flows.test.ts pass unedited, and a cursor written by U4's code for an agent still reads (I7); show git diff 6c41f3f -- packages/trace/test services/plane-gateway/test is limited to additions in new files, or stop. The human path never calls sponsorOf (it throws if called), and the agent path's behavior is unchanged. A difference from section 3 when made is a stop.
+5. The pre-commit gate in CI's order (plan section 4, steps 1 to 17 with 15a; images S1 to S5, S5's smoke section included per CG-TC-A7 A), split to fit the command timeout. Every removal names a literal target (RV149-Q1 A). Any failure is a stop; report it, do not rerun.
+6. Commit G3 and its records (including the uncommitted audit.md entry); each message ends with "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>", says "for #65", and uses no closing keyword. Push once.
+7. Wait for the push CI run in the foreground with a single plain watch command, its output redirected to your scratch folder (gh run watch <run id> --exit-status > /tmp/gen-69e9931b/u5/g3/ci-watch.log 2>&1; Bash timeout 600000), with no sleep before it; then read the conclusion with gh run view. On a timeout, one more of the same watch. A failing CI run is a stop.
+8. Stop and report: the red and green evidence per step, the read.ts diff, the git diff of U4's tests (expected none), the gate's results, the commit SHAs, the CI run ID and each job's conclusion by exact name, git diff --stat 6c41f3f..HEAD, git status, and anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Pacing: stop after each group (the human's, RV143-Q1 A). The memory measurement is at the end of G4 (the human's, RV144-Q1 A); readItems stays as merged apart from F-1 (CG-TC-A1 A).
+- Where the design is silent or contradictory on a case, stop and ask with your recommendation; never pick an answer. Read the whole group first, collect every open point, stop once, most critical first (the review's).
+- A wrong step in the approved plan is a stop, not an edit; a change to an earlier unit's code or tests is a stop unless section 3 of the approved plan names it (code-generation.md, Changes to an Earlier Unit's Tests).
+- Never shape code or tests to avoid a check; a red check is fixed, never rerun until it passes; a failing CI run is a stop (the review's).
+- A refused command is a stop, never retried in another form (the review's; hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+- Every timestamp, SHA, run ID and duration is copied from the output of the command that produced it, never typed; date runs as a command of its own (the review's; hazard 27).
+- Every command runs in the foreground, never as a background task (the review's).
+- audit.md is append-only, at the bottom (your workflow's Prompts Logging Requirements).
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript (the review's).
+- "for #N", never a closing keyword, in commits (your workflow's content-validation.md, Closing Keywords).
+- Precedence: where this block conflicts with your rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS: G4 and later groups (S2's code); any change to U4's tests or to S5's code; any timeout change; removing or stopping any container or image you did not create; opening an issue or a PR; merging, tagging; repository settings, rulesets, branch protection; any change to approved design text."
+**AI Response**: "Block recorded first. No decision line. Proceeding: Unit Initialization and the L1 gate, read the whole of G3 (plan section 2 G3.1 to G3.5, section 3's rows for G3, U4's read.ts, settings.ts, sql.ts and their tests) and collect open points before any change."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G3.
+
+---
+
+## Construction — U5 trace-control G3: Unit Initialization, L1 gate, open points, stop (CG-TC-D1 to D7)
+**Timestamp**: 2026-12-27T22:15:31Z
+**User Input**: "(none; RV154 steps 2 and 3)"
+**AI Response**: "Unit Initialization: loaded extension rules for [security-baseline, soorma-platform-invariants, pr-checkpoint, qa-test-cases, tickets] (unit: trace-control); prd-gap-classification.md active. L1 Domain Coverage Gate for G3: 14 rows, Covered 12, N/A 2, Missing 0 (l1-coverage-matrix.md unchanged since f2cde0c). G3 read whole before any change: plan section 2 G3.1 to G3.6 and section 6, section 3's F-1 and G3 rows, business-rules.md BR-TC-01 to 30, business-logic-model.md, TC-TC-001 to 030, NFR-TC-01 to 15 and T-TC-01 to 10, U4's read.ts, settings.ts, sql.ts, index.ts, and its tests (store.ts, settings.test.ts, read.test.ts, grants.test.ts), attribution's record.ts, P11, service-kit's errors, the TraceSettingsView schema. Seven open points, written to the plan's section 9 as CG-TC-D1 to D7, each with options and my recommendation: D1 ReadRequest as a union breaks U4's read.test.ts:325 typecheck (recommend A: ReadRequest unchanged, HumanReadRequest beside it); D2 U5's statements in SQL break U4's grants.test.ts:95 to :101 (recommend A: a second object CONTROL_SQL in sql.ts); D3 the settings view for a row whose record names no human (recommend A: UnavailableError); D4 G2.2's stand-ins replaced, two readings (recommend A: as U4, the real statements in a new packages/trace test); D5 read.ts's header comment (recommend A: update, comment only); D6 pin with an empty span list (recommend A: RangeError); D7 pinned_at and released_at (recommend A: the transaction's now()). Nothing changed in code or tests. Stopping once before any change."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G3. Awaiting the human's answers to CG-TC-D1 to D7.
+
+---
+
+## Construction — U5 trace-control G3: CG-TC-D1 to D7 answered; build G3 (RV155, reviewer block received)
+**Timestamp**: 2026-12-27T22:29:05Z
+**User Input**: "soorma-core M2, RV155: U5 G3 open points answered (CG-TC-D1 to D7 A); amend the plan, then build G3 test-first, gate, commit and stop
+
+VERIFIED STATE (review, 2026-12-27; each fact checked at its source)
+- HEAD = origin/dev = 6c41f3f9726ce311cc2271517206e88b873c833d; git status shows only aidlc-docs/platform/m2-self-learning-loop/audit.md modified.
+- The review read D1's and D2's evidence: packages/trace/test/read.test.ts:61 declares reader(...): ReadRequest and :325 reads reader().agent; packages/trace/tsconfig.json includes "test/**/*.ts"; packages/trace/test/grants.test.ts:95 to :101 requires every entry of SQL to run as soorma_env_plane on S5's paths.
+- Your Unit Initialization and L1 gate: 14 rows, 12 covered, 2 N/A, 0 missing.
+- The human answered a structured question: "D1-D7 A".
+- Meaning of the answer, as the question put it: D1 A, a separate HumanReadRequest beside U4's unchanged ReadRequest, readItems accepting either; D2 A, U5's statements in a separate CONTROL_SQL beside U4's unchanged SQL; D3 A, UnavailableError for a settings row whose record names no human (fail closed); D4 A, G2.2's stand-ins kept (title updated) and a new packages/trace/test/control-grants.test.ts in U4's shape with a control role; D5 A, read.ts's header comment updated, added to section 3's F-1 row; D6 A, RangeError for an empty pin, no statement issued; D7 A, the transaction's now() for pinned_at and released_at. The plan's sections 2 and 3 are amended to match.
+
+HUMAN DECISION: CG-TC-D1 A; CG-TC-D2 A; CG-TC-D3 A; CG-TC-D4 A; CG-TC-D5 A; CG-TC-D6 A; CG-TC-D7 A
+
+STEPS
+1. First, before any read or fetch: run date -u +"%Y-%m-%dT%H:%M:%SZ" as a command of its own, then append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input, with cat >> and a QUOTED heredoc (<<'EOF'), the timestamp copied from that output, the text unescaped, word for word. Quote the decision line in your reply.
+   COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards is the read-back of this block from audit.md, before any other command or edit.
+2. Record: each [Answer]: for CG-TC-D1 to D7 in plan section 9, each logged in audit.md by its ID; amend plan sections 2 and 3 as the answers say (G3's read.ts and sql.ts rows, F-1's row with read.ts's header lines, G3.5's test file); show the plan diff's G3 rows.
+3. G3 as the amended plan words it (G3.1 to G3.5), test-first: each step's tests shown failing before the code with their failing assertions, then passing. For F-1: U4's packages/trace/test and services/plane-gateway/test files are unedited (git diff 6c41f3f -- packages/trace/test services/plane-gateway/test shows only new files), U4's read and flow tests and the typecheck pass, and a cursor written by U4's code for an agent still reads (I7). The human path never calls sponsorOf. A difference from the amended plan when made is a stop.
+4. The pre-commit gate in CI's order (plan section 4, steps 1 to 17 with 15a; images S1 to S5, S5's smoke section included per CG-TC-A7 A), split to fit the command timeout. Every removal names a literal target (RV149-Q1 A). Any failure is a stop; report it, do not rerun.
+5. Commit G3 and its records (including the uncommitted audit.md entries); each message ends with "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>", says "for #65", and uses no closing keyword. Push once.
+6. Wait for the push CI run in the foreground with a single plain watch command, output to your scratch folder (gh run watch <run id> --exit-status > /tmp/gen-69e9931b/u5/g3/ci-watch.log 2>&1; Bash timeout 600000), no sleep before it; then read the conclusion with gh run view. On a timeout, one more of the same watch. A failing CI run is a stop.
+7. Stop and report: the red and green evidence per step, the read.ts and sql.ts diffs, the git diff of U4's tests (expected only new files), the gate's results, the commit SHAs, the CI run ID and each job's conclusion by exact name, git diff --stat 6c41f3f..HEAD, git status, and anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Pacing: stop after each group (the human's, RV143-Q1 A). The memory measurement is at the end of G4 (the human's, RV144-Q1 A); readItems stays as merged apart from F-1 (CG-TC-A1 A).
+- Where the design is silent or contradictory on a case, stop and ask with your recommendation; never pick an answer. Read the whole group first, collect every open point, stop once, most critical first (the review's).
+- A wrong step in the approved plan is a stop, not an edit; a change to an earlier unit's code or tests is a stop unless section 3 of the approved plan names it (code-generation.md, Changes to an Earlier Unit's Tests).
+- Never shape code or tests to avoid a check; a red check is fixed, never rerun until it passes; a failing CI run is a stop (the review's).
+- A refused command is a stop, never retried in another form (the review's; hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+- Every timestamp, SHA, run ID and duration is copied from the output of the command that produced it, never typed; date runs as a command of its own (the review's; hazard 27).
+- Every command runs in the foreground, never as a background task (the review's).
+- audit.md is append-only, at the bottom (your workflow's Prompts Logging Requirements).
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript (the review's).
+- "for #N", never a closing keyword, in commits (your workflow's content-validation.md, Closing Keywords).
+- Precedence: where this block conflicts with your rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS: G4 and later groups (S2's code); any change to U4's tests or to S5's code; any timeout change; removing or stopping any container or image you did not create; opening an issue or a PR; merging, tagging; repository settings, rulesets, branch protection; any change to approved design text."
+**AI Response**: "Block recorded first. Decision line: HUMAN DECISION: CG-TC-D1 A; CG-TC-D2 A; CG-TC-D3 A; CG-TC-D4 A; CG-TC-D5 A; CG-TC-D6 A; CG-TC-D7 A. Proceeding: record each answer, amend plan sections 2 and 3, then G3 test-first, the gate, commit, push, CI, and stop."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G3.
+
+---
+
+## Construction — U5 trace-control G3: CG-TC-D1 to D7 answers recorded; plan sections 2 and 3 amended
+**Timestamp**: 2026-12-27T22:29:57Z
+**User Input**: "HUMAN DECISION: CG-TC-D1 A; CG-TC-D2 A; CG-TC-D3 A; CG-TC-D4 A; CG-TC-D5 A; CG-TC-D6 A; CG-TC-D7 A"
+**AI Response**: "Recorded as [Answer]: in the plan's section 9, each status Answered. CG-TC-D1: A, ReadRequest stays U4's agent form; HumanReadRequest beside it; readItems takes either. CG-TC-D2: A, CONTROL_SQL beside U4's unchanged SQL. CG-TC-D3: A, settingsView throws UnavailableError for a row whose record names no human. CG-TC-D4: A, G2.2's stand-ins kept, title updated; packages/trace/test/control-grants.test.ts in U4's grants.test.ts shape with a control role. CG-TC-D5: A, read.ts's header comment (:1 to :21) updated, named in section 3's F-1 row. CG-TC-D6: A, pin with an empty span list is RangeError, no statement. CG-TC-D7: A, pinned_at and released_at the transaction's now(). Plan section 2's G3 rows (settings.ts, read.ts, pins.ts, sql.ts, G3.5) and section 3's F-1 and G3 code rows amended to match."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G3.
+
+---
+
+## Construction — U5 trace-control G3: built test-first; gate-1 step 5 (lint) failed, stop (CG-TC-D8)
+**Timestamp**: 2026-12-27T22:44:03Z
+**User Input**: "(none; RV155 steps 3 and 4)"
+**AI Response**: "G3 built test-first. I7 first: read-human.test.ts's I7 test run against U4's read.ts as merged failed only on its placeholder, printing the cursor U4's code wrote for agent-r (selection the fixed I7 trace, limit 1); that text copied from the output into the test as U4_CURSOR; the I7 test then passed on U4's code (1 passed, 4 skipped). Red (stubs that throw not implemented, CONTROL_SQL empty, read.ts as merged): 5 new files, 35 failed, 1 passed (the I7 control). Implementation: sql.ts CONTROL_SQL (U4's SQL unchanged); settings.ts setSettings, settingsView, SettingsNotLaterError (U4's code unchanged); pins.ts; reach.ts; read.ts F-1 (ReadRequest unchanged, HumanReadRequest added, the digest and record follow the reader, header comment); index.ts exports and header, package.json description (S-3); G2.2's stand-in title (CG-TC-D4 A). Typecheck of packages/trace (tests included) passed. Green: packages/trace/test, services/plane-gateway/test, packages/env-store/test: 28 files, 506 tests passed. git diff 6c41f3f -- packages/trace/test services/plane-gateway/test: empty (only six new untracked files). Control for the lock: with the lock statement made a no-op, the concurrency test failed (expected true to be false: the second write finished while the first held its transaction); sql.ts restored, cmp identical. Gate-1 (/tmp/gen-69e9931b/u5/g3/gate-1/): steps 1a, 1b, 2, 3, 4 exit 0; step 5 pnpm lint exit 1: 9 errors, @typescript-eslint/no-unnecessary-type-assertion, all in packages/trace/test/read-human.test.ts (lines 32, 83, 85, 92, 124, 144, 145, 164, 171). Not rerun; steps 6 to 17 not run; nothing committed. Question CG-TC-D8 is in the plan's section 9: A, remove the nine assertions and rerun the gate from step 1; recommendation A."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G3, pre-commit gate. Awaiting the human's answer to CG-TC-D8.
+
+---
+
+## Construction — U5 trace-control G3: CG-TC-D8 answered by the review; fix, gate, commit (RV156, reviewer block received)
+**Timestamp**: 2026-12-27T23:03:42Z
+**User Input**: "soorma-core M2, RV156: U5 G3 built and green but for 9 lint findings in its own new test; CG-TC-D8 A (the review's), remove the casts, full gate, commit G3 and stop
+
+VERIFIED STATE (review, 2026-12-27; each fact checked at its source)
+- HEAD = origin/dev = 6c41f3f9726ce311cc2271517206e88b873c833d; nothing of G3 is committed. git status shows modified audit.md, packages/env-store/test/trace-control.test.ts, packages/trace/{package.json,src/index.ts,src/read.ts,src/settings.ts,src/sql.ts} (7 files, 532 insertions, 47 deletions), and untracked packages/trace/src/{pins.ts,reach.ts} and packages/trace/test/{control-grants.test.ts,control-support.ts,pins.test.ts,reach.test.ts,read-human.test.ts,settings-write.test.ts}.
+- The review read read.ts's code diff: ReadRequest unchanged; HumanReadRequest beside it; the digest's reader input ['human', principal] or the agent's registration; the human record with no envelope; the agent's record code moved unchanged into the else branch; sponsorOf not called on the human path.
+- Your gate stopped at step 5 (pnpm lint): 9 @typescript-eslint/no-unnecessary-type-assertion errors, all in packages/trace/test/read-human.test.ts (:32, :83, :85, :92, :124, :144, :145, :164, :171); steps 1 to 4 passed; 6 to 17 not run.
+- CG-TC-D8 is answered A by the review, not the human: a lint fix in this group's own new test file, with no design content. Remove the nine casts, typing the two request helpers as ReadRequest and HumanReadRequest.
+
+STEPS
+1. First, before any read or fetch: run date -u +"%Y-%m-%dT%H:%M:%SZ" as a command of its own, then append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input, with cat >> and a QUOTED heredoc (<<'EOF'), the timestamp copied from that output, the text unescaped, word for word. This block has no decision line.
+   COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards is the read-back of this block from audit.md, before any other command or edit.
+2. Record CG-TC-D8's [Answer]: in plan section 9 as "A (the review's, RV156)" and log it in audit.md by its ID.
+3. The fix: remove the nine casts in read-human.test.ts, as CG-TC-D8 A says, and nothing else; show the diff. Then run that file, pnpm --filter @soorma/trace typecheck (or the package's equivalent), and pnpm lint on the whole repo; each must pass. If removing a cast needs more than typing the helpers, stop.
+4. The pre-commit gate in CI's order from step 1 (plan section 4, steps 1 to 17 with 15a; images S1 to S5, S5's smoke section included per CG-TC-A7 A), split to fit the command timeout. Every removal names a literal target (RV149-Q1 A). Any failure is a stop; report it, do not rerun.
+5. Commit G3 and its records (including the uncommitted audit.md entries); each message ends with "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>", says "for #65", and uses no closing keyword. Push once.
+6. Wait for the push CI run in the foreground with a single plain watch command, output to your scratch folder (gh run watch <run id> --exit-status > /tmp/gen-69e9931b/u5/g3/ci-watch.log 2>&1; Bash timeout 600000), no sleep before it; then read the conclusion with gh run view. On a timeout, one more of the same watch. A failing CI run is a stop.
+7. Stop and report: the cast diff, each gate step's result, the commit SHAs, the CI run ID and each job's conclusion by exact name, git diff --stat 6c41f3f..HEAD, git diff 6c41f3f..HEAD -- packages/trace/test services/plane-gateway/test limited to new files, git status, and anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Pacing: stop after each group (the human's, RV143-Q1 A). The memory measurement is at the end of G4 (the human's, RV144-Q1 A).
+- Before entering the gate, run lint and the typecheck on the group's changed files; the gate's first failure costs a round (the review's).
+- Where the design is silent or contradictory on a case, stop and ask with your recommendation; never pick an answer (the review's).
+- A wrong step in the approved plan is a stop, not an edit; a change to an earlier unit's code or tests is a stop unless section 3 of the approved plan names it (code-generation.md, Changes to an Earlier Unit's Tests).
+- Never shape code or tests to avoid a check (no lint disables, no rule changes); a red check is fixed, never rerun until it passes; a failing CI run is a stop (the review's).
+- A refused command is a stop, never retried in another form (the review's; hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+- Every timestamp, SHA, run ID and duration is copied from the output of the command that produced it, never typed; date runs as a command of its own (the review's; hazard 27).
+- Every command runs in the foreground, never as a background task (the review's).
+- audit.md is append-only, at the bottom (your workflow's Prompts Logging Requirements).
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript (the review's).
+- "for #N", never a closing keyword, in commits (your workflow's content-validation.md, Closing Keywords).
+- Precedence: where this block conflicts with your rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS: G4 and later groups (S2's code); any change to U4's tests or to S5's code; any lint configuration or eslint-disable comment; any timeout change; removing or stopping any container or image you did not create; opening an issue or a PR; merging, tagging; repository settings, rulesets, branch protection; any change to approved design text."
+**AI Response**: "Block recorded first. No decision line. Proceeding: record CG-TC-D8's answer, remove the nine casts, run the file, the typecheck and lint, then the gate from step 1, commit, push, CI, and stop."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G3.
+
+---
+
+## Construction — U5 trace-control G3: CG-TC-D8 answered (RV156)
+**Timestamp**: 2026-12-27T23:05:51Z
+**User Input**: "(none; the answer is the review's, recorded in the RV156 block at 2026-12-27T23:03:42Z)"
+**AI Response**: "CG-TC-D8 [Answer]: A (the review's, RV156). Recorded in plan section 9: remove the nine @typescript-eslint/no-unnecessary-type-assertion casts in packages/trace/test/read-human.test.ts, typing the two request helpers as ReadRequest and HumanReadRequest; nothing else."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G3; question CG-TC-D8 answered.
+
+---
+
+## Construction — U5 trace-control G3: the casts removed; gate-2 passed in full (RV156)
+**Timestamp**: 2026-12-27T23:25:34Z
+**User Input**: "(none; RV156 steps 3 and 4)"
+**AI Response**: "CG-TC-D8 A applied to packages/trace/test/read-human.test.ts only: agentRead typed (over: Partial<ReadRequest> = {}): ReadRequest and humanRead (over: Partial<HumanReadRequest> = {}, human = H): HumanReadRequest, the two types imported from ../src/read.ts; the eight `as never` casts on the helpers' calls and the `!` on seedItem's parent argument removed; nothing else (the `request as never` over the cases' `unknown` stays, lint does not flag it). No change beyond typing the helpers was needed. The file: 5 passed; pnpm --filter @soorma/trace typecheck exit 0; pnpm lint (whole repo) exit 0; prettier clean. Gate-2 (/tmp/gen-69e9931b/u5/g3/gate-2/), from step 1: steps 1a, 1b, 2 to 11 exit 0; step 12 pnpm test exit 0 (183 files passed, 11 skipped; 2705 tests passed, 42 skipped); step 13 exit 0 (no known vulnerabilities); step 14: S1 to S5 built, each image-packages check passed, the migration check (no env-store/migrations/ path) passed on S3, S4 and S5, S4's and S5's rawJSON self-checks passed and printed ConfigurationError without JSON.rawJSON; step 15 init, up, smoke exit 0 (S5's section included); step 15a down -v, up, stack:outage exit 0; step 16 down -v, up, build, e2e exit 0 (5 files passed, 1 skipped; 37 tests passed, 1 skipped); step 17 down -v exit 0. Plan G3.6 marked [x]; aidlc-state.md records G3 done. Next: commit G3 and its records for #65, push once, watch CI."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G3, gate.
+
+---

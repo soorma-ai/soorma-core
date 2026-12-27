@@ -1,20 +1,24 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 //
-// The agent's read (BR-TD-25 to 29; NFR-TD-10), called by S5 after admission
-// and authority (BR-TD-23, 24). One transaction: the page's keys first (the
-// keyset position, the identifiers, each item's stored size), then only the
-// page's items, then one attribution record (operation readTraces; the agent
-// with chain and origin, BR-TD-29). A failure rolls back whole: no items, no
-// record (C-1).
+// The read (BR-TD-25 to 29; NFR-TD-10), one path for two readers (M2 U5 F-1;
+// BR-TC-15, 16): the agent, called by S5 after admission and authority
+// (BR-TD-23, 24), and the human, called by S2 after its HC path and trace:read
+// (BR-TC-14). One transaction: the page's keys first (the keyset position, the
+// identifiers, each item's stored size), then only the page's items, then one
+// attribution record (operation readTraces: the agent with chain and origin,
+// BR-TD-29; or the human with the environment credential and no envelope,
+// BR-TC-15). A failure rolls back whole: no items, no record (C-1).
 //
 // - Order and page: (recorded at, trace, span); at most `limit` items (1 to
 //   512, default 512) and at most 4 MiB of items as serialized, and always at
 //   least one: an item above 4 MiB is a page of its own.
 // - The cursor: base64url of the keyset position and a SHA-256 digest of (E,
-//   the caller's logical agent, the normalized selection, the position). Sent
-//   back with another selection, by another caller, altered, or in any form but
-//   the one written, it is a CursorError, which S5 answers as
-//   malformed_request at /cursor; it is checked before the transaction.
+//   the reader: the caller's logical agent, or ['human', principal], which
+//   never equals an agent's (BR-TC-16), the normalized selection, the
+//   position). Sent back with another selection, by another reader, altered,
+//   or in any form but the one written, it is a CursorError, which S5 and S2
+//   answer as malformed_request at /cursor; it is checked before the
+//   transaction.
 // - Each item is returned as recorded, its numbers as stored (each number a
 //   JSON.rawJSON of its stored text, read with @soorma/jcs's parseRawNumbers:
 //   the departure recorded at RV118, accepted RV119), with the seven stamps
@@ -56,6 +60,27 @@ export interface ReadRequest {
   readonly limit?: number;
 }
 
+/**
+ * M2 U5 (F-1; BR-TC-15; CG-TC-D1 A): a human's read, as S2 calls it: the principal and the
+ * environment credential presented, and no envelope. The agent's ReadRequest is unchanged.
+ */
+export interface HumanReadRequest {
+  readonly requestId?: string;
+  readonly environment: Environment;
+  /** The reading human, verified, and the environment credential presented. */
+  readonly human: {
+    readonly principal: string;
+    readonly credential: { readonly kind: 'environmentCredential'; readonly id: string };
+  };
+  readonly selection: Selection;
+  readonly cursor?: string;
+  readonly limit?: number;
+}
+
+type AnyReadRequest = ReadRequest | HumanReadRequest;
+
+const isHuman = (request: AnyReadRequest): request is HumanReadRequest => 'human' in request;
+
 export interface ReadPage {
   /** Each `{ resource, scope, span }`, with numbers as raw JSON: serialize with JSON.stringify. */
   readonly items: readonly unknown[];
@@ -63,7 +88,7 @@ export interface ReadPage {
 }
 
 export interface ReadDeps {
-  /** E's store, as soorma_env_plane. */
+  /** E's store, as the caller's role: soorma_env_plane (S5) or soorma_env_app (S2). */
   readonly store: Store;
   readonly clock: Clock;
   readonly sponsorOf: (
@@ -103,26 +128,27 @@ function normalized(selection: Selection): unknown {
   };
 }
 
-function digest(request: ReadRequest, p: Position): string {
+function digest(request: AnyReadRequest, p: Position): string {
   const e = request.environment;
   const input = [
     e.organization,
     e.project,
     e.environment,
-    request.agent.registration,
+    // BR-TC-16: a human's reader input is an array, which never equals an agent's string.
+    isHuman(request) ? ['human', request.human.principal] : request.agent.registration,
     normalized(request.selection),
     [p.recordedUs, p.traceId, p.spanId],
   ];
   return createHash('sha256').update(canonicalize(input).bytes).digest('base64url');
 }
 
-function cursorOf(request: ReadRequest, p: Position): string {
+function cursorOf(request: AnyReadRequest, p: Position): string {
   const payload = [p.recordedUs, p.traceId, p.spanId, digest(request, p)];
   return Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');
 }
 
 /** The cursor's position, or CursorError: only the exact text this read writes is accepted. */
-function positionOf(request: ReadRequest, cursor: string): Position {
+function positionOf(request: AnyReadRequest, cursor: string): Position {
   let payload: unknown;
   try {
     payload = JSON.parse(Buffer.from(cursor, 'base64url').toString('utf8'));
@@ -186,13 +212,16 @@ function render(environment: Environment, row: ItemRow): unknown {
   return item;
 }
 
-export async function readItems(deps: ReadDeps, request: ReadRequest): Promise<ReadPage> {
+export async function readItems(
+  deps: ReadDeps,
+  request: ReadRequest | HumanReadRequest,
+): Promise<ReadPage> {
   const limit = request.limit ?? PAGE_ITEMS;
   if (!Number.isInteger(limit) || limit < 1 || limit > PAGE_ITEMS) {
     throw new RangeError(`limit is 1 to ${PAGE_ITEMS}`);
   }
   const after = request.cursor === undefined ? undefined : positionOf(request, request.cursor);
-  const { environment, selection, agent } = request;
+  const { environment, selection } = request;
   const env = environmentParams(environment);
   const at = [after?.recordedUs ?? null, after?.traceId ?? null, after?.spanId ?? null];
 
@@ -237,23 +266,41 @@ export async function readItems(deps: ReadDeps, request: ReadRequest): Promise<R
       last = row;
     }
 
-    const sponsor = await deps.sponsorOf(tx, environment, agent.registration);
-    if (sponsor === undefined) throw new Error('no registration for a verified agent');
-    await recordAttribution(tx, {
-      id: newRecordId(),
-      recordedAt: deps.clock.now(),
-      ...(request.requestId ? { requestId: request.requestId } : {}),
-      environment,
-      operation: 'readTraces',
-      actor: {
-        kind: 'agent',
-        registration: agent.registration,
-        instance: agent.instance,
-        sponsor,
-        credential: { kind: agent.credential.kind, id: agent.credential.id },
-      },
-      envelope: request.envelope,
-    });
+    if (isHuman(request)) {
+      // BR-TC-15: the human's record, no envelope; sponsorOf is never called for a human.
+      const { human } = request;
+      await recordAttribution(tx, {
+        id: newRecordId(),
+        recordedAt: deps.clock.now(),
+        ...(request.requestId ? { requestId: request.requestId } : {}),
+        environment,
+        operation: 'readTraces',
+        actor: {
+          kind: 'human',
+          principal: human.principal,
+          credential: { kind: human.credential.kind, id: human.credential.id },
+        },
+      });
+    } else {
+      const { agent } = request;
+      const sponsor = await deps.sponsorOf(tx, environment, agent.registration);
+      if (sponsor === undefined) throw new Error('no registration for a verified agent');
+      await recordAttribution(tx, {
+        id: newRecordId(),
+        recordedAt: deps.clock.now(),
+        ...(request.requestId ? { requestId: request.requestId } : {}),
+        environment,
+        operation: 'readTraces',
+        actor: {
+          kind: 'agent',
+          registration: agent.registration,
+          instance: agent.instance,
+          sponsor,
+          credential: { kind: agent.credential.kind, id: agent.credential.id },
+        },
+        envelope: request.envelope,
+      });
+    }
 
     const more = items.length < keys.length;
     return {
