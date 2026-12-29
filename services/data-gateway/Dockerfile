@@ -13,7 +13,7 @@
 # - No migrations: env-store's migrations/ is never copied, so none can ship.
 #   {env}-migrate (S2's image) applies 0003 and 0004 (D-ID-AC-04)
 
-FROM node:26.15.0@sha256:dbb2466ce9312874d6fb2e7424c0b85a11ba3da17d1c322d0760c78c47d031ff AS build
+FROM node:26.15.1@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21 AS build
 WORKDIR /src
 RUN npm install --global --ignore-scripts pnpm@12.18.0
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json tsconfig.build.json ./
