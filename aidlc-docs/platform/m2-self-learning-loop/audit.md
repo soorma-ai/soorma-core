@@ -15640,3 +15640,118 @@ OUT OF BOUNDS: merging and tagging; settings, rulesets and branch protection; th
 **Context**: Construction, U5 trace-control, Code Generation Part 2 G6.3 gate.
 
 ---
+
+## Construction — U5 trace-control G6.3 and G6.4: committed, CI green, code PR 91 CHECKS_GREEN; completion message (RV170 steps 5 to 7)
+**Timestamp**: 2026-12-29T07:56:32Z
+**User Input**: "(none; RV170 steps 5 to 7)"
+**AI Response**: "G6 was committed on dev with G5's records as b9598f39dea946e00da2b6e9e6b879b2d2157d8b ('U5 trace-control G6: the e2e, the code summary and the matrices, for #65'; message checked with closing_keywords.py, as written and joined, exit 0 each) and pushed: git rev-parse HEAD origin/dev gives b9598f3 for both. gh run list --commit printed run 52474660767. gh run watch --exit-status exit 0. gh run view: headSha b9598f39dea946e00da2b6e9e6b879b2d2157d8b, conclusion success; jobs: Build, check, and test success; Changed files success; SBOM for main's commit skipped; Dependency review skipped; Images, image secret scans, stack smoke test, and the S1-stopped demonstration success. G6.4: the title, the body and the 7 commit messages in origin/main..dev were checked with closing_keywords.py, as written and joined, exit 0 each. gh pr create --body-file printed https://github.com/soorma-ai/soorma-core/pull/91. gh pr view 91: number 91, state OPEN, headRefOid b9598f39dea946e00da2b6e9e6b879b2d2157d8b, baseRefName main, mergeStateStatus BLOCKED while the checks ran, closingIssuesReferences []. One gh pr checks 91 --watch, exit 0. Each check: PR run 52475853586: Images, image secret scans, stack smoke test, and the S1-stopped demonstration SUCCESS; Build, check, and test SUCCESS; Changed files SUCCESS; Dependency review SUCCESS; SBOM for main's commit SKIPPED. cla-assistant 52475853921 SUCCESS. Push run 52474660767: Images SUCCESS; Build, check, and test SUCCESS; Changed files SUCCESS; SBOM SKIPPED; Dependency review SKIPPED. After the checks, mergeStateStatus CLEAN and closingIssuesReferences []. Not merged. Code PR state recorded in aidlc-state.md as CHECKS_GREEN. G6.1 to G6.4 are marked [x]. Presenting Code Generation's standardized 2-option completion message, and stopping for the human's approval."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 complete; code PR (pr-checkpoint §5A); approval prompt.
+
+---
+
+## Construction — U5 trace-control Code Generation: the gate answer (RV171, reviewer block received)
+**Timestamp**: 2026-12-29T17:49:00Z
+**User Input**: "soorma-core M2, RV171: U5 Code Generation verified complete (PR #91 open, CLEAN, green); record the human's gate answer, push nothing, then stop
+
+VERIFIED STATE (review, 2026-12-29)
+- In soorma-core, HEAD = origin/dev = b9598f39dea946e00da2b6e9e6b879b2d2157d8b ("U5 trace-control G6: the e2e, the code summary and the matrices, for #65"). origin/main = 223a9d5af005c1eac06015164fba686a2ba4e691, and dev contains main.
+- PR soorma-ai/soorma-core#91, "M2 U5 trace-control: S2's trace settings and human reads (code), for #65", dev to main:
+  - state OPEN; headRefOid b9598f3; baseRefOid 223a9d5, which is main's current head;
+  - mergeStateStatus CLEAN; closingIssuesReferences [];
+  - every check SUCCESS or SKIPPED, with cla-assistant SUCCESS.
+- The PR body and the 7 commit messages since main pass the closing-keyword check, and all 7 carry the Co-Authored-By trailer.
+- git status shows only aidlc-state.md and audit.md (G6's end), uncommitted.
+- The merge of #91 is the human's, carried out by the review on the human's confirmation of that merge. It waits on the gate answer below.
+
+HUMAN DECISION: approved
+
+STEPS
+1. First, before any read or fetch, run date -u +"%Y-%m-%dT%H:%M:%SZ" as a command of its own. Then append this whole block, as sent, to /Users/amit/ws/github/soorma-ai/soorma-core/aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Use cat >> with a QUOTED heredoc (<<'EOF'), copy the timestamp from that output, and keep the text unescaped, word for word. Quote the decision line in your reply.
+2. If the decision line still holds the placeholder "<in your own words>", it is no decision: record that, change nothing else, and stop.
+3. Otherwise, log the human's answer to U5's Code Generation completion message in audit.md as your workflow requires (CLAUDE.md, Code Generation step 7).
+   - If it approves: mark U5's Code Generation approved in aidlc-state.md, naming PR #91 as awaiting the review's merge.
+   - If it requests changes: record what it asks, and stop for a block that drives the change.
+4. Commit nothing and push nothing: a push to dev moves #91's head after the review checked it. Your records ride with the post-merge sync commit.
+5. Stop and report:
+   - the decision line as quoted;
+   - git status;
+   - git rev-parse HEAD origin/dev, which must still be b9598f3.
+
+RULES AND WHERE THEY COME FROM
+- Workflow (CLAUDE.md, Code Generation steps 6 and 7): wait for explicit approval, and log the response with its complete raw input. Audit entries go at the bottom of audit.md, appended, with the timestamp from date run alone.
+- The review's:
+  - A reply quotes the block's decision line only when the block has one, and never writes one of its own (hazard 36).
+  - Every command runs in soorma-core: use absolute paths, or begin the command with cd /Users/amit/ws/github/soorma-ai/soorma-core.
+  - Copy every timestamp and SHA from the output of the command that produced it (hazard 27).
+  - A refused command is a stop, never retried in another form (hazard 4).
+- No real secret anywhere. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Precedence: where this block conflicts with your rules, the rules win. Stop and report the conflict.
+
+OUT OF BOUNDS: merging and tagging; any commit or push; settings, rulesets and branch protection; the open Dependabot PRs; starting U6 or Build and Test; any code or test edit."
+**AI Response**: "Block recorded first. The decision line is \"HUMAN DECISION: approved\", with no placeholder. Logging the approval and marking U5's Code Generation approved; nothing committed or pushed."
+**Context**: Construction, U5 trace-control, Code Generation completion message; gate answer received.
+
+---
+
+## Construction — U5 trace-control Code Generation: APPROVED (RV171)
+**Timestamp**: 2026-12-29T17:49:25Z
+**User Input**: "HUMAN DECISION: approved"
+**AI Response**: "The human's answer to U5 trace-control's Code Generation completion message is approval (Continue to Next Stage). aidlc-state.md now marks U5's Code Generation APPROVED, with code PR 91 CHECKS_GREEN and awaiting the review's merge on the human's confirmation. Nothing committed or pushed (RV171 step 4): these records ride with the post-merge sync commit. U6 not started."
+**Context**: Construction, U5 trace-control, Code Generation approval (CLAUDE.md, Code Generation step 7).
+
+---
+
+## Construction — U5 trace-control: code PR 91 merged; sync dev, commit records (RV172, reviewer block received)
+**Timestamp**: 2026-12-29T17:55:49Z
+**User Input**: "soorma-core M2, RV172: U5 code PR #91 merged as e8ae27d; sync dev to main, commit U5's records, then stop before U6
+
+VERIFIED STATE (review, 2026-12-29)
+- PR soorma-ai/soorma-core#91 is MERGED (2026-12-29T17:54:16Z). The review merged it on the human's confirmation, with gh pr merge 91 --merge --match-head-commit b9598f3.
+  - The merge commit is e8ae27d2db4407792e59270480a3e1fd66b41fdd on origin/main, with parents 223a9d5 and b9598f3.
+  - Its tree, db1cea5, equals b9598f3's, the tree CI tested.
+- Issues #64 and #65 are still OPEN.
+- The human approved U5's Code Generation ("approved", RV171). You recorded it at 2026-12-29T17:49:25Z, uncommitted.
+- origin/dev = b9598f39dea946e00da2b6e9e6b879b2d2157d8b. git status shows only aidlc-state.md and audit.md modified.
+
+STEPS
+1. First, before any read or fetch, run date -u +"%Y-%m-%dT%H:%M:%SZ" as a command of its own. Then append this whole block, as sent, to /Users/amit/ws/github/soorma-ai/soorma-core/aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Use cat >> with a QUOTED heredoc (<<'EOF'), copy the timestamp from that output, and keep the text unescaped, word for word.
+2. Sync: git fetch; on dev, git merge --ff-only origin/main; then git push origin dev.
+   - If the fast-forward fails, stop. Never make a merge commit.
+   - Show git rev-parse HEAD origin/dev origin/main: all three must be e8ae27d.
+3. Record the merge in aidlc-state.md (U5 COMPLETE; code PR 91 MERGED as e8ae27d; next, U6 memory-control) and in audit.md. Copy e8ae27d from your own git output.
+4. Commit only aidlc-state.md and audit.md on dev, with a message like "aidlc(m2): U5 trace-control code PR 91 merged as e8ae27d; U5 complete, for #65". Then push.
+   - Find the run with gh run list --commit <the new SHA>, and use only an ID that command printed.
+   - Wait in the foreground: gh run watch <id> --exit-status > /tmp/gen-69e9931b/u5/sync-ci-watch.log 2>&1, then gh run view <id> --json headSha,conclusion,jobs. A failing CI run is a stop.
+5. Stop and report:
+   - git rev-parse HEAD origin/dev origin/main after the sync, and after the commit;
+   - the commit SHA;
+   - the CI run ID, its headSha, and each job's name and conclusion;
+   - git status;
+   - anything you decided without asking.
+   Don't start U6: its first block comes next.
+
+RULES AND WHERE THEY COME FROM
+- Workflow (CLAUDE.md, Prompts Logging Requirements; Plan-Level Checkbox Enforcement): audit entries go at the bottom of audit.md, appended, with the timestamp from date run alone; record stage progress in aidlc-state.md.
+- The review's:
+  - After a merge, the first step is the fast-forward, never a merge commit (hazard 16).
+  - Every command runs in soorma-core: use absolute paths, or begin the command with cd /Users/amit/ws/github/soorma-ai/soorma-core.
+  - Copy every timestamp, SHA and run ID from the output of the command that produced it (hazard 27).
+  - A refused command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Never write a decision line of your own (hazard 36).
+- Commits (project conventions): say "for #65", never a closing keyword. End with Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>. Put the message inline, with a heredoc to git commit -F -.
+- No real secret anywhere. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Precedence: where this block conflicts with your rules, the rules win. Stop and report the conflict.
+
+OUT OF BOUNDS: merging and tagging; settings, rulesets and branch protection; the open Dependabot PRs; any code or test edit; starting U6 or Build and Test; closing or editing issues."
+**AI Response**: "Block recorded first. Fast-forwarding dev to origin/main, then recording the merge and committing the records."
+**Context**: Construction, U5 trace-control, post-merge sync.
+
+---
+
+## Construction — U5 trace-control COMPLETE: code PR 91 merged, dev synced (RV172 steps 2 and 3)
+**Timestamp**: 2026-12-29T17:56:30Z
+**User Input**: "(none; RV172 steps 2 and 3)"
+**AI Response**: "git fetch origin exit 0; on dev, git merge --ff-only origin/main: 'Updating b9598f3..e8ae27d, Fast-forward', exit 0; git push origin dev: b9598f3..e8ae27d, exit 0. git rev-parse HEAD origin/dev origin/main: e8ae27d2db4407792e59270480a3e1fd66b41fdd for all three. gh pr view 91: state MERGED, mergedAt 2026-12-29T17:54:16Z, mergeCommit e8ae27d2db4407792e59270480a3e1fd66b41fdd, closingIssuesReferences []. git log: e8ae27d's parents 223a9d5af005c1eac06015164fba686a2ba4e691 and b9598f39dea946e00da2b6e9e6b879b2d2157d8b, tree db1cea5, equal to b9598f3's tree. aidlc-state.md: U5 trace-control COMPLETE; its Code Generation line and the Code PR entry record PR 91 MERGED as e8ae27d; next, U6 memory-control, not started."
+**Context**: Construction, U5 trace-control complete; post-merge sync.
+
+---
