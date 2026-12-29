@@ -17,6 +17,10 @@ in
 | `grantToHuman`               | `POST /grants`                                  | A human holding `grant:human` here grants accepted permissions to a principal of the same organization (a self-grant is allowed, and recorded)                                                                                                                                                                                             |
 | `registerAgent`              | `POST /registrations`                           | A human holding `agent:register` here registers a logical agent they sponsor: its standing set must lie within what they hold, with no human-only permission, and its re-broadening declaration within the standing set. What they held is recorded as the ceiling snapshot. The identifier is the client's, unique here, and never reused |
 | `issueRegistrationSecret`    | `POST /registration-secrets`                    | The agent's sponsor, or an Admin here (`grant:human` and `human:manage`), holding `agent:register`, gets a registration secret, returned once (`Cache-Control: no-store`). At most 10 are active per registration                                                                                                                          |
+| `registerHuman`              | `POST /humans`                                  | A human holding `human:manage` here registers a principal of the environment's organization: it is created pending, holding no grant, with single-use enrollment material returned once, for its first authentication at S1. A principal that already exists is refused, and no material is issued                                         |
+| `setTraceSettings`           | `POST /trace-settings`                          | A human holding `trace:configure` here changes the environment's sampling, capture, or both. The change takes effect from S2's time at the write, never earlier, so no recorded item changes; a setting the body does not name keeps its value. It is recorded, and the answer is the settings it left                                     |
+| `readTraceSettings`          | `GET /trace-settings`                           | A human holding `trace:configure` or `trace:read` here reads the settings in effect, each with when it took effect and who set it; a setting never changed reads its default, with both null. The read is recorded                                                                                                                         |
+| `readTraces`                 | `POST /trace-reads`                             | A human holding `trace:read` here reads the environment's recorded items, with S5's selection and pages and no draft: a trace or a window, at most 512 items and 4 MiB a page. The read is recorded                                                                                                                                        |
 
 **A credential works only in the environment that issued it.** It is signed with that
 environment's own key, carries its organization, project, and environment, and is checked
@@ -127,6 +131,18 @@ is opened. **It never goes into the repository.** Delete a dump when you no long
 - Replication, point-in-time recovery, and off-host, encrypted backups are not part of the local
   stack; they belong to the first hosted deployment
 
+### Trace settings and human reads
+
+`setTraceSettings`, `readTraceSettings` and `readTraces` (M2 U5) read and write the
+environment's trace tables, which S5 records into:
+
+| Topic                             | Note                                                                                                                                                                                                                        |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **The limits**                    | 1 human trace read in flight, inside the 64 requests, a 1 s wait; the settings write's 5 s deadline; past either, `503 unavailable` with `Retry-After: 5`, logged as `throttle.refused` with the code `reads` or `deadline` |
+| **When a change takes effect**    | From the time S2 records it; never scheduled, back-dated or cancelled. Ingest picks it up within the write's window                                                                                                         |
+| **The store down**                | Every trace operation is `unavailable` (503, `Retry-After: 5`), and nothing is written                                                                                                                                      |
+| **Upgrading a local stack to U5** | `0009` applies at the next `pnpm stack:up`, through its migrate step; nothing to re-create, since U5 adds no role                                                                                                           |
+
 ## What it keeps, and what it does not
 
 - Credential records, grants, registrations, registration secrets, and an attribution record
@@ -147,7 +163,7 @@ is opened. **It never goes into the repository.** Delete a dump when you no long
 | `src/main.ts`         | S2: configuration, the key ring, the store, the first grant, the verify-key cache, two listeners |
 | `src/migrate.ts`      | `{env}-migrate`: the one-shot migration run, as the migrator role                                |
 | `src/healthcheck.ts`  | The Compose healthcheck (the image has no shell)                                                 |
-| `src/edge/`           | The six operations, in the check order                                                           |
+| `src/edge/`           | The ten operations, in the check order                                                           |
 | `src/org-level.ts`    | The calls to S1's internal listener: signed, over TLS 1.3, to the local CA only                  |
 | `src/verify-keys.ts`  | S1's verify keys: fetched every 5 minutes, and on an unknown key at most once every 30 seconds   |
 | `src/throttle.ts`     | The request limit                                                                                |

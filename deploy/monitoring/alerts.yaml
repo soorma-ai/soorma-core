@@ -141,13 +141,14 @@ rules:
     description: An environment's store could not be read or written.
 
   # Since M2 U4, S5's overloads too (NFR-TD-17), each naming its limit as its code:
-  # `requests`, `bytes`, `reads` or `deadline`. The rule counts every code (CG-TD-E7 A).
+  # `requests`, `bytes`, `reads` or `deadline`. Since M2 U5, S2's trace limits too
+  # (NFR-TC-15): `reads` and `deadline`. The rule counts every code (CG-TD-E7 A).
   - id: throttle-refused
     event: throttle.refused
     groupBy: environment
     threshold: { count: 1, windowMinutes: 5 }
     severity: warning
-    description: An environment's S2 refused requests at its limit on concurrent calls to S1, or its S4 or S5 at one of its own limits.
+    description: An environment's S2 refused requests at its limit on concurrent calls to S1 or one of its trace limits, or its S4 or S5 at one of its own limits.
 
   # Each environment's S2, U5's registration operations (NFR-AR-19; NP-AR-07). The
   # rule format has no reason filter, so attempted escalation (ceiling_exceeded,
@@ -274,3 +275,29 @@ rules:
     threshold: { count: 20, windowMinutes: 5 }
     severity: warning
     description: A burst of trace reads refused at one reason (S5's check steps, the grants, or the body form).
+
+  # Each environment's S2, M2 U5's trace settings and the human's trace read
+  # (Infrastructure Design §9; TC-ID-Q1 B, Q2 A), per human by pseudonym.
+  # trace_settings.refused with condition_not_met (a clock that went back) and
+  # trace_settings.set carry no rule.
+  - id: trace-settings-refused
+    event: trace_settings.refused
+    groupBy: pseudonym
+    codes: [forbidden]
+    threshold: { count: 1, windowMinutes: 15 }
+    severity: warning
+    description: A human was refused a change to an environment's trace settings they asked to make.
+
+  - id: trace-settings-read-denied-repeated
+    event: trace_settings.read_denied
+    groupBy: pseudonym
+    threshold: { count: 5, windowMinutes: 15 }
+    severity: warning
+    description: Repeated refusals of one human's reads of an environment's trace settings.
+
+  - id: traces-human-read-denied-repeated
+    event: traces.human_read_denied
+    groupBy: pseudonym
+    threshold: { count: 5, windowMinutes: 15 }
+    severity: warning
+    description: Repeated refusals of one human's trace reads at an environment's S2.

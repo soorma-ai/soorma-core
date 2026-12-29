@@ -46,7 +46,10 @@ export interface Reply {
   headers: IncomingHttpHeaders;
 }
 
-/** A POST to one of the stack's edges: S1 on 8441 by default; E's S2 on 8442, E2's on 8443. */
+/**
+ * A request to one of the stack's edges: S1 on 8441 by default; E's S2 on 8442, E2's on 8443.
+ * A POST unless `method` says GET (M2 U5, S-5: S2's readTraceSettings).
+ */
 export function call(
   path: string,
   options: {
@@ -57,6 +60,8 @@ export function call(
     port?: number;
     /** M2 U4 (E-23): further headers, merged over the defaults (S5's version headers). */
     headers?: Record<string, string>;
+    /** M2 U5 (S-5): the method; POST by default, so every earlier call is unchanged. */
+    method?: 'GET' | 'POST';
   } = {},
 ): Promise<Reply> {
   const ca = options.ca === undefined ? readFileSync(join(SECRETS, 'stack-ca.pem')) : options.ca;
@@ -66,7 +71,7 @@ export function call(
         host: 'localhost',
         port: options.port ?? 8441,
         path,
-        method: 'POST',
+        method: options.method ?? 'POST',
         agent: false,
         ...(ca ? { ca } : {}),
         ...(options.maxVersion ? { maxVersion: options.maxVersion } : {}),
@@ -287,4 +292,42 @@ export const readTracesAt = (
     token: credential,
     body: { draft: planeDraft(), ...selection },
     headers: { 'soorma-contract-version': PLANE_HEADERS['soorma-contract-version'] },
+  });
+
+/** M2 U5 (S-5): S2's trace operations at contract 0.2.0, a human's environment credential. */
+const CONTROL_TRACE_HEADERS = { 'soorma-contract-version': '0.2.0' } as const;
+
+/** A human's trace read at an environment's S2: the selection only, no draft. */
+export const humanReadTracesAt = (
+  env: 'e' | 'e2',
+  credential: string,
+  selection: Record<string, unknown>,
+): Promise<Reply> =>
+  call('/trace-reads', {
+    port: CONTROL_GATEWAY[env],
+    token: credential,
+    body: selection,
+    headers: CONTROL_TRACE_HEADERS,
+  });
+
+/** The trace settings in effect at an environment's S2 (a GET, no body). */
+export const readTraceSettingsAt = (env: 'e' | 'e2', credential: string): Promise<Reply> =>
+  call('/trace-settings', {
+    port: CONTROL_GATEWAY[env],
+    token: credential,
+    method: 'GET',
+    headers: CONTROL_TRACE_HEADERS,
+  });
+
+/** A change to an environment's trace settings at its S2. */
+export const setTraceSettingsAt = (
+  env: 'e' | 'e2',
+  credential: string,
+  change: { sampling?: { threshold: string }; capture?: string },
+): Promise<Reply> =>
+  call('/trace-settings', {
+    port: CONTROL_GATEWAY[env],
+    token: credential,
+    body: change,
+    headers: CONTROL_TRACE_HEADERS,
   });

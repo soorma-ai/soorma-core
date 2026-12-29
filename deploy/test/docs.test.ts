@@ -3,11 +3,19 @@
 // The operations notes (U4 Infrastructure Design §10; TC-EHA-081): S1's
 // signing-key rotation keeps "wait at least 5 minutes" at its step 2, with the
 // reason, so the note cannot drift silently from S2's 5-minute verify-key
-// refresh (NFR-EHA-08). S2's README keeps its three operations sections, and
-// U5's backup and restore section (TC-AR-055).
+// refresh (NFR-EHA-08). S2's README keeps its operations sections, U5's backup
+// and restore section (TC-AR-055), and M2 U5's trace notes, whose values are
+// checked against S2's code (U5 Infrastructure Design §11).
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import {
+  PERMIT_WAIT_MS,
+  REQUEST_PERMITS,
+  RETRY_AFTER_SECONDS,
+  SETTINGS_WRITE_DEADLINE_MS,
+  TRACE_READ_PERMITS,
+} from '../../services/control-gateway/src/settings.ts';
 
 const root = resolve(import.meta.dirname, '../..');
 const read = (path: string): string => readFileSync(join(root, path), 'utf8');
@@ -52,14 +60,38 @@ describe("TC-EHA-081: S1's README says wait at least 5 minutes in its rotation s
 describe("S2's README keeps its operations notes", () => {
   const readme = read('services/control-gateway/README.md');
 
-  it('has its three Operations sections', () => {
+  it('has its Operations sections', () => {
     expect(readme).toMatch(/^## Operations$/m);
     for (const heading of [
       "Rotating E's minting key",
       "Rotating E's caller key",
       'When the organization level is down',
+      'Trace settings and human reads',
     ])
       expect(section(readme, heading), heading).toBeDefined();
+  });
+
+  it("M2 U5: the trace notes state S2's limits as its code holds them (Infrastructure Design §11)", () => {
+    const flat = (section(readme, 'Trace settings and human reads') ?? '').replace(/\s+/g, ' ');
+    const human = `${TRACE_READ_PERMITS} human trace read${TRACE_READ_PERMITS === 1 ? '' : 's'}`;
+    expect(flat).toContain(`${human} in flight`);
+    expect(flat).toContain(`inside the ${REQUEST_PERMITS} requests`);
+    expect(flat).toContain(`a ${PERMIT_WAIT_MS / 1000} s wait`);
+    expect(flat).toContain(`the settings write's ${SETTINGS_WRITE_DEADLINE_MS / 1000} s deadline`);
+    expect(flat).toContain(`\`Retry-After: ${RETRY_AFTER_SECONDS}\``);
+    expect(flat).toContain('never scheduled, back-dated or cancelled');
+    expect(flat).toContain('`0009`');
+  });
+
+  it("lists each of S2's operations in its table", () => {
+    for (const operation of [
+      'registerHuman',
+      'setTraceSettings',
+      'readTraceSettings',
+      'readTraces',
+    ])
+      expect(readme, operation).toMatch(new RegExp(`^\\| \`${operation}\` +\\|`, 'm'));
+    expect(readme).toContain('The ten operations, in the check order');
   });
 });
 
