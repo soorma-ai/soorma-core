@@ -68,6 +68,12 @@ events:
   - spans.refused
   - spans.dropped
   - traces.read_denied
+  # Each environment's S2, M2 U5's trace settings and the human's trace read
+  # (D-ID-TC-08). traces.human_read_denied is distinct from S5's traces.read_denied.
+  - trace_settings.set
+  - trace_settings.refused
+  - trace_settings.read_denied
+  - traces.human_read_denied
 
 rules:
   - id: auth-failed-repeated

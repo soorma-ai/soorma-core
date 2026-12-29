@@ -221,6 +221,13 @@ jobs:
       - name: Check the S2 image's file system for secrets, and its installed packages
         run: node tools/checks/run.ts secrets image-packages --image soorma/control-gateway:local --forbid @soorma/org-identity
 
+      # M2 U5 (CG-TC-A3 A; CG-TC-E5 A): S2's JSON.rawJSON self-check, as S5's,
+      # run in the image itself, and refusing there once JSON.rawJSON is removed.
+      - name: Run S2's JSON.rawJSON self-check in its image
+        run: |
+          docker run --rm soorma/control-gateway:local --input-type=module -e "const m = await import('/app/dist/raw-json-check.js'); m.checkRawJson(); console.log('S2 self-check passed in the image')"
+          docker run --rm soorma/control-gateway:local --input-type=module -e "delete JSON.rawJSON; const m = await import('/app/dist/raw-json-check.js'); try { m.checkRawJson(); process.exit(1); } catch (e) { console.log('without JSON.rawJSON: ' + e.name); }"
+
       # U6 Infrastructure Design §3, §17 (D-ID-AC-01, 18; TC-AC-083): S3's image,
       # its secret scan, and its installed packages: no organization-level code,
       # no human identity resolution, no evaluator, and no migrations.

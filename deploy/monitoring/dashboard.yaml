@@ -83,6 +83,27 @@ panels:
     events: [human.registration_refused]
     groupBy: environment
     windowMinutes: 60
+  # M2 U5's trace settings and the human's trace read (D-ID-TC-08; Infra §9).
+  - id: trace-settings-set
+    title: Trace settings changed, by environment
+    events: [trace_settings.set]
+    groupBy: environment
+    windowMinutes: 60
+  - id: trace-settings-refused
+    title: Trace settings changes refused, by environment
+    events: [trace_settings.refused]
+    groupBy: environment
+    windowMinutes: 60
+  - id: trace-settings-read-denied
+    title: Trace settings reads denied, by environment
+    events: [trace_settings.read_denied]
+    groupBy: environment
+    windowMinutes: 60
+  - id: traces-human-read-denied
+    title: Human trace reads denied, by environment
+    events: [traces.human_read_denied]
+    groupBy: environment
+    windowMinutes: 60
   # U5's registration operations (NFR-AR-18, 19).
   - id: registrations
     title: Registrations and refusals, by environment

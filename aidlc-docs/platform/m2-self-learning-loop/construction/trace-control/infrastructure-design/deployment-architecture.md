@@ -65,6 +65,6 @@ next `pnpm stack:up` with nothing re-created, since U5 adds no role.
 |---|---|---|
 | `setTraceSettings` | S2's 64 request permits (1 s); the 5 s write deadline | One transaction: advisory lock on E, latest row, attribution record, row, view |
 | `readTraceSettings` | S2's 64 request permits | One transaction: the view, one attribution record |
-| `readTraces` (human) | S2's 64 request permits, then 4 read permits (1 s) | One transaction: `readItems`' keyset query and items, one attribution record |
+| `readTraces` (human) | S2's 64 request permits, then 4 read permits (1 s) | One transaction: `readItems`' keyset query and items, one attribution record *Pointer note (Code Generation, CG-TC-F1 A; RV159, 2026-12-28T08:59:11Z): S2 runs **1** read permit (`TRACE_READ_PERMITS`), not 4: with 4, G4.8 measured 256.0 MiB, above 230.4 MiB (CG-TC-F1). The wording here is kept as approved; the 1 s wait and 503 stand; see U5 `infrastructure-design.md` §7* |
 
 Each overload or deadline is `unavailable` (503, `Retry-After: 5`), nothing written (NFR-TC-15).

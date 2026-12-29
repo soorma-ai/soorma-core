@@ -14672,3 +14672,434 @@ OUT OF BOUNDS: G4 and later groups (S2's code); any change to U4's tests or to S
 **Context**: Construction, U5 trace-control, Code Generation Part 2 G3, gate.
 
 ---
+
+## Construction — U5 trace-control G4: build S2's three operations (RV157, reviewer block received)
+**Timestamp**: 2026-12-28T01:40:31Z
+**User Input**: "soorma-core M2, RV157: U5 G3 committed as 2e9c47e and green; build G4 (S2: three operations, limits, events, self-check, image, memory measurement) test-first, gate, commit and stop
+
+VERIFIED STATE (review, 2026-12-27; each fact checked at its source)
+- origin/dev = HEAD = 2e9c47eb36fc336b58af910d286ae5077c3d6ad3 (G3, packages/trace), on origin/dev; git status clean. git diff --stat 6c41f3f..2e9c47e: 16 files, 1804 insertions, 48 deletions; under packages/trace/test and services/plane-gateway/test only six added files. Its message carries the trailer; the closing-keyword checker finds none.
+- Push CI run 52187936372 on 2e9c47e: success. Build, check, and test success; Changed files success; Images, image secret scans, stack smoke test, and the S1-stopped demonstration success; Dependency review and SBOM for main's commit skipped.
+- Your compaction read-back came first (audit.md line 14620, 2026-12-27T23:03:42Z).
+- Not yet recorded: G3's push and CI result in audit.md; and aidlc-state.md's U5 Code Generation line (:420) records neither G2 nor G3 (your own flag).
+
+STEPS
+1. First, before any read or fetch: run date -u +"%Y-%m-%dT%H:%M:%SZ" as a command of its own, then append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input, with cat >> and a QUOTED heredoc (<<'EOF'), the timestamp copied from that output, the text unescaped, word for word. This block has no decision line: G4 runs under the approved plan, its answers (CG-TC-A1, A3, A5, B1, RV144-Q1, RV145-Q1) and RV143-Q1 A's pacing.
+   COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards is the read-back of this block from audit.md, before any other command or edit.
+2. Records: log G3's push (6c41f3f..2e9c47e) and CI run 52187936372's result in audit.md; bring aidlc-state.md's U5 Code Generation line (:420) up to date with G1 to G3 and their commits.
+3. Unit Initialization and the L1 gate where your workflow requires them; report the counts.
+4. G4 as plan section 2 words it (G4.1 to G4.7): read the whole group first, including S2's edge handlers, its security log and its tests, S5's raw-json-check and Dockerfile, and ci.yml's S5 steps; collect every open point; if there are any, stop once, most critical first, with your recommendation on each, before any change.
+5. Test-first: each step's tests shown failing before the code with their failing assertions, then passing; G4.6's self-check red against a runtime with JSON.rawJSON deleted. M1's and U3's S2 operations keep their body handling (CG-TC-B1 A): their tests pass unedited. S2 builds each HumanReadRequest from the verified principal and the presented credential only, never by spreading or copying the request body (the review's, from G3: read.ts picks the human path by the presence of a human member); add a test that a body carrying a human or agent member is refused at step 6 and reaches no read.
+6. The lockfile (CG-TC-A5 A): run pnpm install once, show the pnpm-lock.yaml diff; it holds only the services/control-gateway importer's new link to packages/trace, no packages: or snapshots: change, or stop. Then --frozen-lockfile and check:deps.
+7. ci.yml (CG-TC-A3 A): S2's two self-check steps exactly in S5's form (ci.yml:285 to :288 as merged), placed after S2's image build; show the diff. No other workflow change.
+8. G4.8, the memory measurement (RV144-Q1 A): on the stack with G4's S2, pnpm stack:control-memory with each phase's memory.peak (S2 idle; four concurrent human reads of U2's maximum-size single item; four of maximum pages). Record them. A peak above 230.4 MiB is a stop: report it and do not commit; the limit is never raised (RV139-Q1 A).
+9. The pre-commit gate in CI's order (plan section 4, steps 1 to 17 with 15a; images S1 to S5 with S2's self-check), split to fit the command timeout. Before it, run lint and the typecheck on the group's changed files. Every removal names a literal target (RV149-Q1 A). Any failure is a stop; report it, do not rerun.
+10. Commit G4 and its records; each message ends with "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>", says "for #65", and uses no closing keyword. Push once.
+11. Wait for the push CI run in the foreground with a single plain watch command, output to your scratch folder (gh run watch <run id> --exit-status > /tmp/gen-69e9931b/u5/g4/ci-watch.log 2>&1; Bash timeout 600000), no sleep before it; then read the conclusion with gh run view. On a timeout, one more of the same watch. A failing CI run is a stop.
+12. Stop and report: the red and green evidence per step, the lockfile and ci.yml diffs, the memory peaks per phase, the gate's results, the commit SHAs, the CI run ID and each job's conclusion by exact name (the image job's S2 self-check steps among them), git diff --stat 2e9c47e..HEAD, git diff --name-status 2e9c47e..HEAD for M1's and U3's S2 tests (expected unchanged but for section 3's rows), git status, and anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Pacing: stop after each group (the human's, RV143-Q1 A). The memory measurement is at the end of G4, and a peak above 230.4 MiB stops for the human (the human's, RV144-Q1 A, RV139-Q1 A); S2's mem_limit (256m) is never raised.
+- Where the design is silent or contradictory on a case, stop and ask with your recommendation; never pick an answer. Read the whole group first, collect every open point, stop once, most critical first (the review's).
+- A wrong step in the approved plan is a stop, not an edit; a change to an earlier unit's code or tests is a stop unless section 3 of the approved plan names it (code-generation.md, Changes to an Earlier Unit's Tests).
+- Never shape code or tests to avoid a check; a red check is fixed, never rerun until it passes; a failing CI run is a stop (the review's).
+- A refused command is a stop, never retried in another form (the review's; hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+- Every timestamp, SHA, run ID, duration and memory figure is copied from the output of the command that produced it, never typed; date runs as a command of its own (the review's; hazard 27).
+- Every command runs in the foreground, never as a background task (the review's).
+- audit.md is append-only, at the bottom (your workflow's Prompts Logging Requirements).
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript (the review's).
+- "for #N", never a closing keyword, in commits (your workflow's content-validation.md, Closing Keywords).
+- Precedence: where this block conflicts with your rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS: G5 and later groups (monitoring, README, smoke, e2e); S2's mem_limit or any compose limit; any workflow change but step 7's two steps; any lockfile change but step 6's link; any change to U4's code or tests beyond section 3; M1's and U3's S2 body handling; any timeout change; removing or stopping any container or image you did not create; opening an issue or a PR; merging, tagging; repository settings, rulesets, branch protection; any change to approved design text."
+**AI Response**: "Block recorded first. No decision line. Proceeding: G3's push and CI recorded, the state line brought up to date, Unit Initialization and the L1 gate, then G4 read in full before any change; a stop with every open point if there are any."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G4.
+
+---
+
+## Construction — U5 trace-control G3: pushed; CI green (RV156, recorded at RV157)
+**Timestamp**: 2026-12-28T01:40:57Z
+**User Input**: "(none; RV157 step 2)"
+**AI Response**: "G3 commit 2e9c47eb36fc336b58af910d286ae5077c3d6ad3 pushed once to dev (6c41f3f..2e9c47e). Push CI run 52187936372 on 2e9c47e: completed, conclusion success; jobs: Build, check, and test success; Changed files (does the image job run?) success; Dependency review skipped; SBOM for main's commit skipped; Images, image secret scans, stack smoke test, and the S1-stopped demonstration success. aidlc-state.md's U5 Code Generation line brought up to date with G1 (1ffecf1, CI 52068838621), G2 (6c41f3f, CI 52170641994) and G3 (2e9c47e, CI 52187936372)."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G3 records.
+
+---
+
+## Construction — U5 trace-control G4: Unit Initialization, the L1 gate, and five open points before any change (RV157)
+**Timestamp**: 2026-12-28T01:49:33Z
+**User Input**: "(none; RV157 steps 3 and 4)"
+**AI Response**: "Unit Initialization: loaded extension rules for [security-baseline, soorma-platform-invariants, pr-checkpoint, qa-test-cases, tickets] (unit: trace-control), with construction/code-generation.md. L1 Domain Coverage Gate re-checked against construction/trace-control/functional-design/l1-coverage-matrix.md: 14 rows, covered 12, N/A 2, missing 0. G4 read in full before any change (plan section 2 G4, section 3, S2's src and tests, S5's raw-json-check.ts, read-permits.ts, deadline.ts, throttle.ts, apps.ts and Dockerfile, ci.yml:215 to :288, BR-TC-05 to 17 and 27 to 30, NFR-TC-02, 06, 08 to 11, 15, T-TC-03, 04, Infra sections 6, 7, 9, TC-TC-001, 004, 007 to 010, 013 to 022, 030). Two probes, no file changed (/tmp/gen-69e9931b/u5/g4-probe-validator.log): service-kit's ContractValidator over control-gateway.openapi.yaml compiles SetTraceSettingsRequest, and HumanTraceReadRequest fails with MissingRefError (plane-gateway.openapi.yaml#/$defs/TraceItemKind); @soorma/jcs does not resolve from services/control-gateway (ERR_MODULE_NOT_FOUND). Five open points written to plan section 10, each Awaiting Answer with the generator's recommendation, most critical first: CG-TC-E1 (S2's validator cannot compile HumanTraceReadRequest's reference to S5's document; recommended A, an optional references list in service-kit's ContractValidator), CG-TC-E2 (S2's self-check needs @soorma/jcs, a second workspace link; recommended A, declare it), CG-TC-E3 (where the read permits and the write deadline live; recommended A, in S2's handlers with a new src/deadline.ts, no M1 file changed), CG-TC-E4 (which refusals log events; recommended A, S2's merged pattern from step 9 with the Problem code), CG-TC-E5 (the CI self-check as one step or two; recommended A, one step in S5's form). Four smaller decisions recorded in section 10 as decided. No code, test, lockfile or workflow change made; nothing committed. Stopping for the answers."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G4, before any change.
+
+---
+
+## Construction — U5 trace-control G4: CG-TC-E1 to E5 answered; amend the plan, build, measure, gate, commit (RV158, reviewer block received)
+**Timestamp**: 2026-12-28T07:40:50Z
+**User Input**: "soorma-core M2, RV158: U5 G4 open points answered (CG-TC-E1 to E5 A); amend the plan, then build G4 test-first, measure S2's memory, gate, commit and stop
+
+VERIFIED STATE (review, 2026-12-28; each fact checked at its source)
+- HEAD = origin/dev = 2e9c47eb36fc336b58af910d286ae5077c3d6ad3; git status shows only aidlc-state.md and audit.md modified (your G3 records and aidlc-state.md:420 brought up to date).
+- The review read packages/service-kit/src/http/contract-validator.ts:83 to :89: the validator adds envelope.schema.json, delivery.schema.json, conventions/components.openapi.yaml and the service's own document, nothing else; so S2 cannot resolve HumanTraceReadRequest's reference into plane-gateway.openapi.yaml (your probe: MissingRefError).
+- The review read ci.yml:285 to :288: S5's JSON.rawJSON self-check is one step ("Run S5's JSON.rawJSON self-check in its image") with two docker run commands. RV157 step 7's "two self-check steps" was the review's error.
+- The human answered a structured question: "E1-E5 A".
+- Meaning of the answer, as the question put it: E1 A, service-kit's ContractValidator gains an optional references list of further contract documents, defaulting to none, so no other service changes (a new section 3 row for M1's file, red first). E2 A, S2 also declares @soorma/jcs; the lockfile diff holds two link entries in services/control-gateway's importer (@soorma/trace and @soorma/jcs), still no packages: or snapshots: change (amends CG-TC-A5 A's one-link bound). E3 A, the read permits and the write deadline in S2's handlers (the permit taken after step 9, just before readItems, released once) plus a new src/deadline.ts in S5's pattern; no M1 file or helper changes. E4 A, events follow S2's merged pattern: none before step 9; from step 9 on, the operation's event with the Problem code and the pseudonym. E5 A, one CI step in S5's form, right after S2's image check step.
+
+HUMAN DECISION: CG-TC-E1 A; CG-TC-E2 A; CG-TC-E3 A; CG-TC-E4 A; CG-TC-E5 A
+
+STEPS
+1. First, before any read or fetch: run date -u +"%Y-%m-%dT%H:%M:%SZ" as a command of its own, then append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input, with cat >> and a QUOTED heredoc (<<'EOF'), the timestamp copied from that output, the text unescaped, word for word. Quote the decision line in your reply.
+   COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards is the read-back of this block from audit.md, before any other command or edit.
+2. Record: each [Answer]: for CG-TC-E1 to E5 in plan section 10, each logged in audit.md by its ID; amend plan sections 2 and 3 (the service-kit validator row as an M1 change, the lockfile bound, deadline.ts, the CI step); show the plan's amended G4 rows.
+3. G4 as the amended plan words it (G4.1 to G4.7), test-first: each step's tests shown failing before the code with their failing assertions, then passing; G4.6's self-check red against a runtime with JSON.rawJSON deleted. E1 first: service-kit's existing tests pass unedited, and a new test shows references resolving for S2 and every other service's validator unchanged (no references). M1's and U3's S2 operations keep their body handling (CG-TC-B1 A). S2 builds each HumanReadRequest from the verified principal and the presented credential only; a body carrying a human or agent member is refused at step 6 and reaches no read. A difference from the amended plan when made is a stop.
+4. The lockfile (CG-TC-A5 A as amended by CG-TC-E2 A): pnpm install once; the pnpm-lock.yaml diff holds only services/control-gateway's two new link entries, no packages: or snapshots: change, or stop. Then --frozen-lockfile and check:deps.
+5. ci.yml (CG-TC-A3 A, CG-TC-E5 A): one step in S5's form (name and its two docker run commands, with S2's image and dist path), right after S2's image check step; show the diff. No other workflow change.
+6. G4.8, the memory measurement (RV144-Q1 A), on its own fresh stack (stack:init, stack:up, stack:control-memory, down -v): each phase's memory.peak (S2 idle; four concurrent human reads of U2's maximum-size single item; four of maximum pages). Record them. A peak above 230.4 MiB is a stop: report it and do not commit; the limit is never raised (RV139-Q1 A).
+7. The pre-commit gate in CI's order (plan section 4, steps 1 to 17 with 15a; images S1 to S5 with S2's self-check), split to fit the command timeout. Before it, run lint and the typecheck on the group's changed files. Every removal names a literal target (RV149-Q1 A). Any failure is a stop; report it, do not rerun.
+8. Commit G4 and its records; each message ends with "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>", says "for #65", and uses no closing keyword. Push once.
+9. Wait for the push CI run in the foreground with a single plain watch command, output to your scratch folder (gh run watch <run id> --exit-status > /tmp/gen-69e9931b/u5/g4/ci-watch.log 2>&1; Bash timeout 600000), no sleep before it; then read the conclusion with gh run view. On a timeout, one more of the same watch. A failing CI run is a stop.
+10. Stop and report: the red and green evidence per step, the service-kit, lockfile and ci.yml diffs, the memory peaks per phase, the gate's results, the commit SHAs, the CI run ID and each job's conclusion by exact name (S2's self-check step among the image job's steps), git diff --stat 2e9c47e..HEAD, git diff --name-status 2e9c47e..HEAD for M1's and U3's S2 and service-kit tests (expected unchanged but for section 3's rows), git status, and anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Pacing: stop after each group (the human's, RV143-Q1 A). The memory measurement is at the end of G4, and a peak above 230.4 MiB stops for the human (the human's, RV144-Q1 A, RV139-Q1 A); S2's mem_limit (256m) is never raised.
+- Where the design is silent or contradictory on a case, stop and ask with your recommendation; never pick an answer. Read the whole group first, collect every open point, stop once, most critical first (the review's).
+- A wrong step in the approved plan is a stop, not an edit; a change to an earlier unit's code or tests is a stop unless section 3 of the approved plan names it (code-generation.md, Changes to an Earlier Unit's Tests); service-kit's validator is now named by CG-TC-E1 A, and nothing else in M1 changes.
+- Never shape code or tests to avoid a check; a red check is fixed, never rerun until it passes; a failing CI run is a stop (the review's).
+- A refused command is a stop, never retried in another form (the review's; hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+- Every timestamp, SHA, run ID, duration and memory figure is copied from the output of the command that produced it, never typed; date runs as a command of its own (the review's; hazard 27).
+- Every command runs in the foreground, never as a background task (the review's).
+- audit.md is append-only, at the bottom (your workflow's Prompts Logging Requirements).
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript (the review's).
+- "for #N", never a closing keyword, in commits (your workflow's content-validation.md, Closing Keywords).
+- Precedence: where this block conflicts with your rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS: G5 and later groups (monitoring, README, smoke, e2e, stack-client); S2's mem_limit or any compose limit; any workflow change but step 5's one step; any lockfile change but step 4's two links; any M1 change but service-kit's validator; any change to U4's code or tests beyond section 3; M1's and U3's S2 body handling; any timeout change; removing or stopping any container or image you did not create; opening an issue or a PR; merging, tagging; repository settings, rulesets, branch protection; any change to approved design text."
+**AI Response**: "Block recorded first. HUMAN DECISION: CG-TC-E1 A; CG-TC-E2 A; CG-TC-E3 A; CG-TC-E4 A; CG-TC-E5 A. Proceeding: record the answers and amend plan sections 2 and 3, then G4 test-first (E1 first), the lockfile, ci.yml, the memory measurement on its own stack, the gate, commit, push, CI, and stop."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G4.
+
+---
+
+## Construction — U5 trace-control G4: CG-TC-E1 to E5 answered; plan amended (RV158)
+**Timestamp**: 2026-12-28T07:42:25Z
+**User Input**: "HUMAN DECISION: CG-TC-E1 A; CG-TC-E2 A; CG-TC-E3 A; CG-TC-E4 A; CG-TC-E5 A (recorded in the RV158 block at 2026-12-28T07:40:50Z)"
+**AI Response**: "Answers recorded in plan section 10, each Status Answered with its [Answer]: CG-TC-E1: A (service-kit's ContractValidator gains an optional references list, absent meaning none; S2 passes ['plane-gateway.openapi.yaml']). CG-TC-E2: A (S2 also declares @soorma/jcs; the lockfile diff two link entries in services/control-gateway's importer, no packages: or snapshots: change). CG-TC-E3: A (read permits and the write deadline in S2's handlers, the permit after step 9 just before readItems, released once; new src/deadline.ts in S5's pattern; no M1 file or helper changes). CG-TC-E4: A (no event before step 9; from step 9 the operation's event with the Problem code and the pseudonym). CG-TC-E5: A (one CI step in S5's form, right after S2's image check step). Plan amended: section 1's dependencies row; section 2 G4's rows for service-kit's contract-validator.ts (M1), S2's contract-validator.ts, read-permits.ts, the new deadline.ts, security-log.ts, main.ts/raw-json-check.ts, package.json, ci.yml, a new step G4.0 (E1, red first) and steps G4.1 and G4.3; section 3's G4 code list gains the service-kit validator (M1); section 4 step 1's lockfile bound names the two links."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G4; questions CG-TC-E1 to E5 answered.
+
+---
+
+## Construction — U5 trace-control G4: built test-first; G4.8 memory peak above 230.4 MiB, a stop, not committed (RV158)
+**Timestamp**: 2026-12-28T08:14:35Z
+**User Input**: "(none; RV158's steps 3 to 6, recorded above)"
+**AI Response**: "G4.0 to G4.7 done test-first, uncommitted. G4.0 (CG-TC-E1 A): service-kit's ContractValidator gains an optional references list; new test red first (2 failed: MissingRefError for HumanTraceReadRequest), then service-kit's 5 files 27 passed, its existing tests unedited. G4.1 to G4.6: the 8 new and changed S2 test files red first, 43 failed and 12 passed of 55 (routes absent, stubs 'not built', T-7's list, the self-check, hasRoute), then green; the S2, service-kit and trace tests 37 files, 562 passed, 1 skipped after lint and format. Lockfile: two link entries in services/control-gateway's importer only; frozen install and check:deps passed. ci.yml: one step, S2's self-check in S5's form, after S2's image check step. G4.7: S2's Dockerfile gains S5's trace and contract COPY lines; tsconfig.build.json references packages/trace and contract/tsconfig.span.json; deploy/local/scripts/control-memory.ts and the root stack:control-memory line. In the rebuilt S2 image the self-check printed 'S2 self-check passed in the image', and 'without JSON.rawJSON: ConfigurationError' with JSON.rawJSON deleted. First image builds mis-tagged by zsh's :l modifier (soorma/{name}ocal:latest); those five images, mine, removed by literal name and rebuilt under bash. G4.8 on a fresh stack (stack:init, stack:up, stack:control-memory, down -v): phase 1 idle memory.peak 82.9 MiB; phase 2 four concurrent human reads of U2's maximum-size item (16,273,652 bytes) 256.0 MiB; phase 3 four of maximum pages (3.99 MiB each) 256.0 MiB; all reads 200; memory.events max 318, oom_kill 0, no restart. Above 230.4 MiB: a stop (RV139-Q1 A, RV144-Q1 A); not committed, the gate not run, S2's mem_limit unchanged. CG-TC-F1 (B or C, recommendation: one read permit) and CG-TC-F2 (G4.3's throttle.refused wording against NFR-TC-09's store.unavailable, recommendation A) Awaiting Answer in the plan's §11."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G4; stopped for the human's choice (CG-TC-A1 B or C).
+
+---
+
+## Construction — U5 trace-control G4: CG-TC-F1 and F2 answered; one read permit, re-measure, gate, commit (RV159, reviewer block received)
+**Timestamp**: 2026-12-28T08:59:11Z
+**User Input**: "soorma-core M2, RV159: U5 G4 memory stop answered (CG-TC-F1 A, one read permit; CG-TC-F2 A); apply it, re-measure, then gate and commit G4 or stop
+
+VERIFIED STATE (review, 2026-12-28; each fact checked at its source)
+- HEAD = origin/dev = 2e9c47eb36fc336b58af910d286ae5077c3d6ad3; nothing of G4 is committed; git status shows 30 entries (your G4 working tree and records).
+- Your compaction read-back came first (audit.md line 14736, 2026-12-28T07:40:50Z).
+- Your G4.8 measurement, read by the review in your transcript: S2 idle 82.9 MiB; four concurrent human reads of the 16,273,652-byte maximum item 256.0 MiB; four of 3.99 MiB pages 256.0 MiB; memory.events max 318, oom_kill 0; all eight reads 200. Above the 230.4 MiB bound, so a stop (RV139-Q1 A).
+- The read-permit count is approved text: T-TC-03 (nfr-requirements/tech-stack-decisions.md:11) "a counting semaphore of 4", from NFR-TC-06.
+- The human answered two structured questions: CG-TC-F1 "A, one read permit"; CG-TC-F2 "A, keep as built".
+- Meaning of each answer, as the questions put them: CG-TC-F1 A = NFR-TC-06's value changes from 4 to 1 (pointer notes on the approved text), no U4 code change; re-run the measurement; if still over 230.4 MiB, stop again for B (readItems stops re-parsing). CG-TC-F2 A = a read's statement timeout logs store.unavailable per NFR-TC-09, as built; a wording note is added to G4.3.
+
+HUMAN DECISION: CG-TC-F1 A; CG-TC-F2 A
+
+STEPS
+1. First, before any read or fetch: run date -u +"%Y-%m-%dT%H:%M:%SZ" as a command of its own, then append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input, with cat >> and a QUOTED heredoc (<<'EOF'), the timestamp copied from that output, the text unescaped, word for word. Quote the decision line in your reply.
+   COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards is the read-back of this block from audit.md, before any other command or edit.
+2. Record: each [Answer]: for CG-TC-F1 and F2 in plan section 11, logged in audit.md by ID; find every approved-text mention of S2's 4 read permits (NFR-TC-06, T-TC-03, Infra design, shared-infrastructure section 5's Limits row, the QA cases, and any other) and add a pointer note to each citing CG-TC-F1 A, the approved wording kept; list them and show the diffs. G4.3's wording note for CG-TC-F2 A.
+3. The change, test-first: TRACE_READ_PERMITS 4 to 1; the limit test now shows the second concurrent read waiting and, at 1 s, answering 503 with no items and no record (red first against the value 4, then green). Nothing else changes.
+4. Re-measure on a fresh stack (stack:init, stack:up, stack:control-memory, down -v), the same three phases with four concurrent requests each; record each phase's memory.peak, memory.events (max, oom_kill), and each request's status. Run every script under bash, not zsh. A peak above 230.4 MiB is a stop: report it and do not commit; the limit is never raised (RV139-Q1 A).
+5. If within the bound: the pre-commit gate in CI's order (plan section 4, steps 1 to 17 with 15a; images S1 to S5 with S2's self-check), split to fit the command timeout, after lint and the typecheck on the changed files. Every removal names a literal target (RV149-Q1 A). Any failure is a stop; report it, do not rerun.
+6. Commit G4 and its records; each message ends with "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>", says "for #65", uses no closing keyword, and names the measurement, CG-TC-F1 A and the new peak. Push once.
+7. Wait for the push CI run in the foreground with a single plain watch command, output to your scratch folder (gh run watch <run id> --exit-status > /tmp/gen-69e9931b/u5/g4/ci-watch.log 2>&1; Bash timeout 600000), no sleep before it; then read the conclusion with gh run view. On a timeout, one more of the same watch. A failing CI run is a stop.
+8. Stop and report: the pointer-note diffs, the permit test's red and green, the new peaks with memory.events and request statuses, the gate's results, the commit SHAs, the CI run ID and each job's conclusion by exact name (S2's self-check step among the image job's steps), git diff --stat 2e9c47e..HEAD, git diff --name-status 2e9c47e..HEAD for M1's, U3's and U4's tests and service-kit's (expected unchanged but for section 3's rows), git status, and anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Pacing: stop after each group (the human's, RV143-Q1 A). A peak above 230.4 MiB stops for the human (RV139-Q1 A); S2's mem_limit (256m) is never raised.
+- Where the design is silent or contradictory on a case, stop and ask with your recommendation; never pick an answer (the review's).
+- A wrong step in the approved plan is a stop, not an edit; a change to an earlier unit's code or tests is a stop unless section 3 of the approved plan names it (code-generation.md, Changes to an Earlier Unit's Tests); readItems is unchanged (CG-TC-F1 A).
+- Never shape code or tests to avoid a check; a red check is fixed, never rerun until it passes; a failing CI run is a stop (the review's).
+- A refused command is a stop, never retried in another form (the review's; hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+- Every timestamp, SHA, run ID, duration and memory figure is copied from the output of the command that produced it, never typed; date runs as a command of its own (the review's; hazard 27).
+- Every command runs in the foreground, never as a background task; scripts with variable modifiers run under bash (the review's; hazard 3).
+- audit.md is append-only, at the bottom (your workflow's Prompts Logging Requirements).
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript (the review's).
+- "for #N", never a closing keyword, in commits (your workflow's content-validation.md, Closing Keywords).
+- Precedence: where this block conflicts with your rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS: G5 and later groups; S2's mem_limit or any compose limit; readItems or any other U4 code; any workflow change but the one S2 self-check step; any lockfile change but S2's two links; any timeout change; removing or stopping any container or image you did not create; opening an issue or a PR; merging, tagging; repository settings, rulesets, branch protection; any change to approved design text beyond step 2's pointer notes."
+**AI Response**: "Block recorded first. HUMAN DECISION: CG-TC-F1 A; CG-TC-F2 A. Proceeding: record the answers and pointer notes, then TRACE_READ_PERMITS 4 to 1 test-first, re-measure on a fresh stack, then the gate, commit, push and CI, or stop."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G4.
+
+---
+
+## Construction — U5 trace-control G4: CG-TC-F1 A and F2 A applied; re-measured within the bound; stopped on the script's request check (RV159)
+**Timestamp**: 2026-12-28T09:07:10Z
+**User Input**: "(none; RV159's steps 2 to 4, recorded above)"
+**AI Response**: "Answers logged by ID: CG-TC-F1: A, one read permit; NFR-TC-06's value 4 to 1, pointer notes on the approved text with its wording kept, no U4 code change, re-measure, a peak still above 230.4 MiB stops again for B. CG-TC-F2: A, keep as built; a read's statement timeout logs store.unavailable (NFR-TC-09); a wording note on G4.3. Both recorded in plan section 11; G4.3's wording note added. Pointer notes citing CG-TC-F1 A, wording kept, on: nfr-requirements.md (NFR-TC-06, SECURITY-11 rate limiting, SECURITY-11 misuse cases), tech-stack-decisions.md (T-TC-03), infrastructure-design.md (section 7, a blockquote after CG-TC-A1's; section 11's limits row), deployment-architecture.md (readTraces' request path), shared-infrastructure.md section 5 (Limits). The QA case files name no permit count. Test-first: trace-limits.test.ts' permit test now holds one read and refuses the second at 1 s; red against 4 (expected { status: 200, code: undefined } to deeply equal { status: 503, ...}), then TRACE_READ_PERMITS = 1 and all S2 tests green, 18 files, 228 passed, 1 skipped. control-memory.ts now also prints memory.events (max, oom_kill) per phase and each request's status. Re-run on a fresh stack, S2 image rebuilt under bash: idle 83.4 MiB; four concurrent oversized reads 200.9 MiB, statuses 200, 200, 200, 503; four page reads 200.9 MiB, statuses 200, 200, 200, 200; memory.events max 0, oom_kill 0 in each phase. Within 230.4 MiB. The fourth oversized read waited past 1 s for the one permit and got NFR-TC-06's designed 503, so the script's all-200 check failed and it exited 1. Stopped before the gate: CG-TC-F3 (what the check asserts with one permit; recommendation A, 200 or 503 with Retry-After 5, at least one 200 per phase) Awaiting Answer in plan section 11. Not committed; stack down -v."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G4; stopped for CG-TC-F3.
+
+---
+
+## Construction — U5 trace-control G4: CG-TC-F3 answered; fix the memory script's request check, re-run, gate, commit (RV160, reviewer block received)
+**Timestamp**: 2026-12-29T04:01:09Z
+**User Input**: "soorma-core M2, RV160: U5 G4 CG-TC-F3 answered; fix the memory script's request check, re-run it, then gate and commit G4 or stop
+
+VERIFIED STATE (review, 2026-12-28)
+- In soorma-core, HEAD = origin/dev = 2e9c47eb36fc336b58af910d286ae5077c3d6ad3. Nothing from G4 is committed. git status shows 35 entries: G4's 30 plus 5 design files with CG-TC-F1 A pointer notes. This block's step 1 adds audit.md, which is already listed.
+- RV159's re-run (/tmp/gen-69e9931b/u5/g4/rv159/mem/control-memory.log), with TRACE_READ_PERMITS = 1:
+  - idle 83.4 MiB;
+  - four concurrent oversized reads 200.9 MiB, statuses 200, 200, 200, 503;
+  - four page reads 200.9 MiB, all 200;
+  - memory.events max 0, oom_kill 0 in every phase.
+  The peak is inside 230.4 MiB. The script exits 1 only on its own "four oversized reads answered 200" check.
+- Infra design §7 (D-ID-TC-07) names the three phases and reports each peak against 230.4 MiB. It is not a CI gate. It states no request-status check. ci.yml does not run stack:control-memory.
+- The review read the 7 pointer notes (5 files) and the test-first change in trace-limits.test.ts and settings.ts:30, and found them sound.
+
+CG-TC-F3 (the plan's §11), what control-memory.ts's request check accepts with one read permit:
+  A) each request answers 200, or 503 with code unavailable and Retry-After 5; each phase has at least one 200; every status is still printed; the peak check and 230.4 MiB are unchanged.
+  B) keep the "all 200" check and record the exit 1.
+  C) send the requests one after another.
+
+HUMAN DECISION: CG-TC-F3 A
+
+STEPS
+1. First, before any read or fetch, run date -u +"%Y-%m-%dT%H:%M:%SZ" as a command of its own. Then append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Use cat >> with a QUOTED heredoc (<<'EOF'), copy the timestamp from that output, and keep the text unescaped, word for word. Quote the decision line in your reply.
+   COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards is the read-back of this block from audit.md, before any other command or edit.
+2. Record CG-TC-F3's [Answer]: in the plan's §11 and set its Status to Answered. Log the answer in audit.md under its ID.
+3. Change control-memory.ts as the decision line says. Check each 503's code and Retry-After from the response itself, and print them beside its status. Change nothing else: no threshold and no phase.
+4. Re-run on a fresh stack, every script under bash: stack:init, stack:up, stack:control-memory, then down -v. Rebuild the S2 image first only if its sources changed since RV159's build.
+   - Record each phase's memory.peak, memory.events (max, oom_kill), and each request's status, with the code and Retry-After of any 503.
+   - A peak above 230.4 MiB is a stop: report it and don't commit. The limit is never raised (RV139-Q1 A).
+   - A nonzero exit for any other reason is also a stop: report its output.
+5. G4.9: run the gate (plan §4, steps 1 to 17 plus 15a) and check its images, as the plan states. Then commit G4 on dev, push, and wait for CI in the foreground:
+   gh run watch <id> --exit-status > /tmp/gen-69e9931b/u5/g4/ci-watch.log 2>&1
+   then gh run view <id> --json headSha,conclusion,jobs. A red gate or a failing CI run is a stop.
+6. Mark G4.8 and G4.9 [x] in the plan, record G4's end in aidlc-state.md and audit.md, then stop at G4's end. Pacing is the human's decision (RV143-Q1 A): stop after each group.
+   Report:
+   - the re-run's table and exit status;
+   - the commit SHA, git rev-parse HEAD origin/dev, and git diff --stat 2e9c47e..HEAD;
+   - the CI run ID, its headSha, and each job's name and conclusion;
+   - anything you decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Workflow (CLAUDE.md, Plan-Level Checkbox Enforcement): mark each plan step [x] in the same interaction that completes it. Audit entries go at the bottom of audit.md, appended, with the timestamp from date run alone.
+- The review's, carried in every block:
+  - Where the design is silent or contradictory, stop and ask, with your recommendation; never pick an answer.
+  - A wrong step in an approved plan is a stop, not an edit. A change to earlier approved work's code or tests is a stop unless this block names it.
+  - Never shape code or tests to avoid a check. A red check is fixed, never rerun until it passes.
+  - Each change is built test-first. For step 3, the RV159 run is the red and step 4's run is the green.
+  - Every command runs in the foreground, with a Bash timeout of 600000. Split a long gate into steps that fit.
+  - Copy every timestamp, SHA and run ID from the output of the command that produced it (hazard 27).
+  - A refused command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Run every script under bash: zsh has no word splitting, and $VAR:x is a modifier (hazard 3).
+- Commits (project conventions): say "for #65", never a closing keyword. End with Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>. Put the message inline, with a heredoc to git commit -F -, never in a file.
+- No real secret anywhere. Hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target. That includes migrations-check containers (RV149-Q1 A: docker create --name u5-gN-migcheck-sN, then docker rm with that literal name).
+- Precedence: where this block conflicts with your rules, the rules win. Stop and report the conflict.
+
+OUT OF BOUNDS: merging and tagging; settings, rulesets and branch protection; removing or stopping any container or image you did not create; any change to approved design text beyond pointer notes; raising S2's mem_limit; starting G5."
+**AI Response**: "Block recorded first. HUMAN DECISION: CG-TC-F3 A. Proceeding: record the answer, change control-memory.ts's request check, re-run on a fresh stack, then the gate (G4.9), commit, push and CI, or stop."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G4.
+
+---
+
+## Construction — U5 trace-control G4: CG-TC-F3 A applied, memory re-run passed; G4.9's gate red at step 12, a stop (RV160)
+**Timestamp**: 2026-12-29T04:10:43Z
+**User Input**: "(none; RV160's steps 2 to 5, recorded above)"
+**AI Response**: "CG-TC-F3: A (RV160): each request answers 200, or 503 with code unavailable and Retry-After 5, read from the response itself and printed beside its status; each phase has at least one 200; every status printed; the peak check and 230.4 MiB unchanged. Recorded in plan section 11, Status Answered. control-memory.ts changed as answered; no threshold or phase changed. RV159's run was the red (exit 1 on the all-200 check). S2's sources unchanged since RV159's build, so no rebuild. Re-run on a fresh stack under bash (stack:init, stack:up, stack:control-memory, down -v), exit 0: idle 93.5 MiB; four concurrent oversized reads 203.3 MiB, statuses 200, 200, 200, 503 (code unavailable, Retry-After 5); four page reads 204.1 MiB, 200, 200, 200, 200; memory.events max 0, oom_kill 0 in every phase; within 230.4 MiB. G4.8 marked done. Lint and typecheck on the 22 changed .ts files passed. G4.9 gate 1 (/tmp/gen-69e9931b/u5/g4/gate-1/): steps 1 to 11 passed (the frozen install left the lockfile unchanged; its diff against HEAD is S2's two links only, no packages: or snapshots: line). Step 12 pnpm test failed: 3 failed, 2748 passed, 42 skipped. deploy/test/monitoring.test.ts :63 (alerts.yaml events lack S2's four new events) and :112 (no dashboard panel for trace_settings.set); tools/test/code-checks.test.ts :241 (edge-handlers.ts: trace:configure not in the test's accepted permission set). Not rerun; steps 13 to 17 not run; nothing committed. Both are approved-plan defects: the plan puts the monitoring files in G5 and names no change to code-checks.test.ts. CG-TC-G1 (recommendation A: move alerts.yaml's four events and dashboard.yaml's four panels into G4) and CG-TC-G2 (recommendation A: a new section 3 row adding trace:read and trace:configure, plane-declared in packages/registry/src/accepted.ts:23, :24, to the test's accepted set) Awaiting Answer in plan section 12."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G4; stopped at G4.9's gate.
+
+---
+
+## Construction — U5 trace-control G4: CG-TC-G1 and G2 answered; apply test-first, re-run the whole gate, commit (RV161, reviewer block received)
+**Timestamp**: 2026-12-29T04:14:58Z
+**User Input**: "soorma-core M2, RV161: U5 G4 gate stop answered (CG-TC-G1, G2); apply them test-first, re-run the whole gate, then commit G4 or stop
+
+VERIFIED STATE (review, 2026-12-29)
+- In soorma-core, HEAD = origin/dev = 2e9c47eb36fc336b58af910d286ae5077c3d6ad3. Nothing from G4 is committed. git status shows 35 entries. This block's step 1 adds to audit.md, which is already listed.
+- RV160's memory re-run exited 0: idle 93.5 MiB; four oversized reads 203.3 MiB (200, 200, 200, 503 unavailable, Retry-After 5); four page reads 204.1 MiB (all 200); memory.events max 0 and oom_kill 0 in every phase. G4.8 is done.
+- Gate 1 (/tmp/gen-69e9931b/u5/g4/gate-1/): steps 1 to 11 passed. Step 12 had 3 failures in 2 files (2748 passed, 42 skipped). Steps 13 to 17 did not run. The review read the failing sources:
+  - deploy/test/monitoring.test.ts:63 requires alerts.yaml's events to equal every service's events, and S2's four new events are missing.
+  - deploy/test/monitoring.test.ts:112 requires a panel, grouped by environment, for every S2 event.
+  - tools/test/code-checks.test.ts checks permission literals against a fixed list that lacks trace:configure. Both trace:read and trace:configure are declared at packages/registry/src/accepted.ts:23-24.
+
+CG-TC-G1 (the plan's §12), the monitoring files:
+  A) Move into G4 only S2's four event names in alerts.yaml's events, plus one panel per new event, grouped by environment, in dashboard.yaml. The three alert rules, T-9 and the S-6 wording stay in G5.
+  B) Move all of G5's monitoring into G4.
+CG-TC-G2 (the plan's §12), the permission list:
+  A) A new §3 row adds 'trace:read' and 'trace:configure' to code-checks.test.ts's accepted list; nothing else in that test changes.
+  B) The test reads the list from accepted.ts.
+
+HUMAN DECISION: CG-TC-G1 A; CG-TC-G2 A
+
+STEPS
+1. First, before any read or fetch, run date -u +"%Y-%m-%dT%H:%M:%SZ" as a command of its own. Then append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Use cat >> with a QUOTED heredoc (<<'EOF'), copy the timestamp from that output, and keep the text unescaped, word for word. Quote the decision line in your reply.
+   COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards is the read-back of this block from audit.md, before any other command or edit.
+2. Record each [Answer]: for CG-TC-G1 and G2 in the plan's §12, and log each in audit.md under its ID. Amend the plan's G4 and G5 tables and §3 to match the answers.
+3. Apply the answers test-first. Gate 1's step-12 failures are the red; quote each failing assertion from /tmp/gen-69e9931b/u5/g4/gate-1/step-12.log. Make only the changes the decision line names, then run deploy/test/monitoring.test.ts and tools/test/code-checks.test.ts and show them green. Edit no assertion in monitoring.test.ts.
+4. Re-run the whole gate from step 1 (plan §4, steps 1 to 17 plus 15a, images as the plan states) in a new folder, /tmp/gen-69e9931b/u5/g4/gate-2/. Any red step is a stop: report it, and don't rerun it.
+5. Commit G4 on dev, push, and wait for CI in the foreground:
+   gh run watch <id> --exit-status > /tmp/gen-69e9931b/u5/g4/ci-watch.log 2>&1
+   then gh run view <id> --json headSha,conclusion,jobs. A failing CI run is a stop.
+6. Mark G4.9 [x] in the plan, record G4's end in aidlc-state.md and audit.md, then stop at G4's end. Pacing is the human's decision (RV143-Q1 A): stop after each group.
+   Report:
+   - each gate step's exit code;
+   - the commit SHA, git rev-parse HEAD origin/dev, and git diff --stat 2e9c47e..HEAD;
+   - the CI run ID, its headSha, and each job's name and conclusion;
+   - your recommendation on anything new you put to the human;
+   - anything you decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Workflow (CLAUDE.md, Plan-Level Checkbox Enforcement): mark each plan step [x] in the same interaction that completes it. Audit entries go at the bottom of audit.md, appended, with the timestamp from date run alone.
+- The review's, carried in every block:
+  - Where the design is silent or contradictory, stop and ask, with your recommendation; never pick an answer.
+  - A wrong step in an approved plan is a stop, not an edit. A change to earlier approved work's code or tests is a stop unless this block names it. This block names only code-checks.test.ts's accepted list.
+  - Never shape code or tests to avoid a check. A red check is fixed, never rerun until it passes.
+  - Each change is built test-first.
+  - Every command runs in the foreground, with a Bash timeout of 600000. Split a long gate into steps that fit.
+  - Copy every timestamp, SHA and run ID from the output of the command that produced it (hazard 27).
+  - A refused command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Run every script under bash: zsh has no word splitting, and $VAR:x is a modifier (hazard 3).
+- Commits (project conventions): say "for #65", never a closing keyword. End with Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>. Put the message inline, with a heredoc to git commit -F -, never in a file.
+- No real secret anywhere. Hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target. That includes migrations-check containers (RV149-Q1 A: docker create --name u5-gN-migcheck-sN, then docker rm with that literal name).
+- Precedence: where this block conflicts with your rules, the rules win. Stop and report the conflict.
+
+OUT OF BOUNDS: merging and tagging; settings, rulesets and branch protection; removing or stopping any container or image you did not create; any change to approved design text beyond pointer notes; raising S2's mem_limit; G5's alert rules, T-9 and the rest of G5."
+**AI Response**: "Block recorded first. HUMAN DECISION: CG-TC-G1 A; CG-TC-G2 A. Proceeding: record the answers and amend the plan, apply them test-first, re-run the whole gate in gate-2, commit, push and CI, or stop."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G4.
+
+---
+
+## Construction — U5 trace-control G4: CG-TC-G1 A and G2 A applied; gate 2 stopped at a refused step-14 command (RV161)
+**Timestamp**: 2026-12-29T04:24:54Z
+**User Input**: "(none; RV161's steps 2 to 4, recorded above)"
+**AI Response**: "Answers logged by ID: CG-TC-G1: A, only S2's four event names in alerts.yaml's events and one panel per new event grouped by environment in dashboard.yaml move into G4; the three alert rules, T-9 and the S-6 wording stay in G5. CG-TC-G2: A, a new section 3 row (K-1) adds 'trace:read' and 'trace:configure' to code-checks.test.ts's accepted list; nothing else in that test changes. Both recorded in plan section 12, Status Answered; the plan's G4 table gains the alerts.yaml, dashboard.yaml and code-checks.test.ts rows, G5's two monitoring rows and G5.1 name what moved, section 3 lists them and gains K-1. Red: gate 1's step 12 (monitoring.test.ts:63 'expected [ 'auth.bound_refused', …(39) ] to deeply equal [ 'auth.bound_refused', …(43) ]', missing trace_settings.read_denied, trace_settings.refused, trace_settings.set, traces.human_read_denied; monitoring.test.ts:112 'trace_settings.set: expected false to be true'; code-checks.test.ts:241 'services/control-gateway/src/edge/edge-handlers.ts: trace:configure: expected false to be true'). Changes: alerts.yaml events gains the four (6 lines); dashboard.yaml four panels grouped by environment (21 lines); code-checks.test.ts accepted gains the two names (3 lines). Green: monitoring.test.ts, plane-gateway-monitoring.test.ts and code-checks.test.ts, 3 files, 27 passed; monitoring.test.ts unedited. Gate 2 (/tmp/gen-69e9931b/u5/g4/gate-2/): step 1a exit 0, 1b the frozen install left the lockfile unchanged (S2's two links against HEAD, no packages: or snapshots: line); steps 2 to 11 exit 0; step 12 exit 0 (2751 passed, 42 skipped, 201 files); step 13 exit 0 (no known vulnerabilities); step 14 S1 build and check exit 0; S2 build, check exit 0, self-check 'S2 self-check passed in the image' exit 0, without JSON.rawJSON 'ConfigurationError' exit 0. The next command (S3 to S5 builds, checks, migrations checks, self-checks) was refused by Claude Code's safety check before it ran: its migrations-check helper ran docker rm with a shell variable in the container name, not the literal name RV149-Q1 A requires. A refused command is a stop (hazard 4); not retried. No container was created and S3 to S5 were not built. Steps 14 (S3 to S5) to 17 not run; nothing committed or pushed."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G4; stopped at gate 2, step 14.
+
+---
+
+## Construction — U5 trace-control G4: gate 2 resumes at step 14's S3, literal names, then steps 15 to 17, commit (RV162, reviewer block received)
+**Timestamp**: 2026-12-29T04:27:23Z
+**User Input**: "soorma-core M2, RV162: U5 G4 gate 2 resumes at step 14's S3; each image check its own command with literal names, then steps 15 to 17, commit G4 or stop
+
+VERIFIED STATE (review, 2026-12-29)
+- In soorma-core, HEAD = origin/dev = 2e9c47eb36fc336b58af910d286ae5077c3d6ad3. Nothing from G4 is committed. git status shows 38 entries, which include audit.md; this block's step 1 appends to it.
+- CG-TC-G1 A and CG-TC-G2 A (RV161) are applied. The review read the diffs:
+  - alerts.yaml gains S2's four events;
+  - dashboard.yaml gains four panels, each grouped by environment;
+  - code-checks.test.ts's accepted list gains 'trace:read' and 'trace:configure';
+  - deploy/test/monitoring.test.ts is unedited.
+- Gate 2 (/tmp/gen-69e9931b/u5/g4/gate-2/): steps 1a to 13 exited 0 (step 12: 2751 passed, 42 skipped). Step 14's S1 build and check and S2's build, check, self-check and self-check-without exited 0. S3 to S5 did not run: the command was refused because docker rm named a variable inside bash -c. No u5-g4-migcheck container exists.
+- Since gate 2 began, only aidlc-state.md and audit.md were edited. Steps 1 to 13 therefore still cover the tree.
+- The review's decision (no design content; hazard 4 leaves the retry form to the review): resume gate 2 at step 14's S3; do not rerun steps 1 to 13.
+
+STEPS
+1. First, before any read or fetch, run date -u +"%Y-%m-%dT%H:%M:%SZ" as a command of its own. Then append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Use cat >> with a QUOTED heredoc (<<'EOF'), copy the timestamp from that output, and keep the text unescaped, word for word.
+   COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards is the read-back of this block from audit.md, before any other command or edit.
+2. Confirm that the tree is unchanged since gate 2 began. Show that no file outside aidlc-docs/ is newer than /tmp/gen-69e9931b/u5/g4/gate-2/step-1a.log, and that git status still shows 38 entries. Any other result is a stop.
+3. Gate 2, step 14, S3 to S5, exactly as ci.yml's steps for each image: the build, the secrets and installed-packages check with its --forbid list, the migrations check, and for S4 and S5 the self-check and the self-check without JSON.rawJSON. Write each command's output to /tmp/gen-69e9931b/u5/g4/gate-2/step-14-sN-<name>.log and report its exit code.
+   - Run each command as its own Bash call, with no bash -c wrapper and no shell variable in a removal.
+   - Each migrations check is three plain commands with the literal name:
+     docker create --name u5-g4-migcheck-s3 soorma/data-gateway:local
+     docker export u5-g4-migcheck-s3 | tar -t | grep -E 'env-store/migrations/'
+     docker rm u5-g4-migcheck-s3
+     The same applies for s4 and s5 with their images, as ci.yml names them. The grep finding nothing (exit 1) is the pass, as in ci.yml. Report it that way.
+4. Gate 2, steps 15, 15a, 16 and 17, as plan §4 states them, each in its own command where it fits the timeout. Any red step is a stop: report it, and don't rerun it.
+5. Commit G4 on dev, push, and wait for CI in the foreground:
+   gh run watch <id> --exit-status > /tmp/gen-69e9931b/u5/g4/ci-watch.log 2>&1
+   then gh run view <id> --json headSha,conclusion,jobs. A failing CI run is a stop.
+6. Mark G4.9 [x] in the plan, record G4's end in aidlc-state.md and audit.md, then stop at G4's end. Pacing is the human's decision (RV143-Q1 A): stop after each group.
+   Report:
+   - each remaining gate step's exit code;
+   - the commit SHA, git rev-parse HEAD origin/dev, and git diff --stat 2e9c47e..HEAD;
+   - the CI run ID, its headSha, and each job's name and conclusion;
+   - your recommendation on anything new you put to the human;
+   - anything you decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Workflow (CLAUDE.md, Plan-Level Checkbox Enforcement): mark each plan step [x] in the same interaction that completes it. Audit entries go at the bottom of audit.md, appended, with the timestamp from date run alone.
+- The review's, carried in every block:
+  - Where the design is silent or contradictory, stop and ask, with your recommendation; never pick an answer.
+  - A wrong step in an approved plan is a stop, not an edit. A change to earlier approved work's code or tests is a stop unless a block names it.
+  - Never shape code or tests to avoid a check. A red check is fixed, never rerun until it passes.
+  - Each change is built test-first.
+  - Every command runs in the foreground, with a Bash timeout of 600000. Split a long gate into steps that fit.
+  - Copy every timestamp, SHA and run ID from the output of the command that produced it (hazard 27).
+  - A refused command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Run scripts under bash, not zsh (hazard 3). Every removal names a literal target (RV149-Q1 A).
+- Commits (project conventions): say "for #65", never a closing keyword. End with Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>. Put the message inline, with a heredoc to git commit -F -, never in a file.
+- No real secret anywhere. Hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Precedence: where this block conflicts with your rules, the rules win. Stop and report the conflict.
+
+OUT OF BOUNDS: merging and tagging; settings, rulesets and branch protection; removing or stopping any container or image you did not create; any change to approved design text beyond pointer notes; raising S2's mem_limit; any code or test edit; G5."
+**AI Response**: "Block recorded first. Proceeding: confirm the tree is unchanged since gate 2 began, then step 14's S3 to S5 one command each with literal names, steps 15 to 17, commit, push and CI, or stop."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G4.
+
+---
+
+## Construction — U5 trace-control G4: step-2 check passed on content; gate 2 resumes at step 14's S3, then steps 15 to 17, commit (RV163, reviewer block received)
+**Timestamp**: 2026-12-29T04:32:55Z
+**User Input**: "soorma-core M2, RV163: U5 G4 step-2 check passed on content; gate 2 resumes at step 14's S3, literal names, then steps 15 to 17, commit G4 or stop
+
+VERIFIED STATE (review, 2026-12-29)
+- In soorma-core, HEAD = origin/dev = 2e9c47eb36fc336b58af910d286ae5077c3d6ad3. Nothing from G4 is committed. git status shows 38 entries, which include audit.md; this block's step 1 appends to it. No u5-g4-migcheck container exists.
+- RV162 step 2's check was the review's, and it was flawed because it compared file times. The six newer files, contract/generated/{components,control-gateway,data-gateway,event-ingest,org-gateway,plane-gateway}.ts, were rewritten by gate 2's step 4: package.json:11's build runs pnpm run generate first. git diff --exit-code contract/generated exits 0, so their content equals HEAD.
+- The review's decision (its own check, no design content; your recommendation A): RV162 step 2 counts as passed. Gate 2's steps 1 to 13 and its S1 and S2 images still cover the tree. Resume at step 14's S3, and do not rerun steps 1 to 13.
+
+STEPS
+1. First, before any read or fetch, run date -u +"%Y-%m-%dT%H:%M:%SZ" as a command of its own. Then append this whole block, as sent, to aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Use cat >> with a QUOTED heredoc (<<'EOF'), copy the timestamp from that output, and keep the text unescaped, word for word.
+   COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards is the read-back of this block from audit.md, before any other command or edit.
+2. Gate 2, step 14, S3 to S5, exactly as ci.yml's steps for each image: the build, the secrets and installed-packages check with its --forbid list, the migrations check, and for S4 and S5 the self-check and the self-check without JSON.rawJSON. Write each command's output to /tmp/gen-69e9931b/u5/g4/gate-2/step-14-sN-<name>.log and report its exit code.
+   - Run each command as its own Bash call, with no bash -c wrapper and no shell variable in a removal.
+   - Each migrations check is three plain commands with the literal name:
+     docker create --name u5-g4-migcheck-s3 soorma/data-gateway:local
+     docker export u5-g4-migcheck-s3 | tar -t | grep -E 'env-store/migrations/'
+     docker rm u5-g4-migcheck-s3
+     The same applies for s4 and s5 with their images, as ci.yml names them. The grep finding nothing (exit 1) is the pass, as in ci.yml. Report it that way.
+3. Gate 2, steps 15, 15a, 16 and 17, as plan §4 states them, each in its own command where it fits the timeout. Any red step is a stop: report it, and don't rerun it.
+4. Commit G4 on dev, push, and wait for CI in the foreground:
+   gh run watch <id> --exit-status > /tmp/gen-69e9931b/u5/g4/ci-watch.log 2>&1
+   then gh run view <id> --json headSha,conclusion,jobs. A failing CI run is a stop.
+5. Mark G4.9 [x] in the plan, record G4's end in aidlc-state.md and audit.md, then stop at G4's end. Pacing is the human's decision (RV143-Q1 A): stop after each group.
+   Report:
+   - each remaining gate step's exit code;
+   - the commit SHA, git rev-parse HEAD origin/dev, and git diff --stat 2e9c47e..HEAD;
+   - the CI run ID, its headSha, and each job's name and conclusion;
+   - your recommendation on anything new you put to the human;
+   - anything you decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Workflow (CLAUDE.md, Plan-Level Checkbox Enforcement): mark each plan step [x] in the same interaction that completes it. Audit entries go at the bottom of audit.md, appended, with the timestamp from date run alone.
+- The review's, carried in every block:
+  - Where the design is silent or contradictory, stop and ask, with your recommendation; never pick an answer.
+  - A wrong step in an approved plan is a stop, not an edit. A change to earlier approved work's code or tests is a stop unless a block names it.
+  - Never shape code or tests to avoid a check. A red check is fixed, never rerun until it passes.
+  - Each change is built test-first.
+  - Every command runs in the foreground, with a Bash timeout of 600000. Split a long gate into steps that fit.
+  - Copy every timestamp, SHA and run ID from the output of the command that produced it (hazard 27).
+  - A refused command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Run scripts under bash, not zsh (hazard 3). Every removal names a literal target (RV149-Q1 A).
+- Commits (project conventions): say "for #65", never a closing keyword. End with Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>. Put the message inline, with a heredoc to git commit -F -, never in a file.
+- No real secret anywhere. Hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Precedence: where this block conflicts with your rules, the rules win. Stop and report the conflict.
+
+OUT OF BOUNDS: merging and tagging; settings, rulesets and branch protection; removing or stopping any container or image you did not create; any change to approved design text beyond pointer notes; raising S2's mem_limit; any code or test edit; G5."
+**AI Response**: "Block recorded first. Proceeding: gate 2 step 14's S3 to S5, one command each with literal names, then steps 15, 15a, 16 and 17, commit, push and CI, or stop."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G4.
+
+---
+
+## Construction — U5 trace-control G4: gate 2 passed in full; committing G4 (RV163)
+**Timestamp**: 2026-12-29T04:43:07Z
+**User Input**: "(none; RV163's steps 2 and 3)"
+**AI Response**: "Gate 2 (/tmp/gen-69e9931b/u5/g4/gate-2/), resumed at step 14's S3, each command its own call: S3 build exit 0; check (secrets, image-packages, CI's --forbid list) exit 0; migrations check: docker create --name u5-g4-migcheck-s3 exit 0, export | tar -t | grep exits 0 0 1 (grep 1, no migrations: the pass), docker rm u5-g4-migcheck-s3 exit 0. S4 build 0; check 0; migrations check create 0, pipe 0 0 1 (pass), rm 0; self-check 0 ('S4 self-check passed in the image'); without JSON.rawJSON 0 ('ConfigurationError'). S5 build 0; check 0; migrations check create 0, pipe 0 0 1 (pass), rm 0; self-check 0 ('S5 self-check passed in the image'); without JSON.rawJSON 0 ('ConfigurationError'). Step 15: stack:init 0, stack:up 0, stack:smoke 0 ('Stack smoke test passed.'). Step 15a: down -v 0, stack:up 0, stack:outage 0 ('S1-stopped demonstration passed.'). Step 16: down -v 0, stack:up 0, build 0, test:e2e 0 (5 files passed, 1 skipped; 37 tests passed, 1 skipped). Step 17: down -v 0; no stack container left. With RV161's steps 1 to 13 and S1, S2 (all 0), gate 2 passed in full. git status 38 entries; contract/generated unchanged against HEAD. Committing G4 and its records, for #65."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G4.9.
+
+---

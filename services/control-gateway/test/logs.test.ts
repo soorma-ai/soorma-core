@@ -14,6 +14,7 @@ import {
 import { SECURITY_EVENTS } from '../src/security-log.ts';
 import { registrationFlows } from './registration-support.ts';
 import { credentialFor, gateway, grant, post, unique, type Gateway } from './support.ts';
+import { call } from './trace-support.ts';
 
 let db: TestEnvDatabase;
 beforeAll(async () => {
@@ -78,6 +79,23 @@ async function everyFlow(g: Gateway, timers: ManualTimers): Promise<string[]> {
     credential: jc.credential,
     body: { principal: `refused-${unique()}` },
     headers: { 'soorma-contract-version': '0.2.0' },
+  });
+  // M2 U5 (T-8): a change (trace_settings.set), a refused change (trace_settings.refused: J
+  // holds no trace:configure), a denied settings read and a denied human read (J holds
+  // neither trace:read nor trace:configure).
+  await grant(g, admin.credential, g.admin, ['trace:configure']);
+  await call(g.edge, 'POST', '/trace-settings', {
+    credential: admin.credential,
+    body: { capture: 'drop_content' },
+  });
+  await call(g.edge, 'POST', '/trace-settings', {
+    credential: jc.credential,
+    body: { capture: 'keep_content' },
+  });
+  await call(g.edge, 'GET', '/trace-settings', { credential: jc.credential });
+  await call(g.edge, 'POST', '/trace-reads', {
+    credential: jc.credential,
+    body: { traceId: '7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e01' },
   });
   await post(g.edge, '/environment-credentials/current/renewal', { credential: jc.credential }); // renewed
   await post(g.edge, '/environment-credentials/current/end', { credential: jc.credential }); // ended
@@ -154,7 +172,7 @@ describe('TC-EHA-053, 054: logs carry no secret, and every event is emitted', ()
       if ('pseudonym' in e) expect(e.pseudonym).toMatch(/^hp_[A-Za-z0-9_-]{22}$/);
   });
 
-  it('each of the ten events was emitted by its flow', () => {
+  it('each event was emitted by its flow', () => {
     const emitted = new Set(g.log.events().map((e) => e.event));
     for (const event of SECURITY_EVENTS) expect(emitted, event).toContain(event);
   });
@@ -185,14 +203,19 @@ describe('TC-EHA-053, 054: logs carry no secret, and every event is emitted', ()
   });
 });
 
-describe("NFR-EHA-19: S2's source emits exactly its ten events, and U5's four", () => {
-  it('each listed event is named in the source, and the list is the ten and the four', () => {
+describe("NFR-EHA-19: S2's source emits exactly its ten events, U5's four, M2 U3's three and M2 U5's four", () => {
+  it('each listed event is named in the source, and the list is the ten, the four, the three and the four', () => {
     expect([...SECURITY_EVENTS].sort()).toEqual(
       [
         // M2 U3's three (BR-IC-33; E-16)
         'grant.ceiling_refused',
         'human.registered',
         'human.registration_refused',
+        // M2 U5's four (D-ID-TC-08)
+        'trace_settings.set',
+        'trace_settings.refused',
+        'trace_settings.read_denied',
+        'traces.human_read_denied',
         // U5's four (D-CG-AR-17; NFR-AR-18)
         'registration.created',
         'registration.refused',

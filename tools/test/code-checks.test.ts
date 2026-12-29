@@ -232,6 +232,9 @@ describe("TC-AR-047, 071: U5's code holds no tenant identifier or topology read,
     'attribution:read',
     'human:manage',
     'agent:delegate',
+    // M2 U5 (CG-TC-G2 A): plane-declared, packages/registry/src/accepted.ts.
+    'trace:read',
+    'trace:configure',
   ]);
 
   it('every permission literal is plane-declared, never a tenant identifier (I9)', () => {

@@ -7,7 +7,8 @@
 // (NP-EHA-03), then the edge and health listeners. A failure in any step
 // before listening stops start-up (D-EHA-28). S2 does not wait for the
 // organization level: until a verify-key fetch succeeds, only issuance is
-// unavailable (BR-IS-02).
+// unavailable (BR-IS-02). M2 U5: first of all, S5's JSON.rawJSON self-check
+// (CG-TC-A3 A).
 import { createPrivateKey, type KeyObject } from 'node:crypto';
 import {
   ConfigurationError,
@@ -28,6 +29,7 @@ import { createEdgeApp } from './apps.ts';
 import { ContractValidator } from './contract-validator.ts';
 import { applyConfiguredFirstGrant } from './first-grant.ts';
 import { OrgLevelClient } from './org-level.ts';
+import { checkRawJson } from './raw-json-check.ts';
 import { assembleRuntime, wiringUntilPlanes } from './runtime.ts';
 import { SecurityLog } from './security-log.ts';
 import {
@@ -64,6 +66,8 @@ export async function start(options: {
   secretsDir?: string;
   log?: SecurityLog;
 }): Promise<Started> {
+  // Before anything else: no runtime that cannot return numbers as stored runs S2 (CG-TC-A3 A).
+  checkRawJson();
   const log = options.log ?? new SecurityLog();
   const { settings, secrets }: ControlGatewayConfiguration = loadControlGateway(
     {

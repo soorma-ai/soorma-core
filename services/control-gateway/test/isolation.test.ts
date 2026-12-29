@@ -83,6 +83,10 @@ describe('TC-EHA-022: E holds only verify material for the organization sign-in'
     const fastify = g.edge.getHttpAdapter().getInstance();
     for (const url of OPERATIONS) expect(fastify.hasRoute({ method: 'POST', url }), url).toBe(true);
     expect(fastify.hasRoute({ method: 'POST', url: '/humans' })).toBe(true);
+    // M2 U5 (S-1): setTraceSettings and readTraceSettings on one path, readTraces
+    expect(fastify.hasRoute({ method: 'POST', url: '/trace-settings' })).toBe(true);
+    expect(fastify.hasRoute({ method: 'GET', url: '/trace-settings' })).toBe(true);
+    expect(fastify.hasRoute({ method: 'POST', url: '/trace-reads' })).toBe(true);
     for (const url of ['/sign-ins', '/first-authentication', '/sign-ins/current/renewal'])
       expect(fastify.hasRoute({ method: 'POST', url }), url).toBe(false);
   });

@@ -21,6 +21,12 @@ export interface ContractValidatorOptions<Schema extends string> {
   document: string;
   /** The request schemas it validates, compiled once here. */
   schemas: readonly Schema[];
+  /**
+   * Further documents of @soorma/contract the service's document refers to
+   * (M2 U5, CG-TC-E1 A: S2's HumanTraceReadRequest refers to S5's TraceItemKind),
+   * each added as the service's own is. Absent means none, as before.
+   */
+  references?: readonly string[];
 }
 
 const MAX_ERRORS = 10;
@@ -90,6 +96,8 @@ export class ContractValidator<Schema extends string> {
       $id: `${BASE}${options.document}`,
       $defs: schemasOf(this.parsed),
     });
+    for (const reference of options.references ?? [])
+      ajv.addSchema({ $id: `${BASE}${reference}`, $defs: schemasOf(read(reference)) });
     this.validators = new Map();
     for (const name of options.schemas) {
       const fn = ajv.getSchema(`${BASE}${options.document}#/$defs/${name}`);
