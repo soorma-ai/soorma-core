@@ -15831,3 +15831,180 @@ Standing constraints:
 **Context**: CONSTRUCTION, U6 `memory-control`, Functional Design Part 1: plan written, stopped for answers (RV173 step 4)
 
 ---
+
+## Construction — U6 memory-control: Functional Design Part 1 answers (RV174, reviewer block received)
+**Timestamp**: 2026-12-29T20:34:06Z
+**User Input**: "soorma-core M2, RV174: U6 FD Part 1 answers (MC-Q1 to MC-Q13); reload rules after compaction, raise GAP-MC-001, then Functional Design Part 2 to its approval
+
+VERIFIED STATE (review, 2026-12-29)
+- origin/dev is 369673b272e38dc3665ac25db2f7a51c3217415b (your U6 start commit, for #66); CI run 52602673912 on it: success. origin/main is e8ae27d.
+- The plan construction/working/memory-control-functional-design-plan.md holds MC-Q1 to MC-Q13, all Awaiting Answer.
+- Your context was compacted mid-turn at 2026-12-29T19:57:06, after Unit Initialization (19:49:41Z). The plan and the L1 gate were written after the compaction. U5 reloaded its rules after a compaction (2026-12-26T20:35:40Z).
+- PRD text the review read at prd-memory-v1.1: FR-018 (reject "with an optional reason"); §7a Approval Record (no reason attribute); FR-023 (content removal keeps "approval records, so history still resolves").
+- The rule for routing a gap: soorma-aidlc .aidlc-rule-details/inception/prd-gap-classification.md, Step 3, "On A", items 1 to 4.
+
+HUMAN DECISION: MC-Q1 A; MC-Q2 A; MC-Q3 A; MC-Q4 A; MC-Q5 A; MC-Q6 A; MC-Q7 A; MC-Q8 C; MC-Q9 A; MC-Q10 A; MC-Q11 A; MC-Q12 A; MC-Q13 A
+
+What MC-Q8 C means (an option the review added): the reject reason is stored as a nullable column on the rejected candidacy's row (MC-Q2 A's memory_candidacies) and shown in the domain's approval history. The approval record keeps §7a's attributes only. When content removal (FR-023) is built later, it clears the reason with the content; the column is that seam. The 1024-character wire bound and the never-interpreted rule stay as in MC-Q8 A.
+
+STEPS
+1. Record this whole block, as sent, in audit.md, as your workflow records input. Quote the decision line in your reply. Run date as a command of its own before each audit append.
+2. Reload rules (after your compaction; CLAUDE.md, Unit Initialization):
+   - the full rules of the five enabled extensions;
+   - prd-gap-classification.md;
+   - construction/functional-design.md.
+   Log the reload. Then re-check the plan against those rules and the invariants. If the re-check changes any question or the gate, stop and report it before step 3.
+3. Write each answer into its question's [Answer] tag on disk, and log each in audit.md keyed by its question ID. Set the statuses to Answered.
+4. MC-Q1 A, under prd-gap-classification.md Step 3, "On A":
+   a. Run gh issue list --repo soorma-ai/soorma-prd --label spec-gap --state open. If an open issue covers this gap, stop and report it. Don't comment yet.
+   b. Write GAP-MC-001 to construction/memory-control/prd-gaps/specification-gaps.md, in the rule's format:
+      - raised against MEM @ prd-memory-v1.1 (FR-021, §7a) and EVAL @ prd-eval-v1.0 (FR-003);
+      - the options considered;
+      - the interim build stated exactly: the record captures every grant holding the permission, as an ordered list, and the wire grantProvenance is an array;
+      - that the interim build is carried to Build and Test.
+      Add GAP-MC-001 to aidlc-state.md's PRD Specification Gaps. Keep DO-10 Open, with a note that its U6 half is met by the interim build.
+   c. Commit with "for #66" and the trailer, the message inline. Run closing_keywords.py on the message. Push to dev.
+   d. Open one issue: gh issue create --repo soorma-ai/soorma-prd --label spec-gap, titled in the rule's form. In the body:
+      - the gap entry verbatim;
+      - links by permalink at the commit from 4c, never by branch;
+      - the build ticket written in full as soorma-ai/soorma-core#66, never a bare #66 (in soorma-prd, a bare #66 points at soorma-prd's own #66).
+      Check the body with closing_keywords.py before posting. Report the issue URL as the command returns it.
+   e. Record the URL in the gap entry and the register, with status Open.
+5. Functional Design Part 2 (construction/functional-design.md): generate the unit's artifacts under construction/memory-control/functional-design/ from the answers.
+   - Give the L1 matrix's row 4b a provisional mapping to the interim build, cited to GAP-MC-001.
+   - Read the whole stage first. If the design is silent or contradictory on a case, stop once, before writing the artifacts, with every open point, most critical first, each with your recommendation and its reasoning and sources.
+6. Commit the artifacts and records (for #66, the trailer, the message inline, closing_keywords.py) and push. Report the CI run ID from gh run list --commit output; list again if it prints []. A failing CI run is a stop.
+7. Stop at Functional Design's standardized 2-option completion message (functional-design.md), with:
+   - the extension compliance summary;
+   - the commit SHAs, the run ID and the issue URL;
+   - anything you decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer (the review's standing clause).
+- A wrong step in an approved plan is a stop, not an edit. A change to earlier approved work's code, tests or design text, beyond pointer notes, is a stop (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Copy every timestamp, SHA, run ID and URL from the output of the command that produced it (the review's).
+- Every command runs in the foreground (the review's).
+- Commits say "for #66" and never a closing keyword (CLAUDE.md, Closing Keywords; common/content-validation.md).
+- Use absolute paths, or cd into /Users/amit/ws/github/soorma-ai/soorma-core in each command. Your scratch folder is /tmp/gen-69e9931b/.
+- Network allowed:
+  - git fetch and push to origin (soorma-core);
+  - gh run list, view and watch for soorma-ai/soorma-core;
+  - gh issue list, create and view for soorma-ai/soorma-prd: one issue only;
+  - reads of soorma-prd at its recorded tags.
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Don't write a decision line of your own. Quote the one in this block.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS: merging and tagging; settings, rulesets and branch protection; any soorma-prd change beyond the one issue (no edits, no PRs, no comments); removing or stopping any container, image, volume or worktree you did not create; any change to approved design text beyond pointer notes; raising S2's mem_limit; the open Dependabot PRs; Code Generation or any code change."
+**AI Response**: Block recorded; RV174 steps begin (reload rules after compaction).
+**Context**: CONSTRUCTION, U6 `memory-control`, Functional Design: Part 1 answers received
+
+---
+
+## Construction — U6 memory-control: rules reloaded after compaction, plan re-checked (RV174 step 2)
+**Timestamp**: 2026-12-29T20:36:18Z
+**User Input**: (none; RV174 step 2)
+**AI Response**: Unit Initialization's extension load re-run (new context after compaction): loaded extension rules for [security-baseline, soorma-platform-invariants, pr-checkpoint, qa-test-cases, tickets] (unit: memory-control), plus `inception/prd-gap-classification.md` and `construction/functional-design.md`. `references/platform/invariants.md` read at `prd-memory-v1.1`, `prd-identity-v1.1`, `prd-platform-foundations-v1.4`, `prd-eval-v1.0` and `prd-observability-v1.2`: identical text at all five. Plan re-checked against those rules and the invariants. Two findings change questions, so this is a stop before step 3 (RV174 step 2): (1) **MC-Q7**: answer A (U5's `release` in the rejection's own transaction) does not satisfy MEM FR-014 @ `prd-memory-v1.1` as written ("a failed release never blocks the transition and is retried until done"): in one transaction, any failure of the release statement aborts the rejection, so the release does block it, and A builds no retry. The PRD is clear, so this is a technology question whose answered option fails the PRD, not a gap. (2) **MC-Q8**: the plan's MC-Q8 text said "If you see storing it as a product decision, the alternative is to reclassify this as specification". `prd-gap-classification.md` Step 1 names that caveat as the signal to classify as specification. Answer C keeps and shows a tenant-supplied reason that no PRD record lists, so the class needs the human's decision before it is applied. If it is specification, the L1 gate gains a row (reject's optional reason, Missing), giving 18 rows: covered 13, N/A 3, missing 2. Nothing else changes: MC-Q1 to MC-Q6 and MC-Q9 to MC-Q13 stand against the reloaded rules, and the other rows of the gate stand. No answers written to the plan; no gap entry, commit or issue.
+**Context**: CONSTRUCTION, U6 `memory-control`, Functional Design: stop before RV174 step 3 (re-check changes MC-Q7 and MC-Q8)
+
+---
+
+## Construction — U6 memory-control: MC-Q7 and MC-Q8 re-decided (RV175, reviewer block received)
+**Timestamp**: 2026-12-29T20:47:10Z
+**User Input**: "soorma-core M2, RV175: U6 MC-Q7 and MC-Q8 re-decided after the rule re-check; then RV174 steps 3 to 7
+
+VERIFIED STATE (review, 2026-12-29)
+- HEAD and origin/dev are 369673b272e38dc3665ac25db2f7a51c3217415b. audit.md has 79 uncommitted added lines (RV174 steps 1 and 2), none removed, no \" left in them.
+- RV174's decision line, as sent: MC-Q1 A; MC-Q2 A; MC-Q3 A; MC-Q4 A; MC-Q5 A; MC-Q6 A; MC-Q7 A; MC-Q8 C; MC-Q9 A; MC-Q10 A; MC-Q11 A; MC-Q12 A; MC-Q13 A. The questions below change MC-Q7 and MC-Q8's class; every other answer stands.
+- MC-Q8 C, as RV174 defined it: the reject reason is stored as a nullable column on the rejected candidacy's row and shown in the domain's approval history. The approval record keeps §7a's attributes only. Later content removal clears the reason with the content.
+- MEM FR-014 @ prd-memory-v1.1: "a failed release never blocks the transition and is retried until done".
+- prd-gap-classification.md Step 1: a caveat of the form "if the product team meant otherwise, this is specification" is the signal to classify as specification. Your plan's MC-Q8 text contained one.
+
+RV175-Q1 (MC-Q7, replacing its answer A):
+- A) Keep MC-Q7 A, recorded as a divergence from FR-014 in the design artifacts.
+- B) Your recommendation:
+  - the release runs under a savepoint in the rejection's transaction;
+  - on failure, roll back to the savepoint, mark the candidacy release-pending, and commit the rejection;
+  - S2 retries pending releases until done, at start and on a fixed interval;
+  - the retry's bounds go to NFR Requirements.
+- C) MC-Q7's old B: commit the rejection, then release in a second transaction with a retry loop.
+RV175-Q2 (MC-Q8's class):
+- A) Specification: GAP-MC-002, raised in the same one soorma-prd issue as GAP-MC-001. MC-Q8 C is the interim build. The L1 gate gains reject's optional reason as a Missing row.
+- B) Technology: MC-Q8 C stands as decided.
+
+HUMAN DECISION: RV175-Q1 B; RV175-Q2 A
+
+STEPS
+1. Record this whole block, as sent, in audit.md, as your workflow records input; quote the decision line in your reply. Write the entry so the block's quotes come out verbatim, and check that no \" appears in what you appended.
+2. Write the answers into the plan's [Answer] tags on disk:
+   - MC-Q1 to MC-Q6 and MC-Q9 to MC-Q13 as RV174 decided;
+   - MC-Q7 as RV175-Q1 decided;
+   - MC-Q8 as C, with its class per RV175-Q2.
+   Set the statuses to Answered. Log each answer in audit.md keyed by its ID (MC-Q7 and MC-Q8 citing RV175-Q1 and RV175-Q2). Update the L1 gate's row count in the plan and aidlc-state.md if RV175-Q2 adds a row.
+3. Carry out RV174 step 4 for the gaps (prd-gap-classification.md Step 3, "On A"):
+   a. List the open spec-gap issues on soorma-ai/soorma-prd. If one covers either gap, stop and report it.
+   b. Write the gap file with GAP-MC-001, and GAP-MC-002 if RV175-Q2 is A, each stating its interim build exactly. Update the register in aidlc-state.md. DO-10 stays Open, with its U6 half met by the interim build.
+   c. Commit (for #66, the trailer, the message inline, closing_keywords.py) and push.
+   d. Open one issue covering every gap raised. Title it in the rule's form, naming each GAP id. Use permalinks at the commit from 3c. Write the build ticket as soorma-ai/soorma-core#66. Check the body with closing_keywords.py. Report the URL as returned.
+   e. Record the URL, with status Open.
+4. RV174 steps 5 to 7, unchanged:
+   - Functional Design Part 2 artifacts under construction/memory-control/functional-design/, with provisional L1 mappings cited to their gaps.
+   - Read the whole stage first. If the design is silent or contradictory on a case, stop once, before writing the artifacts, with every open point, most critical first, each with your recommendation and its reasoning and sources.
+   - Commit and push. Report the CI run ID from gh run list --commit output; list again if it prints []. A failing run is a stop.
+   - Stop at functional-design.md's standardized 2-option completion message, with the extension compliance summary, the SHAs, the run ID, the issue URL, and anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer (the review's standing clause).
+- A wrong step in an approved plan is a stop, not an edit. A change to earlier approved work's code, tests or design text, beyond pointer notes, is a stop (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Copy every timestamp, SHA, run ID and URL from the output of the command that produced it (the review's).
+- Every command runs in the foreground. Use bash for anything with parameter modifiers (the review's).
+- Commits say "for #66" and never a closing keyword (CLAUDE.md, Closing Keywords).
+- Use absolute paths, or cd into /Users/amit/ws/github/soorma-ai/soorma-core in each command. Your scratch folder is /tmp/gen-69e9931b/.
+- Network allowed:
+  - git fetch and push to origin (soorma-core);
+  - gh run list, view and watch for soorma-ai/soorma-core;
+  - gh issue list, create and view for soorma-ai/soorma-prd: one issue only;
+  - reads of soorma-prd at its recorded tags.
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Don't write a decision line of your own. Quote the one in this block.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS: merging and tagging; settings, rulesets and branch protection; any soorma-prd change beyond the one issue (no edits, no PRs, no comments); removing or stopping any container, image, volume or worktree you did not create; any change to approved design text beyond pointer notes; raising S2's mem_limit; the open Dependabot PRs; Code Generation or any code change."
+**AI Response**: Block recorded; RV175 steps begin.
+**Context**: CONSTRUCTION, U6 `memory-control`, Functional Design: MC-Q7 and MC-Q8 re-decided
+
+---
+
+## Construction — U6 memory-control: Functional Design Part 1 answers logged (RV175 step 2)
+**Timestamp**: 2026-12-29T20:48:24Z
+**User Input**: (decisions from RV174, "HUMAN DECISION: MC-Q1 A; MC-Q2 A; MC-Q3 A; MC-Q4 A; MC-Q5 A; MC-Q6 A; MC-Q7 A; MC-Q8 C; MC-Q9 A; MC-Q10 A; MC-Q11 A; MC-Q12 A; MC-Q13 A", and RV175, "HUMAN DECISION: RV175-Q1 B; RV175-Q2 A")
+**AI Response**: Answers written into the plan's [Answer] tags, statuses set to Answered (13 of 13):
+- MC-Q1: A (RV174): raise GAP-MC-001; interim build captures every holding grant as an ordered, non-empty list
+- MC-Q2: A (RV174): four tables plus domains, a candidacy as its own row
+- MC-Q3: A (RV174): `insertAgentRecord` and `openCandidacy`, called by U7
+- MC-Q4: A (RV174): proposal attribution reference on the candidacy, read at review
+- MC-Q5: A (RV174): candidacy's D first, then the human check; `forbidden` alike; `condition_not_met` / `not_a_candidate` in a held D
+- MC-Q6: A (RV174): one transaction, row lock, re-check, provenance, seam under a 1000 ms deadline, fail closed
+- MC-Q7: B under RV175-Q1 (replacing RV174's A): release under a savepoint in the rejection's transaction; on failure roll back to the savepoint, mark the candidacy release-pending, commit the rejection; S2 retries pending releases until done, at start and on a fixed interval; bounds to NFR Requirements
+- MC-Q8: C (RV174): reason as a nullable column on the rejected candidacy, shown in the approval history, cleared with content later, 1024-character wire bound, never interpreted; class **specification** under RV175-Q2 A: GAP-MC-002, same soorma-prd issue as GAP-MC-001, C as its interim build
+- MC-Q9: A (RV174): type-only seam, `singleActorDefault` in `packages/memory`, `core.single-actor.v1`
+- MC-Q10: A (RV174): domains and the in-process validity query
+- MC-Q11: A (RV174): wire shapes, cursor paging, order
+- MC-Q12: A (RV174): C-1, C-2, C-3 extend as stated
+- MC-Q13: A (RV174): NFR Requirements EXECUTE, NFR Design SKIP, Infrastructure Design EXECUTE
+L1 gate: row 4c added (reject's optional reason, Missing, GAP-MC-002): 18 rows, covered 13, N/A 3, missing 2. Plan and aidlc-state.md updated.
+**Context**: CONSTRUCTION, U6 `memory-control`, Functional Design Part 1: all answers recorded
+
+---
+
+## Construction — U6 memory-control: GAP-MC-001 and GAP-MC-002 recorded (RV175 step 3a, 3b)
+**Timestamp**: 2026-12-29T20:50:04Z
+**User Input**: (none; RV175 step 3)
+**AI Response**: `gh issue list --repo soorma-ai/soorma-prd --label spec-gap --state open` returned six open issues (#31 GAP-ET-001, #30 GAP-AE-001, #28 GAP-INT-009, #25 GAP-INT-007, #24 GAP-INT-006, #13 GAP-INT-003); none covers either gap (#24 asks which permissions are valid in E, not which grant an approval record names). Wrote `construction/memory-control/prd-gaps/specification-gaps.md`: GAP-MC-001 (raised against MEM @ `prd-memory-v1.1` FR-021, §7a, and EVAL @ `prd-eval-v1.0` FR-003; options (a) to (e); interim build: every grant holding the permission, as an ordered, non-empty list, the wire `grantProvenance` an array; carried to Build and Test) and GAP-MC-002 (raised against MEM @ `prd-memory-v1.1` FR-018, FR-022, §7a, §12; options (a) to (c); interim build MC-Q8 C; carried to Build and Test). Both Open. Register rows added to aidlc-state.md *PRD Specification Gaps*; DO-10 stays Open, its U6 half met by GAP-MC-001's interim build. Commit next, then the one issue.
+**Context**: CONSTRUCTION, U6 `memory-control`, Functional Design: gaps recorded under prd-gap-classification.md Step 3, On A, items 1 and 2
+
+---
