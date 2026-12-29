@@ -15457,3 +15457,186 @@ OUT OF BOUNDS: merging and tagging; settings, rulesets and branch protection; th
 **Context**: Construction, U5 trace-control, Code Generation Part 2 G5.5.
 
 ---
+
+## Construction — U5 trace-control G5: committed, pushed, CI green; G5 done, stopping for review (RV168)
+**Timestamp**: 2026-12-29T06:37:44Z
+**User Input**: "(none; RV168's steps 5 and 6)"
+**AI Response**: "G5 committed on dev as 2099548e0201c0df67bd95b92ca70c13b5429eb3 (9 files, 651 insertions, 15 deletions), with G4's records; message checked clean for closing keywords as written and joined, for #65, Co-Authored-By trailer. Pushed: 3c8be9f..2099548 dev -> dev; HEAD = origin/dev = 2099548e0201c0df67bd95b92ca70c13b5429eb3. gh run list --commit printed [] once, then CI run 52464700812 (push). gh run watch 52464700812 --exit-status exit 0. gh run view: conclusion success, headSha 2099548e0201c0df67bd95b92ca70c13b5429eb3; jobs: 'Build, check, and test' success; 'Changed files (does the image job run?)' success; 'SBOM for main's commit' skipped; 'Dependency review' skipped; 'Images, image secret scans, stack smoke test, and the S1-stopped demonstration' success. Plan G5.5 marked done (G5.1 to G5.3 and G5.5 checked; G5.4 moved to G4.8 by RV144-Q1 A). aidlc-state.md records G5 as 2099548 with its CI run. Stopping at G5's end (RV143-Q1 A); these records are left uncommitted, for G6's commit."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G5 done.
+
+---
+
+## Construction — U5 trace-control G6: G5 verified at 2099548; build G6 (e2e, code summary, gate, code PR) (RV169, reviewer block received)
+**Timestamp**: 2026-12-29T06:50:38Z
+**User Input**: "soorma-core M2, RV169: U5 G5 verified at 2099548; build G6 (e2e, code summary, gate, code PR), then stop at Code Generation's completion message
+
+VERIFIED STATE (review, 2026-12-29)
+- In soorma-core, HEAD = origin/dev = 2099548e0201c0df67bd95b92ca70c13b5429eb3 ("U5 trace-control G5: S2's trace monitoring, README and smoke, for #65"). git diff --stat 3c8be9f..2099548: 9 files, +651/-15. The trailer is present, and the closing-keyword check is clean.
+- dev CI run 52464700812 (push, headSha 2099548): success.
+- git status shows only aidlc-state.md and audit.md (G5's end), to be committed with G6.
+- The plan's G6 (on disk):
+  - e2e/trace-control.test.ts (TC-TC-001, 002, 004, 007, 010, 013; one trace id in E and E2, I1);
+  - construction/trace-control/code/code-summary.md (groups and commits, the memory figures, the packaging table I8, the tenant-name grep I9, the I10 statement, the earlier-test changes with their classes);
+  - steps G6.1 (e2e red, then green), G6.2 (code summary; L1 and invariant matrices to Implemented and Verified; QA forward links), G6.3 (gate, commit, push, CI), G6.4 (the code PR, pr-checkpoint §5A).
+
+STEPS
+1. First, before any read or fetch, run date -u +"%Y-%m-%dT%H:%M:%SZ" as a command of its own. Then append this whole block, as sent, to /Users/amit/ws/github/soorma-ai/soorma-core/aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Use cat >> with a QUOTED heredoc (<<'EOF'), copy the timestamp from that output, and keep the text unescaped, word for word.
+   COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards is the read-back of this block from audit.md, before any other command or edit.
+2. Read all of G6 first: the plan's G6, §3's rows, the pr-checkpoint rules for the code PR, code-generation.md's completion message, and the earlier code summaries' shape (U4's). Collect every open point. If any exists, stop once, most critical first, each with your recommendation, before any edit.
+3. G6.1: e2e/trace-control.test.ts, red first on the stack, quoting the failing assertion, then green.
+4. G6.2: the code summary, the matrices and the QA forward links, as the plan says. Every SHA, run ID and measured figure in them must be copied from the command output that produced it.
+5. G6.3: the gate (plan §4, steps 1 to 17 plus 15a), all five images, the stack and the e2e, in /tmp/gen-69e9931b/u5/g6/gate-1/.
+   - Run each image check as its own Bash call, with each migrations-check container created and removed by its literal name (u5-g6-migcheck-sN), never inside bash -c.
+   - Any red step is a stop: report it, and don't rerun it.
+   Then commit G6 on dev, together with G5's records, and push. Find the run with gh run list --commit <the new SHA> and use only an ID that command printed. Wait for CI in the foreground:
+   gh run watch <id> --exit-status > /tmp/gen-69e9931b/u5/g6/ci-watch.log 2>&1
+   then gh run view <id> --json headSha,conclusion,jobs. A failing CI run is a stop.
+6. G6.4: the code PR, dev to main, as the plan and pr-checkpoint §5A state.
+   - Use gh pr create --body-file. Before creating it, run closing_keywords.py on the title, the body and every commit message since main; the PR says "for #65" and "for #64", never a closing keyword.
+   - Then show gh pr view <the number the command printed> --json number,state,headRefOid,baseRefName,mergeStateStatus,closingIssuesReferences, with closingIssuesReferences [].
+   - Wait for every check with one plain watch, in the foreground; then show each check's name and conclusion.
+   - Never merge.
+7. Mark G6's steps [x] in the plan, record the Code PR state in aidlc-state.md and audit.md, then present Code Generation's standardized 2-option completion message (code-generation.md) and stop for the human's approval.
+   Report:
+   - the red assertion and its green;
+   - each gate step's exit code;
+   - the G6 commit SHA, git rev-parse HEAD origin/dev, and git diff --stat 2099548..HEAD;
+   - the CI run ID, its headSha, and each job's name and conclusion;
+   - the PR number, headRefOid, mergeStateStatus, closingIssuesReferences, and each check's name and conclusion;
+   - your recommendation on anything you put to the human;
+   - anything you decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Workflow (CLAUDE.md, Code Generation; Plan-Level Checkbox Enforcement): the code PR runs inside Code Generation before its completion message, which is the standardized 2-option message, and you wait for explicit approval. Mark each plan step [x] in the same interaction that completes it. Audit entries go at the bottom of audit.md, appended, with the timestamp from date run alone.
+- Workflow (content-validation.md, Closing Keywords): check every PR description and commit message, write "for #N", and show closingIssuesReferences empty before the stop.
+- The review's:
+  - Every command runs in soorma-core: use absolute paths, or begin the command with cd /Users/amit/ws/github/soorma-ai/soorma-core. A failed pre-check ends its command with a nonzero exit.
+  - Where the design is silent or contradictory, stop and ask, with your recommendation; never pick an answer.
+  - A wrong step in an approved plan is a stop, not an edit. A change to earlier approved work's code or tests is a stop unless the plan or a block names it.
+  - Never shape code or tests to avoid a check. A red check is fixed, never rerun until it passes.
+  - Each change is built test-first.
+  - Every command runs in the foreground, with a Bash timeout of 600000. Split a long gate into steps that fit.
+  - Copy every timestamp, SHA, run ID and PR number from the output of the command that produced it (hazard 27).
+  - A refused command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Run scripts under bash, not zsh (hazard 3). Every removal names a literal target (RV149-Q1 A).
+- Commits (project conventions): say "for #65", never a closing keyword. End with Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>. Put the message inline, with a heredoc to git commit -F -. The PR body ends with the line: 🤖 Generated with [Claude Code](https://claude.com/claude-code)
+- No real secret anywhere. Hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Precedence: where this block conflicts with your rules, the rules win. Stop and report the conflict.
+
+OUT OF BOUNDS: merging and tagging; settings, rulesets and branch protection; the open Dependabot PRs; removing or stopping any container, image, volume or worktree you did not create; any change to approved design text beyond pointer notes; raising S2's mem_limit; Build and Test; the next unit."
+**AI Response**: "Block recorded first. Reading all of G6 (the plan's G6, section 3, pr-checkpoint's code PR rules, code-generation.md's completion message, U4's code summary) and collecting open points before any edit."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G6.
+
+---
+
+## Construction — U5 trace-control G6: open point before any change (RV169 step 2, CG-TC-I1)
+**Timestamp**: 2026-12-29T06:55:00Z
+**User Input**: "(none: RV169 step 2, read all of G6 first and stop once on any open point)"
+**AI Response**: "I read the plan's G6, section 3's rows (R-1, K-1, K-2), pr-checkpoint.md sections 1 and 5A, code-generation.md Steps 12a to 14 and Changes to an Earlier Unit's Tests, the headings of U4's code summary, the construction details of TC-TC-001, 002, 004, 007, 010 and 013, and e2e/trace-data.test.ts. There is one open point, CG-TC-I1, recorded in plan section 16. TC-TC-001 sets E's settings to threshold 8 and drop_content. pnpm test:e2e runs every e2e file in turn on one stack, in an order that is not fixed. U4's e2e/trace-data.test.ts expects E's defaults on its submissions (:40 DEFAULTS, :139 settings: DEFAULTS, :148 and :172 content_state captured). S5 reads the settings with no cache, so trace-data would fail if trace-control's file ran first. E2 gives no isolation, because trace-data also submits in E2. Options: A) trace-control's file sets E's settings back to the default values in an afterAll, as a later row (BR-TC-07), and asserts the 200 view; B) fix the file order with vitest's sequence setting; C) trace-data reads the settings instead (class 3). Recommendation: A. No G6 file was edited. Stopping for the answer."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G6; plan section 16; aidlc-state.md records the stop.
+
+---
+
+## Construction — U5 trace-control G6: CG-TC-I1 answered; build G6, gate, code PR (RV170, reviewer block received)
+**Timestamp**: 2026-12-29T07:05:36Z
+**User Input**: "soorma-core M2, RV170: U5 G6 open point answered (CG-TC-I1, e2e settings isolation); build G6, gate, code PR, then stop at Code Generation's completion message
+
+VERIFIED STATE (review, 2026-12-29)
+- In soorma-core, HEAD = origin/dev = 2099548e0201c0df67bd95b92ca70c13b5429eb3. git status shows only aidlc-state.md and audit.md. No G6 file has been edited.
+- CG-TC-I1 is confirmed:
+  - e2e/trace-data.test.ts:139 asserts settings: DEFAULTS exactly, and :148 asserts content_state 'captured';
+  - packages/trace/src/settings.ts:3 to :7 reads the latest settings row in each recording transaction, with no cache;
+  - package.json:17 runs the e2e files serially on one stack, in no fixed order.
+- Your last reply ended with a line "HUMAN DECISION: CG-TC-I1 A" of your own. RV169 had no decision line, so that line stated a decision the human had not made. A reply quotes the decision line only when the block has one, and never writes its own.
+
+CG-TC-I1 (the plan's §16):
+  A) e2e/trace-control.test.ts restores E's settings to {"sampling":{"threshold":"0"},"capture":"keep_content"} through S2 as H in an afterAll, and asserts the 200 view. No earlier test changes.
+  B) fix the e2e file order with vitest's sequence setting.
+  C) make trace-data read the settings instead of assuming the defaults (an earlier unit's test).
+
+HUMAN DECISION: CG-TC-I1 A
+
+STEPS
+1. First, before any read or fetch, run date -u +"%Y-%m-%dT%H:%M:%SZ" as a command of its own. Then append this whole block, as sent, to /Users/amit/ws/github/soorma-ai/soorma-core/aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Use cat >> with a QUOTED heredoc (<<'EOF'), copy the timestamp from that output, and keep the text unescaped, word for word. Quote this block's decision line in your reply.
+   COMPACTION RULE: if your context is compacted during this turn, your FIRST command afterwards is the read-back of this block from audit.md, before any other command or edit.
+2. Record CG-TC-I1's [Answer]: in the plan's §16, and log it in audit.md under its ID.
+3. G6.1: e2e/trace-control.test.ts, with the decision line's restore.
+   - Red first on the stack, before its fixtures (as CG-TD-F2 A read it for U4), quoting the failing assertion; then green.
+   - Then show the whole pnpm test:e2e passing on a fresh stack, with both trace files in it.
+4. G6.2: the code summary, the matrices and the QA forward links, as the plan says. Every SHA, run ID and measured figure in them must be copied from the command output that produced it.
+5. G6.3: the gate (plan §4, steps 1 to 17 plus 15a), all five images, the stack and the e2e, in /tmp/gen-69e9931b/u5/g6/gate-1/.
+   - Run each image check as its own Bash call, with each migrations-check container created and removed by its literal name (u5-g6-migcheck-sN), never inside bash -c.
+   - Any red step is a stop: report it, and don't rerun it.
+   Then commit G6 on dev, together with G5's records, and push. Find the run with gh run list --commit <the new SHA> and use only an ID that command printed. Wait for CI in the foreground:
+   gh run watch <id> --exit-status > /tmp/gen-69e9931b/u5/g6/ci-watch.log 2>&1
+   then gh run view <id> --json headSha,conclusion,jobs. A failing CI run is a stop.
+6. G6.4: the code PR, dev to main, as the plan and pr-checkpoint §5A state.
+   - Use gh pr create --body-file. Before creating it, run closing_keywords.py on the title, the body and every commit message since main; the PR says "for #65" and "for #64", never a closing keyword.
+   - Then show gh pr view <the number the command printed> --json number,state,headRefOid,baseRefName,mergeStateStatus,closingIssuesReferences, with closingIssuesReferences [].
+   - Wait for every check with one plain watch, in the foreground; then show each check's name and conclusion.
+   - Never merge.
+7. Mark G6's steps [x] in the plan, record the Code PR state in aidlc-state.md and audit.md, then present Code Generation's standardized 2-option completion message (code-generation.md) and stop for the human's approval.
+   Report:
+   - the red assertion and its green;
+   - each gate step's exit code;
+   - the G6 commit SHA, git rev-parse HEAD origin/dev, and git diff --stat 2099548..HEAD;
+   - the CI run ID, its headSha, and each job's name and conclusion;
+   - the PR number, headRefOid, mergeStateStatus, closingIssuesReferences, and each check's name and conclusion;
+   - your recommendation on anything you put to the human;
+   - anything you decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Workflow (CLAUDE.md, Code Generation; Plan-Level Checkbox Enforcement): the code PR runs inside Code Generation before its completion message, which is the standardized 2-option message, and you wait for explicit approval. Mark each plan step [x] in the same interaction that completes it. Audit entries go at the bottom of audit.md, appended, with the timestamp from date run alone.
+- Workflow (content-validation.md, Closing Keywords): check every PR description and commit message, write "for #N", and show closingIssuesReferences empty before the stop.
+- The review's:
+  - A reply quotes the block's decision line only when the block has one, and never writes one of its own (hazard 36; markers are machine-read).
+  - Every command runs in soorma-core: use absolute paths, or begin the command with cd /Users/amit/ws/github/soorma-ai/soorma-core. A failed pre-check ends its command with a nonzero exit.
+  - Where the design is silent or contradictory, stop and ask, with your recommendation; never pick an answer.
+  - A wrong step in an approved plan is a stop, not an edit. A change to earlier approved work's code or tests is a stop unless the plan or a block names it.
+  - Never shape code or tests to avoid a check. A red check is fixed, never rerun until it passes.
+  - Each change is built test-first.
+  - Every command runs in the foreground, with a Bash timeout of 600000. Split a long gate into steps that fit.
+  - Copy every timestamp, SHA, run ID and PR number from the output of the command that produced it (hazard 27).
+  - A refused command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Run scripts under bash, not zsh (hazard 3). Every removal names a literal target (RV149-Q1 A).
+- Commits (project conventions): say "for #65", never a closing keyword. End with Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>. Put the message inline, with a heredoc to git commit -F -. The PR body ends with the line: 🤖 Generated with [Claude Code](https://claude.com/claude-code)
+- No real secret anywhere. Hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Precedence: where this block conflicts with your rules, the rules win. Stop and report the conflict.
+
+OUT OF BOUNDS: merging and tagging; settings, rulesets and branch protection; the open Dependabot PRs; removing or stopping any container, image, volume or worktree you did not create; any change to approved design text beyond pointer notes; raising S2's mem_limit; Build and Test; the next unit."
+**AI Response**: "Block recorded first. Recording CG-TC-I1's answer (A), then building G6.1 test-first on the stack."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G6.
+
+---
+
+## Construction — U5 trace-control G6: CG-TC-I1 answered (RV170)
+**Timestamp**: 2026-12-29T07:06:07Z
+**User Input**: "HUMAN DECISION: CG-TC-I1 A"
+**AI Response**: "CG-TC-I1 A recorded in plan section 16, with status Answered. e2e/trace-control.test.ts restores E's settings to {\"sampling\":{\"threshold\":\"0\"},\"capture\":\"keep_content\"} through S2 as H in an afterAll, and asserts the 200 view. No earlier test changes."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G6; question CG-TC-I1.
+
+---
+
+## Construction — U5 trace-control G6.1: the e2e, red then green (RV170 step 3)
+**Timestamp**: 2026-12-29T07:16:30Z
+**User Input**: "(none; RV170 step 3)"
+**AI Response**: "G6.1 (CG-TD-F2 A's reading; CG-TC-I1 A). e2e/trace-control.test.ts was written whole: TC-TC-004, 001, 002, 007, 010 and 013, with one trace id T in E and E2 (I1), and an afterAll that sets E's settings back to {sampling:{threshold:'0'},capture:'keep_content'} through S2 as H and asserts the 200 view. Red, on the full stack before its fixtures (setUp empty): 7 of 7 failed, each on an assertion. Set-up failed on 'expected false to be true'; TC-TC-004, 001, 002 and 013 on 'expected 401 to be 200'; TC-TC-007 and 010 on 'expected 401 to be 403'; the afterAll restore on 'expected 401 to be 200'. The fixtures were then added: H (trace:configure, trace:read) and S (agent:register) seeded in E, and X (trace:read) in E2, each as human-registration.test.ts seeds its Admin; A seeded in E; A's run T submitted under the defaults. Green: 7 of 7. Prettier then reformatted three lines; eslint and tsc -p e2e exit 0. On a fresh stack (down -v, stack:up), the whole pnpm test:e2e exited 0: 6 files passed and 1 skipped, 44 tests passed and 1 skipped. trace-control.test.ts ran before trace-data.test.ts, and trace-data passed. No earlier test changed. G6.1 marked [x]."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G6.1 complete.
+
+---
+
+## Construction — U5 trace-control G6.2: code summary and matrices (RV170 step 4)
+**Timestamp**: 2026-12-29T07:21:40Z
+**User Input**: "(none; RV170 step 4)"
+**AI Response**: "G6.2 done. construction/trace-control/code/code-summary.md was written in U4's shape: groups and commits (SHAs from git log c960ddd..2099548, run IDs from gh run list --branch dev: G1 1ffecf1 52068838621, G2 6c41f3f 52170641994, G3 2e9c47e 52187936372, G4 3c8be9f 52450954773, G5 2099548 52464700812, each success); the gates and their red runs; the files; section 3's rows with their classes; the answers; the honest gaps; S2's memory figures, copied from the three G4.8 logs (82.9/256.0/256.0 MiB with 4 permits; 83.4/200.9/200.9 MiB; 93.5/203.3/204.1 MiB, exit 0); the TC table; the packaging confirmation (the quota and aggregation grep exits 1); the tenant-name grep (only contract/LICENSE); the I10 statement. G6's own gate and CI are left to the records, so the summary needs no edit after the gate. L1 matrix: rows 1 to 12 Verified, each naming its tests, 13 and 14 N/A, Missing 0. Invariant matrix: I1 to I10 Implemented, I11 N/A. The test-case index's forward links (construction/trace-control/code/) resolve to the summary's TC table; the index is unchanged. G6.2 marked [x]."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G6.2 complete.
+
+---
+
+## Construction — U5 trace-control G6.3: gate-1 passed (RV170 step 5)
+**Timestamp**: 2026-12-29T07:39:00Z
+**User Input**: "(none; RV170 step 5)"
+**AI Response**: "Gate-1 in /tmp/gen-69e9931b/u5/g6/gate-1/, every command in the foreground. Before the gate, my own e2e stack was taken down (down -v, exit 0). Steps 1a, 1b and 2 to 11: exit 0 each (step 9 teed to network.log). Step 12: db:test exit 0, pnpm test exit 0 (190 files passed, 12 skipped; 2756 tests passed, 49 skipped), db:test:stop exit 0. Step 13: exit 0, no known vulnerabilities. Step 14, each check its own call: S1 build 0, check 0; S2 build 0, check 0, self-check 0, without JSON.rawJSON 0 (ConfigurationError); S3 build 0, check 0, migrations check u5-g6-migcheck-s3 created 0, pipestatus 0 0 1, removed 0; S4 build 0, check 0, u5-g6-migcheck-s4 created 0, pipestatus 0 0 1, removed 0, self-check 0, without 0 (ConfigurationError); S5 build 0, check 0, u5-g6-migcheck-s5 created 0, pipestatus 0 0 1, removed 0, self-check 0, without 0 (ConfigurationError). Step 15: stack:init 0, stack:up 0, stack:smoke 0. Step 15a: down -v 0, stack:up 0, stack:outage 0. Step 16: down -v 0, stack:up 0, build 0, test:e2e 0 (6 files passed, 1 skipped; 44 tests passed, 1 skipped; trace-control before trace-data). Step 17: down -v 0. Committing G6 with G5's records next."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 G6.3 gate.
+
+---
