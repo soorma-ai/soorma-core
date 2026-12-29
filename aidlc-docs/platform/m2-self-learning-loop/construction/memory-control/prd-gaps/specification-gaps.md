@@ -12,7 +12,7 @@ Gaps found while building U6, classified under `prd-gap-classification.md`. A Te
 **PRD section**: MEM FR-021; MEM §7a *Record: Approval Record* (*Grant provenance*); EVAL FR-003. No section says which grant when several hold the permission
 **Owner**: Memory (MEM), and Eval (EVAL) for its half
 **Unit**: U6 `memory-control` (MEM FR-021); U8 `eval-control` inherits the EVAL FR-003 half
-**Issue**: — *(to be raised)*
+**Issue**: https://github.com/soorma-ai/soorma-prd/issues/60 (raised 2026-12-29, RV175, one issue for both gaps, linking this file at `9dc350f`)
 **Resolved by**: —
 
 ### What the build needs
@@ -113,7 +113,7 @@ provisionally, cited to this gap. Build and Test reports it among the `Open` gap
 **PRD section**: MEM FR-018; MEM FR-022; MEM §7a *Record: Approval Record*; MEM §12 *Seam: Promotion Approval* (its interface). No section says whether the reason is kept or shown
 **Owner**: Memory (MEM)
 **Unit**: U6 `memory-control`
-**Issue**: — *(to be raised)*
+**Issue**: https://github.com/soorma-ai/soorma-prd/issues/60 (raised 2026-12-29, RV175, one issue for both gaps, linking this file at `9dc350f`)
 **Resolved by**: —
 
 ### What the build needs

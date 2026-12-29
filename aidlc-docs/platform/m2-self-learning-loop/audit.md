@@ -16008,3 +16008,178 @@ L1 gate: row 4c added (reject's optional reason, Missing, GAP-MC-002): 18 rows, 
 **Context**: CONSTRUCTION, U6 `memory-control`, Functional Design: gaps recorded under prd-gap-classification.md Step 3, On A, items 1 and 2
 
 ---
+
+## Construction — U6 memory-control: GAP-MC-001 and GAP-MC-002 raised (RV175 step 3c to 3e)
+**Timestamp**: 2026-12-29T20:51:30Z
+**User Input**: (none; RV175 step 3)
+**AI Response**: Gap entries committed as `9dc350f47953e6c6aec19a3cc0c9f3cf9f580134` ("for #66"; closing_keywords.py clean as written and joined) and pushed to dev. One issue opened with `gh issue create --repo soorma-ai/soorma-prd --label spec-gap`, titled "Specification gap from build: which grant an approval record names, and whether a rejection's reason is kept and shown (GAP-MC-001, GAP-MC-002)"; the body names each PRD's key, path and tag, holds both entries verbatim as committed at `9dc350f`, links them and the register by permalink at that commit, and names the build ticket as soorma-ai/soorma-core#66; title and body checked with closing_keywords.py (clean, as written and joined). Returned URL: https://github.com/soorma-ai/soorma-prd/issues/60 (OPEN, label spec-gap). Recorded in both gap entries and the register; both Open.
+**Context**: CONSTRUCTION, U6 `memory-control`, Functional Design: gaps raised (prd-gap-classification.md Step 3, On A, items 2 to 4)
+
+---
+
+## Construction — U6 memory-control: Functional Design Part 2 stopped before the artifacts (RV175 step 4)
+**Timestamp**: 2026-12-29T20:53:52Z
+**User Input**: (none; RV175 step 4)
+**AI Response**: Read the whole stage before writing (the unit definition, contract-design.md, component-methods.md §4, the TC-MC index and narrative, MEM §7a, §8a, §10, §12 at `prd-memory-v1.1`, U5's functional design and `pins.ts`). Five open points, so a stop before any artifact is written, most critical first: (1) contradiction: MC-Q2 A and MC-Q3 A put citations on the candidacy and pass them to `openCandidacy`, but contract-design.md plans `writeMemoryRecord` with optional `citations[]` and `proposeCandidate` with only the record's reference and D, and MEM §7a *Memory Record* makes citations optional on any episodic record; (2) silent: the content column's type, which the fixture rule binds U7 to; (3) silent: whether a retrieval index U7 adds for ranking counts as a change to the record shape under the fixture rule; (4) contradiction inside MC-Q2 A's CHECK wording ("an agent-written record is working or episodic at session or agent scope" against "approved is semantic or procedural at environment scope", while an approved record reached by candidacy stays agent-written under §7a); (5) contradiction: MC-Q8 C keeps the approval record to §7a's attributes and shows the reason in the history, while contract-design.md's `readApprovalHistory` answers `ApprovalRecord`s. Recommendations in the reply. MEM §10 *Auditability* settles attribution of reads (every principal's operation, reads included, writes one), so it is not asked. No artifact written; gap file and register record soorma-prd#60 (uncommitted, with this log).
+**Context**: CONSTRUCTION, U6 `memory-control`, Functional Design Part 2: stop once before the artifacts
+
+---
+
+## Construction — U6 memory-control: Functional Design Part 2 open points answered (RV176, reviewer block received)
+**Timestamp**: 2026-12-29T21:01:50Z
+**User Input**: "soorma-core M2, RV176: U6 FD Part 2 open points answered (RV176-Q1 to Q4); write the Functional Design artifacts and stop at the approval
+
+VERIFIED STATE (review, 2026-12-29)
+- origin/dev is 9dc350f47953e6c6aec19a3cc0c9f3cf9f580134 (answers and gap entries, for #66); its CI run 52611093704: success.
+- Uncommitted: aidlc-state.md, audit.md, construction/memory-control/prd-gaps/specification-gaps.md (the issue URL and RV175's log).
+- Issue https://github.com/soorma-ai/soorma-prd/issues/60 is OPEN with label spec-gap, for GAP-MC-001 and GAP-MC-002. The review ran closing_keywords.py on its body (exit 0); it has no bare #N, and its links are permalinks at 9dc350f.
+- MEM @ prd-memory-v1.1, read by the review:
+  - §7a Memory Record lists Citations as a record attribute, "Required on a candidate", optional on any other episodic record (:651; R-1).
+  - FR-009 writes an episodic record "with content and ... optional citations".
+  - §10 Auditability: "Every principal's operation produces an attribution record (PF FR-025)".
+
+The questions (your five open points; IDs are the review's):
+- RV176-Q1 (your points 1 and 4; corrects MC-Q2 A and MC-Q3 A):
+  - A) Your recommendations:
+    - Citations are the record's, written through insertAgentRecord. openCandidacy(record, D, proposalAttributionRef) pins the record's citations under the candidacy's ID. The candidacy row keeps D, the proposal reference, the outcome, the reason and release-pending.
+    - The agent-written CHECK applies while the approval state is none or candidate. Approved means semantic or procedural at environment scope, whatever the provenance.
+  - B) Keep MC-Q2 A and MC-Q3 A as written.
+- RV176-Q2 (point 2): A) content is text, a UTF-8 string, opaque and never interpreted (FR-032); U7's NFRs set its bound. B) Other.
+- RV176-Q3 (point 3): A) domain-entities.md states that the record shape is memory_records' attribute columns. A retrieval index U7 adds, in its own table keyed on the record, is not a shape change. A new column on memory_records is one (the fixture rule's stop). B) Other.
+- RV176-Q4 (point 5): A) Each history entry is an unchanged ApprovalRecord plus an optional rejectionReason taken from the candidacy. The rejection itself answers the ApprovalRecord alone. B) Other.
+
+HUMAN DECISION: RV176-Q1 A; RV176-Q2 A; RV176-Q3 A; RV176-Q4 A
+
+STEPS
+1. Record this whole block, as sent, in audit.md, as your workflow records input; quote the decision line in your reply. Check that no stray \" appears in what you appended.
+2. Record the answers:
+   - In the plan on disk, add a resolution note under MC-Q2, MC-Q3 and MC-Q8 (as each applies), citing RV176-Q1 to Q4. Leave the questions' text unchanged.
+   - Log each answer in audit.md keyed by its ID.
+3. Functional Design Part 2 (construction/functional-design.md): write the unit's artifacts under construction/memory-control/functional-design/ from MC-Q1 to MC-Q13, RV175 and RV176.
+   - The L1 matrix gives every row an implementation target and a verification target. Rows 4b and 4c are provisional, cited to GAP-MC-001 and GAP-MC-002.
+   - Include the invariants (I1, I4, I5) and the fixture rule's record shape, stated so U7 can check it.
+   - If you find another silent or contradictory case, stop once, before committing, with every point, most critical first, each with your recommendation, reasoning and sources.
+4. Commit the artifacts with this round's records and the uncommitted files: for #66, the Co-Authored-By trailer, the message inline (heredoc to git commit -F -), closing_keywords.py on the message. Push to dev. Report the CI run ID from gh run list --commit output; list again if it prints []. A failing run is a stop.
+5. Stop at functional-design.md's standardized 2-option completion message, with:
+   - the extension compliance summary (security baseline per rule; invariants per invariant);
+   - the L1 coverage counts;
+   - the commit SHA and run ID;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer (the review's standing clause).
+- A wrong step in an approved plan is a stop, not an edit. A change to earlier approved work's code, tests or design text, beyond pointer notes, is a stop (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Copy every timestamp, SHA, run ID and URL from the output of the command that produced it (the review's).
+- Every command runs in the foreground. Use bash for anything with parameter modifiers (the review's).
+- Commits say "for #66" and never a closing keyword (CLAUDE.md, Closing Keywords).
+- Use absolute paths, or cd into /Users/amit/ws/github/soorma-ai/soorma-core in each command. Your scratch folder is /tmp/gen-69e9931b/.
+- Network allowed: git fetch and push to origin (soorma-core); gh run list, view and watch for soorma-ai/soorma-core; reads of soorma-prd at its recorded tags.
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Don't write a decision line of your own. Quote the one in this block.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS: merging and tagging; settings, rulesets and branch protection; any soorma-prd change (issue #60 included: no comments, no edits); removing or stopping any container, image, volume or worktree you did not create; any change to approved design text beyond pointer notes; raising S2's mem_limit; the open Dependabot PRs; Code Generation or any code change."
+**AI Response**: Block recorded; RV176 steps begin.
+**Context**: CONSTRUCTION, U6 `memory-control`, Functional Design Part 2: open points answered
+
+---
+
+## Construction — U6 memory-control: RV176 answers logged (RV176 step 2)
+**Timestamp**: 2026-12-29T21:02:24Z
+**User Input**: (decisions from RV176, "HUMAN DECISION: RV176-Q1 A; RV176-Q2 A; RV176-Q3 A; RV176-Q4 A")
+**AI Response**: Resolution notes added under MC-Q2, MC-Q3 and MC-Q8 in the plan; the questions' text unchanged.
+- RV176-Q1: A: citations are the record's, written through `insertAgentRecord`; `openCandidacy(record, D, proposalAttributionRef)` pins the record's citations under the candidacy's ID; the candidacy keeps D, the proposal reference, the outcome, the reason and release-pending; the agent-written CHECK applies while the approval state is none or candidate, and approved means semantic or procedural at environment scope whatever the provenance (corrects MC-Q2 A and MC-Q3 A)
+- RV176-Q2: A: `content` is `text`, a UTF-8 string, opaque and never interpreted (FR-032); U7's NFRs set its bound
+- RV176-Q3: A: the record shape is `memory_records`' attribute columns; a retrieval index U7 adds in its own table keyed on the record is not a shape change; a new column on `memory_records` is one (the fixture rule's stop)
+- RV176-Q4: A: each history entry is an unchanged `ApprovalRecord` plus an optional `rejectionReason` from the candidacy; the rejection answers the `ApprovalRecord` alone
+**Context**: CONSTRUCTION, U6 `memory-control`, Functional Design Part 2: answers recorded; artifacts next
+
+---
+
+## Construction — U6 memory-control: Functional Design Part 2 artifacts written; stopped before committing (RV176 step 3)
+**Timestamp**: 2026-12-29T21:08:19Z
+**User Input**: (none; RV176 step 3)
+**AI Response**: Wrote `construction/memory-control/functional-design/`: `domain-entities.md` (the record shape the fixture rule binds U7 to, §1, with RV176-Q1 to Q3 applied), `business-rules.md` (BR-MC-01 to BR-MC-51), `business-logic-model.md`, `l1-coverage-matrix.md` (18 rows: Covered 13, N/A 3, Missing 2; rows 4b and 4c mapped provisionally to the interim builds, cited to GAP-MC-001 and GAP-MC-002), `invariant-coverage-matrix.md` (I1 to I10 Covered, I11 N/A, Missing 0; the I8 packaging table). Plan checkboxes B1 to B6 ticked; MC-Q13's stage plan recorded in aidlc-state.md. Writing the artifacts found four more silent cases, so this is the one stop before committing (RV176 step 3), each recorded in `business-rules.md` §10 with a recommendation: MC-FD-1, how review reads the cited spans (`packages/trace` renders no given spans: `readItems` reads a trace or a window in its own transaction and writes its own `readTraces` attribution record); MC-FD-2, which identifier `/memory/candidates/{id}` carries; MC-FD-3, the domain list for a holder of only `memory:approve:{D}` members; MC-FD-4, one domain read by a holder of `memory:domain-manage` when D is unregistered. Nothing committed.
+**Context**: CONSTRUCTION, U6 `memory-control`, Functional Design Part 2: stop once before committing
+
+---
+
+## Construction — U6 memory-control: Functional Design open points answered (RV177, reviewer block received)
+**Timestamp**: 2026-12-29T22:15:25Z
+**User Input**: "soorma-core M2, RV177: U6 FD open points MC-FD-1 to 4 answered (RV177-Q1 to Q4); finish, commit, and stop at the Functional Design approval
+
+VERIFIED STATE (review, 2026-12-29)
+- HEAD and origin/dev are 9dc350f47953e6c6aec19a3cc0c9f3cf9f580134.
+- Uncommitted: construction/memory-control/functional-design/ (new, five files); aidlc-state.md; audit.md; construction/memory-control/prd-gaps/specification-gaps.md.
+- packages/trace/src/read.ts:215 readItems takes a selection, pages, and writes its own readTraces attribution record (:277, :293).
+- U5's BR-TC-24 assigns S2's release grant on the pin table to U6.
+
+The questions (your MC-FD-1 to 4; IDs are the review's):
+- RV177-Q1 (MC-FD-1):
+  - A) Your recommendation, with the review's two conditions:
+    - add one internal function to packages/trace that renders given span references recorded in E as readItems renders them, in the caller's transaction, writing no attribution record of its own;
+    - every statement keys on E;
+    - BR-MC-12's reachesSpan check stays in review, so an unreached span is shown as its reference only, and a test shows exactly that;
+    - U5's existing functions and tests are unchanged.
+  - B) Review calls readItems per cited trace and filters the result.
+- RV177-Q2 (MC-FD-2): A) the candidate paths carry the candidacy's identifier; a stale act after a re-proposal is not_a_candidate. B) the record's identifier.
+- RV177-Q3 (MC-FD-3): A) the domain list answers the domains whose member the caller holds, paged; a caller holding no member and not memory:domain-manage is forbidden. B) Other.
+- RV177-Q4 (MC-FD-4): A) a memory:domain-manage holder reading an unregistered D gets 409 condition_not_met with reason not_registered. B) Other.
+
+HUMAN DECISION: RV177-Q1 A; RV177-Q2 A; RV177-Q3 A; RV177-Q4 A
+
+STEPS
+1. Record this whole block, as sent, in audit.md, as your workflow records input; quote the decision line in your reply. Check that no stray \" appears in what you appended.
+2. Log each answer in audit.md keyed by its ID.
+3. Apply the answers to the artifacts:
+   - In business-rules.md §10, mark MC-FD-1 to 4 resolved, citing RV177-Q1 to Q4.
+   - Carry each resolution into the rules, entities, flows and matrices it touches. Under RV177-Q1 A, name the new packages/trace function as an addition to U5's package and list the review's two conditions with their verification targets.
+   - If anything else is silent or contradictory, stop once, before committing, with every point, most critical first, each with your recommendation, reasoning and sources.
+4. Commit the artifacts with every uncommitted file: for #66, the Co-Authored-By trailer, the message inline (heredoc to git commit -F -), closing_keywords.py on the message. Push to dev. Report the CI run ID from gh run list --commit output; list again if it prints []. A failing run is a stop.
+5. Stop at functional-design.md's standardized 2-option completion message, with:
+   - the extension compliance summary (security baseline per rule; invariants per invariant);
+   - the L1 coverage counts;
+   - the commit SHA and run ID;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer (the review's standing clause).
+- A wrong step in an approved plan is a stop, not an edit. A change to earlier approved work's code, tests or design text, beyond pointer notes, is a stop, except the packages/trace addition RV177-Q1 A names as foreseen. That addition is design text only this round; no code (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Copy every timestamp, SHA, run ID and URL from the output of the command that produced it (the review's).
+- Every command runs in the foreground. Use bash for anything with parameter modifiers (the review's).
+- Commits say "for #66" and never a closing keyword (CLAUDE.md, Closing Keywords).
+- Use absolute paths, or cd into /Users/amit/ws/github/soorma-ai/soorma-core in each command. Your scratch folder is /tmp/gen-69e9931b/.
+- Network allowed: git fetch and push to origin (soorma-core); gh run list, view and watch for soorma-ai/soorma-core; reads of soorma-prd at its recorded tags.
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Don't write a decision line of your own. Quote the one in this block.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS: merging and tagging; settings, rulesets and branch protection; any soorma-prd change (issue #60 included); removing or stopping any container, image, volume or worktree you did not create; any change to approved design text beyond pointer notes; raising S2's mem_limit; the open Dependabot PRs; Code Generation or any code change."
+**AI Response**: Block recorded; RV177 steps begin.
+**Context**: CONSTRUCTION, U6 `memory-control`, Functional Design Part 2: open points answered
+
+---
+
+## Construction — U6 memory-control: RV177 answers logged (RV177 step 2)
+**Timestamp**: 2026-12-29T22:15:45Z
+**User Input**: (decisions from RV177, "HUMAN DECISION: RV177-Q1 A; RV177-Q2 A; RV177-Q3 A; RV177-Q4 A")
+**AI Response**:
+- RV177-Q1 (MC-FD-1): A: one internal function added to `packages/trace` renders given span references recorded in E as `readItems` renders them, in the caller's transaction, writing no attribution record; the review's conditions: every statement keys on E; BR-MC-12's `reachesSpan` check stays in review, so an unreached span is its reference only, with a test showing exactly that; U5's existing functions and tests unchanged
+- RV177-Q2 (MC-FD-2): A: the candidate paths carry the candidacy's identifier; a stale act after a re-proposal is `not_a_candidate`
+- RV177-Q3 (MC-FD-3): A: the domain list answers the domains whose member the caller holds, paged; a caller holding no member and not `memory:domain-manage` is `forbidden`
+- RV177-Q4 (MC-FD-4): A: a `memory:domain-manage` holder reading an unregistered D gets 409 `condition_not_met`, reason `not_registered`
+**Context**: CONSTRUCTION, U6 `memory-control`, Functional Design Part 2: answers recorded; applying to the artifacts
+
+---
+
+## Construction — U6 memory-control: Functional Design artifacts complete; approval prompt (RV177 steps 3 to 5)
+**Timestamp**: 2026-12-29T22:17:04Z
+**User Input**: (none; RV177 steps 3 to 5)
+**AI Response**: RV177-Q1 to Q4 applied. `business-rules.md`: MC-FD-1 to 4 marked resolved in §10; BR-MC-04 (the list for an `approve:{D}`-only holder), BR-MC-05 (`not_registered`), BR-MC-11 and 12 (the candidacy's id; `reachesSpan` stays in review), new BR-MC-12a (`renderSpans(tx, E, spans)`, an addition to U5's `packages/trace`), BR-MC-12b (the review's two conditions with verification targets), BR-MC-15a (the candidacy's id on the candidate paths), and §11 F-1 (the change to an earlier unit's package, design text only). Carried into `domain-entities.md`, `business-logic-model.md`, `l1-coverage-matrix.md` (rows 3 and 11) and `invariant-coverage-matrix.md` (I1). No further silent or contradictory case found. L1: 18 rows, Covered 13, N/A 3, Missing 2 (rows 4b and 4c, provisional on GAP-MC-001 and GAP-MC-002, soorma-prd#60). Invariants: I1 to I10 Covered, I11 N/A. Approval prompt presented with the standardized 2-option message: Request Changes, or Continue to Next Stage (NFR Requirements, MC-Q13 A).
+**Context**: CONSTRUCTION, U6 `memory-control`, Functional Design: awaiting approval
+
+---
