@@ -15755,3 +15755,79 @@ OUT OF BOUNDS: merging and tagging; settings, rulesets and branch protection; th
 **Context**: Construction, U5 trace-control complete; post-merge sync.
 
 ---
+
+## Construction — U6 memory-control: start (RV173, reviewer block received)
+**Timestamp**: 2026-12-29T19:48:56Z
+**User Input**: "soorma-core M2, RV173: U5 complete and synced (dev 36268d0, main e8ae27d); start U6 memory-control: Unit Initialization, the L1 gate, Functional Design Part 1, then stop for answers
+
+Verified state (the review checked each at its source):
+- origin/main is e8ae27d2db4407792e59270480a3e1fd66b41fdd (PR 91's merge). origin/dev is 36268d07fcbf17874076006a86d6199fca270d44, your records commit, which sits directly on e8ae27d. CI run 52580216793 on 36268d0: success.
+- U5 trace-control is complete. Issues #64, #65 and #66 are open. U6 memory-control is soorma-core#66 (depends on #63, #64, #65). Its unit definition is inception/application-design/unit-of-work.md, "## U6 `memory-control`", including the fixture rule (UG-Q1 A, RV15).
+- PRD tags: MEM prd-memory-v1.1 (1758908), ID prd-identity-v1.1 (f16e179), PF prd-platform-foundations-v1.4 (3bba87f), OBS prd-observability-v1.2.
+- DO-10 is Open and carried to U6, under MEM FR-021: which grant an approval record captures. Its discharge condition: U6's Functional Design is approved with the selection classified and stated, before Code Generation.
+
+Steps:
+1. Unit Initialization for U6 (CLAUDE.md, Per-Unit Loop):
+   - Read aidlc-state.md's Extension Configuration and load the full rules of every enabled extension.
+   - Load inception/prd-gap-classification.md as well.
+   - Log both in audit.md; run date as a command of its own before each audit append.
+   - Add a U6 section to the stage list in aidlc-state.md.
+2. L1 Domain Coverage Gate, using the unit's L1 sources, each PRD at its own tag:
+   - MEM §6; §7a (Memory Record, State transitions, Approval Record, Knowledge Domain, Pin); §8a; §12 Seam: Promotion Approval and its containment table; §17.
+   - ID FR-015 with §18; PF §8b.
+   - Map each applicable row to an implementation target and a verification target.
+   - A Missing row that comes from an approved PRD is a specification gap: classify it under prd-gap-classification.md and do not invent an answer.
+   - Log covered / N/A / missing in audit.md.
+3. Functional Design Part 1 (construction/functional-design.md):
+   - Write the plan and its questions to construction/working/memory-control-functional-design-plan.md.
+   - Cover the inherited gaps: M1 GAP-INT-006 (#24) for the memory:approve family, GAP-INT-009 (#28), GAP-ET-001 (#31).
+   - Cover the fixture rule, and the record shape U7 will build on.
+   - Include DO-10 as a question of its own. First classify it as technology or specification, with the MEM FR-021 text quoted at prd-memory-v1.1. Then give options.
+   - For every question, give your recommendation and its reasoning, with the sources it rests on.
+   - Also decide the stage plan for U6 (NFR Requirements, NFR Design, Infrastructure Design: execute or skip) as a question, as U5's TC-Q8 did.
+4. Stop.
+   - Report the gate's counts, each question's ID with your recommendation, and DO-10's classification.
+   - Commit nothing in this round unless a committed artifact changed. If one did, commit with "for #66" (never a closing keyword), the Co-Authored-By trailer, and the message inline (a heredoc to git commit -F -). Run closing_keywords.py on the message, push to dev, and report the CI run ID from gh run list --commit output.
+
+Standing constraints:
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Out of bounds:
+  - merging and tagging;
+  - settings, rulesets and branch protection;
+  - removing or stopping any container, image, volume or worktree you did not create;
+  - any change to approved design text beyond pointer notes;
+  - raising S2's mem_limit;
+  - the open Dependabot PRs.
+- Use absolute paths, or cd into /Users/amit/ws/github/soorma-ai/soorma-core in each command. Your scratch folder is /tmp/gen-69e9931b/.
+- Run in the foreground only.
+- Take run IDs only from gh run list --commit output, and list again if it prints [].
+- Don't write a HUMAN DECISION line of your own. This block has none."
+**AI Response**: "Block recorded first. Starting U6 Unit Initialization: loading the enabled extensions' rules and prd-gap-classification.md."
+**Context**: Construction, U6 memory-control, start.
+
+---
+
+## Construction — U6 memory-control: Unit Initialization (RV173 step 1)
+**Timestamp**: 2026-12-29T19:49:41Z
+**User Input**: "(none; RV173 step 1)"
+**AI Response**: "Unit Initialization: loaded extension rules for [security-baseline, soorma-platform-invariants, pr-checkpoint, qa-test-cases, tickets] (unit: memory-control). The five extensions are Enabled = Yes in aidlc-state.md's Extension Configuration. Each full rules file was read from soorma-aidlc/.aidlc-rule-details/extensions/: security/baseline/security-baseline.md, soorma-platform-invariants/soorma-platform-invariants.md, pr-checkpoint/pr-checkpoint.md, qa-test-cases/qa-test-cases.md, tickets/tickets.md. Also loaded: inception/prd-gap-classification.md, active for every construction stage because ## PRD Intake exists (CLAUDE.md, Construction Phase Initialization step 6), and construction/functional-design.md for Functional Design."
+**Context**: Construction, U6 memory-control, Unit Initialization.
+
+---
+
+## Construction — U6 memory-control: L1 Domain Coverage Gate (RV173 step 2)
+**Timestamp**: 2026-12-29T20:02:10Z
+**User Input**: (none; RV173 step 2)
+**AI Response**: L1 gate run for U6 against its L1 sources, each PRD at its own tag: MEM @ `prd-memory-v1.1` §6, §7a (*Memory Record*, *State transitions*, *Citation*, *Approval Record*, *Knowledge Domain*, *Pin*), §8a, §12 *Seam: Promotion Approval* and *Seam containment*, §17; ID @ `prd-identity-v1.1` FR-015 with §18; PF @ `prd-platform-foundations-v1.4` §8b. 17 rows (row 4 split into 4a and 4b), each with an implementation and a verification target, in `construction/working/memory-control-functional-design-plan.md` §1. **Covered 13** (rows 1, 2, 3, 4a, 5, 7, 8, 9, 10, 11, 12, 13, 14). **N/A 3**: row 6 (written → none and none → candidate are U7's operations over U6's data-access functions; withdraw, curated write, deprecate Out, M2-FR-23), row 15 (domain retirement Out, M2-FR-21), row 16 (MEM §10 NFR profile, at NFR Requirements). **Missing 1**: row 4b, which grant's provenance an approval record captures when the approver holds `memory:approve:{D}` through more than one grant (DO-10; MEM FR-021, §7a *Approval Record*). It originates from an approved PRD, so it is a specification gap and is not answered here (CLAUDE.md L1 gate step 5): classified **specification** under `inception/prd-gap-classification.md` and asked as MC-Q1 with its routes; the proposed ID is GAP-MC-001, and no gap entry or issue is written before the answer (precedent GAP-TD-001, TD-Q3, RV97).
+**Context**: CONSTRUCTION, U6 `memory-control`, L1 Domain Coverage Gate: covered 13 / N/A 3 / missing 1 (blocking Functional Design's completion until MC-Q1 is answered and its route applied)
+
+---
+
+## Construction — U6 memory-control: Functional Design Part 1 (RV173 step 3)
+**Timestamp**: 2026-12-29T20:02:25Z
+**User Input**: (none; RV173 step 3)
+**AI Response**: Functional Design Part 1 plan written to `construction/working/memory-control-functional-design-plan.md` (git-ignored), in U5's format: the unit context (what U6 builds and does not; the fixture rule verbatim; the inherited gaps M1 GAP-INT-006 #24, GAP-INT-009 #28, GAP-ET-001 #31; what was found while reading at `36268d0`), the L1 rows with targets, the invariants (I1, I4, I5), plan checkboxes B1 to B7, and 13 questions, each with a class, options and my recommendation with its reasoning and sources. Recommendations: MC-Q1 (DO-10, classified **specification**, MEM FR-021 quoted at `prd-memory-v1.1`, EVAL FR-003 at `prd-eval-v1.0`) A: raise GAP-MC-001 and meanwhile capture every holding grant as a non-empty ordered list; MC-Q2 (record shape, a candidacy as its own row) A; MC-Q3 (two data-access functions U7 calls) A; MC-Q4 (proposer's origin and chain by attribution reference, read at review) A; MC-Q5 (check order; `forbidden` alike for an absent, other-environment or unheld id) A; MC-Q6 (approve and reject in one transaction, the seam under a deadline, fail closed) A; MC-Q7 (release on reject in the same transaction) A; MC-Q8 (reject reason stored on the rejection's approval record) A; MC-Q9 (type-only seam, default in `packages/memory`, `core.single-actor.v1`) A; MC-Q10 (domains and the validity query in-process) A; MC-Q11 (wire shapes, cursor paging) A; MC-Q12 (inherited gaps extend as stated) A; MC-Q13 (stage plan: NFR Requirements EXECUTE, NFR Design SKIP, Infrastructure Design EXECUTE) A. All awaiting answers. aidlc-state.md: U6 added to the stage list and the current stage line.
+**Context**: CONSTRUCTION, U6 `memory-control`, Functional Design Part 1: plan written, stopped for answers (RV173 step 4)
+
+---
