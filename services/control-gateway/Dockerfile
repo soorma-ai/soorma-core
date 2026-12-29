@@ -7,6 +7,11 @@
 # - Both images pinned by digest, the same as S1's
 # - Explicit COPY paths only; .dockerignore keeps out everything else,
 #   deploy/local/.secrets/ above all
+# - M2 U5 (D-ID-TC-04): packages/trace and the contract files its closure
+#   reads, as S5's Dockerfile copies them: the shared reason module's project
+#   (contract/tsconfig.span.json and contract/span/), the span contract's v1
+#   files, and all five OpenAPI documents. S2's JSON.rawJSON self-check runs at
+#   every start, so S2 refuses to start on a runtime without it
 # - pnpm deploy --prod: the service and its production dependencies only.
 #   The image holds no @soorma/org-identity (NP-EHA-15): S2 never links the
 #   organization level's code
@@ -18,7 +23,7 @@ RUN npm install --global --ignore-scripts pnpm@12.18.0
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json tsconfig.build.json ./
 COPY tools/package.json tools/package.json
 COPY deploy/package.json deploy/package.json
-COPY contract/package.json contract/tsconfig.json contract/tsconfig.build.json contract/LICENSE contract/
+COPY contract/package.json contract/tsconfig.json contract/tsconfig.build.json contract/tsconfig.span.json contract/LICENSE contract/
 COPY seams/LICENSE seams/LICENSE
 COPY seams/policy-decision/package.json seams/policy-decision/tsconfig.json seams/policy-decision/tsconfig.build.json seams/policy-decision/
 COPY packages/jcs/package.json packages/jcs/tsconfig.json packages/jcs/tsconfig.build.json packages/jcs/
@@ -32,11 +37,15 @@ COPY packages/authority/package.json packages/authority/tsconfig.json packages/a
 COPY packages/policy-decision/package.json packages/policy-decision/tsconfig.json packages/policy-decision/tsconfig.build.json packages/policy-decision/
 COPY packages/config/package.json packages/config/tsconfig.json packages/config/tsconfig.build.json packages/config/
 COPY packages/perimeter/package.json packages/perimeter/tsconfig.json packages/perimeter/tsconfig.build.json packages/perimeter/
+COPY packages/trace/package.json packages/trace/tsconfig.json packages/trace/tsconfig.build.json packages/trace/
 COPY services/control-gateway/package.json services/control-gateway/tsconfig.json services/control-gateway/tsconfig.build.json services/control-gateway/
 RUN pnpm install --frozen-lockfile
 COPY contract/generated/ contract/generated/
+COPY contract/span/ contract/span/
+COPY contract/span-contract/v1/bounds.json contract/span-contract/v1/span-item.schema.json contract/span-contract/v1/structure.json contract/span-contract/v1/
 COPY contract/conventions/components.openapi.yaml contract/conventions/
-COPY contract/control-gateway.openapi.yaml contract/envelope.schema.json contract/delivery.schema.json contract/
+COPY contract/org-gateway.openapi.yaml contract/control-gateway.openapi.yaml contract/data-gateway.openapi.yaml contract/event-ingest.openapi.yaml contract/plane-gateway.openapi.yaml contract/
+COPY contract/envelope.schema.json contract/delivery.schema.json contract/
 COPY seams/policy-decision/src/ seams/policy-decision/src/
 COPY packages/jcs/src/ packages/jcs/src/
 COPY packages/service-kit/src/ packages/service-kit/src/
@@ -51,6 +60,7 @@ COPY packages/policy-decision/src/ packages/policy-decision/src/
 COPY packages/config/src/ packages/config/src/
 COPY packages/config/schema/ packages/config/schema/
 COPY packages/perimeter/src/ packages/perimeter/src/
+COPY packages/trace/src/ packages/trace/src/
 COPY services/control-gateway/src/ services/control-gateway/src/
 RUN pnpm exec tsc -b services/control-gateway/tsconfig.build.json \
  && pnpm --filter @soorma/control-gateway deploy --prod --legacy /out

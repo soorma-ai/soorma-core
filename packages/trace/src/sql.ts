@@ -118,3 +118,119 @@ export const SQL = {
               recognised_kind, item)`,
   ),
 };
+
+/**
+ * M2 U5 trace-control's statements (CG-TC-D2 A), kept apart from U4's SQL, whose every entry
+ * U4's grants test runs as soorma_env_plane. The settings write and read, and spanExists, run as
+ * S2's role, soorma_env_app (0009: SELECT, INSERT on trace_settings; SELECT on trace_items;
+ * attribution_records as M1); the pin statements as the store's owner in U5, no role holding the
+ * pin table (D-ID-TC-03). releasePins is the one statement in this file that updates, and only the
+ * pin table, never a trace item or a settings row. Every statement but the lock constrains on the
+ * environment's three columns, $1 to $3; the lock's key is derived from them (BR-TC-07; T-TC-05).
+ */
+export const CONTROL_SQL = {
+  /** BR-TC-07; T-TC-05: E's settings write lock, held to the end of the transaction. */
+  lockSettings: sql(`SELECT pg_advisory_xact_lock($1::bigint)`),
+
+  /** BR-TC-01, 07: E's latest settings row, whatever its effective from; none in an empty history. */
+  latestSettings: sql(
+    `SELECT effective_from, sampling_threshold, capture_value
+       FROM trace_settings
+      WHERE organization = $1 AND project = $2 AND environment = $3
+      ORDER BY effective_from DESC
+      LIMIT 1`,
+  ),
+
+  /** BR-TC-08: the new row: both values, what it changed, and its record. */
+  insertSettings: sql(
+    `INSERT INTO trace_settings (organization, project, environment, effective_from,
+       sampling_threshold, capture_value, changed, set_by)
+     VALUES ($1, $2, $3, $4, $5, $6, $7::text[], $8)`,
+  ),
+
+  /**
+   * BR-TC-11: per setting, the latest row at or before $4 whose changed names it, with the
+   * attribution record it names (its actor's kind and principal). No row: the setting is absent.
+   */
+  settingsView: sql(
+    `SELECT s.setting, t.effective_from, t.sampling_threshold, t.capture_value, t.set_by,
+            a.actor_kind, a.principal
+       FROM (VALUES ('sampling'), ('capture')) AS s(setting)
+       CROSS JOIN LATERAL (
+         SELECT effective_from, sampling_threshold, capture_value, set_by
+           FROM trace_settings
+          WHERE organization = $1 AND project = $2 AND environment = $3
+            AND effective_from <= $4 AND s.setting = ANY (changed)
+          ORDER BY effective_from DESC
+          LIMIT 1
+       ) t
+       LEFT JOIN attribution_records a
+         ON a.organization = $1 AND a.project = $2 AND a.environment = $3 AND a.id = t.set_by`,
+  ),
+
+  /** BR-TC-19, 22: how many of the named (trace, span) pairs are items recorded in E. */
+  recordedSpans: sql(
+    `SELECT count(*)::integer AS n
+       FROM trace_items
+      WHERE organization = $1 AND project = $2 AND environment = $3
+        AND (trace_id, span_id) IN (SELECT * FROM unnest($4::text[], $5::text[]))`,
+  ),
+
+  /**
+   * BR-TC-19; NFR-TC-12: one held pin per span not already held for the citing record, one
+   * multi-row insert in the order given (the caller sorts by trace, then span, so racing citations
+   * lock in one order); a held repeat waits on a concurrent insert, then does nothing. Pinned at
+   * the transaction's time (CG-TC-D7 A).
+   */
+  insertPins: sql(
+    `INSERT INTO trace_pins (id, organization, project, environment, trace_id, span_id,
+       citing_plane, citing_id, pinned_at)
+     SELECT u.id, $1, $2, $3, u.trace_id, u.span_id, $7, $8, now()
+       FROM unnest($4::text[], $5::text[], $6::text[]) WITH ORDINALITY AS u(id, trace_id, span_id, n)
+      ORDER BY u.n
+     ON CONFLICT (organization, project, environment, citing_plane, citing_id, trace_id, span_id)
+       WHERE released_at IS NULL
+       DO NOTHING`,
+  ),
+
+  /** BR-TC-20: every held pin of the citing record released, at the transaction's time. */
+  releasePins: sql(
+    `UPDATE trace_pins SET released_at = now()
+      WHERE organization = $1 AND project = $2 AND environment = $3
+        AND citing_plane = $4 AND citing_id = $5 AND released_at IS NULL
+     RETURNING id`,
+  ),
+
+  /**
+   * BR-TC-21: kept while a held pin is on the span or a descendant. From each held pin in (E,
+   * trace), up the parent links to recorded parents only; UNION keeps each span once, so a cycle
+   * of agent-asserted parent links ends (the visited set).
+   */
+  isKept: sql(
+    `WITH RECURSIVE up(span_id) AS (
+       SELECT p.span_id
+         FROM trace_pins p
+        WHERE p.organization = $1 AND p.project = $2 AND p.environment = $3
+          AND p.trace_id = $4 AND p.released_at IS NULL
+       UNION
+       SELECT parent.span_id
+         FROM up
+         JOIN trace_items child
+           ON child.organization = $1 AND child.project = $2 AND child.environment = $3
+          AND child.trace_id = $4 AND child.span_id = up.span_id
+         JOIN trace_items parent
+           ON parent.organization = $1 AND parent.project = $2 AND parent.environment = $3
+          AND parent.trace_id = $4 AND parent.span_id = child.parent_span_id
+     )
+     SELECT EXISTS (SELECT 1 FROM up WHERE span_id = $5) AS kept`,
+  ),
+
+  /** BR-TC-26: whether an item is recorded in E for (trace, span). */
+  spanExists: sql(
+    `SELECT EXISTS (
+       SELECT 1 FROM trace_items
+        WHERE organization = $1 AND project = $2 AND environment = $3
+          AND trace_id = $4 AND span_id = $5
+     ) AS exists`,
+  ),
+};

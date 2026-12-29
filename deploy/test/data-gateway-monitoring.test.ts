@@ -5,7 +5,9 @@
 // revocation reasons (`codes`), so they never fire on an expiry, a record
 // mismatch, or any other refusal. The two additions to U2's format
 // (`groupBy: agent`, an optional `codes` list) leave every earlier rule as it
-// was: none of them carries `codes`. Nothing evaluates the rules in M1
+// was: none of them carries `codes`. A later rule that carries `codes` is named
+// here: M2 U5's trace-settings-refused counts only `forbidden` (U5
+// Infrastructure Design §9; CG-TC-H4 A). Nothing evaluates the rules in M1
 // (SECURITY-14).
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -82,13 +84,13 @@ describe('TC-AC-073: S3’s alert rules validate', () => {
         expect(rule(id)?.codes, `${id} ${other}`).not.toContain(other);
   });
 
-  it('only those two rules carry codes: every earlier rule counts every occurrence, as before', () => {
+  it('only those two rules and the later named ones carry codes: every earlier rule counts every occurrence, as before', () => {
     expect(
       alerts.rules
         .filter((r) => r.codes !== undefined)
         .map((r) => r.id)
         .sort(),
-    ).toEqual(['revoked-agent-bootstrap', 'revoked-credential-renewal']);
+    ).toEqual(['revoked-agent-bootstrap', 'revoked-credential-renewal', 'trace-settings-refused']);
   });
 
   it('the header comment defines groupBy agent and codes', () => {

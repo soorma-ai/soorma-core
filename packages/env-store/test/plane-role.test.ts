@@ -76,7 +76,7 @@ const REGISTRATIONS_COLUMNS = [
   'standing_permissions',
   'sponsor',
 ];
-const TRACE_TABLES = ['trace_identities', 'trace_items', 'trace_settings'];
+const TRACE_TABLES = ['trace_identities', 'trace_items', 'trace_pins', 'trace_settings'];
 const TABLE_TYPES = ['SELECT', 'INSERT', 'UPDATE', 'DELETE', 'TRUNCATE', 'REFERENCES', 'TRIGGER'];
 const COLUMN_TYPES = ['SELECT', 'INSERT', 'UPDATE', 'REFERENCES'];
 
@@ -131,7 +131,7 @@ const denied = async (text: string, params: unknown[] = []): Promise<void> => {
 };
 
 describe('migrations 0007 and 0008 apply after 0001 to 0006', () => {
-  it('the store has applied all eight, in order', async () => {
+  it('the store has applied all nine, in order', async () => {
     const { rows } = await su.query<{ version: string }>(
       'SELECT version FROM schema_migrations ORDER BY version',
     );
@@ -144,8 +144,9 @@ describe('migrations 0007 and 0008 apply after 0001 to 0006', () => {
       '0006_event_ingest_role',
       '0007_trace_data',
       '0008_attribution_submit_spans',
+      '0009_trace_control',
     ]);
-    expect(readdirSync(ENV_MIGRATIONS_DIR).filter((f) => f.endsWith('.sql'))).toHaveLength(8);
+    expect(readdirSync(ENV_MIGRATIONS_DIR).filter((f) => f.endsWith('.sql'))).toHaveLength(9);
   });
 
   it('0008 grants nothing (Infra §5 :156)', () => {
@@ -234,7 +235,7 @@ describe('TC-TD-030: S5’s role holds exactly Infra §5’s privileges', () => 
     expect(rows).toEqual([]);
   });
 
-  it('no other role gets anything on the trace tables at U4 (:158)', async () => {
+  it('no role but S5’s and S2’s gets anything on the trace tables at U5 (D-ID-TC-02, 03)', async () => {
     // Every role in pg_roles, skipping only the table's owner, superusers,
     // S5's role (RV116 step 3), and PostgreSQL's predefined pg_ roles, whose
     // data rights hold on every table by definition, not by grant (CG-TD-B5 A;
@@ -267,7 +268,11 @@ describe('TC-TD-030: S5’s role holds exactly Infra §5’s privileges', () => 
       [TRACE_TABLES],
     );
     expect(present.map((r) => r.relname)).toEqual(TRACE_TABLES);
-    expect(rows.map((r) => `${r.grantee}:${r.t}:${r.priv}`)).toEqual([]);
+    expect(rows.map((r) => `${r.grantee}:${r.t}:${r.priv}`)).toEqual([
+      'soorma_env_app:trace_items:SELECT',
+      'soorma_env_app:trace_settings:INSERT',
+      'soorma_env_app:trace_settings:SELECT',
+    ]);
   });
 
   it('no role is a member of pg_read_all_data or pg_write_all_data (CG-TD-B5 A)', async () => {

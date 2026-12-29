@@ -47,11 +47,11 @@ function response(op: Json, status: string): Json {
 }
 
 describe('TC-EHA-024: S2 operations are defined in the contract and validated against it', () => {
-  it('defines exactly the four operations, and the two of U5, each a POST with its operationId', () => {
+  it("defines exactly the four operations, and the two of U5, each a POST but readTraceSettings' GET, with its operationId", () => {
     const found: string[] = [];
     for (const [path, item] of Object.entries(doc.paths as Json)) {
       for (const [method, op] of Object.entries(item as Json)) {
-        expect(method).toBe('post');
+        expect(method, path).toBe(path === '/trace-settings' && method === 'get' ? 'get' : 'post');
         found.push(`${(op as Json).operationId} ${path}`);
       }
     }
@@ -63,6 +63,10 @@ describe('TC-EHA-024: S2 operations are defined in the contract and validated ag
         'registerAgent /registrations',
         // M2 U3's one (E-22), checked in control-gateway-human.test.ts
         'registerHuman /humans',
+        // M2 U5's three, checked in control-gateway-trace.test.ts
+        'readTraceSettings /trace-settings',
+        'readTraces /trace-reads',
+        'setTraceSettings /trace-settings',
       ].sort(),
     );
   });

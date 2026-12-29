@@ -1,0 +1,7 @@
+{
+  "from": "2026-12-26T00:00:00Z",
+  "to": "2026-12-27T00:00:00Z",
+  "logicalAgents": ["support-bot"],
+  "kinds": ["model_call"],
+  "limit": 100
+}

@@ -55,7 +55,11 @@
 //     TLS 1.3 and reads it back with its stamps; the plane role exists with
 //     U4's attributes and S5's session runs as soorma_env_plane over TLS 1.3;
 //     E's agent credential is refused at E2's S5; the span's content values
-//     join the log check (7)
+//     join the log check (7). M2 U5 (Infrastructure Design §10), per
+//     environment: the human, granted trace:configure through S2, reads that
+//     item through S2's readTraces with its stamps, reads the settings (both
+//     defaults), sets the values already in effect (setBy naming the human),
+//     and reads them back
 // The enrollment material is read from the handover file into the request
 // body only; it is never printed.
 import { randomBytes } from 'node:crypto';
@@ -77,6 +81,9 @@ import {
   PRINCIPAL,
   publishAt,
   readTracesAt,
+  humanReadTracesAt,
+  readTraceSettingsAt,
+  setTraceSettingsAt,
   registeredAgent,
   renewAgent,
   SECRETS,
@@ -1007,6 +1014,115 @@ async function eventIngests(): Promise<string[]> {
   return seen.filter((x) => x.length > 0);
 }
 
+type Json = Record<string, unknown>;
+const json = (body: string): Json => {
+  try {
+    return JSON.parse(body) as Json;
+  } catch {
+    return {};
+  }
+};
+const current = (body: Json): { sampling?: Json; capture?: Json } =>
+  (body.current as { sampling?: Json; capture?: Json } | undefined) ?? {};
+const setByHuman = (setting: Json | undefined): boolean =>
+  JSON.stringify((setting?.setBy as Json | null | undefined)?.principal) ===
+  JSON.stringify(PRINCIPAL);
+
+/**
+ * Section 13's M2 U5 checks (Infrastructure Design §10), in one environment: the
+ * human, already holding trace:read there, is granted trace:configure, reads
+ * the item S5 recorded through S2's readTraces, reads the settings, sets the
+ * values already in effect, and reads them back. The write changes nothing a
+ * later check sees.
+ */
+async function controlTraces(
+  env: 'e' | 'e2',
+  credential: string,
+  port: number,
+  traceId: string,
+  spanId: unknown,
+  agent: string,
+  content: unknown,
+): Promise<void> {
+  // 1. trace:configure, granted through this environment's S2.
+  const granted = await call('/grants', {
+    token: credential,
+    port,
+    body: { target: PRINCIPAL, permissions: ['trace:configure'] },
+  });
+  check(
+    `set-up: trace:configure granted in ${env}`,
+    granted.status === 200,
+    String(granted.status),
+  );
+
+  // 2. The human reads the item through S2's readTraces, with its stamps.
+  const read = await humanReadTracesAt(env, credential, { traceId });
+  const items =
+    (json(read.body).items as
+      | { span: { spanId?: string; attributes?: { key: string; value: unknown }[] } }[]
+      | undefined) ?? [];
+  const stamp = (key: string): unknown =>
+    items[0]?.span.attributes?.find((a) => a.key === key)?.value;
+  check(
+    `the human reads that trace through ${env}'s S2: the item with its stamps, over TLS 1.3`,
+    read.status === 200 &&
+      read.protocol === 'TLSv1.3' &&
+      items.length === 1 &&
+      items[0]?.span.spanId === spanId &&
+      JSON.stringify(stamp('soorma.environment')) === JSON.stringify({ stringValue: env }) &&
+      JSON.stringify(stamp('soorma.logical_agent')) === JSON.stringify({ stringValue: agent }) &&
+      JSON.stringify(stamp('order.id')) === JSON.stringify(content),
+    `${read.status} ${read.protocol}`,
+  );
+
+  // 3. The settings: both defaults, never changed.
+  const before = await readTraceSettingsAt(env, credential);
+  const was = current(json(before.body));
+  check(
+    `${env}'s S2 reads the trace settings: both defaults, effectiveFrom and setBy null`,
+    before.status === 200 &&
+      was.sampling?.threshold === '0' &&
+      was.sampling.effectiveFrom === null &&
+      was.sampling.setBy === null &&
+      was.capture?.value === 'keep_content' &&
+      was.capture.effectiveFrom === null &&
+      was.capture.setBy === null,
+    String(before.status),
+  );
+
+  // 4. The values already in effect, set: recorded, naming the human.
+  const set = await setTraceSettingsAt(env, credential, {
+    sampling: { threshold: '0' },
+    capture: 'keep_content',
+  });
+  const now = current(json(set.body));
+  check(
+    `${env}'s S2 sets the values already in effect: 200, setBy naming the human`,
+    set.status === 200 &&
+      now.sampling?.threshold === '0' &&
+      now.capture?.value === 'keep_content' &&
+      typeof now.sampling.effectiveFrom === 'string' &&
+      now.capture.effectiveFrom === now.sampling.effectiveFrom &&
+      setByHuman(now.sampling) &&
+      setByHuman(now.capture),
+    String(set.status),
+  );
+
+  // 5. Read back: the change, its effectiveFrom and setBy (NFR-TC-03).
+  const after = await readTraceSettingsAt(env, credential);
+  const back = current(json(after.body));
+  check(
+    `${env}'s S2 reads the change back: its effectiveFrom and setBy`,
+    after.status === 200 &&
+      back.sampling?.effectiveFrom === now.sampling?.effectiveFrom &&
+      back.capture?.effectiveFrom === now.capture?.effectiveFrom &&
+      JSON.stringify(back.sampling?.setBy) === JSON.stringify(now.sampling?.setBy) &&
+      JSON.stringify(back.capture?.setBy) === JSON.stringify(now.capture?.setBy),
+    String(after.status),
+  );
+}
+
 /**
  * Section 13: S5 in E and E2 (M2 U4 Infrastructure Design §9). Returns the
  * credentials, secrets and span content values it saw, for the log check.
@@ -1223,6 +1339,9 @@ async function planeGateways(): Promise<string[]> {
       sessions(env, 'plane-gateway') === 'soorma_env_plane:TLSv1.3',
       sessions(env, 'plane-gateway'),
     );
+
+    // 8a. M2 U5 (Infrastructure Design §10): the human's trace operations at S2.
+    await controlTraces(env, credential, port, traceId, span.spanId, agent, content);
   }
 
   // 9. Cross-environment.

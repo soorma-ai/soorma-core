@@ -33,7 +33,7 @@ M2 runs on the local Compose stack (M2-NFR-11). There is no cloud provider and n
 | D-ID-TC-10 | **S2's README and its docs test** (§11) | P-08 |
 | D-ID-TC-11 | **Tests for `0009`** and the foreseen changes to earlier tests (§12) | P-04; TC-Q12 A; NFR-TC-05 |
 | D-ID-TC-12 | **M2's `shared-infrastructure.md` gains §5** for U5 (P-10) | P-10 |
-| D-ID-TC-13 | **Unchanged**: no new service, port, network, secret, variable, role or `pg_hba` line; `tenancy.yaml` unchanged; S2's start-up check (`synchronous_commit = on`, `services/control-gateway/src/main.ts`:88 to :90) unchanged; no CI job change; no `stack:outage` case; backup unchanged (§8) | Plan §2, D-2, D-3 |
+| D-ID-TC-13 | **Unchanged**: no new service, port, network, secret, variable, role or `pg_hba` line; `tenancy.yaml` unchanged; S2's start-up check (`synchronous_commit = on`, `services/control-gateway/src/main.ts`:88 to :90) unchanged; no CI job change; no `stack:outage` case; backup unchanged (§8). *Pointer note (Code Generation, CG-TC-A3 A; RV144, 2026-12-26T23:19:21Z): "no CI job change" is amended. S2 gains S5's `JSON.rawJSON` start-up self-check (`src/raw-json-check.ts`, run first in `main.ts`), and CI's image job gains S2's two self-check steps, as `ci.yml`:285 to :288 run S5's* | Plan §2, D-2, D-3 |
 
 ## 2. `trace_settings.changed` (P-01)
 
@@ -122,6 +122,21 @@ it: parsing a worst-shape item could cost about 21 times its size (U2's measurem
 `readItems` unchanged in this respect (BR-TC-15); Code Generation confirms the condition holds in S2's path, or
 stops.
 
+> **Pointer note (Code Generation, CG-TC-A1 A; RV144, 2026-12-26T23:19:21Z)**: D-ID-TC-06 does not hold in
+> `readItems` as merged. `packages/trace/src/read.ts`:170 parses each stored item (`parseRawNumbers`; only its
+> numbers stay raw text), and :233 serialises it again with `JSON.stringify` to measure the page: U4's accepted
+> departure (RV118, accepted RV119), which this section misdescribed. The estimate above therefore has no basis.
+> `readItems` stays as merged, and D-ID-TC-07's measurement decides. It runs at the end of Code Generation's G4
+> (RV144-Q1 A). A peak above 230.4 MiB stops for the human's choice of CG-TC-A1 B (change `readItems`) or C (lower
+> S2's exposure) (RV139-Q1 A). The answers are in `audit.md`, keyed CG-TC-A1 and RV144-Q1.
+>
+> **Pointer note (Code Generation, CG-TC-F1 A; RV159, 2026-12-28T08:59:11Z)**: with NFR-TC-06's 4 read permits,
+> G4.8 measured S2 idle 82.9 MiB, four concurrent oversized reads 256.0 MiB (the limit, `memory.events` `max 318`,
+> `oom_kill 0`) and four page reads 256.0 MiB: above 230.4 MiB. The human chose C's first part: S2 runs **1** read
+> permit (`TRACE_READ_PERMITS`), `readItems` unchanged; "at most 4 reads at once" above is kept as approved. The
+> measurement keeps four concurrent requests per phase, at most one read in flight; its re-run's figures are in
+> U5's code summary. A peak still above 230.4 MiB stops again, for B. The answer is in `audit.md`, keyed CG-TC-F1.
+
 **The measurement (D-ID-TC-07)**: `pnpm stack:control-memory`, modelled on `stack:plane-memory`
 (`deploy/local/scripts/plane-memory.ts`), on the local stack, cgroup v2 `memory.peak`:
 1. S2 idle;
@@ -196,7 +211,7 @@ authentication itself (`ci.yml`:310 to :311).
 
 | Topic | Note |
 |---|---|
-| **The limits** | 4 human trace reads in flight, inside the 64 requests, a 1 s wait; the settings write's 5 s deadline; `Retry-After: 5` (NFR-TC-02, 06) |
+| **The limits** | 4 human trace reads in flight, inside the 64 requests, a 1 s wait; the settings write's 5 s deadline; `Retry-After: 5` (NFR-TC-02, 06) *Pointer note (Code Generation, CG-TC-F1 A; RV159, 2026-12-28T08:59:11Z): S2 runs **1** read permit (`TRACE_READ_PERMITS`), not 4: with 4, G4.8 measured 256.0 MiB, above 230.4 MiB (CG-TC-F1). The wording here is kept as approved; the 1 s wait and 503 stand; see U5 `infrastructure-design.md` §7* |
 | **When a change takes effect** | From the time S2 records it; never scheduled, back-dated or cancelled (BR-TC-03, 07). Ingest picks it up within the write's window (NFR-TC-01) |
 | **The store down** | Every trace operation `unavailable` (503, `Retry-After: 5`), nothing written |
 | **Upgrading a local stack to U5** | `0009` applies at the next `pnpm stack:up`, through its migrate step; nothing to re-create, since U5 adds no role |

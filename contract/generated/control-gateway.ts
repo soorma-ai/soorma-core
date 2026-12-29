@@ -143,6 +143,50 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/trace-settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read this environment's trace settings
+         * @description The sampling and capture settings in effect, each with when it took effect and who set it; a setting never changed reads its built-in default with effectiveFrom and setBy null. Requires trace:configure or trace:read in this environment. The read is recorded. Takes no request body and no query parameter. An agent credential is refused.
+         */
+        get: operations["readTraceSettings"];
+        put?: never;
+        /**
+         * Change this environment's sampling or capture setting, or both
+         * @description Requires trace:configure in this environment. The change takes effect from the platform's time at the write, never earlier: no item already recorded changes. A setting the body does not name keeps its value. The time must be later than every change recorded in this environment, or the change is condition_not_met with the reason settings_not_later and nothing is written. The change is recorded, and the answer is the settings as the change left them. An agent credential is refused.
+         */
+        post: operations["setTraceSettings"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/trace-reads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Read this environment's traces, as a human
+         * @description A human reads this environment's recorded items, with S5's selection and pages and no draft: exactly one selection, a trace (traceId) or a window over recorded at (from inclusive, to exclusive), which logicalAgents and kinds may narrow; at most limit items per page (1 to 512, default 512) and at most 4 MiB of items as serialized, always at least one item; nextCursor is present while more remain. Requires trace:read in this environment. The read is recorded. An agent credential is refused.
+         */
+        post: operations["readTraces"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -164,6 +208,37 @@ export interface components {
         RegistrationSecretRequest: {
             registration: components["schemas"]["LogicalAgentIdentifier"];
         };
+        /** @description A change to this environment's trace settings: the sampling setting, the capture setting, or both, at least one. No member names a time or a scope: the change takes effect from the platform's time, in this environment. */
+        SetTraceSettingsRequest: {
+            sampling?: {
+                threshold: components["schemas"]["SamplingThreshold"];
+            };
+            /**
+             * @description keep_content records content; drop_content removes it at ingest and keeps structure.
+             * @enum {string}
+             */
+            capture?: "keep_content" | "drop_content";
+        };
+        /** @description A human's trace read: S5's TraceReadRequest without the draft, exactly one selection, traceId, or from and to. Nothing else. from is before to, checked in code. A cursor is valid only for the human, environment and selection that received it. */
+        HumanTraceReadRequest: {
+            traceId?: components["schemas"]["TraceIdentifier"];
+            /** @description The window's start over recorded at, inclusive. RFC 3339, with an offset. */
+            from?: string;
+            /** @description The window's end over recorded at, exclusive. RFC 3339, with an offset. */
+            to?: string;
+            /** @description Narrows the selection to items stamped with these logical agents. */
+            logicalAgents?: components["schemas"]["LogicalAgentIdentifier"][];
+            /** @description Narrows the selection to items of these kinds. */
+            kinds?: components["schemas"]["TraceItemKind"][];
+            /** @description The most items in a page, 1 to 512. Absent means 512. */
+            limit?: number;
+            cursor?: components["schemas"]["Cursor"];
+        } & ({
+            traceId: unknown;
+        } | {
+            from: unknown;
+            to: unknown;
+        });
         /** @description The human principal to register. The organization is the environment's own; no member names it. */
         RegisterHumanRequest: {
             principal: components["schemas"]["HumanPrincipalIdentifier"];
@@ -231,14 +306,53 @@ export interface components {
         } & {
             [key: string]: unknown;
         };
+        /** @description This environment's trace settings in effect (received side), each with when it took effect and who set it. Open to unknown fields. A setting never changed reads its built-in default, threshold "0" or keep_content, with effectiveFrom and setBy null. */
+        TraceSettingsView: {
+            current: {
+                sampling: {
+                    threshold: components["schemas"]["SamplingThreshold"];
+                    /** @description When it took effect, RFC 3339. Null for the built-in default. */
+                    effectiveFrom: string | null;
+                    /** @description Who set it: the change's attribution record and the human it names. Null for the built-in default. */
+                    setBy: ({
+                        /** @description The attribution record of the change. */
+                        record: string;
+                        principal: components["schemas"]["HumanPrincipalReference"];
+                    } & {
+                        [key: string]: unknown;
+                    }) | null;
+                } & {
+                    [key: string]: unknown;
+                };
+                capture: {
+                    value: components["schemas"]["CaptureValue"];
+                    /** @description When it took effect, RFC 3339. Null for the built-in default. */
+                    effectiveFrom: string | null;
+                    /** @description Who set it: the change's attribution record and the human it names. Null for the built-in default. */
+                    setBy: ({
+                        /** @description The attribution record of the change. */
+                        record: string;
+                        principal: components["schemas"]["HumanPrincipalReference"];
+                    } & {
+                        [key: string]: unknown;
+                    }) | null;
+                } & {
+                    [key: string]: unknown;
+                };
+            } & {
+                [key: string]: unknown;
+            };
+        } & {
+            [key: string]: unknown;
+        };
         /** @description A contract version: SemVer major.minor.patch, with major version 0 while the contract is pre-release. The first published version is 0.1.0. */
         ContractVersion: string;
         /** @description A stable, machine-readable error code. An open set: tolerate codes you do not know, and problems with none. */
         ProblemCode: "malformed_request" | "unknown_field" | "stamped_field_set" | "invalid_inbound_context" | "chain_too_deep" | "envelope_too_large" | "unsupported_contract_version" | "credential_refused" | "credential_expired" | "forbidden" | "payload_too_large" | "too_many_attempts" | "unavailable" | "internal_error" | "authentication_failed" | "second_factor_enrollment_required" | "second_factor_not_confirmed" | "secret_rejected" | "unknown_permission" | "unknown_principal" | "human_only_permission" | "declaration_outside_standing" | "exceeds_sponsor_ceiling" | "registration_exists" | "unknown_registration" | "secret_limit_reached" | "citation_refused" | "record_rule_violated" | "condition_not_met" | "name_taken" | "not_settled" | (string & {});
         /** @description Why a new secret (K) was rejected, on secret_rejected. An open set: tolerate reasons you do not know. */
         SecretRejectedReason: "too_short" | "too_long" | "disallowed_character" | "breached" | "reused" | "context_word" | (string & {});
-        /** @description The precondition an operation found unmet, on condition_not_met. An open set, defined by each operation that can refuse with it: tolerate conditions you do not know. A plain string until the first operation added a value, principal_exists (registerHuman, M2 U3: the principal already exists in the organization); it then took the open-enumeration shape (a compatible change). */
-        UnmetCondition: "principal_exists" | (string & {});
+        /** @description The precondition an operation found unmet, on condition_not_met. An open set, defined by each operation that can refuse with it: tolerate conditions you do not know. A plain string until the first operation added a value, principal_exists (registerHuman, M2 U3: the principal already exists in the organization); it then took the open-enumeration shape (a compatible change). settings_not_later (setTraceSettings, M2 U5): the platform's time at the change is not later than every change already recorded in the environment. */
+        UnmetCondition: "principal_exists" | "settings_not_later" | (string & {});
         ProblemFieldError: {
             /** @description A JSON Pointer into the request body. */
             pointer?: string;
@@ -292,9 +406,42 @@ export interface components {
         LogicalAgentIdentifier: string;
         /** @description Single-use enrollment material. Material, not a credential. */
         EnrollmentMaterial: string;
+        /** @description A sampling threshold, as span contract v1 §Sampling writes it: 1 to 14 lowercase hex digits, right-padded with zeros to 14 and read as a 56-bit integer T. A trace is kept iff the last 14 hex digits of its identifier, read the same way, are at least T. "0" keeps every trace. */
+        SamplingThreshold: string;
+        /** @description The capture setting: keep_content records content; drop_content removes every content member at ingest, by the structure list, and keeps structure. An open set: tolerate values you do not know. */
+        CaptureValue: "keep_content" | "drop_content" | (string & {});
+        /** @description A trace identifier: 32 lowercase hex characters (W3C Trace Context, OTLP JSON). All zeros is invalid, checked in code. */
+        TraceIdentifier: string;
+        /** @description An item's kind, as span contract v1 §Kinds recognises it. An open set: a kind the platform does not yet recognise selects nothing. */
+        TraceItemKind: ("agent_invocation" | "model_call" | "tool_call" | "publish" | "delivery_processing" | "platform_call" | "continuation" | "unrecognised") | string;
+        /** @description An opaque list cursor (request side), valid only for the same caller, environment and selection that received it. */
+        Cursor: string;
+        /** @description One recorded item, in OTLP JSON shapes, as recorded: its resource, its instrumentation scope, and its span, with content per its content state and the platform's seven stamps as span attributes. soorma.environment, soorma.logical_agent, soorma.instance, soorma.class (an ItemClass) and soorma.content_state (a ContentState) as stringValue; soorma.recorded_at (Unix nanoseconds) and soorma.span_contract_version as intValue. Open to unknown fields at every level. */
+        TraceItem: {
+            resource: {
+                [key: string]: unknown;
+            };
+            scope: {
+                [key: string]: unknown;
+            };
+            span: {
+                [key: string]: unknown;
+            };
+        } & {
+            [key: string]: unknown;
+        };
+        /** @description The cursor for the next page, present when more remain (received side). An opaque string: send it back unchanged. */
+        NextCursor: string;
+        /** @description A page of a trace read (received side). Open to unknown fields. */
+        TracePage: {
+            items: components["schemas"]["TraceItem"][];
+            nextCursor?: components["schemas"]["NextCursor"];
+        } & {
+            [key: string]: unknown;
+        };
     };
     responses: {
-        /** @description malformed_request (a body on an operation that takes none included), unsupported_contract_version, unknown_permission, unknown_principal, human_only_permission, declaration_outside_standing, or unknown_registration. */
+        /** @description malformed_request (a body on an operation that takes none included), unsupported_contract_version, unknown_permission, unknown_principal, human_only_permission, declaration_outside_standing, or unknown_registration; on setTraceSettings and readTraces, also unknown_field (conventions/errors.md, step 6). */
         BadRequest: {
             headers: {
                 "Soorma-Contract-Version": components["headers"]["Soorma-Contract-Version"];
@@ -328,7 +475,7 @@ export interface components {
                 "application/problem+json": components["schemas"]["Problem"];
             };
         };
-        /** @description registration_exists, or secret_limit_reached; on registerHuman, condition_not_met with the reason principal_exists. */
+        /** @description registration_exists, or secret_limit_reached; on registerHuman, condition_not_met with the reason principal_exists; on setTraceSettings, condition_not_met with the reason settings_not_later. */
         Conflict: {
             headers: {
                 "Soorma-Contract-Version": components["headers"]["Soorma-Contract-Version"];
@@ -624,6 +771,108 @@ export interface operations {
             401: components["responses"]["CredentialRefused"];
             403: components["responses"]["Forbidden"];
             409: components["responses"]["Conflict"];
+            413: components["responses"]["PayloadTooLarge"];
+            500: components["responses"]["InternalError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    readTraceSettings: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description The client contract version, required on every call without a draft. On a call with a draft it may be sent, and must then equal the draft's clientContractVersion. */
+                "Soorma-Contract-Version": components["parameters"]["SoormaContractVersion"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The settings in effect. */
+            200: {
+                headers: {
+                    "Soorma-Contract-Version": components["headers"]["Soorma-Contract-Version"];
+                    "Soorma-Request-Id": components["headers"]["Soorma-Request-Id"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TraceSettingsView"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["CredentialRefused"];
+            403: components["responses"]["Forbidden"];
+            413: components["responses"]["PayloadTooLarge"];
+            500: components["responses"]["InternalError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    setTraceSettings: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description The client contract version, required on every call without a draft. On a call with a draft it may be sent, and must then equal the draft's clientContractVersion. */
+                "Soorma-Contract-Version": components["parameters"]["SoormaContractVersion"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetTraceSettingsRequest"];
+            };
+        };
+        responses: {
+            /** @description The settings in effect after the change. */
+            200: {
+                headers: {
+                    "Soorma-Contract-Version": components["headers"]["Soorma-Contract-Version"];
+                    "Soorma-Request-Id": components["headers"]["Soorma-Request-Id"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TraceSettingsView"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["CredentialRefused"];
+            403: components["responses"]["Forbidden"];
+            409: components["responses"]["Conflict"];
+            413: components["responses"]["PayloadTooLarge"];
+            500: components["responses"]["InternalError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    readTraces: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description The client contract version, required on every call without a draft. On a call with a draft it may be sent, and must then equal the draft's clientContractVersion. */
+                "Soorma-Contract-Version": components["parameters"]["SoormaContractVersion"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HumanTraceReadRequest"];
+            };
+        };
+        responses: {
+            /** @description A page of items, and the cursor for the next page while more remain. */
+            200: {
+                headers: {
+                    "Soorma-Contract-Version": components["headers"]["Soorma-Contract-Version"];
+                    "Soorma-Request-Id": components["headers"]["Soorma-Request-Id"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TracePage"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["CredentialRefused"];
+            403: components["responses"]["Forbidden"];
             413: components["responses"]["PayloadTooLarge"];
             500: components["responses"]["InternalError"];
             503: components["responses"]["Unavailable"];

@@ -371,6 +371,9 @@ importers:
       '@soorma/env-store':
         specifier: workspace:*
         version: link:../../packages/env-store
+      '@soorma/jcs':
+        specifier: workspace:*
+        version: link:../../packages/jcs
       '@soorma/perimeter':
         specifier: workspace:*
         version: link:../../packages/perimeter
@@ -386,6 +389,9 @@ importers:
       '@soorma/service-kit':
         specifier: workspace:*
         version: link:../../packages/service-kit
+      '@soorma/trace':
+        specifier: workspace:*
+        version: link:../../packages/trace
       fastify:
         specifier: 5.12.8
         version: 5.12.8

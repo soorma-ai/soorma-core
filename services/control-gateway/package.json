@@ -20,11 +20,13 @@
     "@soorma/contract": "workspace:*",
     "@soorma/credentials": "workspace:*",
     "@soorma/env-store": "workspace:*",
+    "@soorma/jcs": "workspace:*",
     "@soorma/perimeter": "workspace:*",
     "@soorma/policy-decision": "workspace:*",
     "@soorma/policy-decision-seam": "workspace:*",
     "@soorma/registry": "workspace:*",
     "@soorma/service-kit": "workspace:*",
+    "@soorma/trace": "workspace:*",
     "fastify": "5.12.8",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2"

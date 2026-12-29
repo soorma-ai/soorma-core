@@ -1,10 +1,13 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 //
-// @soorma/trace: trace data (M2 U4 trace-data), S5's one package. Span
-// submission's judgement, sampling, capture, stamps and identity rule in one
-// transaction (ingest); the agent's read (readItems); Eval's trace facts
-// (traceFactsForEval). Every input span contract v1 decides is read from
-// @soorma/contract; every query is keyed on the environment.
+// @soorma/trace: trace data (M2 U4 trace-data), S5's package, and trace
+// control (M2 U5 trace-control), S2's. Span submission's judgement, sampling,
+// capture, stamps and identity rule in one transaction (ingest); the read
+// (readItems), for S5's agent and S2's human; Eval's trace facts
+// (traceFactsForEval); the settings write and view (setSettings, settingsView);
+// citation pins (pin, release, isKept) and the reaches answer (reachesSpan,
+// spanExists) for later units. Every input span contract v1 decides is read
+// from @soorma/contract; every query is keyed on the environment.
 export { BOUNDS, type Bounds } from './bounds.ts';
 export { type ContentState } from './capture.ts';
 export { traceFactsForEval, type TraceFacts } from './facts.ts';
@@ -23,15 +26,29 @@ export {
   type Judge,
   type RecognisedKind,
 } from './judge.ts';
+export { isKept, pin, release, type CitingRecord, type PinOutcome, type SpanRef } from './pins.ts';
+export { reachesSpan, spanExists, type Containment } from './reach.ts';
 export {
   CursorError,
   PAGE_BYTES,
   PAGE_ITEMS,
   readItems,
+  type HumanReadRequest,
   type ReadDeps,
   type ReadPage,
   type ReadRequest,
   type Selection,
 } from './read.ts';
-export { DEFAULT_SETTINGS, type Settings } from './settings.ts';
+export {
+  DEFAULT_SETTINGS,
+  setSettings,
+  SettingsNotLaterError,
+  settingsView,
+  type SetBy,
+  type SetSettingsDeps,
+  type Settings,
+  type SettingsChange,
+  type SettingsHuman,
+  type SettingsView,
+} from './settings.ts';
 export { type Environment, type Submitter } from './stamp.ts';

@@ -460,5 +460,7 @@ r.on('error',(e)=>console.log(JSON.stringify({status:0,code:e.code})));r.end(JSO
       if (existsSync(file)) unlinkSync(file);
     }
     expect(existsSync(file)).toBe(false);
-  });
+    // Its own timeout (M2 U5, CG-TC-C7 A): most of its time is the up --wait health
+    // waits, 28.6 to 32.6 s over five runs, against the 30 s default.
+  }, 60_000);
 });

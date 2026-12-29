@@ -6,7 +6,9 @@
 // each name once); every rule and panel names one of them; U4's five rules
 // carry §9's thresholds; and each S2 event has a panel grouped by environment.
 // S1's and S2's events are disjoint; S3 shares exactly NFR-AC-22's four names
-// with them. Nothing evaluates them in M1 (SECURITY-14, the user's decision).
+// with them. M2 U5 (Infrastructure Design §9): S2's three trace rules carry
+// their thresholds, and S2's four trace events each have a panel. Nothing
+// evaluates them in M1 (SECURITY-14, the user's decision).
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { Ajv2020 } from 'ajv/dist/2020.js';
@@ -31,6 +33,7 @@ interface Alerts {
     groupBy: string;
     threshold: { count: number; windowMinutes: number };
     severity: string;
+    codes?: string[];
   }[];
 }
 interface Dashboard {
@@ -132,6 +135,46 @@ describe("TC-AR-067: U5's three rules validate and name only defined events (NFR
       threshold: { count: 20, windowMinutes: 15 },
     });
     for (const event of ['registration.refused', 'secret.refused'])
+      expect(S2_EVENTS).toContain(event);
+  });
+});
+
+describe("M2 U5: S2's three trace rules carry Infrastructure Design §9's thresholds (TC-ID-Q1 B, Q2 A)", () => {
+  const rule = (id: string) => alerts.rules.find((r) => r.id === id);
+
+  it('a refused settings change is caught at once, for its forbidden code only, per human', () => {
+    expect(rule('trace-settings-refused')).toMatchObject({
+      event: 'trace_settings.refused',
+      groupBy: 'pseudonym',
+      codes: ['forbidden'],
+      threshold: { count: 1, windowMinutes: 15 },
+      severity: 'warning',
+    });
+  });
+
+  it('repeated denied settings reads and human trace reads are caught per human, every code counted', () => {
+    for (const [id, event] of [
+      ['trace-settings-read-denied-repeated', 'trace_settings.read_denied'],
+      ['traces-human-read-denied-repeated', 'traces.human_read_denied'],
+    ] as const) {
+      expect(rule(id), id).toMatchObject({
+        event,
+        groupBy: 'pseudonym',
+        threshold: { count: 5, windowMinutes: 15 },
+        severity: 'warning',
+      });
+      expect(rule(id)?.codes, id).toBeUndefined();
+    }
+  });
+
+  it('trace_settings.set carries no rule, and each of the four is an S2 event', () => {
+    expect(alerts.rules.filter((r) => r.event === 'trace_settings.set')).toEqual([]);
+    for (const event of [
+      'trace_settings.set',
+      'trace_settings.refused',
+      'trace_settings.read_denied',
+      'traces.human_read_denied',
+    ])
       expect(S2_EVENTS).toContain(event);
   });
 });

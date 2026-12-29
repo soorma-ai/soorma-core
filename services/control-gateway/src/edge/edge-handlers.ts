@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: FSL-1.1-ALv2
 //
 // S2's four operations (contract/control-gateway.openapi.yaml), in Functional
-// Design §11's check order. Steps 7, 8, and 10 do not apply: no envelope.
+// Design §11's check order, with U5's two, M2 U3's one and M2 U5's three below.
+// Steps 7, 8, and 10 do not apply: no envelope.
 //
 //   step  issue                  renew                    end            grantToHuman
 //   1     body size (Fastify, 16 KiB): payload_too_large
@@ -34,6 +35,25 @@
 //   11    S1 once (registerHuman): created, or principalExists (condition_not_met)
 //   write E's attribution record, in its own transaction after S1 committed
 //         (BR-IC-27: if it fails, unavailable, and the material is lost: DL-1)
+//
+// M2 U5 trace-control adds setTraceSettings, readTraceSettings and readTraces
+// (business-rules BR-TC-05 to 16), each since 0.2.0, no envelope:
+//
+//   step  setTraceSettings          readTraceSettings          readTraces
+//   2-5   as registerHuman: a soorma_ec_, O1 to O4, the operation's version
+//   6     closed body (closed-body:  no body, no query string   closed body (closed-body:
+//         unknown_field first)                                  unknown_field first); from < to
+//   9     trace:configure           ONE read of the held set:  trace:read (evaluateHuman)
+//         (evaluateHuman)           trace:configure or         then a read permit (4, 1 s)
+//                                   trace:read
+//   11    the time later than the   -                          -
+//         latest change (409)
+//   write setSettings under E's     the view and its record    readItems with a human reader:
+//         lock, 5 s deadline        in one transaction         the page and its record
+//
+// The human reader is built from the verified principal and the presented
+// credential only, never from the body. Events (CG-TC-E4 A): none before step 9;
+// from step 9 on the operation's event with the Problem code and the pseudonym.
 //
 // Refusals: specific for validation, generic for trust (BR-RF-01); every
 // refusal is a security event with its internal reason, never in a response
@@ -77,9 +97,27 @@ import {
 import { UnavailableError } from '@soorma/service-kit';
 import type { SignInStatus } from '@soorma/service-kit';
 import { checkOperationVersion, rawBody } from '@soorma/service-kit/http';
+import {
+  CursorError,
+  readItems,
+  setSettings,
+  SettingsNotLaterError,
+  settingsView,
+  type HumanReadRequest,
+  type Selection,
+  type SettingsChange,
+} from '@soorma/trace';
 import type { FastifyReply, FastifyRequest } from 'fastify';
+import { judgeClosedBody } from '../closed-body.ts';
+import { DeadlineExpiredError, withinDeadline } from '../deadline.ts';
+import { ReadPermits } from '../read-permits.ts';
 import type { Runtime } from '../runtime.ts';
-import { CREDENTIAL_LIFETIME_MS, RETRY_AFTER_SECONDS } from '../settings.ts';
+import type { SecurityEvent } from '../security-log.ts';
+import {
+  CREDENTIAL_LIFETIME_MS,
+  RETRY_AFTER_SECONDS,
+  SETTINGS_WRITE_DEADLINE_MS,
+} from '../settings.ts';
 
 type Schemas = components['schemas'];
 
@@ -101,6 +139,45 @@ function pointersAt(member: string, indexes: Iterable<number>, detail: string): 
 const indexesOf = (values: readonly string[], test: (v: string) => boolean): number[] =>
   values.flatMap((v, i) => (test(v) ? [i] : []));
 
+/** M2 U5: the closed bodies' top-level members (control-gateway.openapi.yaml). */
+const SETTINGS_MEMBERS = Object.freeze(['sampling', 'capture']);
+const READ_MEMBERS = Object.freeze([
+  'traceId',
+  'from',
+  'to',
+  'logicalAgents',
+  'kinds',
+  'limit',
+  'cursor',
+]);
+
+const RFC3339 =
+  /^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2})(?:\.([0-9]{1,9}))?(Z|[+-][0-9]{2}:[0-9]{2})$/;
+
+/** An RFC 3339 instant as nanoseconds since the epoch, or undefined if it names none (S5's). */
+function instantNs(text: string): bigint | undefined {
+  const m = RFC3339.exec(text);
+  if (!m) return undefined;
+  const ms = Date.parse(`${m[1]}${m[3]}`);
+  if (Number.isNaN(ms)) return undefined;
+  return BigInt(ms) * 1_000_000n + BigInt((m[2] ?? '').padEnd(9, '0'));
+}
+
+/** The human read's selection, from the body's own members, named one by one. */
+function selectionOf(body: Schemas['HumanTraceReadRequest']): Selection {
+  if (body.traceId !== undefined) return { traceId: body.traceId };
+  return {
+    from: body.from as string,
+    to: body.to as string,
+    ...(body.logicalAgents === undefined ? {} : { logicalAgents: [...body.logicalAgents] }),
+    ...(body.kinds === undefined ? {} : { kinds: [...body.kinds] }),
+  };
+}
+
+/** The human path never asks for a sponsor (plan §6 decision 3). */
+const noSponsor = (): Promise<string | undefined> =>
+  Promise.reject(new Error('the human read never asks for a sponsor'));
+
 /** Whole seconds: the token's exp, and the record's expiry, are the same instant. */
 const toSeconds = (ms: number): Date => new Date(Math.floor(ms / 1000) * 1000);
 
@@ -118,6 +195,9 @@ const OPERATIONS = [
   'registerAgent',
   'issueRegistrationSecret',
   'registerHuman',
+  'setTraceSettings',
+  'readTraceSettings',
+  'readTraces',
 ] as const;
 type Operation = (typeof OPERATIONS)[number];
 
@@ -125,6 +205,8 @@ export class EdgeHandlers {
   private readonly rt: Runtime;
   /** Each operation's accepted versions, read once: an unmarked operation stops start-up. */
   private readonly versions: ReadonlyMap<Operation, readonly string[]>;
+  /** M2 U5: the human readTraces' 4 permits (NFR-TC-06; CG-TC-E3 A). */
+  private readonly reads = new ReadPermits();
 
   constructor(runtime: Runtime) {
     this.rt = runtime;
@@ -640,6 +722,192 @@ export class EdgeHandlers {
     };
     void reply.header('Cache-Control', 'no-store');
     this.json(reply, 200, response);
+  }
+
+  // ---- M2 U5: setTraceSettings (BR-TC-03, 05 to 09; NFR-TC-02) -------------------
+
+  async setTraceSettings(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+    const { claims } = await this.presented(request);
+    const principal = claims.principal;
+    this.contractVersion(request, 'setTraceSettings');
+    // Step 6: the closed body, an undefined member first as unknown_field (CG-TC-B1 A).
+    const value = this.json_(request);
+    const refused = judgeClosedBody(
+      SETTINGS_MEMBERS,
+      value,
+      this.rt.validator.validate('SetTraceSettingsRequest', value),
+    );
+    if (refused) throw refused;
+    const body = value as Schemas['SetTraceSettingsRequest'];
+    // Step 9: trace:configure in E.
+    const allowed = await evaluateHuman({
+      policy: this.rt.policy,
+      environment: this.rt.environment,
+      principal,
+      required: ['trace:configure'],
+    });
+    if (!allowed.allowed)
+      this.refuseTrace(request, 'trace_settings.refused', 'forbidden', principal);
+    const change: SettingsChange = {
+      ...(body.sampling === undefined ? {} : { sampling: { threshold: body.sampling.threshold } }),
+      ...(body.capture === undefined ? {} : { capture: body.capture }),
+    };
+    // The write: E's lock, the latest row, the platform's time, step 11, the record, the row,
+    // the view, in one transaction held to its deadline (BR-TC-07 to 09; NFR-TC-02).
+    let view;
+    try {
+      view = await withinDeadline(
+        this.rt.store,
+        SETTINGS_WRITE_DEADLINE_MS,
+        () => this.rt.log.event('throttle.refused', request.id, { code: 'deadline' }),
+        (tx) =>
+          setSettings(
+            { clock: this.rt.clock, requestId: request.id },
+            tx,
+            this.rt.environment,
+            { principal, credential: { kind: 'environmentCredential', id: claims.cid } },
+            change,
+          ),
+      );
+    } catch (error) {
+      if (error instanceof DeadlineExpiredError)
+        throw new ProblemError('unavailable', { retryAfterSeconds: RETRY_AFTER_SECONDS });
+      if (error instanceof SettingsNotLaterError)
+        this.refuseTrace(request, 'trace_settings.refused', 'condition_not_met', principal, [
+          { pointer: '', reason: 'settings_not_later' },
+        ]);
+      throw error;
+    }
+    this.rt.log.event('trace_settings.set', request.id, {
+      pseudonym: this.rt.pseudonym(principal),
+    });
+    this.json(reply, 200, view);
+  }
+
+  // ---- M2 U5: readTraceSettings (BR-TC-10 to 12) ---------------------------------
+
+  async readTraceSettings(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+    const { claims } = await this.presented(request);
+    const principal = claims.principal;
+    this.contractVersion(request, 'readTraceSettings');
+    // Step 6: no body and no parameter (BR-TC-10).
+    if (request.url.includes('?'))
+      throw new ProblemError('malformed_request', {
+        errors: [{ pointer: '', detail: 'This operation takes no query parameter' }],
+      });
+    // Fastify reads no body on a GET, so a body is known by its headers.
+    const length = request.headers['content-length'];
+    if (
+      (length !== undefined && length !== '0') ||
+      request.headers['transfer-encoding'] !== undefined
+    )
+      throw new ProblemError('malformed_request', {
+        errors: [{ pointer: '', detail: 'This operation takes no request body' }],
+      });
+    this.noBody(request);
+    // Step 9: one read of the held set; trace:configure or trace:read.
+    const auth = await readHumanAuthority({
+      policy: this.rt.policy,
+      environment: this.rt.environment,
+      principal,
+    });
+    if (!auth.allows(['trace:configure']) && !auth.allows(['trace:read']))
+      this.refuseTrace(request, 'trace_settings.read_denied', 'forbidden', principal);
+    // The view and its attribution record in one transaction (BR-TC-11, 12).
+    const view = await withTransaction(this.rt.store, async (tx) => {
+      const now = this.rt.clock.now();
+      const v = await settingsView(tx, this.rt.environment, now);
+      await recordAttribution(tx, {
+        id: newRecordId(),
+        recordedAt: now,
+        requestId: request.id,
+        environment: this.rt.environment,
+        operation: 'readTraceSettings',
+        actor: {
+          kind: 'human',
+          principal,
+          credential: { kind: 'environmentCredential', id: claims.cid },
+        },
+      });
+      return v;
+    });
+    this.json(reply, 200, view);
+  }
+
+  // ---- M2 U5: readTraces, the human's read (BR-TC-13 to 16; NFR-TC-06, 09) ---------
+
+  async readTraces(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+    const { claims } = await this.presented(request);
+    const principal = claims.principal;
+    this.contractVersion(request, 'readTraces');
+    // Step 6: the closed body (CG-TC-B1 A); then from before to, in code, as S5's.
+    const value = this.json_(request);
+    const refused = judgeClosedBody(
+      READ_MEMBERS,
+      value,
+      this.rt.validator.validate('HumanTraceReadRequest', value),
+    );
+    if (refused) throw refused;
+    const body = value as Schemas['HumanTraceReadRequest'];
+    if (body.from !== undefined && body.to !== undefined) {
+      const from = instantNs(body.from);
+      const to = instantNs(body.to);
+      if (from === undefined || to === undefined || from >= to)
+        throw new ProblemError('malformed_request', {
+          errors: [{ pointer: '/from', detail: 'from must be before to' }],
+        });
+    }
+    // Step 9: trace:read in E.
+    const allowed = await evaluateHuman({
+      policy: this.rt.policy,
+      environment: this.rt.environment,
+      principal,
+      required: ['trace:read'],
+    });
+    if (!allowed.allowed)
+      this.refuseTrace(request, 'traces.human_read_denied', 'forbidden', principal);
+    // The reader is the verified principal and the presented credential, never the body.
+    const read: HumanReadRequest = {
+      requestId: request.id,
+      environment: this.rt.environment,
+      human: { principal, credential: { kind: 'environmentCredential', id: claims.cid } },
+      selection: selectionOf(body),
+      ...(body.cursor === undefined ? {} : { cursor: body.cursor }),
+      ...(body.limit === undefined ? {} : { limit: body.limit }),
+    };
+    let page;
+    try {
+      page = await this.reads.hold(() =>
+        readItems({ store: this.rt.store, clock: this.rt.clock, sponsorOf: noSponsor }, read),
+      );
+    } catch (error) {
+      if (error instanceof UnavailableError && error.message === 'reads') {
+        this.rt.log.event('throttle.refused', request.id, { code: 'reads' });
+        throw new ProblemError('unavailable', { retryAfterSeconds: RETRY_AFTER_SECONDS });
+      }
+      if (error instanceof CursorError)
+        this.refuseTrace(request, 'traces.human_read_denied', 'malformed_request', principal, [
+          { pointer: '/cursor' },
+        ]);
+      throw error;
+    }
+    // Items carry their numbers as raw JSON: JSON.stringify writes them as stored.
+    this.json(reply, 200, page);
+  }
+
+  /** An M2 U5 refusal from step 9 on: its event with the Problem code, and the Problem. */
+  private refuseTrace(
+    request: FastifyRequest,
+    event: Extract<
+      SecurityEvent,
+      'trace_settings.refused' | 'trace_settings.read_denied' | 'traces.human_read_denied'
+    >,
+    code: ProblemCode,
+    principal: string,
+    errors?: FieldError[],
+  ): never {
+    this.rt.log.event(event, request.id, { code, pseudonym: this.rt.pseudonym(principal) });
+    throw new ProblemError(code, errors ? { errors } : {});
   }
 
   /** A registerHuman refusal: its event with the internal reason, and the Problem. */

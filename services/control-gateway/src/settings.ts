@@ -23,6 +23,13 @@ export const S1_RESPONSE_CAP_BYTES = 64 * 1024;
 /** The verify keys' scheduled refresh, and the on-demand fetch limit (NFR-EHA-08). */
 export const KEY_REFRESH_MS = 5 * 60_000;
 export const KEY_REFETCH_LIMIT_MS = 30_000;
+/**
+ * M2 U5: the human readTraces' permits in flight, inside the request permits; they wait PERMIT_WAIT_MS
+ * (NFR-TC-06). 1, not NFR-TC-06's 4: with 4, S2's memory peak reached its 256m limit (CG-TC-F1 A).
+ */
+export const TRACE_READ_PERMITS = 1;
+/** M2 U5: the settings write's deadline over its transaction, one attempt (NFR-TC-02; T-TC-04). */
+export const SETTINGS_WRITE_DEADLINE_MS = 5000;
 /** The permissions configuration grants E's first Admin (BR-FG-01). */
 export const FIRST_ADMIN_PERMISSIONS: readonly string[] = Object.freeze([
   'grant:human',
