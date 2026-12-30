@@ -16961,3 +16961,187 @@ OUT OF BOUNDS:
 **Context**: CONSTRUCTION, U6 memory-control (for #66), NFR Requirements APPROVED
 
 ---
+
+## U6 memory-control: Infrastructure Design Part 1, plan and questions (RV187 steps 3 to 5)
+**Timestamp**: 2026-12-30T08:22:51Z
+**User Input**: (none; RV187 steps 3 to 5)
+**AI Response**: "Approval records committed as aef54c4b26177c26009e155ce493b5bd1bcd2a4b (for #66; closing_keywords.py exit 0, as written and joined) and pushed. CI run 52709934922: success. Build, check, and test: success; Changed files: success; Dependency review, SBOM and the image job: skipped (aidlc-docs only).
+Read in full .aidlc-rule-details/construction/infrastructure-design.md. The five enabled extensions' rules are in this session's context from the RV184 reload (07:48:11Z); there has been no compaction since. Read U5's plan and infrastructure-design.md as the precedent, and what U6 touches as merged.
+Wrote construction/working/memory-control-infrastructure-design-plan.md (git-ignored, 253 lines). Questions, most critical first, each with my recommendation:
+- MC-ID-Q1: how NFR-MC-13's memory measurement gets candidates before U7. Nothing on the stack can create a candidate until U7's proposeCandidate: openCandidacy has no surface, E's store publishes no host port, and the fixture rule forbids raw SQL. Options: A, a seeding entrypoint in S2's image run through e-migrate; B, a throwaway measurement container; C, the review phases move to U7's Code Generation, with U6 measuring idle and the list phases and a pointer note on NFR-MC-13; D, the test harness. Recommendation: C.
+- MC-ID-Q2: S2's grants. Recommendation: A, column-level UPDATE on the settling columns and on trace_pins (released_at), with table-level SELECT; restore.test.ts:248 stays refused, recorded by a pointer note on NFR-MC-08.
+- MC-ID-Q3: S5 grants for U7 (BR-MC-51). Recommendation: A, none at U6.
+- MC-ID-Q4: U6's events, rules and panels; the Functional Design names none. Recommendation: A, five events and three rules.
+- MC-ID-Q5: smoke. Recommendation: A, register smoke-{run} per run and environment, grant memory:approve, then list the empty pages.
+- MC-ID-Q6: accept proposals P-01 to P-12 as written. Recommendation: A.
+Recorded, not asked:
+- D-1: mem_limit 256m unchanged, 230.4 MiB a stop; my estimate about 206 MiB.
+- D-2: the sweep inside each S2 process, as a self-rescheduling timer started after the start-up checks and stopped at shutdown.
+- D-3: 0010 in env-store's single sequence, applied by e-migrate and e2-migrate.
+- D-4: no stack:outage case.
+- D-5: no CI job change.
+Found while reading, as foreseen test changes in P-05:
+- T-5: plane-role.test.ts:271 to :275 pins S2's exact trace-table grants;
+- T-7: trace-control.test.ts:305 asserts S2 has nothing on trace_pins;
+- T-8: control-grants.test.ts runs release as the owner and uses S2's role as its control.
+All three change with BR-MC-50's grant, which D-ID-TC-03 foresees. No artifacts generated. Stopping for answers (Step 5)."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), Infrastructure Design Part 1; awaiting MC-ID-Q1 to Q6
+
+---
+
+## U6 memory-control: the human's question on P-01 to P-12 (logged late)
+**Timestamp**: 2026-12-30T08:29:20Z (logged at this time; asked after the 08:22:51Z entry, when the session had no Bash to read the clock or append)
+**User Input**: "what is p-01 to p-12 related to question 6"
+**AI Response**: "Explained that P-01 to P-12 are the plan's twelve proposals (section 4): migration 0010; the tables, keys and CHECKs; the indexes; S2's grants; the tests and foreseen test changes T-1 to T-12; S2's image; the sweep's wiring; the README and docs test; monitoring; smoke; the memory measurement; and shared-infrastructure.md section 6. Each follows a pattern U4 or U5 set, so MC-ID-Q6 asks to accept them as a set. P-04, P-09, P-10 and P-11 take their content from MC-ID-Q2 to Q5, and P-07's failure event comes from MC-ID-Q4. Recommendation unchanged: A. Said the question could not be logged then for lack of Bash."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), Infrastructure Design Part 1; a clarification, no decision
+
+---
+
+## U6 memory-control: RV188 received (Infrastructure Design answers; Part 2)
+**Timestamp**: 2026-12-30T08:29:20Z
+**User Input**: "soorma-core M2, RV188: U6 Infrastructure Design answers (MC-ID-Q1 C; Q2 to Q6 A); Part 2, commit for #66, stop at the completion message
+
+VERIFIED STATE (review, 2026-12-30)
+- origin/dev is aef54c4b26177c26009e155ce493b5bd1bcd2a4b; CI run 52709934922 on that SHA: success. Its message has no closing keyword, and the trailer is present.
+- git status shows only audit.md modified: your 08:22:51Z plan entry.
+- The plan construction/working/memory-control-infrastructure-design-plan.md is on disk at 253 lines, with MC-ID-Q1 to Q6 Awaiting Answer.
+- packages/trace/src/sql.ts:197 to :201: releasePins writes only released_at; its WHERE and RETURNING need SELECT.
+- The human answered through the review's structured questions.
+
+HUMAN DECISION: MC-ID-Q1 C; MC-ID-Q2 A; MC-ID-Q3 A; MC-ID-Q4 A; MC-ID-Q5 A; MC-ID-Q6 A
+
+STEPS
+1. Record this whole block, as sent, as your workflow records input (audit.md, appended at the bottom, timestamp from date -u). Quote the decision line in your reply, and log each answer by its ID.
+2. Write each answer after its [Answer]: tag in the plan, and set each status to Answered. Then run Step 5 of construction/infrastructure-design.md: analyze the answers for ambiguity. If any remains, stop and ask, with your recommendation.
+3. Run Step 6: generate construction/memory-control/infrastructure-design/ (infrastructure-design.md, deployment-architecture.md), in U5 trace-control's layout. It covers P-01 to P-12 as answered, D-1 to D-5, and the foreseen test changes, T-5, T-7 and T-8 included, citing D-ID-TC-03.
+4. Approved text: make only these changes, each marked "(MC-ID-Qn, RV188), 2026-12-30".
+   - BR-MC-50: the amendment NFR-MC-08 foresees (SELECT on trace_pins), written as MC-ID-Q2 A's column-level grants.
+   - NFR-MC-08: a pointer note for MC-ID-Q2 A (UPDATE (released_at) only; restore.test.ts:248 stays refused).
+   - NFR-MC-13: a pointer note for MC-ID-Q1 C. U6's Code Generation measures S2 idle and the list phases. The review phases (four concurrent reviews, 64 reached citations, 1 MiB content, the two phases of MC-NFR-B3, the 230.4 MiB stop) run at U7's Code Generation, as soon as proposeCandidate exists, before U7's own measurement.
+   - nfr-requirements.md §5 (carried to U7): add that item. U7's Code Generation does not complete until those phases are measured and reported.
+   Anything else in approved text that would need to change is a stop.
+5. Re-read every changed or new file once in full. Commit on dev for #66 and push.
+   - Commit audit.md, aidlc-state.md if the stage's progress changes it, the new infrastructure-design/ folder, and the files in step 4. Nothing under working/.
+   - The message is inline (heredoc to git commit -F -), says "for #66" with no closing keyword in any form, and ends with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+   - Wait in the foreground for the CI run on the new SHA, and report the run ID and each job's conclusion.
+6. Mark the plan's checkboxes. Log the completion prompt in audit.md, then present Step 7's standardized 2-option completion message, with the extension compliance summaries (security-baseline per clause, invariants). Name the stage that actually runs next per the ordering rules (qa-test-cases, then pr-checkpoint's design PR gate, then Code Generation), and stop for approval.
+
+Report: the commit SHA, origin/dev, the CI run ID and its jobs, git diff --stat aef54c4..HEAD, the exact text of each step 4 change, and anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer. Collect every open point and stop once, most critical first (the review's).
+- A change to earlier approved code or tests is a stop unless foreseen. T-5, T-7 and T-8 are foreseen by D-ID-TC-03, and they are changed only at Code Generation (the review's).
+- A failing CI run is a stop; fix it, never rerun it until it passes (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Every timestamp, SHA and run ID is copied from the output of the command that produced it (the review's).
+- Every command runs in the foreground, Bash timeout 600000 (the review's).
+- The report lists anything decided without asking (the review's).
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Your scratch folder is /tmp/gen-69e9931b/; the reviewer's (/tmp/rv-949bf0e0/) is not yours.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS:
+- merging and tagging;
+- settings, rulesets and branch protection;
+- removing or stopping any container, image, volume or worktree you did not create;
+- any change to approved design text beyond step 4's named changes;
+- raising S2's mem_limit;
+- the open Dependabot PRs;
+- any soorma-prd change;
+- issue #92 edits;
+- dependency changes;
+- code and test changes (design stage only)."
+**AI Response**: "Recorded. Answers by ID: MC-ID-Q1: C; MC-ID-Q2: A; MC-ID-Q3: A; MC-ID-Q4: A; MC-ID-Q5: A; MC-ID-Q6: A (RV188). Writing them into the plan, then Step 5's ambiguity check."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), Infrastructure Design; answers MC-ID-Q1 C, Q2 to Q6 A
+
+---
+
+## U6 memory-control: answers written; Step 5 finds two open points; stopped before Step 6 (RV188 step 2)
+**Timestamp**: 2026-12-30T08:30:35Z
+**User Input**: (none; RV188 step 2)
+**AI Response**: "Wrote MC-ID-Q1 C and MC-ID-Q2 to Q6 A into the plan's [Answer] tags, statuses set to Answered, and checked I4. Step 5 of construction/infrastructure-design.md leaves two points open, both from MC-ID-Q1 C. I stop before Step 6; nothing generated and no approved text changed.
+- P1 (more critical): which list phases U6's Code Generation can measure. MC-ID-Q1 C says U6 measures S2 idle and the list phases, with 512-item pages. But before U7 only the domain list can be filled, by registering 512 domains through S2, and a domain is never deleted (BR-MC-03). The candidate list and the approval history stay empty until proposeCandidate and an act exist. NFR-MC-13 itself names no list phase; option C's text added them. Options: A, U6 measures idle and one domain-list phase of 512 domains registered through S2, and the candidate-list and history phases join the review phases at U7; B, U6 measures idle only, and every list phase goes to U7; C, U6 measures idle and the domain list, and no candidate-list or history phase is measured anywhere. Recommendation: A, the most of the human's answer that can run at U6, through the real path; the cost is 512 permanent rows on a local stack.
+- P2: the content-bound carry. nfr-requirements.md:133 (section 5) and NFR-MC-13's own sentence say a content bound above 1 MiB re-runs the measurement before U7's Code Generation. Under MC-ID-Q1 C the review phases first run at U7's Code Generation, so there is nothing to re-run before it. RV188 step 4 does not name this item, so changing it is a stop. Options: A, a pointer note on the :133 item, inside the NFR-MC-13 note step 4 names, saying the review phases at U7 use the larger of 1 MiB and U7's content bound, so no separate re-run; B, leave both sentences as approved. Recommendation: A, so the carried item says what U7 must do."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), Infrastructure Design Step 5; stopped, awaiting P1 and P2
+
+---
+
+## U6 memory-control: RV189 received (MC-ID-P1 B, P2 A; continue Infrastructure Design Part 2)
+**Timestamp**: 2026-12-30T08:34:38Z
+**User Input**: "soorma-core M2, RV189: MC-ID-P1 B and P2 A; continue U6 Infrastructure Design Part 2 from RV188 step 3, commit for #66, stop at the completion message
+
+VERIFIED STATE (review, 2026-12-30)
+- HEAD and origin/dev are aef54c4b26177c26009e155ce493b5bd1bcd2a4b; git status shows only audit.md modified (your RV188 entries, 08:29:20Z and 08:30:35Z).
+- The plan construction/working/memory-control-infrastructure-design-plan.md has MC-ID-Q1 C and Q2 to Q6 A written, all Answered.
+- BR-MC-03 (business-rules.md:28): knowledge_domains rows are never deleted.
+- nfr-requirements.md:133 reads "A content bound above 1 MiB re-runs NFR-MC-13's memory measurement before U7's Code Generation".
+- The human answered both points through the review's structured questions.
+
+HUMAN DECISION: MC-ID-P1 B; MC-ID-P2 A
+
+STEPS
+1. Record this whole block, as sent, as your workflow records input (audit.md, appended at the bottom, timestamp from date -u). Quote the decision line in your reply, and log each answer by its ID.
+2. Write MC-ID-P1 and P2, with their options and answers, into the plan, under MC-ID-Q1.
+3. Continue from RV188's step 3 (generate construction/memory-control/infrastructure-design/), with RV188's step 4 replaced by these changes to approved text, each marked "(MC-ID-Qn or Pn, RV188/RV189), 2026-12-30":
+   - BR-MC-50: the amendment NFR-MC-08 foresees (SELECT on trace_pins), written as MC-ID-Q2 A's column-level grants.
+   - NFR-MC-08: a pointer note for MC-ID-Q2 A (UPDATE (released_at) only; restore.test.ts:248 stays refused).
+   - NFR-MC-13: a pointer note for MC-ID-Q1 C with MC-ID-P1 B. U6's Code Generation measures S2 idle only. Every list phase and the review phases (four concurrent reviews, 64 reached citations, the two phases of MC-NFR-B3, the 230.4 MiB stop) run at U7's Code Generation, as soon as proposeCandidate exists, before U7's own measurement. The content used is the larger of 1 MiB and U7's content bound (MC-ID-P2 A).
+   - nfr-requirements.md §5, carried to U7. Add the item: U7's Code Generation does not complete until those phases are measured and reported. Put a pointer note on the :133 item (MC-ID-P2 A): no separate re-run, because U7's first run uses the larger bound.
+   Anything else in approved text that would need to change is a stop.
+4. Then RV188's steps 5 and 6 as written:
+   - re-read every changed or new file in full;
+   - commit on dev for #66 and push: the message inline, no closing keyword, the Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com> trailer, nothing under working/;
+   - wait for CI in the foreground;
+   - mark the checkboxes, log the completion prompt, and present Step 7's 2-option completion message with the compliance summaries and the stage that actually runs next.
+   Stop for approval.
+
+Report: the commit SHA, origin/dev, the CI run ID and its jobs, git diff --stat aef54c4..HEAD, the exact text of each step 3 change, and anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer. Collect every open point and stop once, most critical first (the review's).
+- A change to earlier approved code or tests is a stop unless foreseen. T-5, T-7 and T-8 are foreseen by D-ID-TC-03, and they are changed only at Code Generation (the review's).
+- A failing CI run is a stop; fix it, never rerun it until it passes (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Every timestamp, SHA and run ID is copied from the output of the command that produced it (the review's).
+- Every command runs in the foreground, Bash timeout 600000 (the review's).
+- The report lists anything decided without asking (the review's).
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Your scratch folder is /tmp/gen-69e9931b/; the reviewer's (/tmp/rv-949bf0e0/) is not yours.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS:
+- merging and tagging;
+- settings, rulesets and branch protection;
+- removing or stopping any container, image, volume or worktree you did not create;
+- any change to approved design text beyond step 3's named changes;
+- raising S2's mem_limit;
+- the open Dependabot PRs;
+- any soorma-prd change;
+- issue #92 edits;
+- dependency changes;
+- code and test changes (design stage only)."
+**AI Response**: "Recorded. Answers by ID: MC-ID-P1: B (U6's Code Generation measures S2 idle only; every list phase and the review phases run at U7's Code Generation); MC-ID-P2: A (a pointer note on the content-bound carry: U7's first run uses the larger of 1 MiB and U7's content bound, so no separate re-run) (RV189). Continuing Part 2."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), Infrastructure Design Part 2; MC-ID-P1 B, P2 A
+
+---
+
+## U6 memory-control: Infrastructure Design Part 2 artifacts; one conflict reported (RV189 steps 2 to 4)
+**Timestamp**: 2026-12-30T08:39:12Z
+**User Input**: (none; RV189 steps 2 to 4)
+**AI Response**: "Wrote MC-ID-P1 (B) and MC-ID-P2 (A), with their options, into the plan under MC-ID-Q1. Generated construction/memory-control/infrastructure-design/infrastructure-design.md (D-ID-MC-01 to 12; sections 1 to 16) and deployment-architecture.md, in U5's layout. They cover P-01 to P-12 as answered, the plan's D-1 to D-5, and the foreseen test changes T-1 to T-12, with T-5, T-7 and T-8 citing D-ID-TC-03.
+Approved text, each change marked:
+- BR-MC-50, amended (MC-ID-Q2, RV188): SELECT on trace_pins, and column-level UPDATE on memory_records, memory_candidacies and trace_pins (released_at);
+- NFR-MC-08, pointer note (MC-ID-Q2): restore.test.ts:248 stays refused;
+- NFR-MC-13, pointer note (MC-ID-Q1, P1, P2): U6 measures S2 idle only; every list phase and the review phases run at U7's Code Generation, with content the larger of 1 MiB and U7's bound;
+- nfr-requirements.md section 5: a pointer note on the content-bound item (MC-ID-P2), and a new item saying U7's Code Generation does not complete until those phases are measured and reported.
+Nothing else in approved text changed.
+Decided as technology, recorded in section 14:
+- MC-ID-B1: idle is measured by stack:control-memory as merged; its U5 phases run and are reported too, under U5's 230.4 MiB stop;
+- MC-ID-B2: the events' fields;
+- MC-ID-B3: BR-MC-50's settling columns.
+Conflict reported, as the precedence rule says. P-12, accepted under MC-ID-Q6 A, and the stage rule's Step 6 ('If shared infrastructure: Create shared-infrastructure.md') call for U6's section 6 in construction/shared-infrastructure.md. RV188 step 5's commit list (audit.md, aidlc-state.md, the infrastructure-design folder, step 4's files) does not name it. Section 6 is written on disk and left uncommitted for the human's decision; the commit carries only the named files. Re-read every changed file and checked every table's column count. aidlc-state.md records Infrastructure Design answered, artifacts written, awaiting approval."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), Infrastructure Design Part 2
+
+---
