@@ -16658,3 +16658,226 @@ OUT OF BOUNDS: any change beyond the files this block names; any further depende
 **Context**: dev maintenance within CONSTRUCTION, U6 `memory-control`
 
 ---
+
+## U6 memory-control: NFR Requirements Part 1, plan written (RV183 step 5)
+**Timestamp**: 2026-12-30T07:42:24Z
+**User Input**: (none; RV183 step 5, recorded above)
+**AI Response**: "Wrote construction/working/memory-control-nfr-requirements-plan.md (git-ignored), seeded from MEM §10 NFR Profile and Failure Modes at prd-memory-v1.1 (commit 1758908; prd.md:1058 to :1087) and M2-NFR-04, as Partial coverage of the control face. Recorded, not asked: D-1 the seam deadline 1000 ms (BR-MC-20); D-2 read-your-writes (one store); D-3 low throughput under S2's 64 request permits; D-4 every U6 body within S2's 16 KiB bound; D-5 overload is 503 unavailable (U4 NFR-TD-17); D-6 the content bound is U7's (RV176-Q2 A); D-7 no expiry; D-8 the validity query under U3's FAMILY_CHECK_DEADLINE_MS 1000; D-9 one lock order, candidacy then record then pins (mine); D-10 no new dependency. Questions, each with my recommendation: MC-NFR-Q1 act deadline and row-lock contention (A: 5 s whole-act deadline, one attempt, waiting on the lock, the loser 409 not_a_candidate); MC-NFR-Q2 recall interval (A: zero after commit, no-cache constraint carried to U7); MC-NFR-Q3 list page bounds (A: limit 1 to 512, absent 512, and 4 MiB serialized, U4's); MC-NFR-Q4 citations per record and review rendering (A: at most 64 citations, review renders reached spans up to 4 MiB, the rest as references marked over_budget, read through readTraces; amends approved BR-MC-12, 12a and CandidateReview, not changed this round); MC-NFR-Q5 review's load and S2's memory (A: review shares S2's one trace-read permit; measured at Code Generation against 230.4 MiB, mem_limit never raised; 1 MiB content as a measurement input, carried to U7); MC-NFR-Q6 interactive budgets (A: 1 s p95 for list first pages, review and acts, measured and reported, not a CI gate); MC-NFR-Q7 the release-pending sweep (A: at start then every 60 s, at most 64 per pass, SKIP LOCKED, one transaction each); MC-NFR-Q8 durability and restore (A: extend restore.test.ts for U6's five tables and grants, and S2's role gets SELECT, UPDATE on trace_pins for release, which relaxes two denials in restore.test.ts:246 to :250 and amends U5's D-ID-TC-03; found while drafting: the pin table is granted to no role, 0009_trace_control.sql:53 to :57, so reject and the sweep cannot release on S2 as approved). Uncommitted. Stopping for answers (RV183 step 6)."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), NFR Requirements Part 1; plan awaiting answers MC-NFR-Q1 to Q8
+
+---
+
+## U6 memory-control: RV184 received (NFR Requirements answers; reload; Q8 correction; Part 2)
+**Timestamp**: 2026-12-30T07:47:11Z
+**User Input**: "soorma-core M2, RV184: U6 NFR Requirements answers (MC-NFR-Q1 to Q8); reload rules after your compaction, correct Q8's framing, then NFR Requirements Part 2 to its approval
+
+VERIFIED STATE (review, 2026-12-30)
+- origin/dev is 152033cf74d24d49a017042fde6b961ec62461da (the minimatch fix, for #60 and #92); CI run 52702958998 on it: success, the image job included. Only audit.md is uncommitted.
+- The plan construction/working/memory-control-nfr-requirements-plan.md holds MC-NFR-Q1 to Q8, all Awaiting Answer.
+- Your context was compacted mid-turn at 2026-12-30T07:37:30; the extract shows no rule reload after it.
+- On MC-NFR-Q8's framing, the review read:
+  - BR-MC-50 (memory-control business-rules.md:114) already gives S2 UPDATE on trace_pins for release, citing U5's BR-TC-24 ("U6: S2 release");
+  - U5's D-ID-TC-03 (trace-control infrastructure-design.md:26) reads: "trace_pins has no grant to any role at U5; each caller's unit grants its role the access it calls (U6 to U9)".
+  So the grant and the restore.test.ts change are foreseen, not an amendment to D-ID-TC-03. What is new is SELECT, which release's WHERE needs: an amendment to BR-MC-50.
+
+HUMAN DECISION: MC-NFR-Q1 A; MC-NFR-Q2 A; MC-NFR-Q3 A; MC-NFR-Q4 A; MC-NFR-Q5 A; MC-NFR-Q6 A; MC-NFR-Q7 A; MC-NFR-Q8 A
+
+STEPS
+1. Record this whole block, as sent, in audit.md, as your workflow records input; quote the decision line in your reply.
+2. Reload rules (after your compaction; CLAUDE.md, Unit Initialization): the five enabled extensions' full rules, prd-gap-classification.md and construction/nfr-requirements.md. Log the reload.
+   Re-check the plan against them. If the re-check changes any question, stop and report before step 3.
+3. Correct MC-NFR-Q8's text in the plan on disk:
+   - replace "The Functional Design did not record this" and "amends U5's D-ID-TC-03" with the facts above;
+   - state SELECT as an amendment to BR-MC-50, to be recorded at Infrastructure Design.
+4. Write each answer into its [Answer] tag on disk, set the statuses to Answered, and log each answer in audit.md keyed by its ID.
+5. NFR Requirements Part 2 (construction/nfr-requirements.md): generate construction/memory-control/nfr-requirements/ (nfr-requirements.md, tech-stack-decisions.md) from the answers and the plan's D-1 to D-10.
+   - Under MC-NFR-Q4 A, amend BR-MC-12, BR-MC-12a and CandidateReview (domain-entities.md) in the approved Functional Design, each amendment marked "(MC-NFR-Q4)" with its date. This amendment is foreseen by the human's answer; change nothing else in Functional Design.
+   - Carry to U7, as MC-NFR-Q2 A and MC-NFR-Q5 A state: no recall cache; a content bound above 1 MiB re-runs the memory measurement.
+   - Carry to Infrastructure Design: MC-NFR-Q8's grants, including BR-MC-50's SELECT amendment, and restore.test.ts's extension.
+   - If anything is silent or contradictory, stop once, before committing, with every point, most critical first, each with your recommendation and sources.
+6. Commit the artifacts, the marked Functional Design amendments and the records: for #66, the Co-Authored-By trailer, the message inline (heredoc to git commit -F -), closing_keywords.py on it. Push to dev. Report the CI run ID from gh run list --commit output, listing again if it prints []. A failing run is a stop.
+7. Stop at nfr-requirements.md's standardized 2-option completion message, with:
+   - the extension compliance summary (security baseline per rule; invariants per invariant);
+   - the commit SHA and run ID;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer (the review's standing clause).
+- A wrong step in an approved plan is a stop, not an edit. A change to earlier approved work, beyond the MC-NFR-Q4 amendments step 5 names, is a stop (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Copy every timestamp, SHA, run ID and URL from the output of the command that produced it (the review's).
+- Every command runs in the foreground, Bash timeout 600000. Use bash for anything with parameter modifiers or exit codes (the review's).
+- Commits say "for #N" and never a closing keyword (CLAUDE.md, Closing Keywords).
+- Use absolute paths, or cd into /Users/amit/ws/github/soorma-ai/soorma-core in each command. Your scratch folder is /tmp/gen-69e9931b/.
+- Network allowed: git fetch and push to origin (soorma-core); gh run list, view and watch for soorma-ai/soorma-core; reads of soorma-prd at its recorded tags.
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Don't write a decision line of your own. Quote the one in this block.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS: merging and tagging; settings, rulesets and branch protection; any dependency or lockfile change; issue #92 (no edits, no comments; the exception's removal waits for a later block on or after 2027-01-01T21:30Z); the open Dependabot PRs; any soorma-prd change (issue #60 included); removing or stopping any container, image, volume or worktree you did not create; any change to approved design text beyond the MC-NFR-Q4 amendments and pointer notes; raising S2's mem_limit; Code Generation or any other code change."
+**AI Response**: "Recorded. Proceeding with step 2 (rule reload)."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), NFR Requirements; answers MC-NFR-Q1 to Q8 all A
+
+---
+
+## U6 memory-control: rule reload after compaction (RV184 step 2), and the plan re-check
+**Timestamp**: 2026-12-30T07:48:11Z
+**User Input**: (none; RV184 step 2)
+**AI Response**: "Unit Initialization: loaded extension rules for [security-baseline, soorma-platform-invariants, pr-checkpoint, qa-test-cases, tickets] (unit: memory-control), after the context compaction. Also reloaded inception/prd-gap-classification.md and construction/nfr-requirements.md. Re-checked the plan against them. One question changes, so I stop before step 3. MC-NFR-Q6: answer A sets a 1 s p95 target for each act (approve, reject). nfr-requirements.md Step 1.5 says a plane face must never add a property of the other face: a control-plane unit does not get a per-request latency target. MEM §10's control profile (prd.md:1085 at prd-memory-v1.1) holds acts to no latency constraint ('Not a constraint for review'). It names an interactive budget only for retrieval, inspection and the review screen. A's act target is therefore a property the rule forbids adding. The precedence rule says the workflow rules win. My recommendation is option B, which is already in the plan: 1 s p95 targets for the first page of each list and for review, with the acts' p95 measured and reported but given no target. MC-NFR-Q1 A's sentence 'The p95 act duration is measured and reported (MC-NFR-Q6)' still holds under B. No other question changes: Q1's 5 s deadline is a failure bound like U5's NFR-TC-02, not a latency target. Q2 to Q5, Q7 and Q8 stay within the control profile and the rules. No file other than audit.md has been changed this round. The plan, Q8's text and the [Answer] tags are untouched."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), NFR Requirements; stopped before RV184 step 3 on MC-NFR-Q6 (nfr-requirements.md Step 1.5)
+
+---
+
+## U6 memory-control: RV185 received (MC-NFR-Q6 re-decided as B; then RV184 steps 3 to 7)
+**Timestamp**: 2026-12-30T07:51:00Z
+**User Input**: "soorma-core M2, RV185: MC-NFR-Q6 re-decided as B after your rule re-check; then RV184 steps 3 to 7
+
+VERIFIED STATE (review, 2026-12-30)
+- HEAD and origin/dev are 152033cf74d24d49a017042fde6b961ec62461da. Only audit.md is uncommitted (RV184's block, the reload and your Q6 finding).
+- construction/nfr-requirements.md Step 1.5: "Never add a property that belongs to the other face. A control-plane unit does not get a per-request latency target".
+- MEM @ prd-memory-v1.1 :1085 (control profile): human-in-the-loop latency is "Not a constraint" for review; interactive for a human's retrieval, inspection and review screen, with a budget set in technical design.
+- RV184's other answers stand: MC-NFR-Q1 to Q5, Q7 and Q8 A.
+
+MC-NFR-Q6 (the interactive budgets), as in your plan:
+- A) a 1 s p95 target for the list first pages, review and the acts;
+- B) as A, without a target for the acts, whose p95 is measured and reported only;
+- C) A with 500 ms.
+
+HUMAN DECISION: MC-NFR-Q6 B
+
+STEPS
+1. Record this whole block, as sent, in audit.md, as your workflow records input; quote the decision line in your reply. Check that no stray \" appears in what you appended.
+2. RV184 step 3: correct MC-NFR-Q8's text in the plan on disk.
+   - Replace "The Functional Design did not record this" and "amends U5's D-ID-TC-03" with these facts:
+     - BR-MC-50 already gives S2 UPDATE on trace_pins for release, citing U5's BR-TC-24;
+     - U5's D-ID-TC-03 foresees each caller's unit granting its role the pin access it calls (U6 to U9).
+   - State SELECT as an amendment to BR-MC-50, to be recorded at Infrastructure Design.
+3. RV184 step 4: write each answer into its [Answer] tag on disk (Q1 to Q5, Q7, Q8 A from RV184; Q6 B from this block) and set the statuses to Answered. Log each answer in audit.md keyed by its ID, Q6 citing RV185.
+4. RV184 step 5: NFR Requirements Part 2 (construction/nfr-requirements.md). Generate construction/memory-control/nfr-requirements/ (nfr-requirements.md, tech-stack-decisions.md) from the answers and the plan's D-1 to D-10.
+   - Under MC-NFR-Q4 A, amend BR-MC-12, BR-MC-12a and CandidateReview (domain-entities.md), each amendment marked "(MC-NFR-Q4)" with its date. Change nothing else in Functional Design.
+   - Carry to U7: no recall cache; a content bound above 1 MiB re-runs the memory measurement.
+   - Carry to Infrastructure Design: MC-NFR-Q8's grants, including BR-MC-50's SELECT amendment, and restore.test.ts's extension.
+   - If anything is silent or contradictory, stop once, before committing, with every point, most critical first, each with your recommendation and sources.
+5. RV184 step 6: commit the artifacts, the marked Functional Design amendments and the records: for #66, the Co-Authored-By trailer, the message inline (heredoc to git commit -F -), closing_keywords.py on it. Push to dev. Report the CI run ID from gh run list --commit output, listing again if it prints []. A failing run is a stop.
+6. RV184 step 7: stop at nfr-requirements.md's standardized 2-option completion message, with:
+   - the extension compliance summary (security baseline per rule; invariants per invariant);
+   - the commit SHA and run ID;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer (the review's standing clause).
+- A change to earlier approved work, beyond the MC-NFR-Q4 amendments, is a stop (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Copy every timestamp, SHA, run ID and URL from the output of the command that produced it (the review's).
+- Every command runs in the foreground, Bash timeout 600000. Use bash for anything with parameter modifiers or exit codes (the review's).
+- Commits say "for #N" and never a closing keyword (CLAUDE.md, Closing Keywords).
+- Use absolute paths, or cd into /Users/amit/ws/github/soorma-ai/soorma-core in each command. Your scratch folder is /tmp/gen-69e9931b/.
+- Network allowed: git fetch and push to origin (soorma-core); gh run list, view and watch for soorma-ai/soorma-core; reads of soorma-prd at its recorded tags.
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Don't write a decision line of your own. Quote the one in this block.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS: merging and tagging; settings, rulesets and branch protection; any dependency or lockfile change; issue #92 (no edits, no comments; the exception's removal waits for a later block on or after 2027-01-01T21:30Z); the open Dependabot PRs; any soorma-prd change (issue #60 included); removing or stopping any container, image, volume or worktree you did not create; any change to approved design text beyond the MC-NFR-Q4 amendments and pointer notes; raising S2's mem_limit; Code Generation or any code change."
+**AI Response**: "Recorded. Proceeding with RV184 steps 3 to 7."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), NFR Requirements; MC-NFR-Q6 B
+
+---
+
+## U6 memory-control: NFR Requirements answers logged; MC-NFR-Q8 framing corrected (RV184 steps 3, 4 via RV185)
+**Timestamp**: 2026-12-30T07:51:53Z
+**User Input**: (none; RV184's and RV185's decision lines, recorded above)
+**AI Response**: "Answers written into construction/working/memory-control-nfr-requirements-plan.md, statuses set to Answered:
+- MC-NFR-Q1: A (RV184). A 5 s deadline over the whole act, one attempt; a second act on the same candidacy waits on the lock, then answers 409 not_a_candidate; a deadlock is 503.
+- MC-NFR-Q2: A (RV184). Approval and rejection reach recall at zero after commit; no-recall-cache constraint carried to U7.
+- MC-NFR-Q3: A (RV184). Every U6 list: limit 1 to 512, absent means 512, and at most 4 MiB serialized, at least one item; cursor 1 to 512 characters.
+- MC-NFR-Q4: A (RV184). At most 64 citations per record; review renders reached spans up to 4 MiB serialized, at least one; further reached citations returned as references marked over_budget, read through readTraces. Amends BR-MC-12, 12a and CandidateReview, marked (MC-NFR-Q4).
+- MC-NFR-Q5: A (RV184). Review shares S2's one trace-read permit (1 s wait, then 503); S2's peak measured at Code Generation against 230.4 MiB, mem_limit never raised; 1 MiB content as the measurement input; a U7 content bound above 1 MiB re-runs the measurement.
+- MC-NFR-Q6: B (RV185, re-decided after the rule re-check; RV184 had answered A). 1 s p95 targets for list first pages and review; the acts' p95 measured and reported, no target.
+- MC-NFR-Q7: A (RV184). The sweep at S2 start, then every 60 s after the previous pass ends; at most 64 per pass, SKIP LOCKED, one transaction each.
+- MC-NFR-Q8: A (RV184). restore.test.ts extended for U6's five tables and grants; S2 gets SELECT, UPDATE on trace_pins for release.
+Q8's text corrected as RV184 step 3 and RV185 step 2 state. The grant is foreseen: BR-MC-50 (business-rules.md:114) already gives S2 UPDATE on trace_pins for release, citing U5's BR-TC-24, and U5's D-ID-TC-03 (trace-control infrastructure-design.md:26) foresees each caller's unit granting its role the pin access it calls (U6 to U9). New is SELECT, which releasePins' WHERE and RETURNING need (packages/trace/src/sql.ts:197 to :201): an amendment to BR-MC-50, recorded at Infrastructure Design. The plan's N5 is checked."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), NFR Requirements; answers logged by ID
+
+---
+
+## U6 memory-control: NFR Requirements Part 2 drafted; stopped before committing on one silent point (RV184 step 5 via RV185)
+**Timestamp**: 2026-12-30T07:56:44Z
+**User Input**: (none; RV185 step 4)
+**AI Response**: "Drafted, uncommitted:
+- construction/memory-control/nfr-requirements/nfr-requirements.md (NFR-MC-01 to 23; carried to U7 and to Infrastructure Design; security per clause; invariants; L1 re-check);
+- tech-stack-decisions.md (T-MC-01 to 12; no new dependency);
+- the three MC-NFR-Q4 amendments, each marked 'Amended (MC-NFR-Q4), 2026-12-30': BR-MC-12, BR-MC-12a (business-rules.md:42, :43) and CandidateReview (domain-entities.md:123). Nothing else in Functional Design was changed.
+One silent point stops the round before the commit (RV185 step 4).
+MC-NFR-B1: what review returns for a reached citation whose span renderSpans omits because it is not recorded in E. reachesSpan reads nothing in M2 (packages/trace/src/reach.ts:24 to :35), so reaching a span does not mean it exists. MC-NFR-Q4 A's markers name only unreached and over_budget. In M2 the case cannot occur: openCandidacy checks each citation is recorded (BR-MC-41), pins hold the spans, no role may delete an item, and removal and expiry are Out. My recommendation: a third open-enum value, not_recorded, so the shape still holds once removal (FR-023) or expiry arrives. Alternatives: answer 503 unavailable for the inconsistency, or return the reference with neither item nor marker.
+Decided as technology and recorded in nfr-requirements.md section 3:
+- MC-NFR-B2: rendering order by (trace, span);
+- MC-NFR-B3: the measurement's two phases;
+- MC-NFR-B4: the act's deadline passing during the seam is 503 with nothing recorded;
+- MC-NFR-B5: the 64-citation bound recorded at NFR-MC-10, with BR-MC-40 not edited.
+Also corrected a citation, in the artifact and in the plan: the statement timeout is store.ts:23 (STATEMENT_TIMEOUT_MS), not :4."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), NFR Requirements Part 2; stopped before commit, awaiting MC-NFR-B1
+
+---
+
+## U6 memory-control: RV186 received (MC-NFR-B1 decided as A; apply, commit NFR Requirements, stop at the completion message)
+**Timestamp**: 2026-12-30T08:03:26Z
+**User Input**: "soorma-core M2, RV186: MC-NFR-B1 decided as A; apply it, commit NFR Requirements for #66, stop at the completion message
+
+Verified state (the review's own checks):
+- HEAD and origin/dev are 152033cf74d24d49a017042fde6b961ec62461da; nothing of RV185's round is committed.
+- The working tree holds exactly: audit.md; functional-design/business-rules.md (BR-MC-12, BR-MC-12a amended, marked "Amended (MC-NFR-Q4), 2026-12-30"); functional-design/domain-entities.md (CandidateReview, same mark); untracked construction/memory-control/nfr-requirements/ (nfr-requirements.md, tech-stack-decisions.md).
+- The plan's [Answer] tags on disk: MC-NFR-Q1 to Q5, Q7, Q8 A (RV184); Q6 B (RV185); all Answered.
+- Audit entries 07:51:00Z, 07:51:53Z and 07:56:44Z exist at the bottom of audit.md.
+- MEM FR-023 is "Governed removal" at prd-memory-v1.1 (requirements/prd.md:1787).
+
+HUMAN DECISION: MC-NFR-B1 A
+
+Steps:
+1. Append an audit entry for RV186 to the bottom of audit.md, with the timestamp from date -u, the block's text as received, and the decision logged by ID (MC-NFR-B1: A). The entry cites the human's answer as given on the decision line.
+2. Apply MC-NFR-B1 A: a reached citation whose span renderSpans omits, because it is not recorded in E, is returned as its reference with notRendered: not_recorded, a third value of the open enum. Replace every "MC-NFR-B1, open" note with this, citing (MC-NFR-B1 A, RV186):
+   - BR-MC-12 (business-rules.md:42), inside its existing MC-NFR-Q4 amendment; add the test case "a reached citation not recorded in E: its reference with not_recorded" to its test column.
+   - CandidateReview (domain-entities.md:123), inside its existing amendment.
+   - nfr-requirements.md: NFR-MC-11, the B1 row in section 3 (mark it Resolved), the "B1 is open" line (:90), and the L1 re-check summary (:172).
+   Change nothing else in Functional Design.
+3. Re-read the changed lines and the whole nfr-requirements.md once. Confirm that no "open" note for B1 remains (grep -n "MC-NFR-B1" across the initiative), and that no per-request latency target is set on the acts.
+4. Commit on dev. Commit only those files: audit.md, the two functional-design files, construction/memory-control/nfr-requirements/, and aidlc-state.md if the stage's progress changes it. Nothing under working/.
+   - The message is inline (heredoc to git commit -F -) and refers to "for #66", with no closing keyword in any form. End it with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+   - Push to origin dev. Wait in the foreground for the CI run on the new SHA (Bash timeout 600000; one more watch if it times out). Report the run ID and each job's conclusion, the image job included.
+5. Mark the plan's checkboxes for the work done. Log the completion prompt in audit.md, then present NFR Requirements' standardized 2-option completion message from construction/nfr-requirements.md, and STOP. The next stage after approval is Infrastructure Design (NFR Design is SKIP, MC-Q13 A).
+
+Report: the commit SHA, origin/dev, the CI run ID and its jobs, git diff --stat 152033c..HEAD, and the exact lines changed for B1.
+
+Stop conditions: CI red; any change needed outside the files named in step 4; any further point the design leaves silent. Stop and report, recommending with reasons.
+
+Standing constraints:
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Out of bounds:
+  - merging and tagging;
+  - settings, rulesets and branch protection;
+  - removing or stopping any container, image, volume or worktree you did not create;
+  - any change to approved design text beyond pointer notes or the named amendments;
+  - raising S2's mem_limit;
+  - the open Dependabot PRs;
+  - any soorma-prd change;
+  - issue #92 edits;
+  - dependency changes.
+- Your scratch folder is /tmp/gen-69e9931b/; the reviewer's (/tmp/rv-949bf0e0/) is not yours."
+**AI Response**: "Recorded. Decision logged by ID: MC-NFR-B1: A (RV186, 'HUMAN DECISION: MC-NFR-B1 A'). Applying it next."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), NFR Requirements; MC-NFR-B1 A
+
+---
+
+## U6 memory-control: MC-NFR-B1 A applied; artifacts re-read (RV186 steps 2, 3)
+**Timestamp**: 2026-12-30T08:04:35Z
+**User Input**: (none; RV186 steps 2 and 3)
+**AI Response**: "Applied MC-NFR-B1 A. A reached citation whose span renderSpans omits, because it is not recorded in E, is returned as its reference with notRendered: not_recorded, a third value of the open enum. Each place cites (MC-NFR-B1 A, RV186):
+- BR-MC-12 (business-rules.md:42), inside its MC-NFR-Q4 amendment; its test column gains 'a reached citation not recorded in E: its reference with not_recorded';
+- CandidateReview (domain-entities.md:123), inside its amendment, worded as 'unreached (...), over_budget (...) or not_recorded (...)';
+- nfr-requirements.md: NFR-MC-11 (its verification now names the three markers), the B1 row in section 3 (Resolved), the line after that table (:90), and the L1 re-check (:172).
+Re-read the whole of nfr-requirements.md and the changed Functional Design lines. A grep of the initiative for MC-NFR-B1 finds no open note outside working/ and audit.md: every hit cites the resolution, and the remaining 'open' matches are 'open enum'. No per-request latency target is set on the acts: NFR-MC-14 reports their p95 with no target (MC-NFR-Q6 B), and section 1 says so. Nothing else in Functional Design changed. aidlc-state.md records the stage's progress: NFR Requirements answered, artifacts written, awaiting approval."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), NFR Requirements Part 2
+
+---
