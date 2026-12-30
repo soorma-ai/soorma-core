@@ -16881,3 +16881,83 @@ Re-read the whole of nfr-requirements.md and the changed Functional Design lines
 **Context**: CONSTRUCTION, U6 memory-control (for #66), NFR Requirements Part 2
 
 ---
+
+## U6 memory-control: NFR Requirements committed; completion prompt (RV186 steps 4, 5)
+**Timestamp**: 2026-12-30T08:08:45Z
+**User Input**: (none; RV186 steps 4 and 5)
+**AI Response**: "Committed b35281c7ffc25b7febc3c9d0c3629a6b36065f13 on dev (for #66; closing_keywords.py exit 0, as written and joined), pushed; origin/dev b35281c7ffc25b7febc3c9d0c3629a6b36065f13. CI run 52708492414: success. Build, check, and test: success; Changed files: success; SBOM, Dependency review and the image job: skipped (only aidlc-docs/ changed). Plan N6 to N8 checked. Presenting NFR Requirements' 2-option completion message: Request Changes, or Continue to Next Stage, which is Infrastructure Design (NFR Design SKIP, MC-Q13 A). Stopping for approval."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), NFR Requirements Step 7; awaiting approval
+
+---
+
+## U6 memory-control: RV187 received (NFR Requirements approved; Infrastructure Design Part 1)
+**Timestamp**: 2026-12-30T08:14:10Z
+**User Input**: "soorma-core M2, RV187: U6 NFR Requirements approved; record it, then Infrastructure Design Part 1 (plan and questions) for #66
+
+VERIFIED STATE (review, 2026-12-30)
+- origin/dev is b35281c7ffc25b7febc3c9d0c3629a6b36065f13. CI run 52708492414 on that SHA: success. Build, check, and test: success. The image job was skipped (aidlc-docs only).
+- Commit b35281c: "for #66"; trailer present; closing_keywords.py found nothing.
+- git status shows only audit.md modified: your 08:08:45Z completion-prompt entry.
+- No open MC-NFR-B1 note remains outside working/ and audit.md.
+- The human approved through the review's structured question, choosing "Approve NFR Requirements".
+
+HUMAN DECISION: Approve NFR Requirements
+
+STEPS
+1. Record this whole block, as sent, as your workflow records input (audit.md, appended at the bottom, timestamp from date -u). Quote the decision line in your reply.
+2. Record the approval per construction/nfr-requirements.md's approval and progress steps: mark U6 NFR Requirements complete in aidlc-state.md with the approval timestamp, and NFR Design as SKIP (MC-Q13 A).
+3. Commit audit.md and aidlc-state.md on dev for #66, and push.
+   - The message is inline (heredoc to git commit -F -), says "for #66" with no closing keyword in any form, and ends with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+   - Wait in the foreground for the CI run on the new SHA. Report the run ID and each job's conclusion.
+4. Infrastructure Design Part 1. First read in full the stage rule file .aidlc-rule-details/construction/infrastructure-design.md (in soorma-aidlc), and the enabled extensions' rules as Unit Initialization loads them.
+   Then run its Steps 1 to 4 for U6 memory-control:
+   - analyze the unit's design artifacts;
+   - write the plan with questions to construction/working/memory-control-infrastructure-design-plan.md (git-ignored).
+   Read U5 trace-control's and U4 trace-data's infrastructure-design.md and deployment-architecture.md as the precedent for layout and depth.
+   The plan must cover at least what nfr-requirements.md section 6 carries:
+   - BR-MC-50's grants, with the SELECT on trace_pins as an amendment to BR-MC-50 (NFR-MC-08; D-ID-TC-03 foresees each caller's unit granting its role);
+   - the restore.test.ts extension, as a foreseen test change for Code Generation (NFR-MC-07);
+   - U6's migration and table placement on S2's store;
+   - the release sweep's process placement in S2 (NFR-MC Q7 A);
+   - S2's memory bound of 230.4 MiB with mem_limit 256m unchanged.
+   Every question gets your recommendation, with reasoning and sources, marked as yours. Where the design already decides a point, cite it instead of asking.
+5. Log the questions in audit.md (they may stay uncommitted until the next commit), and stop for the answers (Step 5). Do not generate artifacts.
+
+Report: the commit SHA and CI run (step 3); the plan's path and line count; each question with its ID, options and your recommendation; anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer. Read the whole stage's inputs first, collect every open point, and stop once, most critical first (the review's).
+- A change to approved design text beyond pointer notes is a stop. The BR-MC-50 SELECT amendment is foreseen, but it is written only after its answer, in Part 2 (the review's).
+- A failing CI run is a stop; fix it, never rerun it until it passes (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Every timestamp, SHA and run ID is copied from the output of the command that produced it (the review's).
+- Every command runs in the foreground, Bash timeout 600000 (the review's).
+- The report lists anything decided without asking (the review's).
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Your scratch folder is /tmp/gen-69e9931b/; the reviewer's (/tmp/rv-949bf0e0/) is not yours.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS:
+- merging and tagging;
+- settings, rulesets and branch protection;
+- removing or stopping any container, image, volume or worktree you did not create;
+- any change to approved design text beyond pointer notes;
+- raising S2's mem_limit;
+- the open Dependabot PRs;
+- any soorma-prd change;
+- issue #92 edits;
+- dependency changes;
+- code changes (design stage only)."
+**AI Response**: "Recorded. Recording the approval next (NFR Requirements APPROVED 2026-12-30T08:14:10Z, RV187), then Infrastructure Design Part 1."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), NFR Requirements approval; Infrastructure Design Part 1
+
+---
+
+## U6 memory-control: NFR Requirements approval recorded (RV187 step 2)
+**Timestamp**: 2026-12-30T08:14:44Z
+**User Input**: "HUMAN DECISION: Approve NFR Requirements" (RV187, recorded above)
+**AI Response**: "Recorded per construction/nfr-requirements.md Step 9. aidlc-state.md now has U6 NFR Requirements APPROVED 2026-12-30T08:14:10Z (RV187; commit b35281c, CI run 52708492414 success) and NFR Design SKIP (MC-Q13 A), both checked; the next stage is Infrastructure Design. Committing audit.md and aidlc-state.md for #66."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), NFR Requirements APPROVED
+
+---
