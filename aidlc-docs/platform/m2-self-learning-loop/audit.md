@@ -17329,3 +17329,78 @@ OUT OF BOUNDS:
 **Context**: Construction, U6 memory-control, QA enrichment complete; next: the commit (RV191 step 5), then the Construction Design PR gate in a later block
 
 ---
+
+## U6 memory-control: Construction Design PR gate (RV192)
+**Timestamp**: 2026-12-30T16:28:29Z
+**User Input**: "soorma-core M2, RV192: U6 QA enrichment verified; open U6's Construction Design PR (pr-checkpoint §5), dev to main, stop at the gate message
+
+VERIFIED STATE (review, 2026-12-30)
+- origin/dev is 5cd884d300372034c6f46f11ba7803bad30e8105. CI run 52741429304 on that SHA: success. git status is clean.
+- origin/main is an ancestor of origin/dev, and dev is 11 commits ahead of main (36268d0 to 5cd884d).
+- Besides U6's design records, the range carries 36268d0 (U5's close-out record) and 152033c (the minimatch override to 11.0.25 under a temporary cooldown exception, GHSA-p9q2-3w37-w9wr, tracked in issue #92). Its files outside aidlc-docs/ are DEPENDENCIES.md, pnpm-lock.yaml, pnpm-workspace.yaml and tools/test/dependencies.test.ts.
+- U5's design PR precedent is PR 90 ("feat(construction): trace-control design complete (platform/m2-self-learning-loop)", dev to main, merged as 223a9d5).
+
+STEPS
+1. Record this whole block, as sent, as your workflow records input (audit.md, appended at the bottom, timestamp from date -u).
+2. Run pr-checkpoint.md §5.1 to §5.6 for U6 memory-control:
+   - validate the artifacts;
+   - collect the conditional ones (NFR Design is N/A, MC-Q13 A);
+   - build the title and description per §5.3;
+   - write construction/working/memory-control-design-pr-checkpoint-instructions.md;
+   - persist the PENDING entry under ## PR Checkpoint State.
+   The description must also state, in its own short section, that the PR carries 152033c (the dependency fix, for #92, with its exception's removal tracked there) and 36268d0. A reviewer reading it must not take the PR for design-only.
+3. Check the title, the description and every commit message in origin/main..HEAD for closing keywords, as written and with line breaks joined (content-validation.md, Closing Keywords in Text Posted to GitHub). Refer to issues as "for #N".
+4. Commit the initiative root per §5.4: git add on the initiative folder, so git-ignored files are skipped.
+   - The message is inline (heredoc to git commit -F -). The title §5.4 gives is fine, followed by "for #66", and the message ends with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+   Push dev.
+5. Open the PR from dev to main with gh pr create, with the title and description from step 2. Report the PR number the command returns. Then show:
+   - gh pr view <n> --json number,state,baseRefName,headRefOid,closingIssuesReferences,mergeStateStatus
+   closingIssuesReferences must be []; anything else is a stop.
+6. Wait in the foreground for the PR's checks on its head: bash on the soorma-review wait script if you have it, otherwise gh pr checks <n> --watch, with Bash timeout 600000 and one more watch on a timeout. Report each check by its exact name and conclusion. A failing check is a stop.
+7. Present the §5.7 blocking message and stop. Do not merge.
+
+Report:
+- the PR number and URL;
+- its head SHA and base;
+- closingIssuesReferences;
+- mergeStateStatus;
+- every check by name and conclusion;
+- the PENDING entry as written;
+- anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The PR's merge is the human's, confirmed through the review. You never merge or tag (the review's; hazard 9).
+- Where a rule is silent or contradicts this block, stop and ask with a recommendation (the review's).
+- A failing check is a stop; fix it, never rerun it until it passes (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Every timestamp, SHA, PR number and run ID is copied from the output of the command that produced it (the review's).
+- Every command runs in the foreground, Bash timeout 600000 (the review's).
+- The report lists anything decided without asking (the review's).
+- No real secret anywhere. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Your scratch folder is /tmp/gen-69e9931b/; the reviewer's (/tmp/rv-949bf0e0/) is not yours.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS:
+- merging and tagging;
+- settings, rulesets and branch protection;
+- removing or stopping any container, image, volume or worktree you did not create;
+- any change to approved design text or test specs;
+- raising S2's mem_limit;
+- the open Dependabot PRs;
+- any soorma-prd change;
+- issue #92 edits;
+- dependency changes;
+- code and test changes."
+**AI Response**: "Recorded. Running pr-checkpoint §5.1 to §5.6 for U6 memory-control (branch dev, confirmed by this block), then the closing-keyword checks, the commit, the PR and its checks; stopping at the §5.7 message."
+**Context**: Construction, U6 memory-control, Construction Design PR gate (pr-checkpoint §5)
+
+---
+
+## U6 memory-control: Construction Design PR gate prepared (pr-checkpoint §5.1 to §5.6; RV192 steps 2 and 3)
+**Timestamp**: 2026-12-30T16:29:52Z
+**User Input**: (none; RV192 steps 2 and 3)
+**AI Response**: "§5.1: construction/memory-control/functional-design/ holds five .md files. §5.2: NFR Requirements (nfr-requirements.md, tech-stack-decisions.md) and Infrastructure Design (infrastructure-design.md, deployment-architecture.md) present; NFR Design N/A (MC-Q13 A). §5.3: title 'feat(construction): memory-control design complete (platform/m2-self-learning-loop)', after U5's PR 90; the description has the Unit Summary, the design by stage, the specification gaps, the marked amendments to U6's text, the items carried to Code Generation, a section 'Also in This PR: Not U6's Design' naming 152033c (the minimatch override, for #92, with the exception's removal tracked there) and 36268d0 (U5's close-out record), and the design artifacts. §5.5: construction/working/memory-control-design-pr-checkpoint-instructions.md (git-ignored). §5.6: the PENDING entry under ## PR Checkpoint State, Created 2026-12-30T16:29:52Z; the stage checklist and the current-stage line updated. Branch dev to main, confirmed by RV192 (WP-Q2 A). Closing keywords (content-validation.md): the title, the description and the 11 commit messages in origin/main..HEAD checked with closing_keywords.py, as written and with line breaks joined: exit 0 each."
+**Context**: Construction, U6 memory-control, Construction Design PR gate; next: commit per §5.4 (RV192 step 4)
+
+---
