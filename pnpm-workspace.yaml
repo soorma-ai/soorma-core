@@ -19,6 +19,13 @@ pmOnFail: ignore
 
 # Release cooldown: 7 days, in minutes (NFR-WC-15).
 minimumReleaseAge: 10080
+# Temporary cooldown exception (NFR-WC-15: "An exception for an urgent security
+# fix is recorded in the register"): GHSA-p9q2-3w37-w9wr, recorded under
+# "Cooldown exceptions" in DEPENDENCIES.md; tracked by soorma-core#92, which
+# removes both entries on or after 2027-01-01T21:30Z.
+minimumReleaseAgeExclude:
+  - minimatch@11.0.25
+  - '@isaacs/nonrecursive-glob-match@1.1.13'
 
 # Exact versions only (NFR-WC-12).
 saveExact: true
@@ -43,8 +50,9 @@ peerDependencyRules:
 # recorded under "Overrides" in DEPENDENCIES.md (the register check requires it).
 # minimatch: GHSA-g3hv-75wg-m249 (moderate, denial of service), fixed only in
 # 11.0.1+, and GHSA-cf2h-pxjq-68xw (high), GHSA-c859-jr93-m5j4 and
-# GHSA-hqmv-qgp3-jx75 (moderate), fixed only in 11.0.8+, while eslint 10.14.0,
+# GHSA-hqmv-qgp3-jx75 (moderate), fixed only in 11.0.8+, and GHSA-p9q2-3w37-w9wr
+# (moderate), fixed only in 11.0.25+, while eslint 10.14.0,
 # @eslint/config-array 0.23.5 and typescript-estree 8.72.1 still declare ^10.
-# Lint and its tests pass on 11.0.12 (D-CG-16).
+# Lint and its tests pass on 11.0.25 (D-CG-16).
 overrides:
-  minimatch@>=7 <11.0.1: 11.0.12
+  minimatch@>=7 <11.0.25: 11.0.25

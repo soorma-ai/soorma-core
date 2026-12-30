@@ -39,7 +39,7 @@ describe('TC-WC-038: every dependency is registered', () => {
 
   it('requires a row for every override (D-CG-16)', () => {
     const overrides = workspace.settings.overrides as Record<string, string>;
-    expect(Object.keys(overrides)).toEqual(['minimatch@>=7 <11.0.1']);
+    expect(Object.keys(overrides)).toEqual(['minimatch@>=7 <11.0.25']);
     expect(registerFindings(direct, workspace.register, overrides)).toEqual([]);
     expect(
       registerFindings(direct, workspace.register, { ...overrides, 'glob@<9': '9.0.0' }),

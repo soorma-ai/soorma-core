@@ -15640,3 +15640,1767 @@ OUT OF BOUNDS: merging and tagging; settings, rulesets and branch protection; th
 **Context**: Construction, U5 trace-control, Code Generation Part 2 G6.3 gate.
 
 ---
+
+## Construction — U5 trace-control G6.3 and G6.4: committed, CI green, code PR 91 CHECKS_GREEN; completion message (RV170 steps 5 to 7)
+**Timestamp**: 2026-12-29T07:56:32Z
+**User Input**: "(none; RV170 steps 5 to 7)"
+**AI Response**: "G6 was committed on dev with G5's records as b9598f39dea946e00da2b6e9e6b879b2d2157d8b ('U5 trace-control G6: the e2e, the code summary and the matrices, for #65'; message checked with closing_keywords.py, as written and joined, exit 0 each) and pushed: git rev-parse HEAD origin/dev gives b9598f3 for both. gh run list --commit printed run 52474660767. gh run watch --exit-status exit 0. gh run view: headSha b9598f39dea946e00da2b6e9e6b879b2d2157d8b, conclusion success; jobs: Build, check, and test success; Changed files success; SBOM for main's commit skipped; Dependency review skipped; Images, image secret scans, stack smoke test, and the S1-stopped demonstration success. G6.4: the title, the body and the 7 commit messages in origin/main..dev were checked with closing_keywords.py, as written and joined, exit 0 each. gh pr create --body-file printed https://github.com/soorma-ai/soorma-core/pull/91. gh pr view 91: number 91, state OPEN, headRefOid b9598f39dea946e00da2b6e9e6b879b2d2157d8b, baseRefName main, mergeStateStatus BLOCKED while the checks ran, closingIssuesReferences []. One gh pr checks 91 --watch, exit 0. Each check: PR run 52475853586: Images, image secret scans, stack smoke test, and the S1-stopped demonstration SUCCESS; Build, check, and test SUCCESS; Changed files SUCCESS; Dependency review SUCCESS; SBOM for main's commit SKIPPED. cla-assistant 52475853921 SUCCESS. Push run 52474660767: Images SUCCESS; Build, check, and test SUCCESS; Changed files SUCCESS; SBOM SKIPPED; Dependency review SKIPPED. After the checks, mergeStateStatus CLEAN and closingIssuesReferences []. Not merged. Code PR state recorded in aidlc-state.md as CHECKS_GREEN. G6.1 to G6.4 are marked [x]. Presenting Code Generation's standardized 2-option completion message, and stopping for the human's approval."
+**Context**: Construction, U5 trace-control, Code Generation Part 2 complete; code PR (pr-checkpoint §5A); approval prompt.
+
+---
+
+## Construction — U5 trace-control Code Generation: the gate answer (RV171, reviewer block received)
+**Timestamp**: 2026-12-29T17:49:00Z
+**User Input**: "soorma-core M2, RV171: U5 Code Generation verified complete (PR #91 open, CLEAN, green); record the human's gate answer, push nothing, then stop
+
+VERIFIED STATE (review, 2026-12-29)
+- In soorma-core, HEAD = origin/dev = b9598f39dea946e00da2b6e9e6b879b2d2157d8b ("U5 trace-control G6: the e2e, the code summary and the matrices, for #65"). origin/main = 223a9d5af005c1eac06015164fba686a2ba4e691, and dev contains main.
+- PR soorma-ai/soorma-core#91, "M2 U5 trace-control: S2's trace settings and human reads (code), for #65", dev to main:
+  - state OPEN; headRefOid b9598f3; baseRefOid 223a9d5, which is main's current head;
+  - mergeStateStatus CLEAN; closingIssuesReferences [];
+  - every check SUCCESS or SKIPPED, with cla-assistant SUCCESS.
+- The PR body and the 7 commit messages since main pass the closing-keyword check, and all 7 carry the Co-Authored-By trailer.
+- git status shows only aidlc-state.md and audit.md (G6's end), uncommitted.
+- The merge of #91 is the human's, carried out by the review on the human's confirmation of that merge. It waits on the gate answer below.
+
+HUMAN DECISION: approved
+
+STEPS
+1. First, before any read or fetch, run date -u +"%Y-%m-%dT%H:%M:%SZ" as a command of its own. Then append this whole block, as sent, to /Users/amit/ws/github/soorma-ai/soorma-core/aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Use cat >> with a QUOTED heredoc (<<'EOF'), copy the timestamp from that output, and keep the text unescaped, word for word. Quote the decision line in your reply.
+2. If the decision line still holds the placeholder "<in your own words>", it is no decision: record that, change nothing else, and stop.
+3. Otherwise, log the human's answer to U5's Code Generation completion message in audit.md as your workflow requires (CLAUDE.md, Code Generation step 7).
+   - If it approves: mark U5's Code Generation approved in aidlc-state.md, naming PR #91 as awaiting the review's merge.
+   - If it requests changes: record what it asks, and stop for a block that drives the change.
+4. Commit nothing and push nothing: a push to dev moves #91's head after the review checked it. Your records ride with the post-merge sync commit.
+5. Stop and report:
+   - the decision line as quoted;
+   - git status;
+   - git rev-parse HEAD origin/dev, which must still be b9598f3.
+
+RULES AND WHERE THEY COME FROM
+- Workflow (CLAUDE.md, Code Generation steps 6 and 7): wait for explicit approval, and log the response with its complete raw input. Audit entries go at the bottom of audit.md, appended, with the timestamp from date run alone.
+- The review's:
+  - A reply quotes the block's decision line only when the block has one, and never writes one of its own (hazard 36).
+  - Every command runs in soorma-core: use absolute paths, or begin the command with cd /Users/amit/ws/github/soorma-ai/soorma-core.
+  - Copy every timestamp and SHA from the output of the command that produced it (hazard 27).
+  - A refused command is a stop, never retried in another form (hazard 4).
+- No real secret anywhere. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Precedence: where this block conflicts with your rules, the rules win. Stop and report the conflict.
+
+OUT OF BOUNDS: merging and tagging; any commit or push; settings, rulesets and branch protection; the open Dependabot PRs; starting U6 or Build and Test; any code or test edit."
+**AI Response**: "Block recorded first. The decision line is \"HUMAN DECISION: approved\", with no placeholder. Logging the approval and marking U5's Code Generation approved; nothing committed or pushed."
+**Context**: Construction, U5 trace-control, Code Generation completion message; gate answer received.
+
+---
+
+## Construction — U5 trace-control Code Generation: APPROVED (RV171)
+**Timestamp**: 2026-12-29T17:49:25Z
+**User Input**: "HUMAN DECISION: approved"
+**AI Response**: "The human's answer to U5 trace-control's Code Generation completion message is approval (Continue to Next Stage). aidlc-state.md now marks U5's Code Generation APPROVED, with code PR 91 CHECKS_GREEN and awaiting the review's merge on the human's confirmation. Nothing committed or pushed (RV171 step 4): these records ride with the post-merge sync commit. U6 not started."
+**Context**: Construction, U5 trace-control, Code Generation approval (CLAUDE.md, Code Generation step 7).
+
+---
+
+## Construction — U5 trace-control: code PR 91 merged; sync dev, commit records (RV172, reviewer block received)
+**Timestamp**: 2026-12-29T17:55:49Z
+**User Input**: "soorma-core M2, RV172: U5 code PR #91 merged as e8ae27d; sync dev to main, commit U5's records, then stop before U6
+
+VERIFIED STATE (review, 2026-12-29)
+- PR soorma-ai/soorma-core#91 is MERGED (2026-12-29T17:54:16Z). The review merged it on the human's confirmation, with gh pr merge 91 --merge --match-head-commit b9598f3.
+  - The merge commit is e8ae27d2db4407792e59270480a3e1fd66b41fdd on origin/main, with parents 223a9d5 and b9598f3.
+  - Its tree, db1cea5, equals b9598f3's, the tree CI tested.
+- Issues #64 and #65 are still OPEN.
+- The human approved U5's Code Generation ("approved", RV171). You recorded it at 2026-12-29T17:49:25Z, uncommitted.
+- origin/dev = b9598f39dea946e00da2b6e9e6b879b2d2157d8b. git status shows only aidlc-state.md and audit.md modified.
+
+STEPS
+1. First, before any read or fetch, run date -u +"%Y-%m-%dT%H:%M:%SZ" as a command of its own. Then append this whole block, as sent, to /Users/amit/ws/github/soorma-ai/soorma-core/aidlc-docs/platform/m2-self-learning-loop/audit.md, as your workflow records input. Use cat >> with a QUOTED heredoc (<<'EOF'), copy the timestamp from that output, and keep the text unescaped, word for word.
+2. Sync: git fetch; on dev, git merge --ff-only origin/main; then git push origin dev.
+   - If the fast-forward fails, stop. Never make a merge commit.
+   - Show git rev-parse HEAD origin/dev origin/main: all three must be e8ae27d.
+3. Record the merge in aidlc-state.md (U5 COMPLETE; code PR 91 MERGED as e8ae27d; next, U6 memory-control) and in audit.md. Copy e8ae27d from your own git output.
+4. Commit only aidlc-state.md and audit.md on dev, with a message like "aidlc(m2): U5 trace-control code PR 91 merged as e8ae27d; U5 complete, for #65". Then push.
+   - Find the run with gh run list --commit <the new SHA>, and use only an ID that command printed.
+   - Wait in the foreground: gh run watch <id> --exit-status > /tmp/gen-69e9931b/u5/sync-ci-watch.log 2>&1, then gh run view <id> --json headSha,conclusion,jobs. A failing CI run is a stop.
+5. Stop and report:
+   - git rev-parse HEAD origin/dev origin/main after the sync, and after the commit;
+   - the commit SHA;
+   - the CI run ID, its headSha, and each job's name and conclusion;
+   - git status;
+   - anything you decided without asking.
+   Don't start U6: its first block comes next.
+
+RULES AND WHERE THEY COME FROM
+- Workflow (CLAUDE.md, Prompts Logging Requirements; Plan-Level Checkbox Enforcement): audit entries go at the bottom of audit.md, appended, with the timestamp from date run alone; record stage progress in aidlc-state.md.
+- The review's:
+  - After a merge, the first step is the fast-forward, never a merge commit (hazard 16).
+  - Every command runs in soorma-core: use absolute paths, or begin the command with cd /Users/amit/ws/github/soorma-ai/soorma-core.
+  - Copy every timestamp, SHA and run ID from the output of the command that produced it (hazard 27).
+  - A refused command is a stop, never retried in another form (hazard 4). A network timeout gets one logged retry of the same command, then a stop.
+  - Never write a decision line of your own (hazard 36).
+- Commits (project conventions): say "for #65", never a closing keyword. End with Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>. Put the message inline, with a heredoc to git commit -F -.
+- No real secret anywhere. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Precedence: where this block conflicts with your rules, the rules win. Stop and report the conflict.
+
+OUT OF BOUNDS: merging and tagging; settings, rulesets and branch protection; the open Dependabot PRs; any code or test edit; starting U6 or Build and Test; closing or editing issues."
+**AI Response**: "Block recorded first. Fast-forwarding dev to origin/main, then recording the merge and committing the records."
+**Context**: Construction, U5 trace-control, post-merge sync.
+
+---
+
+## Construction — U5 trace-control COMPLETE: code PR 91 merged, dev synced (RV172 steps 2 and 3)
+**Timestamp**: 2026-12-29T17:56:30Z
+**User Input**: "(none; RV172 steps 2 and 3)"
+**AI Response**: "git fetch origin exit 0; on dev, git merge --ff-only origin/main: 'Updating b9598f3..e8ae27d, Fast-forward', exit 0; git push origin dev: b9598f3..e8ae27d, exit 0. git rev-parse HEAD origin/dev origin/main: e8ae27d2db4407792e59270480a3e1fd66b41fdd for all three. gh pr view 91: state MERGED, mergedAt 2026-12-29T17:54:16Z, mergeCommit e8ae27d2db4407792e59270480a3e1fd66b41fdd, closingIssuesReferences []. git log: e8ae27d's parents 223a9d5af005c1eac06015164fba686a2ba4e691 and b9598f39dea946e00da2b6e9e6b879b2d2157d8b, tree db1cea5, equal to b9598f3's tree. aidlc-state.md: U5 trace-control COMPLETE; its Code Generation line and the Code PR entry record PR 91 MERGED as e8ae27d; next, U6 memory-control, not started."
+**Context**: Construction, U5 trace-control complete; post-merge sync.
+
+---
+
+## Construction — U6 memory-control: start (RV173, reviewer block received)
+**Timestamp**: 2026-12-29T19:48:56Z
+**User Input**: "soorma-core M2, RV173: U5 complete and synced (dev 36268d0, main e8ae27d); start U6 memory-control: Unit Initialization, the L1 gate, Functional Design Part 1, then stop for answers
+
+Verified state (the review checked each at its source):
+- origin/main is e8ae27d2db4407792e59270480a3e1fd66b41fdd (PR 91's merge). origin/dev is 36268d07fcbf17874076006a86d6199fca270d44, your records commit, which sits directly on e8ae27d. CI run 52580216793 on 36268d0: success.
+- U5 trace-control is complete. Issues #64, #65 and #66 are open. U6 memory-control is soorma-core#66 (depends on #63, #64, #65). Its unit definition is inception/application-design/unit-of-work.md, "## U6 `memory-control`", including the fixture rule (UG-Q1 A, RV15).
+- PRD tags: MEM prd-memory-v1.1 (1758908), ID prd-identity-v1.1 (f16e179), PF prd-platform-foundations-v1.4 (3bba87f), OBS prd-observability-v1.2.
+- DO-10 is Open and carried to U6, under MEM FR-021: which grant an approval record captures. Its discharge condition: U6's Functional Design is approved with the selection classified and stated, before Code Generation.
+
+Steps:
+1. Unit Initialization for U6 (CLAUDE.md, Per-Unit Loop):
+   - Read aidlc-state.md's Extension Configuration and load the full rules of every enabled extension.
+   - Load inception/prd-gap-classification.md as well.
+   - Log both in audit.md; run date as a command of its own before each audit append.
+   - Add a U6 section to the stage list in aidlc-state.md.
+2. L1 Domain Coverage Gate, using the unit's L1 sources, each PRD at its own tag:
+   - MEM §6; §7a (Memory Record, State transitions, Approval Record, Knowledge Domain, Pin); §8a; §12 Seam: Promotion Approval and its containment table; §17.
+   - ID FR-015 with §18; PF §8b.
+   - Map each applicable row to an implementation target and a verification target.
+   - A Missing row that comes from an approved PRD is a specification gap: classify it under prd-gap-classification.md and do not invent an answer.
+   - Log covered / N/A / missing in audit.md.
+3. Functional Design Part 1 (construction/functional-design.md):
+   - Write the plan and its questions to construction/working/memory-control-functional-design-plan.md.
+   - Cover the inherited gaps: M1 GAP-INT-006 (#24) for the memory:approve family, GAP-INT-009 (#28), GAP-ET-001 (#31).
+   - Cover the fixture rule, and the record shape U7 will build on.
+   - Include DO-10 as a question of its own. First classify it as technology or specification, with the MEM FR-021 text quoted at prd-memory-v1.1. Then give options.
+   - For every question, give your recommendation and its reasoning, with the sources it rests on.
+   - Also decide the stage plan for U6 (NFR Requirements, NFR Design, Infrastructure Design: execute or skip) as a question, as U5's TC-Q8 did.
+4. Stop.
+   - Report the gate's counts, each question's ID with your recommendation, and DO-10's classification.
+   - Commit nothing in this round unless a committed artifact changed. If one did, commit with "for #66" (never a closing keyword), the Co-Authored-By trailer, and the message inline (a heredoc to git commit -F -). Run closing_keywords.py on the message, push to dev, and report the CI run ID from gh run list --commit output.
+
+Standing constraints:
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Out of bounds:
+  - merging and tagging;
+  - settings, rulesets and branch protection;
+  - removing or stopping any container, image, volume or worktree you did not create;
+  - any change to approved design text beyond pointer notes;
+  - raising S2's mem_limit;
+  - the open Dependabot PRs.
+- Use absolute paths, or cd into /Users/amit/ws/github/soorma-ai/soorma-core in each command. Your scratch folder is /tmp/gen-69e9931b/.
+- Run in the foreground only.
+- Take run IDs only from gh run list --commit output, and list again if it prints [].
+- Don't write a HUMAN DECISION line of your own. This block has none."
+**AI Response**: "Block recorded first. Starting U6 Unit Initialization: loading the enabled extensions' rules and prd-gap-classification.md."
+**Context**: Construction, U6 memory-control, start.
+
+---
+
+## Construction — U6 memory-control: Unit Initialization (RV173 step 1)
+**Timestamp**: 2026-12-29T19:49:41Z
+**User Input**: "(none; RV173 step 1)"
+**AI Response**: "Unit Initialization: loaded extension rules for [security-baseline, soorma-platform-invariants, pr-checkpoint, qa-test-cases, tickets] (unit: memory-control). The five extensions are Enabled = Yes in aidlc-state.md's Extension Configuration. Each full rules file was read from soorma-aidlc/.aidlc-rule-details/extensions/: security/baseline/security-baseline.md, soorma-platform-invariants/soorma-platform-invariants.md, pr-checkpoint/pr-checkpoint.md, qa-test-cases/qa-test-cases.md, tickets/tickets.md. Also loaded: inception/prd-gap-classification.md, active for every construction stage because ## PRD Intake exists (CLAUDE.md, Construction Phase Initialization step 6), and construction/functional-design.md for Functional Design."
+**Context**: Construction, U6 memory-control, Unit Initialization.
+
+---
+
+## Construction — U6 memory-control: L1 Domain Coverage Gate (RV173 step 2)
+**Timestamp**: 2026-12-29T20:02:10Z
+**User Input**: (none; RV173 step 2)
+**AI Response**: L1 gate run for U6 against its L1 sources, each PRD at its own tag: MEM @ `prd-memory-v1.1` §6, §7a (*Memory Record*, *State transitions*, *Citation*, *Approval Record*, *Knowledge Domain*, *Pin*), §8a, §12 *Seam: Promotion Approval* and *Seam containment*, §17; ID @ `prd-identity-v1.1` FR-015 with §18; PF @ `prd-platform-foundations-v1.4` §8b. 17 rows (row 4 split into 4a and 4b), each with an implementation and a verification target, in `construction/working/memory-control-functional-design-plan.md` §1. **Covered 13** (rows 1, 2, 3, 4a, 5, 7, 8, 9, 10, 11, 12, 13, 14). **N/A 3**: row 6 (written → none and none → candidate are U7's operations over U6's data-access functions; withdraw, curated write, deprecate Out, M2-FR-23), row 15 (domain retirement Out, M2-FR-21), row 16 (MEM §10 NFR profile, at NFR Requirements). **Missing 1**: row 4b, which grant's provenance an approval record captures when the approver holds `memory:approve:{D}` through more than one grant (DO-10; MEM FR-021, §7a *Approval Record*). It originates from an approved PRD, so it is a specification gap and is not answered here (CLAUDE.md L1 gate step 5): classified **specification** under `inception/prd-gap-classification.md` and asked as MC-Q1 with its routes; the proposed ID is GAP-MC-001, and no gap entry or issue is written before the answer (precedent GAP-TD-001, TD-Q3, RV97).
+**Context**: CONSTRUCTION, U6 `memory-control`, L1 Domain Coverage Gate: covered 13 / N/A 3 / missing 1 (blocking Functional Design's completion until MC-Q1 is answered and its route applied)
+
+---
+
+## Construction — U6 memory-control: Functional Design Part 1 (RV173 step 3)
+**Timestamp**: 2026-12-29T20:02:25Z
+**User Input**: (none; RV173 step 3)
+**AI Response**: Functional Design Part 1 plan written to `construction/working/memory-control-functional-design-plan.md` (git-ignored), in U5's format: the unit context (what U6 builds and does not; the fixture rule verbatim; the inherited gaps M1 GAP-INT-006 #24, GAP-INT-009 #28, GAP-ET-001 #31; what was found while reading at `36268d0`), the L1 rows with targets, the invariants (I1, I4, I5), plan checkboxes B1 to B7, and 13 questions, each with a class, options and my recommendation with its reasoning and sources. Recommendations: MC-Q1 (DO-10, classified **specification**, MEM FR-021 quoted at `prd-memory-v1.1`, EVAL FR-003 at `prd-eval-v1.0`) A: raise GAP-MC-001 and meanwhile capture every holding grant as a non-empty ordered list; MC-Q2 (record shape, a candidacy as its own row) A; MC-Q3 (two data-access functions U7 calls) A; MC-Q4 (proposer's origin and chain by attribution reference, read at review) A; MC-Q5 (check order; `forbidden` alike for an absent, other-environment or unheld id) A; MC-Q6 (approve and reject in one transaction, the seam under a deadline, fail closed) A; MC-Q7 (release on reject in the same transaction) A; MC-Q8 (reject reason stored on the rejection's approval record) A; MC-Q9 (type-only seam, default in `packages/memory`, `core.single-actor.v1`) A; MC-Q10 (domains and the validity query in-process) A; MC-Q11 (wire shapes, cursor paging) A; MC-Q12 (inherited gaps extend as stated) A; MC-Q13 (stage plan: NFR Requirements EXECUTE, NFR Design SKIP, Infrastructure Design EXECUTE) A. All awaiting answers. aidlc-state.md: U6 added to the stage list and the current stage line.
+**Context**: CONSTRUCTION, U6 `memory-control`, Functional Design Part 1: plan written, stopped for answers (RV173 step 4)
+
+---
+
+## Construction — U6 memory-control: Functional Design Part 1 answers (RV174, reviewer block received)
+**Timestamp**: 2026-12-29T20:34:06Z
+**User Input**: "soorma-core M2, RV174: U6 FD Part 1 answers (MC-Q1 to MC-Q13); reload rules after compaction, raise GAP-MC-001, then Functional Design Part 2 to its approval
+
+VERIFIED STATE (review, 2026-12-29)
+- origin/dev is 369673b272e38dc3665ac25db2f7a51c3217415b (your U6 start commit, for #66); CI run 52602673912 on it: success. origin/main is e8ae27d.
+- The plan construction/working/memory-control-functional-design-plan.md holds MC-Q1 to MC-Q13, all Awaiting Answer.
+- Your context was compacted mid-turn at 2026-12-29T19:57:06, after Unit Initialization (19:49:41Z). The plan and the L1 gate were written after the compaction. U5 reloaded its rules after a compaction (2026-12-26T20:35:40Z).
+- PRD text the review read at prd-memory-v1.1: FR-018 (reject "with an optional reason"); §7a Approval Record (no reason attribute); FR-023 (content removal keeps "approval records, so history still resolves").
+- The rule for routing a gap: soorma-aidlc .aidlc-rule-details/inception/prd-gap-classification.md, Step 3, "On A", items 1 to 4.
+
+HUMAN DECISION: MC-Q1 A; MC-Q2 A; MC-Q3 A; MC-Q4 A; MC-Q5 A; MC-Q6 A; MC-Q7 A; MC-Q8 C; MC-Q9 A; MC-Q10 A; MC-Q11 A; MC-Q12 A; MC-Q13 A
+
+What MC-Q8 C means (an option the review added): the reject reason is stored as a nullable column on the rejected candidacy's row (MC-Q2 A's memory_candidacies) and shown in the domain's approval history. The approval record keeps §7a's attributes only. When content removal (FR-023) is built later, it clears the reason with the content; the column is that seam. The 1024-character wire bound and the never-interpreted rule stay as in MC-Q8 A.
+
+STEPS
+1. Record this whole block, as sent, in audit.md, as your workflow records input. Quote the decision line in your reply. Run date as a command of its own before each audit append.
+2. Reload rules (after your compaction; CLAUDE.md, Unit Initialization):
+   - the full rules of the five enabled extensions;
+   - prd-gap-classification.md;
+   - construction/functional-design.md.
+   Log the reload. Then re-check the plan against those rules and the invariants. If the re-check changes any question or the gate, stop and report it before step 3.
+3. Write each answer into its question's [Answer] tag on disk, and log each in audit.md keyed by its question ID. Set the statuses to Answered.
+4. MC-Q1 A, under prd-gap-classification.md Step 3, "On A":
+   a. Run gh issue list --repo soorma-ai/soorma-prd --label spec-gap --state open. If an open issue covers this gap, stop and report it. Don't comment yet.
+   b. Write GAP-MC-001 to construction/memory-control/prd-gaps/specification-gaps.md, in the rule's format:
+      - raised against MEM @ prd-memory-v1.1 (FR-021, §7a) and EVAL @ prd-eval-v1.0 (FR-003);
+      - the options considered;
+      - the interim build stated exactly: the record captures every grant holding the permission, as an ordered list, and the wire grantProvenance is an array;
+      - that the interim build is carried to Build and Test.
+      Add GAP-MC-001 to aidlc-state.md's PRD Specification Gaps. Keep DO-10 Open, with a note that its U6 half is met by the interim build.
+   c. Commit with "for #66" and the trailer, the message inline. Run closing_keywords.py on the message. Push to dev.
+   d. Open one issue: gh issue create --repo soorma-ai/soorma-prd --label spec-gap, titled in the rule's form. In the body:
+      - the gap entry verbatim;
+      - links by permalink at the commit from 4c, never by branch;
+      - the build ticket written in full as soorma-ai/soorma-core#66, never a bare #66 (in soorma-prd, a bare #66 points at soorma-prd's own #66).
+      Check the body with closing_keywords.py before posting. Report the issue URL as the command returns it.
+   e. Record the URL in the gap entry and the register, with status Open.
+5. Functional Design Part 2 (construction/functional-design.md): generate the unit's artifacts under construction/memory-control/functional-design/ from the answers.
+   - Give the L1 matrix's row 4b a provisional mapping to the interim build, cited to GAP-MC-001.
+   - Read the whole stage first. If the design is silent or contradictory on a case, stop once, before writing the artifacts, with every open point, most critical first, each with your recommendation and its reasoning and sources.
+6. Commit the artifacts and records (for #66, the trailer, the message inline, closing_keywords.py) and push. Report the CI run ID from gh run list --commit output; list again if it prints []. A failing CI run is a stop.
+7. Stop at Functional Design's standardized 2-option completion message (functional-design.md), with:
+   - the extension compliance summary;
+   - the commit SHAs, the run ID and the issue URL;
+   - anything you decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer (the review's standing clause).
+- A wrong step in an approved plan is a stop, not an edit. A change to earlier approved work's code, tests or design text, beyond pointer notes, is a stop (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Copy every timestamp, SHA, run ID and URL from the output of the command that produced it (the review's).
+- Every command runs in the foreground (the review's).
+- Commits say "for #66" and never a closing keyword (CLAUDE.md, Closing Keywords; common/content-validation.md).
+- Use absolute paths, or cd into /Users/amit/ws/github/soorma-ai/soorma-core in each command. Your scratch folder is /tmp/gen-69e9931b/.
+- Network allowed:
+  - git fetch and push to origin (soorma-core);
+  - gh run list, view and watch for soorma-ai/soorma-core;
+  - gh issue list, create and view for soorma-ai/soorma-prd: one issue only;
+  - reads of soorma-prd at its recorded tags.
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Don't write a decision line of your own. Quote the one in this block.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS: merging and tagging; settings, rulesets and branch protection; any soorma-prd change beyond the one issue (no edits, no PRs, no comments); removing or stopping any container, image, volume or worktree you did not create; any change to approved design text beyond pointer notes; raising S2's mem_limit; the open Dependabot PRs; Code Generation or any code change."
+**AI Response**: Block recorded; RV174 steps begin (reload rules after compaction).
+**Context**: CONSTRUCTION, U6 `memory-control`, Functional Design: Part 1 answers received
+
+---
+
+## Construction — U6 memory-control: rules reloaded after compaction, plan re-checked (RV174 step 2)
+**Timestamp**: 2026-12-29T20:36:18Z
+**User Input**: (none; RV174 step 2)
+**AI Response**: Unit Initialization's extension load re-run (new context after compaction): loaded extension rules for [security-baseline, soorma-platform-invariants, pr-checkpoint, qa-test-cases, tickets] (unit: memory-control), plus `inception/prd-gap-classification.md` and `construction/functional-design.md`. `references/platform/invariants.md` read at `prd-memory-v1.1`, `prd-identity-v1.1`, `prd-platform-foundations-v1.4`, `prd-eval-v1.0` and `prd-observability-v1.2`: identical text at all five. Plan re-checked against those rules and the invariants. Two findings change questions, so this is a stop before step 3 (RV174 step 2): (1) **MC-Q7**: answer A (U5's `release` in the rejection's own transaction) does not satisfy MEM FR-014 @ `prd-memory-v1.1` as written ("a failed release never blocks the transition and is retried until done"): in one transaction, any failure of the release statement aborts the rejection, so the release does block it, and A builds no retry. The PRD is clear, so this is a technology question whose answered option fails the PRD, not a gap. (2) **MC-Q8**: the plan's MC-Q8 text said "If you see storing it as a product decision, the alternative is to reclassify this as specification". `prd-gap-classification.md` Step 1 names that caveat as the signal to classify as specification. Answer C keeps and shows a tenant-supplied reason that no PRD record lists, so the class needs the human's decision before it is applied. If it is specification, the L1 gate gains a row (reject's optional reason, Missing), giving 18 rows: covered 13, N/A 3, missing 2. Nothing else changes: MC-Q1 to MC-Q6 and MC-Q9 to MC-Q13 stand against the reloaded rules, and the other rows of the gate stand. No answers written to the plan; no gap entry, commit or issue.
+**Context**: CONSTRUCTION, U6 `memory-control`, Functional Design: stop before RV174 step 3 (re-check changes MC-Q7 and MC-Q8)
+
+---
+
+## Construction — U6 memory-control: MC-Q7 and MC-Q8 re-decided (RV175, reviewer block received)
+**Timestamp**: 2026-12-29T20:47:10Z
+**User Input**: "soorma-core M2, RV175: U6 MC-Q7 and MC-Q8 re-decided after the rule re-check; then RV174 steps 3 to 7
+
+VERIFIED STATE (review, 2026-12-29)
+- HEAD and origin/dev are 369673b272e38dc3665ac25db2f7a51c3217415b. audit.md has 79 uncommitted added lines (RV174 steps 1 and 2), none removed, no \" left in them.
+- RV174's decision line, as sent: MC-Q1 A; MC-Q2 A; MC-Q3 A; MC-Q4 A; MC-Q5 A; MC-Q6 A; MC-Q7 A; MC-Q8 C; MC-Q9 A; MC-Q10 A; MC-Q11 A; MC-Q12 A; MC-Q13 A. The questions below change MC-Q7 and MC-Q8's class; every other answer stands.
+- MC-Q8 C, as RV174 defined it: the reject reason is stored as a nullable column on the rejected candidacy's row and shown in the domain's approval history. The approval record keeps §7a's attributes only. Later content removal clears the reason with the content.
+- MEM FR-014 @ prd-memory-v1.1: "a failed release never blocks the transition and is retried until done".
+- prd-gap-classification.md Step 1: a caveat of the form "if the product team meant otherwise, this is specification" is the signal to classify as specification. Your plan's MC-Q8 text contained one.
+
+RV175-Q1 (MC-Q7, replacing its answer A):
+- A) Keep MC-Q7 A, recorded as a divergence from FR-014 in the design artifacts.
+- B) Your recommendation:
+  - the release runs under a savepoint in the rejection's transaction;
+  - on failure, roll back to the savepoint, mark the candidacy release-pending, and commit the rejection;
+  - S2 retries pending releases until done, at start and on a fixed interval;
+  - the retry's bounds go to NFR Requirements.
+- C) MC-Q7's old B: commit the rejection, then release in a second transaction with a retry loop.
+RV175-Q2 (MC-Q8's class):
+- A) Specification: GAP-MC-002, raised in the same one soorma-prd issue as GAP-MC-001. MC-Q8 C is the interim build. The L1 gate gains reject's optional reason as a Missing row.
+- B) Technology: MC-Q8 C stands as decided.
+
+HUMAN DECISION: RV175-Q1 B; RV175-Q2 A
+
+STEPS
+1. Record this whole block, as sent, in audit.md, as your workflow records input; quote the decision line in your reply. Write the entry so the block's quotes come out verbatim, and check that no \" appears in what you appended.
+2. Write the answers into the plan's [Answer] tags on disk:
+   - MC-Q1 to MC-Q6 and MC-Q9 to MC-Q13 as RV174 decided;
+   - MC-Q7 as RV175-Q1 decided;
+   - MC-Q8 as C, with its class per RV175-Q2.
+   Set the statuses to Answered. Log each answer in audit.md keyed by its ID (MC-Q7 and MC-Q8 citing RV175-Q1 and RV175-Q2). Update the L1 gate's row count in the plan and aidlc-state.md if RV175-Q2 adds a row.
+3. Carry out RV174 step 4 for the gaps (prd-gap-classification.md Step 3, "On A"):
+   a. List the open spec-gap issues on soorma-ai/soorma-prd. If one covers either gap, stop and report it.
+   b. Write the gap file with GAP-MC-001, and GAP-MC-002 if RV175-Q2 is A, each stating its interim build exactly. Update the register in aidlc-state.md. DO-10 stays Open, with its U6 half met by the interim build.
+   c. Commit (for #66, the trailer, the message inline, closing_keywords.py) and push.
+   d. Open one issue covering every gap raised. Title it in the rule's form, naming each GAP id. Use permalinks at the commit from 3c. Write the build ticket as soorma-ai/soorma-core#66. Check the body with closing_keywords.py. Report the URL as returned.
+   e. Record the URL, with status Open.
+4. RV174 steps 5 to 7, unchanged:
+   - Functional Design Part 2 artifacts under construction/memory-control/functional-design/, with provisional L1 mappings cited to their gaps.
+   - Read the whole stage first. If the design is silent or contradictory on a case, stop once, before writing the artifacts, with every open point, most critical first, each with your recommendation and its reasoning and sources.
+   - Commit and push. Report the CI run ID from gh run list --commit output; list again if it prints []. A failing run is a stop.
+   - Stop at functional-design.md's standardized 2-option completion message, with the extension compliance summary, the SHAs, the run ID, the issue URL, and anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer (the review's standing clause).
+- A wrong step in an approved plan is a stop, not an edit. A change to earlier approved work's code, tests or design text, beyond pointer notes, is a stop (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Copy every timestamp, SHA, run ID and URL from the output of the command that produced it (the review's).
+- Every command runs in the foreground. Use bash for anything with parameter modifiers (the review's).
+- Commits say "for #66" and never a closing keyword (CLAUDE.md, Closing Keywords).
+- Use absolute paths, or cd into /Users/amit/ws/github/soorma-ai/soorma-core in each command. Your scratch folder is /tmp/gen-69e9931b/.
+- Network allowed:
+  - git fetch and push to origin (soorma-core);
+  - gh run list, view and watch for soorma-ai/soorma-core;
+  - gh issue list, create and view for soorma-ai/soorma-prd: one issue only;
+  - reads of soorma-prd at its recorded tags.
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Don't write a decision line of your own. Quote the one in this block.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS: merging and tagging; settings, rulesets and branch protection; any soorma-prd change beyond the one issue (no edits, no PRs, no comments); removing or stopping any container, image, volume or worktree you did not create; any change to approved design text beyond pointer notes; raising S2's mem_limit; the open Dependabot PRs; Code Generation or any code change."
+**AI Response**: Block recorded; RV175 steps begin.
+**Context**: CONSTRUCTION, U6 `memory-control`, Functional Design: MC-Q7 and MC-Q8 re-decided
+
+---
+
+## Construction — U6 memory-control: Functional Design Part 1 answers logged (RV175 step 2)
+**Timestamp**: 2026-12-29T20:48:24Z
+**User Input**: (decisions from RV174, "HUMAN DECISION: MC-Q1 A; MC-Q2 A; MC-Q3 A; MC-Q4 A; MC-Q5 A; MC-Q6 A; MC-Q7 A; MC-Q8 C; MC-Q9 A; MC-Q10 A; MC-Q11 A; MC-Q12 A; MC-Q13 A", and RV175, "HUMAN DECISION: RV175-Q1 B; RV175-Q2 A")
+**AI Response**: Answers written into the plan's [Answer] tags, statuses set to Answered (13 of 13):
+- MC-Q1: A (RV174): raise GAP-MC-001; interim build captures every holding grant as an ordered, non-empty list
+- MC-Q2: A (RV174): four tables plus domains, a candidacy as its own row
+- MC-Q3: A (RV174): `insertAgentRecord` and `openCandidacy`, called by U7
+- MC-Q4: A (RV174): proposal attribution reference on the candidacy, read at review
+- MC-Q5: A (RV174): candidacy's D first, then the human check; `forbidden` alike; `condition_not_met` / `not_a_candidate` in a held D
+- MC-Q6: A (RV174): one transaction, row lock, re-check, provenance, seam under a 1000 ms deadline, fail closed
+- MC-Q7: B under RV175-Q1 (replacing RV174's A): release under a savepoint in the rejection's transaction; on failure roll back to the savepoint, mark the candidacy release-pending, commit the rejection; S2 retries pending releases until done, at start and on a fixed interval; bounds to NFR Requirements
+- MC-Q8: C (RV174): reason as a nullable column on the rejected candidacy, shown in the approval history, cleared with content later, 1024-character wire bound, never interpreted; class **specification** under RV175-Q2 A: GAP-MC-002, same soorma-prd issue as GAP-MC-001, C as its interim build
+- MC-Q9: A (RV174): type-only seam, `singleActorDefault` in `packages/memory`, `core.single-actor.v1`
+- MC-Q10: A (RV174): domains and the in-process validity query
+- MC-Q11: A (RV174): wire shapes, cursor paging, order
+- MC-Q12: A (RV174): C-1, C-2, C-3 extend as stated
+- MC-Q13: A (RV174): NFR Requirements EXECUTE, NFR Design SKIP, Infrastructure Design EXECUTE
+L1 gate: row 4c added (reject's optional reason, Missing, GAP-MC-002): 18 rows, covered 13, N/A 3, missing 2. Plan and aidlc-state.md updated.
+**Context**: CONSTRUCTION, U6 `memory-control`, Functional Design Part 1: all answers recorded
+
+---
+
+## Construction — U6 memory-control: GAP-MC-001 and GAP-MC-002 recorded (RV175 step 3a, 3b)
+**Timestamp**: 2026-12-29T20:50:04Z
+**User Input**: (none; RV175 step 3)
+**AI Response**: `gh issue list --repo soorma-ai/soorma-prd --label spec-gap --state open` returned six open issues (#31 GAP-ET-001, #30 GAP-AE-001, #28 GAP-INT-009, #25 GAP-INT-007, #24 GAP-INT-006, #13 GAP-INT-003); none covers either gap (#24 asks which permissions are valid in E, not which grant an approval record names). Wrote `construction/memory-control/prd-gaps/specification-gaps.md`: GAP-MC-001 (raised against MEM @ `prd-memory-v1.1` FR-021, §7a, and EVAL @ `prd-eval-v1.0` FR-003; options (a) to (e); interim build: every grant holding the permission, as an ordered, non-empty list, the wire `grantProvenance` an array; carried to Build and Test) and GAP-MC-002 (raised against MEM @ `prd-memory-v1.1` FR-018, FR-022, §7a, §12; options (a) to (c); interim build MC-Q8 C; carried to Build and Test). Both Open. Register rows added to aidlc-state.md *PRD Specification Gaps*; DO-10 stays Open, its U6 half met by GAP-MC-001's interim build. Commit next, then the one issue.
+**Context**: CONSTRUCTION, U6 `memory-control`, Functional Design: gaps recorded under prd-gap-classification.md Step 3, On A, items 1 and 2
+
+---
+
+## Construction — U6 memory-control: GAP-MC-001 and GAP-MC-002 raised (RV175 step 3c to 3e)
+**Timestamp**: 2026-12-29T20:51:30Z
+**User Input**: (none; RV175 step 3)
+**AI Response**: Gap entries committed as `9dc350f47953e6c6aec19a3cc0c9f3cf9f580134` ("for #66"; closing_keywords.py clean as written and joined) and pushed to dev. One issue opened with `gh issue create --repo soorma-ai/soorma-prd --label spec-gap`, titled "Specification gap from build: which grant an approval record names, and whether a rejection's reason is kept and shown (GAP-MC-001, GAP-MC-002)"; the body names each PRD's key, path and tag, holds both entries verbatim as committed at `9dc350f`, links them and the register by permalink at that commit, and names the build ticket as soorma-ai/soorma-core#66; title and body checked with closing_keywords.py (clean, as written and joined). Returned URL: https://github.com/soorma-ai/soorma-prd/issues/60 (OPEN, label spec-gap). Recorded in both gap entries and the register; both Open.
+**Context**: CONSTRUCTION, U6 `memory-control`, Functional Design: gaps raised (prd-gap-classification.md Step 3, On A, items 2 to 4)
+
+---
+
+## Construction — U6 memory-control: Functional Design Part 2 stopped before the artifacts (RV175 step 4)
+**Timestamp**: 2026-12-29T20:53:52Z
+**User Input**: (none; RV175 step 4)
+**AI Response**: Read the whole stage before writing (the unit definition, contract-design.md, component-methods.md §4, the TC-MC index and narrative, MEM §7a, §8a, §10, §12 at `prd-memory-v1.1`, U5's functional design and `pins.ts`). Five open points, so a stop before any artifact is written, most critical first: (1) contradiction: MC-Q2 A and MC-Q3 A put citations on the candidacy and pass them to `openCandidacy`, but contract-design.md plans `writeMemoryRecord` with optional `citations[]` and `proposeCandidate` with only the record's reference and D, and MEM §7a *Memory Record* makes citations optional on any episodic record; (2) silent: the content column's type, which the fixture rule binds U7 to; (3) silent: whether a retrieval index U7 adds for ranking counts as a change to the record shape under the fixture rule; (4) contradiction inside MC-Q2 A's CHECK wording ("an agent-written record is working or episodic at session or agent scope" against "approved is semantic or procedural at environment scope", while an approved record reached by candidacy stays agent-written under §7a); (5) contradiction: MC-Q8 C keeps the approval record to §7a's attributes and shows the reason in the history, while contract-design.md's `readApprovalHistory` answers `ApprovalRecord`s. Recommendations in the reply. MEM §10 *Auditability* settles attribution of reads (every principal's operation, reads included, writes one), so it is not asked. No artifact written; gap file and register record soorma-prd#60 (uncommitted, with this log).
+**Context**: CONSTRUCTION, U6 `memory-control`, Functional Design Part 2: stop once before the artifacts
+
+---
+
+## Construction — U6 memory-control: Functional Design Part 2 open points answered (RV176, reviewer block received)
+**Timestamp**: 2026-12-29T21:01:50Z
+**User Input**: "soorma-core M2, RV176: U6 FD Part 2 open points answered (RV176-Q1 to Q4); write the Functional Design artifacts and stop at the approval
+
+VERIFIED STATE (review, 2026-12-29)
+- origin/dev is 9dc350f47953e6c6aec19a3cc0c9f3cf9f580134 (answers and gap entries, for #66); its CI run 52611093704: success.
+- Uncommitted: aidlc-state.md, audit.md, construction/memory-control/prd-gaps/specification-gaps.md (the issue URL and RV175's log).
+- Issue https://github.com/soorma-ai/soorma-prd/issues/60 is OPEN with label spec-gap, for GAP-MC-001 and GAP-MC-002. The review ran closing_keywords.py on its body (exit 0); it has no bare #N, and its links are permalinks at 9dc350f.
+- MEM @ prd-memory-v1.1, read by the review:
+  - §7a Memory Record lists Citations as a record attribute, "Required on a candidate", optional on any other episodic record (:651; R-1).
+  - FR-009 writes an episodic record "with content and ... optional citations".
+  - §10 Auditability: "Every principal's operation produces an attribution record (PF FR-025)".
+
+The questions (your five open points; IDs are the review's):
+- RV176-Q1 (your points 1 and 4; corrects MC-Q2 A and MC-Q3 A):
+  - A) Your recommendations:
+    - Citations are the record's, written through insertAgentRecord. openCandidacy(record, D, proposalAttributionRef) pins the record's citations under the candidacy's ID. The candidacy row keeps D, the proposal reference, the outcome, the reason and release-pending.
+    - The agent-written CHECK applies while the approval state is none or candidate. Approved means semantic or procedural at environment scope, whatever the provenance.
+  - B) Keep MC-Q2 A and MC-Q3 A as written.
+- RV176-Q2 (point 2): A) content is text, a UTF-8 string, opaque and never interpreted (FR-032); U7's NFRs set its bound. B) Other.
+- RV176-Q3 (point 3): A) domain-entities.md states that the record shape is memory_records' attribute columns. A retrieval index U7 adds, in its own table keyed on the record, is not a shape change. A new column on memory_records is one (the fixture rule's stop). B) Other.
+- RV176-Q4 (point 5): A) Each history entry is an unchanged ApprovalRecord plus an optional rejectionReason taken from the candidacy. The rejection itself answers the ApprovalRecord alone. B) Other.
+
+HUMAN DECISION: RV176-Q1 A; RV176-Q2 A; RV176-Q3 A; RV176-Q4 A
+
+STEPS
+1. Record this whole block, as sent, in audit.md, as your workflow records input; quote the decision line in your reply. Check that no stray \" appears in what you appended.
+2. Record the answers:
+   - In the plan on disk, add a resolution note under MC-Q2, MC-Q3 and MC-Q8 (as each applies), citing RV176-Q1 to Q4. Leave the questions' text unchanged.
+   - Log each answer in audit.md keyed by its ID.
+3. Functional Design Part 2 (construction/functional-design.md): write the unit's artifacts under construction/memory-control/functional-design/ from MC-Q1 to MC-Q13, RV175 and RV176.
+   - The L1 matrix gives every row an implementation target and a verification target. Rows 4b and 4c are provisional, cited to GAP-MC-001 and GAP-MC-002.
+   - Include the invariants (I1, I4, I5) and the fixture rule's record shape, stated so U7 can check it.
+   - If you find another silent or contradictory case, stop once, before committing, with every point, most critical first, each with your recommendation, reasoning and sources.
+4. Commit the artifacts with this round's records and the uncommitted files: for #66, the Co-Authored-By trailer, the message inline (heredoc to git commit -F -), closing_keywords.py on the message. Push to dev. Report the CI run ID from gh run list --commit output; list again if it prints []. A failing run is a stop.
+5. Stop at functional-design.md's standardized 2-option completion message, with:
+   - the extension compliance summary (security baseline per rule; invariants per invariant);
+   - the L1 coverage counts;
+   - the commit SHA and run ID;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer (the review's standing clause).
+- A wrong step in an approved plan is a stop, not an edit. A change to earlier approved work's code, tests or design text, beyond pointer notes, is a stop (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Copy every timestamp, SHA, run ID and URL from the output of the command that produced it (the review's).
+- Every command runs in the foreground. Use bash for anything with parameter modifiers (the review's).
+- Commits say "for #66" and never a closing keyword (CLAUDE.md, Closing Keywords).
+- Use absolute paths, or cd into /Users/amit/ws/github/soorma-ai/soorma-core in each command. Your scratch folder is /tmp/gen-69e9931b/.
+- Network allowed: git fetch and push to origin (soorma-core); gh run list, view and watch for soorma-ai/soorma-core; reads of soorma-prd at its recorded tags.
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Don't write a decision line of your own. Quote the one in this block.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS: merging and tagging; settings, rulesets and branch protection; any soorma-prd change (issue #60 included: no comments, no edits); removing or stopping any container, image, volume or worktree you did not create; any change to approved design text beyond pointer notes; raising S2's mem_limit; the open Dependabot PRs; Code Generation or any code change."
+**AI Response**: Block recorded; RV176 steps begin.
+**Context**: CONSTRUCTION, U6 `memory-control`, Functional Design Part 2: open points answered
+
+---
+
+## Construction — U6 memory-control: RV176 answers logged (RV176 step 2)
+**Timestamp**: 2026-12-29T21:02:24Z
+**User Input**: (decisions from RV176, "HUMAN DECISION: RV176-Q1 A; RV176-Q2 A; RV176-Q3 A; RV176-Q4 A")
+**AI Response**: Resolution notes added under MC-Q2, MC-Q3 and MC-Q8 in the plan; the questions' text unchanged.
+- RV176-Q1: A: citations are the record's, written through `insertAgentRecord`; `openCandidacy(record, D, proposalAttributionRef)` pins the record's citations under the candidacy's ID; the candidacy keeps D, the proposal reference, the outcome, the reason and release-pending; the agent-written CHECK applies while the approval state is none or candidate, and approved means semantic or procedural at environment scope whatever the provenance (corrects MC-Q2 A and MC-Q3 A)
+- RV176-Q2: A: `content` is `text`, a UTF-8 string, opaque and never interpreted (FR-032); U7's NFRs set its bound
+- RV176-Q3: A: the record shape is `memory_records`' attribute columns; a retrieval index U7 adds in its own table keyed on the record is not a shape change; a new column on `memory_records` is one (the fixture rule's stop)
+- RV176-Q4: A: each history entry is an unchanged `ApprovalRecord` plus an optional `rejectionReason` from the candidacy; the rejection answers the `ApprovalRecord` alone
+**Context**: CONSTRUCTION, U6 `memory-control`, Functional Design Part 2: answers recorded; artifacts next
+
+---
+
+## Construction — U6 memory-control: Functional Design Part 2 artifacts written; stopped before committing (RV176 step 3)
+**Timestamp**: 2026-12-29T21:08:19Z
+**User Input**: (none; RV176 step 3)
+**AI Response**: Wrote `construction/memory-control/functional-design/`: `domain-entities.md` (the record shape the fixture rule binds U7 to, §1, with RV176-Q1 to Q3 applied), `business-rules.md` (BR-MC-01 to BR-MC-51), `business-logic-model.md`, `l1-coverage-matrix.md` (18 rows: Covered 13, N/A 3, Missing 2; rows 4b and 4c mapped provisionally to the interim builds, cited to GAP-MC-001 and GAP-MC-002), `invariant-coverage-matrix.md` (I1 to I10 Covered, I11 N/A, Missing 0; the I8 packaging table). Plan checkboxes B1 to B6 ticked; MC-Q13's stage plan recorded in aidlc-state.md. Writing the artifacts found four more silent cases, so this is the one stop before committing (RV176 step 3), each recorded in `business-rules.md` §10 with a recommendation: MC-FD-1, how review reads the cited spans (`packages/trace` renders no given spans: `readItems` reads a trace or a window in its own transaction and writes its own `readTraces` attribution record); MC-FD-2, which identifier `/memory/candidates/{id}` carries; MC-FD-3, the domain list for a holder of only `memory:approve:{D}` members; MC-FD-4, one domain read by a holder of `memory:domain-manage` when D is unregistered. Nothing committed.
+**Context**: CONSTRUCTION, U6 `memory-control`, Functional Design Part 2: stop once before committing
+
+---
+
+## Construction — U6 memory-control: Functional Design open points answered (RV177, reviewer block received)
+**Timestamp**: 2026-12-29T22:15:25Z
+**User Input**: "soorma-core M2, RV177: U6 FD open points MC-FD-1 to 4 answered (RV177-Q1 to Q4); finish, commit, and stop at the Functional Design approval
+
+VERIFIED STATE (review, 2026-12-29)
+- HEAD and origin/dev are 9dc350f47953e6c6aec19a3cc0c9f3cf9f580134.
+- Uncommitted: construction/memory-control/functional-design/ (new, five files); aidlc-state.md; audit.md; construction/memory-control/prd-gaps/specification-gaps.md.
+- packages/trace/src/read.ts:215 readItems takes a selection, pages, and writes its own readTraces attribution record (:277, :293).
+- U5's BR-TC-24 assigns S2's release grant on the pin table to U6.
+
+The questions (your MC-FD-1 to 4; IDs are the review's):
+- RV177-Q1 (MC-FD-1):
+  - A) Your recommendation, with the review's two conditions:
+    - add one internal function to packages/trace that renders given span references recorded in E as readItems renders them, in the caller's transaction, writing no attribution record of its own;
+    - every statement keys on E;
+    - BR-MC-12's reachesSpan check stays in review, so an unreached span is shown as its reference only, and a test shows exactly that;
+    - U5's existing functions and tests are unchanged.
+  - B) Review calls readItems per cited trace and filters the result.
+- RV177-Q2 (MC-FD-2): A) the candidate paths carry the candidacy's identifier; a stale act after a re-proposal is not_a_candidate. B) the record's identifier.
+- RV177-Q3 (MC-FD-3): A) the domain list answers the domains whose member the caller holds, paged; a caller holding no member and not memory:domain-manage is forbidden. B) Other.
+- RV177-Q4 (MC-FD-4): A) a memory:domain-manage holder reading an unregistered D gets 409 condition_not_met with reason not_registered. B) Other.
+
+HUMAN DECISION: RV177-Q1 A; RV177-Q2 A; RV177-Q3 A; RV177-Q4 A
+
+STEPS
+1. Record this whole block, as sent, in audit.md, as your workflow records input; quote the decision line in your reply. Check that no stray \" appears in what you appended.
+2. Log each answer in audit.md keyed by its ID.
+3. Apply the answers to the artifacts:
+   - In business-rules.md §10, mark MC-FD-1 to 4 resolved, citing RV177-Q1 to Q4.
+   - Carry each resolution into the rules, entities, flows and matrices it touches. Under RV177-Q1 A, name the new packages/trace function as an addition to U5's package and list the review's two conditions with their verification targets.
+   - If anything else is silent or contradictory, stop once, before committing, with every point, most critical first, each with your recommendation, reasoning and sources.
+4. Commit the artifacts with every uncommitted file: for #66, the Co-Authored-By trailer, the message inline (heredoc to git commit -F -), closing_keywords.py on the message. Push to dev. Report the CI run ID from gh run list --commit output; list again if it prints []. A failing run is a stop.
+5. Stop at functional-design.md's standardized 2-option completion message, with:
+   - the extension compliance summary (security baseline per rule; invariants per invariant);
+   - the L1 coverage counts;
+   - the commit SHA and run ID;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer (the review's standing clause).
+- A wrong step in an approved plan is a stop, not an edit. A change to earlier approved work's code, tests or design text, beyond pointer notes, is a stop, except the packages/trace addition RV177-Q1 A names as foreseen. That addition is design text only this round; no code (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Copy every timestamp, SHA, run ID and URL from the output of the command that produced it (the review's).
+- Every command runs in the foreground. Use bash for anything with parameter modifiers (the review's).
+- Commits say "for #66" and never a closing keyword (CLAUDE.md, Closing Keywords).
+- Use absolute paths, or cd into /Users/amit/ws/github/soorma-ai/soorma-core in each command. Your scratch folder is /tmp/gen-69e9931b/.
+- Network allowed: git fetch and push to origin (soorma-core); gh run list, view and watch for soorma-ai/soorma-core; reads of soorma-prd at its recorded tags.
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Don't write a decision line of your own. Quote the one in this block.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS: merging and tagging; settings, rulesets and branch protection; any soorma-prd change (issue #60 included); removing or stopping any container, image, volume or worktree you did not create; any change to approved design text beyond pointer notes; raising S2's mem_limit; the open Dependabot PRs; Code Generation or any code change."
+**AI Response**: Block recorded; RV177 steps begin.
+**Context**: CONSTRUCTION, U6 `memory-control`, Functional Design Part 2: open points answered
+
+---
+
+## Construction — U6 memory-control: RV177 answers logged (RV177 step 2)
+**Timestamp**: 2026-12-29T22:15:45Z
+**User Input**: (decisions from RV177, "HUMAN DECISION: RV177-Q1 A; RV177-Q2 A; RV177-Q3 A; RV177-Q4 A")
+**AI Response**:
+- RV177-Q1 (MC-FD-1): A: one internal function added to `packages/trace` renders given span references recorded in E as `readItems` renders them, in the caller's transaction, writing no attribution record; the review's conditions: every statement keys on E; BR-MC-12's `reachesSpan` check stays in review, so an unreached span is its reference only, with a test showing exactly that; U5's existing functions and tests unchanged
+- RV177-Q2 (MC-FD-2): A: the candidate paths carry the candidacy's identifier; a stale act after a re-proposal is `not_a_candidate`
+- RV177-Q3 (MC-FD-3): A: the domain list answers the domains whose member the caller holds, paged; a caller holding no member and not `memory:domain-manage` is `forbidden`
+- RV177-Q4 (MC-FD-4): A: a `memory:domain-manage` holder reading an unregistered D gets 409 `condition_not_met`, reason `not_registered`
+**Context**: CONSTRUCTION, U6 `memory-control`, Functional Design Part 2: answers recorded; applying to the artifacts
+
+---
+
+## Construction — U6 memory-control: Functional Design artifacts complete; approval prompt (RV177 steps 3 to 5)
+**Timestamp**: 2026-12-29T22:17:04Z
+**User Input**: (none; RV177 steps 3 to 5)
+**AI Response**: RV177-Q1 to Q4 applied. `business-rules.md`: MC-FD-1 to 4 marked resolved in §10; BR-MC-04 (the list for an `approve:{D}`-only holder), BR-MC-05 (`not_registered`), BR-MC-11 and 12 (the candidacy's id; `reachesSpan` stays in review), new BR-MC-12a (`renderSpans(tx, E, spans)`, an addition to U5's `packages/trace`), BR-MC-12b (the review's two conditions with verification targets), BR-MC-15a (the candidacy's id on the candidate paths), and §11 F-1 (the change to an earlier unit's package, design text only). Carried into `domain-entities.md`, `business-logic-model.md`, `l1-coverage-matrix.md` (rows 3 and 11) and `invariant-coverage-matrix.md` (I1). No further silent or contradictory case found. L1: 18 rows, Covered 13, N/A 3, Missing 2 (rows 4b and 4c, provisional on GAP-MC-001 and GAP-MC-002, soorma-prd#60). Invariants: I1 to I10 Covered, I11 N/A. Approval prompt presented with the standardized 2-option message: Request Changes, or Continue to Next Stage (NFR Requirements, MC-Q13 A).
+**Context**: CONSTRUCTION, U6 `memory-control`, Functional Design: awaiting approval
+
+---
+
+## Construction — U6 memory-control: Functional Design gate (RV178, reviewer block received)
+**Timestamp**: 2026-12-30T06:31:31Z
+**User Input**: "soorma-core M2, RV178: U6 Functional Design gate; on approval, start NFR Requirements Part 1 and stop for answers
+
+VERIFIED STATE (review, 2026-12-29)
+- origin/dev is ab3af15be2bd139cc5e7b142604999b984fa59f3 (U6 Functional Design artifacts, for #66); CI run 52625816338 on it: success; the working tree is clean.
+- L1: 18 rows, covered 13, N/A 3, missing 2 (rows 4b and 4c: GAP-MC-001 and GAP-MC-002, https://github.com/soorma-ai/soorma-prd/issues/60, Open, each with its interim build).
+- MC-Q13 A planned U6's stages: NFR Requirements EXECUTE, NFR Design SKIP, Infrastructure Design EXECUTE.
+
+HUMAN DECISION: approved
+
+STEPS
+1. Record this whole block, as sent, in audit.md, as your workflow records input; quote the decision line in your reply. If the line still holds the placeholder in angle brackets, it is no decision: record that and stop.
+2. If the decision approves Functional Design (Continue to Next Stage):
+   - record the approval in aidlc-state.md and audit.md, with the decision line's words;
+   - commit (for #66, the trailer, the message inline, closing_keywords.py) and push;
+   - report the CI run ID from gh run list --commit output; list again if it prints [].
+   If it requests changes, stop and report what it asks for, with your recommendation for each change.
+3. On approval, start NFR Requirements Part 1 (construction/nfr-requirements.md):
+   - write its plan and questions to construction/working/memory-control-nfr-requirements-plan.md;
+   - take MEM §10's profile (M2-NFR-04) at prd-memory-v1.1, with the bounds the design left to this stage: the seam deadline, the row-lock contention, page bounds, the release-pending sweep's interval and bounds, U7's content bound if it is this unit's, and S2's memory bound (230.4 MiB, never raised);
+   - for every question, give your recommendation and its reasoning and sources.
+4. Stop for answers. Report each question's ID with your recommendation, and anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer (the review's standing clause).
+- A wrong step in an approved plan is a stop, not an edit. A change to earlier approved work's code, tests or design text, beyond pointer notes, is a stop (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Copy every timestamp, SHA, run ID and URL from the output of the command that produced it (the review's).
+- Every command runs in the foreground. Use bash for anything with parameter modifiers (the review's).
+- Commits say "for #66" and never a closing keyword (CLAUDE.md, Closing Keywords).
+- Use absolute paths, or cd into /Users/amit/ws/github/soorma-ai/soorma-core in each command. Your scratch folder is /tmp/gen-69e9931b/.
+- Network allowed: git fetch and push to origin (soorma-core); gh run list, view and watch for soorma-ai/soorma-core; reads of soorma-prd at its recorded tags.
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Don't write a decision line of your own. Quote the one in this block.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS: merging and tagging; settings, rulesets and branch protection; any soorma-prd change (issue #60 included); removing or stopping any container, image, volume or worktree you did not create; any change to approved design text beyond pointer notes; raising S2's mem_limit; the open Dependabot PRs; Code Generation or any code change."
+**AI Response**: Block recorded. The decision line reads "approved" (no placeholder): Functional Design approved, Continue to Next Stage.
+**Context**: CONSTRUCTION, U6 `memory-control`, Functional Design: approval received
+
+---
+
+## Construction — U6 memory-control: Functional Design APPROVED (RV178 step 2)
+**Timestamp**: 2026-12-30T06:31:53Z
+**User Input**: "HUMAN DECISION: approved"
+**AI Response**: Functional Design for U6 `memory-control` recorded as APPROVED (Continue to Next Stage) in aidlc-state.md, at commit `ab3af15be2bd139cc5e7b142604999b984fa59f3` (CI run 52625816338 success). L1: 18 rows, covered 13, N/A 3, missing 2 (rows 4b and 4c provisional on GAP-MC-001 and GAP-MC-002, soorma-prd#60, Open). Next: NFR Requirements (MC-Q13 A).
+**Context**: CONSTRUCTION, U6 `memory-control`, Functional Design: APPROVED
+
+---
+
+## Construction — U6 memory-control: CI red on the approval commit; stop before NFR Requirements (RV178 step 2)
+**Timestamp**: 2026-12-30T06:36:40Z
+**User Input**: (none; RV178 step 2)
+**AI Response**: Commit `10533cca94dbb0a38c44be46f19138546b5c0ab5` (aidlc-state.md and audit.md only) pushed to dev. CI run 52695474648: **failure**. Build, check, and test failed at its step "Audit dependencies (moderate and above fail)": `pnpm audit --audit-level moderate` found 1 moderate advisory, minimatch "Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation" (https://github.com/advisories/GHSA-p9q2-3w37-w9wr), vulnerable >=11.0.0 <11.0.25, patched >=11.0.25, through eslint's dev dependency paths (`.>@eslint/js>eslint>@eslint/config-array>minimatch` and 32 more). Changed files: success; the other jobs skipped. The commit changes no dependency or code; the previous commit's run (52625816338, on `ab3af15`, 2026-12-29) passed the same step, so the advisory is new since then. Fixing it is a dependency change, out of bounds this round (no code change; the open Dependabot PRs untouched), and no rerun was made. Stopped before RV178 step 3; the NFR Requirements plan is not written.
+**Context**: CONSTRUCTION, U6 `memory-control`: Functional Design APPROVED; CI red for a new dependency advisory; stop
+
+---
+
+## Construction — dev red on a minimatch advisory: override fix (RV179, reviewer block received)
+**Timestamp**: 2026-12-30T06:40:40Z
+**User Input**: "soorma-core M2, RV179: dev red on a minimatch advisory (CI run 52695474648); move the override, get green, then U6 NFR Requirements Part 1
+
+VERIFIED STATE (review, 2026-12-30)
+- HEAD and origin/dev are 10533cca94dbb0a38c44be46f19138546b5c0ab5 (U6 Functional Design APPROVED, for #66). audit.md has one uncommitted entry (your 06:36:40Z failure log).
+- CI run 52695474648 on 10533cc: failure. "Build, check, and test" failed at pnpm audit --audit-level moderate: minimatch, vulnerable >=11.0.0 <11.0.25, patched >=11.0.25, paths through eslint. The same step passed on ab3af15 (run 52625816338).
+- pnpm-workspace.yaml:49-50 holds the override minimatch@>=7 <11.0.1: 11.0.12 (added in 882b0fe, M1 U1 G4), and pnpm-lock.yaml resolves minimatch 11.0.12 (and 5.1.9, outside the advisory's range). No open Dependabot PR changes the override.
+
+RV179-Q1 (the fix; it changes M1's approved dependency pin):
+- A) Move the override to minimatch@>=7 <11.0.25: 11.0.25, regenerate the lockfile, and prove the change red then green. Then continue to NFR Requirements Part 1.
+- B) Pause; the human fixes it.
+
+HUMAN DECISION: RV179-Q1 A
+
+STEPS
+1. Record this whole block, as sent, in audit.md, as your workflow records input; quote the decision line in your reply.
+2. Red first: run pnpm audit --audit-level moderate on the current tree and report its failing advisory.
+3. Edit only the minimatch override line in pnpm-workspace.yaml to "minimatch@>=7 <11.0.25: 11.0.25" and run pnpm install to regenerate pnpm-lock.yaml. Report git diff --stat and the lockfile's minimatch lines.
+   Stop if:
+   - 11.0.25 does not resolve;
+   - any package other than minimatch changes version in the lockfile;
+   - any file other than pnpm-workspace.yaml and pnpm-lock.yaml changes.
+4. Green:
+   - run pnpm install --frozen-lockfile;
+   - run pnpm audit --audit-level moderate and report that it now passes;
+   - run the build, lint and unit test steps that CI's "Build, check, and test" job runs, one Bash call each, reading the commands from the CI workflow file. A red step is a stop.
+5. Commit the two files, plus audit.md, in one commit: subject "deps: minimatch override to 11.0.25 (GHSA-p9q2-3w37-w9wr), for #60"; the Co-Authored-By trailer; the message inline (heredoc to git commit -F -); closing_keywords.py on it. Push to dev.
+   Report the CI run ID from gh run list --commit output, listing again if it prints [], and every job's conclusion. A failing run is a stop. If Changed files runs the image job, it must pass too.
+6. Then RV178 step 3, unchanged: start NFR Requirements Part 1 (construction/nfr-requirements.md).
+   - Write construction/working/memory-control-nfr-requirements-plan.md from MEM §10's profile (M2-NFR-04) at prd-memory-v1.1.
+   - Cover the bounds the design left to this stage: the seam deadline, the row-lock contention, page bounds, the release-pending sweep's interval and bounds, the content bound if it is this unit's, and S2's memory bound (230.4 MiB, never raised).
+   - Give a recommendation, with reasoning and sources, for every question.
+7. Stop for answers. Report:
+   - each question's ID with your recommendation;
+   - the commit SHA and run ID;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer (the review's standing clause).
+- A wrong step in an approved plan is a stop, not an edit. A change to earlier approved work's code, tests or design text, beyond pointer notes, is a stop, except the override line RV179-Q1 A names (the review's).
+- Never shape code or tests to avoid a check. A red check is fixed, never rerun until it passes. A failing CI run is a stop (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Copy every timestamp, SHA, run ID and URL from the output of the command that produced it (the review's).
+- Every command runs in the foreground, Bash timeout 600000. Use bash for anything with parameter modifiers (the review's).
+- Commits say "for #N" and never a closing keyword (CLAUDE.md, Closing Keywords).
+- Use absolute paths, or cd into /Users/amit/ws/github/soorma-ai/soorma-core in each command. Your scratch folder is /tmp/gen-69e9931b/.
+- Network allowed:
+  - git fetch and push to origin (soorma-core);
+  - gh run list, view and watch for soorma-ai/soorma-core;
+  - the npm registry, through pnpm install and pnpm audit only;
+  - reads of soorma-prd at its recorded tags.
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Don't write a decision line of your own. Quote the one in this block.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS: merging and tagging; settings, rulesets and branch protection; the open Dependabot PRs; any dependency change other than the minimatch override; lowering the audit level or skipping the audit step; any soorma-prd change (issue #60 included); removing or stopping any container, image, volume or worktree you did not create; any change to approved design text beyond pointer notes; raising S2's mem_limit; Code Generation or any other code change."
+**AI Response**: Block recorded; RV179 steps begin.
+**Context**: dev maintenance (dependency advisory) within CONSTRUCTION, U6 `memory-control`
+
+---
+
+## Dev maintenance — minimatch override: stopped, 11.0.25 does not resolve (RV179 steps 2, 3)
+**Timestamp**: 2026-12-30T06:41:44Z
+**User Input**: (none; RV179 steps 2 and 3)
+**AI Response**: Step 2, red: `pnpm audit --audit-level moderate` exit 1, "1 vulnerabilities found, Severity: 1 moderate": minimatch, GHSA-p9q2-3w37-w9wr, vulnerable >=11.0.0 <11.0.25, patched >=11.0.25, paths through eslint (33). Step 3: the override line in `pnpm-workspace.yaml` edited to `minimatch@>=7 <11.0.25: 11.0.25`; `pnpm install` failed with ERR_PNPM_NO_MATURE_MATCHING_VERSION: "2 versions do not meet the minimumReleaseAge constraint": `@isaacs/nonrecursive-glob-match@1.1.13` (published 2026-12-25T17:58:56.614Z) and `minimatch@11.0.25` (published 2026-12-25T21:29:13.651Z), within the cutoff 2026-12-23T06:41:18.199Z. `pnpm-workspace.yaml`:21 sets `minimumReleaseAge: 10080` (seven days). This meets RV179 step 3's stop conditions (11.0.25 does not resolve; and it would add a package other than minimatch, `@isaacs/nonrecursive-glob-match`). The lockfile was not changed (byte-compared); the override line was restored to `minimatch@>=7 <11.0.1: 11.0.12`; `pnpm install --frozen-lockfile` exit 0. Nothing committed; NFR Requirements not started.
+**Context**: dev maintenance within CONSTRUCTION, U6 `memory-control`: stop at RV179 step 3
+
+---
+
+## Dev maintenance — minimatch fix under a temporary cooldown exception (RV180 as revised, reviewer block received)
+**Timestamp**: 2026-12-30T06:54:48Z
+**User Input**: "soorma-core M2, RV180 (as revised): minimatch fix now under NFR-WC-15's urgent-security exception, tracked by a soorma-core issue; then U6 NFR Requirements Part 1
+
+VERIFIED STATE (review, 2026-12-30)
+- HEAD and origin/dev are 10533cca94dbb0a38c44be46f19138546b5c0ab5. The only change is audit.md: 79 appended lines.
+- dev's CI fails pnpm audit (GHSA-p9q2-3w37-w9wr: minimatch >=11.0.0 <11.0.25, patched 11.0.25).
+- pnpm-workspace.yaml: minimumReleaseAge 10080 (NFR-WC-15) at :21; the override minimatch@>=7 <11.0.1: 11.0.12 at :49-50, under a comment citing D-CG-16; no minimumReleaseAgeExclude.
+- NFR-WC-15 (M1 wire-contract nfr-requirements.md:65): "An exception for an urgent security fix is recorded in the register".
+- DEPENDENCIES.md:
+  - ## Overrides has the row "minimatch@>=7 <11.0.1: 11.0.12"; the register check fails on an override with no row.
+  - ## Cooldown exceptions reads "None.".
+- Per your RV179 report, pnpm refused both minimatch 11.0.25 (published 2026-12-25T21:29:13Z) and @isaacs/nonrecursive-glob-match 1.1.13 (2026-12-25T17:58:56Z) under the cooldown. Both mature on or after 2027-01-01T21:30Z.
+
+RV180-Q1 (the cooldown):
+- B) Use NFR-WC-15's urgent-security exception now: add both packages to minimumReleaseAgeExclude, record each in DEPENDENCIES.md, and fix as RV179 steps 2 to 5.
+
+HUMAN DECISION: RV180-Q1 B, with an issue on soorma-core tracking the temporary exception, and the exception removed after the cooldown
+
+STEPS
+1. Record this whole block, as sent, in audit.md, as your workflow records input; quote the decision line in your reply.
+2. Open the tracking issue: gh issue create --repo soorma-ai/soorma-core --label dependencies.
+   - Title: "Temporary cooldown exception: minimatch 11.0.25 and @isaacs/nonrecursive-glob-match 1.1.13 (GHSA-p9q2-3w37-w9wr)".
+   - Body: the advisory and why it is urgent (dev's CI audit is red); the two packages with their publish times; NFR-WC-15's exception clause; the removal task, which is to delete both minimumReleaseAgeExclude entries and their DEPENDENCIES.md rows on or after 2027-01-01T21:30Z, then show a frozen install and pnpm audit green without them; a reference to soorma-ai/soorma-core#60, written as "for #60".
+   - No closing keyword anywhere. Check the title and body with closing_keywords.py before creating it.
+   - Report the URL as returned.
+3. Red: run pnpm audit --audit-level moderate under bash and report its exit code and advisory.
+4. Edit pnpm-workspace.yaml:
+   - the override line becomes "minimatch@>=7 <11.0.25: 11.0.25", with its comment updated to name GHSA-p9q2-3w37-w9wr;
+   - add minimumReleaseAgeExclude listing exactly the two packages, pinned to these versions if pnpm accepts a version in an entry (report which form you used), under a comment naming NFR-WC-15's exception and the tracking issue.
+   Change nothing else.
+5. Run pnpm install. Report git diff --stat and every lockfile change.
+   Stop, and restore pnpm-workspace.yaml and pnpm-lock.yaml to HEAD with git checkout -- on those two files, if:
+   - any package changes other than minimatch 11.0.12 to 11.0.25 and the addition of @isaacs/nonrecursive-glob-match 1.1.13;
+   - or the new package's licence is outside NFR-WC-14's development-only transitive allowlist.
+6. Update DEPENDENCIES.md, following each section's existing form:
+   - ## Overrides: the row for the new override, with GHSA-p9q2-3w37-w9wr added to its reason;
+   - ## Cooldown exceptions: replace "None." with one row per package (package, version, publish time, the advisory, NFR-WC-15's urgent-security exception, the tracking issue, removal on or after 2027-01-01T21:30Z).
+7. Add a Later Items row to aidlc-state.md: remove the two cooldown exceptions on or after 2027-01-01T21:30Z, pointing to the tracking issue.
+8. Green, one Bash call each, using the commands in the CI workflow's "Build, check, and test" job:
+   - pnpm install --frozen-lockfile;
+   - pnpm audit --audit-level moderate, which must exit 0;
+   - the register, licence and configuration checks;
+   - build, lint, unit tests.
+   A red step is a stop.
+9. Commit everything changed (pnpm-workspace.yaml, pnpm-lock.yaml, DEPENDENCIES.md, aidlc-state.md, audit.md) in one commit:
+   - subject "deps: minimatch override to 11.0.25 under a temporary cooldown exception (GHSA-p9q2-3w37-w9wr)", with a body that says "for #60" and "for #<the tracking issue's number>";
+   - the Co-Authored-By trailer; the message inline (heredoc to git commit -F -); closing_keywords.py on it.
+   Push to dev. Report the CI run ID from gh run list --commit output, listing again if it prints [], and every job's conclusion. A failing run is a stop. If Changed files runs the image job, it must pass.
+10. Then NFR Requirements Part 1 (construction/nfr-requirements.md):
+    - write construction/working/memory-control-nfr-requirements-plan.md from MEM §10's profile (M2-NFR-04) at prd-memory-v1.1;
+    - cover the seam deadline, the row-lock contention, page bounds, the release-pending sweep's interval and bounds, the content bound if it is this unit's, and S2's memory bound (230.4 MiB, never raised);
+    - give a recommendation, with reasoning and sources, for every question;
+    - log the plan in audit.md, uncommitted.
+11. Stop for answers. Report:
+    - the issue URL, the commit SHA and the run ID;
+    - each NFR question's ID with your recommendation;
+    - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer (the review's standing clause).
+- A change to earlier approved work, beyond what steps 4 to 7 name, is a stop (the review's).
+- Never shape code or tests to avoid a check. A red check is fixed, never rerun until it passes. A failing CI run is a stop (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Copy every timestamp, SHA, run ID and URL from the output of the command that produced it (the review's).
+- Every command runs in the foreground, Bash timeout 600000. Use bash for anything with parameter modifiers or exit codes (the review's).
+- Commits and the issue say "for #N" and never a closing keyword (CLAUDE.md, Closing Keywords).
+- Use absolute paths, or cd into /Users/amit/ws/github/soorma-ai/soorma-core in each command. Your scratch folder is /tmp/gen-69e9931b/.
+- Network allowed:
+  - git fetch and push to origin (soorma-core);
+  - gh issue create and view on soorma-ai/soorma-core, one issue only;
+  - gh run list, view and watch for soorma-ai/soorma-core;
+  - the npm registry, through pnpm install and pnpm audit only;
+  - reads of soorma-prd at its recorded tags.
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Don't write a decision line of your own. Quote the one in this block.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS: any dependency change beyond the minimatch override and the two exclusions; lowering the audit level, changing minimumReleaseAge, or skipping any CI check; removing the exceptions in this round; merging and tagging; settings, rulesets and branch protection; the open Dependabot PRs; any soorma-prd change (issue #60 included); removing or stopping any container, image, volume or worktree you did not create; any change to approved design text beyond pointer notes; raising S2's mem_limit; Code Generation or any code change."
+**AI Response**: Block recorded; RV180 steps begin.
+**Context**: dev maintenance within CONSTRUCTION, U6 `memory-control`
+
+---
+
+## Dev maintenance — correction to the RV179 record; stop before RV180 step 2
+**Timestamp**: 2026-12-30T06:56:02Z
+**User Input**: (none; RV180 before step 2)
+**AI Response**: **Correction** to the entry at 2026-12-30T06:41:44Z and to the RV179 report: `@isaacs/nonrecursive-glob-match` is **not** new to the lockfile. `pnpm-lock.yaml` already resolves `@isaacs/nonrecursive-glob-match@1.1.0` (:748, :2019), as the dependency of `minimatch@11.0.12` (:2695 to :2698), since `882b0fe` (M1 U1 G4); DEPENDENCIES.md's override row says so ("it declares `@isaacs/nonrecursive-glob-match` `^1.1.0`, resolved to 1.1.0"). pnpm asked for 1.1.13 when resolving minimatch 11.0.25, so the change would be a **version change, 1.1.0 to 1.1.13**, not an addition. RV180 step 5's stop condition allows only "the addition of @isaacs/nonrecursive-glob-match 1.1.13"; the plan rests on the wrong report, so this is a stop before any outward action: the tracking issue is not opened, and nothing in the tree is changed (audit.md only).
+**Context**: dev maintenance within CONSTRUCTION, U6 `memory-control`: stop before RV180 step 2
+
+---
+
+## Dev maintenance — minimatch fix re-issued, glob-match corrected to an upgrade (RV181, reviewer block received)
+**Timestamp**: 2026-12-30T07:01:08Z
+**User Input**: "soorma-core M2, RV181: RV180's minimatch fix re-issued with the glob-match change corrected to an upgrade (1.1.0 to 1.1.13); then U6 NFR Requirements Part 1
+
+VERIFIED STATE (review, 2026-12-30)
+- HEAD and origin/dev are 10533cca94dbb0a38c44be46f19138546b5c0ab5. The only change is audit.md (uncommitted: the 06:36:40Z failure log, RV179's block and stop, RV180's block, and your 06:56:02Z correction). No tracking issue exists yet.
+- dev's CI fails pnpm audit (GHSA-p9q2-3w37-w9wr: minimatch >=11.0.0 <11.0.25, patched 11.0.25).
+- pnpm-workspace.yaml: minimumReleaseAge 10080 (NFR-WC-15) at :21; the override minimatch@>=7 <11.0.1: 11.0.12 at :49-50, under a comment citing D-CG-16; no minimumReleaseAgeExclude.
+- pnpm-lock.yaml resolves @isaacs/nonrecursive-glob-match@1.1.0 (:748, :2019) as minimatch 11.0.12's dependency (:2695-2697). The fix upgrades it to 1.1.13; it does not add it. (RV180 called it an addition; the review checked the lockfile and corrects that here.)
+- NFR-WC-15 (M1 wire-contract nfr-requirements.md:65): "An exception for an urgent security fix is recorded in the register".
+- DEPENDENCIES.md: ## Overrides has the row "minimatch@>=7 <11.0.1: 11.0.12", and the register check fails on an override with no row; ## Cooldown exceptions reads "None.".
+- Per your RV179 report, pnpm refused both minimatch 11.0.25 (published 2026-12-25T21:29:13Z) and @isaacs/nonrecursive-glob-match 1.1.13 (2026-12-25T17:58:56Z) under the cooldown. Both mature on or after 2027-01-01T21:30Z.
+
+RV180-Q1, as decided: B) Use NFR-WC-15's urgent-security exception now. Add both packages to minimumReleaseAgeExclude, record each in DEPENDENCIES.md, and fix as RV179 steps 2 to 5.
+
+HUMAN DECISION: RV180-Q1 B, with an issue on soorma-core tracking the temporary exception, and the exception removed after the cooldown
+
+STEPS
+1. Record this whole block, as sent, in audit.md, as your workflow records input; quote the decision line in your reply.
+2. Open the tracking issue: gh issue create --repo soorma-ai/soorma-core --label dependencies.
+   - Title: "Temporary cooldown exception: minimatch 11.0.25 and @isaacs/nonrecursive-glob-match 1.1.13 (GHSA-p9q2-3w37-w9wr)".
+   - Body:
+     - the advisory, and why the fix is urgent (dev's CI audit is red);
+     - the two packages with their publish times, and the glob-match change as an upgrade from 1.1.0;
+     - NFR-WC-15's exception clause;
+     - the removal task: delete both minimumReleaseAgeExclude entries and their DEPENDENCIES.md rows on or after 2027-01-01T21:30Z, then show a frozen install and pnpm audit green without them;
+     - "for #60".
+   - No closing keyword anywhere. Check the title and body with closing_keywords.py before creating it.
+   - Report the URL as returned.
+3. Red: run pnpm audit --audit-level moderate under bash and report its exit code and advisory.
+4. Edit pnpm-workspace.yaml:
+   - the override line becomes "minimatch@>=7 <11.0.25: 11.0.25", with its comment updated to name GHSA-p9q2-3w37-w9wr;
+   - add minimumReleaseAgeExclude listing exactly the two packages, pinned to these versions if pnpm accepts a version in an entry (report which form you used), under a comment naming NFR-WC-15's exception and the tracking issue.
+   Change nothing else.
+5. Run pnpm install. Report git diff --stat and every lockfile change.
+   Stop, and restore pnpm-workspace.yaml and pnpm-lock.yaml to HEAD with git checkout -- on those two files, if:
+   - the lockfile changes anything other than minimatch 11.0.12 to 11.0.25 and @isaacs/nonrecursive-glob-match 1.1.0 to 1.1.13;
+   - or 1.1.13's licence is outside NFR-WC-14's development-only transitive allowlist.
+6. Update DEPENDENCIES.md, following each section's existing form:
+   - ## Overrides: the row for the new override, with GHSA-p9q2-3w37-w9wr in its reason and the glob-match resolution updated to 1.1.13;
+   - ## Cooldown exceptions: replace "None." with one row per package (package, version, publish time, the advisory, NFR-WC-15's urgent-security exception, the tracking issue, removal on or after 2027-01-01T21:30Z).
+7. Add a Later Items row to aidlc-state.md: remove the two cooldown exceptions on or after 2027-01-01T21:30Z, pointing to the tracking issue.
+8. Green, one Bash call each, using the commands in the CI workflow's "Build, check, and test" job:
+   - pnpm install --frozen-lockfile;
+   - pnpm audit --audit-level moderate, which must exit 0;
+   - the register, licence and configuration checks;
+   - build, lint, unit tests.
+   A red step is a stop.
+9. Commit everything changed (pnpm-workspace.yaml, pnpm-lock.yaml, DEPENDENCIES.md, aidlc-state.md, audit.md) in one commit:
+   - subject "deps: minimatch override to 11.0.25 under a temporary cooldown exception (GHSA-p9q2-3w37-w9wr)", with a body that says "for #60" and "for #<the tracking issue's number>";
+   - the Co-Authored-By trailer; the message inline (heredoc to git commit -F -); closing_keywords.py on it.
+   Push to dev. Report the CI run ID from gh run list --commit output, listing again if it prints [], and every job's conclusion. A failing run is a stop. If Changed files runs the image job, it must pass.
+10. Then NFR Requirements Part 1 (construction/nfr-requirements.md):
+    - write construction/working/memory-control-nfr-requirements-plan.md from MEM §10's profile (M2-NFR-04) at prd-memory-v1.1;
+    - cover the seam deadline, the row-lock contention, page bounds, the release-pending sweep's interval and bounds, the content bound if it is this unit's, and S2's memory bound (230.4 MiB, never raised);
+    - give a recommendation, with reasoning and sources, for every question;
+    - log the plan in audit.md, uncommitted.
+11. Stop for answers. Report:
+    - the issue URL, the commit SHA and the run ID;
+    - each NFR question's ID with your recommendation;
+    - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer (the review's standing clause).
+- A change to earlier approved work, beyond what steps 4 to 7 name, is a stop (the review's).
+- Never shape code or tests to avoid a check. A red check is fixed, never rerun until it passes. A failing CI run is a stop (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Copy every timestamp, SHA, run ID and URL from the output of the command that produced it (the review's).
+- Every command runs in the foreground, Bash timeout 600000. Use bash for anything with parameter modifiers or exit codes (the review's).
+- Commits and the issue say "for #N" and never a closing keyword (CLAUDE.md, Closing Keywords).
+- Use absolute paths, or cd into /Users/amit/ws/github/soorma-ai/soorma-core in each command. Your scratch folder is /tmp/gen-69e9931b/.
+- Network allowed:
+  - git fetch and push to origin (soorma-core);
+  - gh issue create and view on soorma-ai/soorma-core, one issue only;
+  - gh run list, view and watch for soorma-ai/soorma-core;
+  - the npm registry, through pnpm install and pnpm audit only;
+  - reads of soorma-prd at its recorded tags.
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Don't write a decision line of your own. Quote the one in this block.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS: any dependency change beyond the minimatch override, the glob-match upgrade it brings, and the two exclusions; lowering the audit level, changing minimumReleaseAge, or skipping any CI check; removing the exceptions in this round; merging and tagging; settings, rulesets and branch protection; the open Dependabot PRs; any soorma-prd change (issue #60 included); removing or stopping any container, image, volume or worktree you did not create; any change to approved design text beyond pointer notes; raising S2's mem_limit; Code Generation or any code change."
+**AI Response**: Block recorded; RV181 steps begin.
+**Context**: dev maintenance within CONSTRUCTION, U6 `memory-control`
+
+---
+
+## Dev maintenance — minimatch fix: stopped at RV181 step 5 (a third package changed)
+**Timestamp**: 2026-12-30T07:03:28Z
+**User Input**: (none; RV181 steps 2 to 5)
+**AI Response**: Step 2: tracking issue opened with `gh issue create --repo soorma-ai/soorma-core --label dependencies` (title and body checked with closing_keywords.py, clean as written and joined; the body says "for #60"): https://github.com/soorma-ai/soorma-core/issues/92. Step 3, red: `pnpm audit --audit-level moderate` exit 1, GHSA-p9q2-3w37-w9wr (minimatch, vulnerable >=11.0.0 <11.0.25, patched >=11.0.25). Step 4: `pnpm-workspace.yaml` edited: the override line to `minimatch@>=7 <11.0.25: 11.0.25` with its comment naming GHSA-p9q2-3w37-w9wr, and `minimumReleaseAgeExclude` added in the version-pinned form (`minimatch@11.0.25`, `'@isaacs/nonrecursive-glob-match@1.1.13'`) under a comment naming NFR-WC-15's exception and soorma-core#92. Step 5: `pnpm install` exit 0 ("Packages: +6 -3"; the pinned form was accepted). The lockfile changed **three** packages: `minimatch` 11.0.12 to 11.0.25; `@isaacs/nonrecursive-glob-match` 1.1.0 to 1.1.13; and **`brace-expansion` 5.0.12 to 5.1.6** (minimatch 11.0.25's dependency, not excluded, so past the cooldown). The third is outside step 5's allowance, so this is its stop: `git checkout -- pnpm-workspace.yaml pnpm-lock.yaml` run, both files at HEAD; `pnpm install --frozen-lockfile` exit 0. The attempted lockfile diff is kept at /tmp/gen-69e9931b/lock-attempt.diff. The licence of 1.1.13 and 5.1.6 was not checked before the restore. Issue #92 stays open as created; nothing committed.
+**Context**: dev maintenance within CONSTRUCTION, U6 `memory-control`: stop at RV181 step 5
+
+---
+
+## Dev maintenance — minimatch fix with its three lockfile changes (RV182, reviewer block received)
+**Timestamp**: 2026-12-30T07:06:26Z
+**User Input**: "soorma-core M2, RV182: the minimatch fix with its three exact lockfile changes (minimatch, glob-match, brace-expansion); issue #92 already open; then U6 NFR Requirements Part 1
+
+VERIFIED STATE (review, 2026-12-30)
+- HEAD and origin/dev are 10533cca94dbb0a38c44be46f19138546b5c0ab5. Only audit.md is uncommitted.
+- Tracking issue https://github.com/soorma-ai/soorma-core/issues/92 is OPEN (label dependencies); closing_keywords.py exits 0 on its body. Do not open another.
+- The review read your attempted lockfile diff, /tmp/gen-69e9931b/lock-attempt.diff. Every changed line belongs to three packages:
+  - minimatch 11.0.12 to 11.0.25;
+  - @isaacs/nonrecursive-glob-match 1.1.0 to 1.1.13;
+  - brace-expansion 5.0.12 to 5.1.6 (used only by minimatch).
+  Nothing else moved.
+- pnpm accepted the version-pinned exclusion form (minimatch@11.0.25, '@isaacs/nonrecursive-glob-match@1.1.13'). brace-expansion 5.1.6 needs no exclusion.
+- dev's CI fails pnpm audit (GHSA-p9q2-3w37-w9wr) until the override moves.
+
+HUMAN DECISION: RV180-Q1 B, with an issue on soorma-core tracking the temporary exception, and the exception removed after the cooldown
+
+STEPS
+1. Record this whole block, as sent, in audit.md, as your workflow records input; quote the decision line in your reply.
+2. Redo RV181 step 4 as you did it: the override line becomes "minimatch@>=7 <11.0.25: 11.0.25", its comment naming the advisory; minimumReleaseAgeExclude holds the two version-pinned entries, under a comment citing NFR-WC-15 and #92. Change nothing else.
+3. Run pnpm install. Report git diff --stat and the lockfile's changed packages.
+   Stop, and restore pnpm-workspace.yaml and pnpm-lock.yaml with git checkout -- on those two files, if:
+   - the lockfile changes anything beyond the three package changes listed above;
+   - or the licence of @isaacs/nonrecursive-glob-match 1.1.13 or brace-expansion 5.1.6 is outside NFR-WC-14's development-only transitive allowlist. Read each licence from the installed package's package.json and report it.
+4. Update DEPENDENCIES.md, following each section's existing form:
+   - ## Overrides: the row for the new override, with GHSA-p9q2-3w37-w9wr in its reason and the resolutions updated (glob-match 1.1.13, brace-expansion 5.1.6);
+   - ## Cooldown exceptions: replace "None." with one row per excluded package (package, version, publish time, the advisory, NFR-WC-15's urgent-security exception, #92, removal on or after 2027-01-01T21:30Z).
+5. Add a Later Items row to aidlc-state.md: remove the two cooldown exceptions on or after 2027-01-01T21:30Z, pointing to #92.
+6. Green, one Bash call each, using the commands in the CI workflow's "Build, check, and test" job:
+   - pnpm install --frozen-lockfile;
+   - pnpm audit --audit-level moderate, which must exit 0;
+   - the register, licence and configuration checks;
+   - build, lint, unit tests.
+   A red step is a stop.
+7. Commit everything changed (pnpm-workspace.yaml, pnpm-lock.yaml, DEPENDENCIES.md, aidlc-state.md, audit.md) in one commit:
+   - subject "deps: minimatch override to 11.0.25 under a temporary cooldown exception (GHSA-p9q2-3w37-w9wr)"; the body names the three package changes and says "for #60" and "for #92";
+   - the Co-Authored-By trailer; the message inline (heredoc to git commit -F -); closing_keywords.py on it.
+   Push to dev. Report the CI run ID from gh run list --commit output, listing again if it prints [], and every job's conclusion. A failing run is a stop. If Changed files runs the image job, it must pass.
+8. Then NFR Requirements Part 1 (construction/nfr-requirements.md):
+   - write construction/working/memory-control-nfr-requirements-plan.md from MEM §10's profile (M2-NFR-04) at prd-memory-v1.1;
+   - cover the seam deadline, the row-lock contention, page bounds, the release-pending sweep's interval and bounds, the content bound if it is this unit's, and S2's memory bound (230.4 MiB, never raised);
+   - give a recommendation, with reasoning and sources, for every question;
+   - log the plan in audit.md, uncommitted.
+9. Stop for answers. Report:
+   - the commit SHA and run ID;
+   - both licences;
+   - each NFR question's ID with your recommendation;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer (the review's standing clause).
+- A change to earlier approved work, beyond what steps 2 to 5 name, is a stop (the review's).
+- Never shape code or tests to avoid a check. A red check is fixed, never rerun until it passes. A failing CI run is a stop (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Copy every timestamp, SHA, run ID and URL from the output of the command that produced it (the review's).
+- Every command runs in the foreground, Bash timeout 600000. Use bash for anything with parameter modifiers or exit codes (the review's).
+- Commits say "for #N" and never a closing keyword (CLAUDE.md, Closing Keywords).
+- Use absolute paths, or cd into /Users/amit/ws/github/soorma-ai/soorma-core in each command. Your scratch folder is /tmp/gen-69e9931b/.
+- Network allowed:
+  - git fetch and push to origin (soorma-core);
+  - gh issue view on soorma-ai/soorma-core;
+  - gh run list, view and watch for soorma-ai/soorma-core;
+  - the npm registry, through pnpm install and pnpm audit only;
+  - reads of soorma-prd at its recorded tags.
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Don't write a decision line of your own. Quote the one in this block.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS: any dependency change beyond the three listed and the two exclusions; a new issue or any edit or comment on #92; lowering the audit level, changing minimumReleaseAge, or skipping any CI check; removing the exceptions in this round; merging and tagging; settings, rulesets and branch protection; the open Dependabot PRs; any soorma-prd change (issue #60 included); removing or stopping any container, image, volume or worktree you did not create; any change to approved design text beyond pointer notes; raising S2's mem_limit; Code Generation or any code change."
+**AI Response**: Block recorded; RV182 steps begin.
+**Context**: dev maintenance within CONSTRUCTION, U6 `memory-control`
+
+---
+
+## Dev maintenance — minimatch fix: stopped at RV182 step 6 (an M1 test pins the override key)
+**Timestamp**: 2026-12-30T07:13:48Z
+**User Input**: (none; RV182 steps 2 to 6)
+**AI Response**: Step 2: `pnpm-workspace.yaml` edited as at RV181 step 4 (the override `minimatch@>=7 <11.0.25: 11.0.25`, its comment naming GHSA-p9q2-3w37-w9wr; `minimumReleaseAgeExclude` with `minimatch@11.0.25` and `'@isaacs/nonrecursive-glob-match@1.1.13'` under a comment citing NFR-WC-15 and #92). Step 3: `pnpm install` exit 0; the lockfile diff is byte-identical to /tmp/gen-69e9931b/lock-attempt.diff (minimatch 11.0.12 to 11.0.25; @isaacs/nonrecursive-glob-match 1.1.0 to 1.1.13; brace-expansion 5.0.12 to 5.1.6; nothing else). Licences from the installed package.json files: @isaacs/nonrecursive-glob-match 1.1.13 BlueOak-1.0.0 (in NFR-WC-14's development-only transitive allowlist); brace-expansion 5.1.6 MIT; minimatch 11.0.25 BlueOak-1.0.0. Step 4: DEPENDENCIES.md *Overrides* row moved to `minimatch@>=7 <11.0.25`: `11.0.25`, GHSA-p9q2-3w37-w9wr added, resolutions updated (glob-match 1.1.13, brace-expansion 5.1.6); *Cooldown exceptions*: "None." replaced by an intro and two rows; formatted with prettier. Step 5: aidlc-state.md *Later Items* row LI-3 added (remove the two exceptions on or after 2027-01-01T21:30Z; soorma-core#92). Step 6: `pnpm install --frozen-lockfile` exit 0; `pnpm audit --audit-level moderate` exit 0 ("No known vulnerabilities found"); `pnpm run check:deps` exit 0 (register, licence, configuration); `pnpm run build` exit 0; `pnpm run lint` exit 0; `pnpm run format:check` exit 0; `pnpm test` (against `pnpm db:test`, its URL read from a scratch file, never printed) **exit 1**: 1 failed, 2755 passed, 49 skipped. The failure: `tools/test/dependencies.test.ts` > "TC-WC-038: every dependency is registered" > "requires a row for every override (D-CG-16)", :42 `expect(Object.keys(overrides)).toEqual(['minimatch@>=7 <11.0.1'])`, received `['minimatch@>=7 <11.0.25']`. The test is M1 U1's (`882b0fe`); changing it is a change to earlier approved work beyond what steps 2 to 5 name, and a code change, so this is a stop. The test database container `soorma-db-test` (mine) removed with `pnpm db:test:stop`. The working tree keeps steps 2 to 5's changes (pnpm-workspace.yaml, pnpm-lock.yaml, DEPENDENCIES.md, aidlc-state.md, audit.md), uncommitted.
+**Context**: dev maintenance within CONSTRUCTION, U6 `memory-control`: stop at RV182 step 6
+
+---
+
+## Dev maintenance — the pinned test line follows the override (RV183, reviewer block received)
+**Timestamp**: 2026-12-30T07:20:26Z
+**User Input**: "soorma-core M2, RV183: allow the one pinned test line to follow the override; finish the minimatch fix, commit, push, then U6 NFR Requirements Part 1
+
+VERIFIED STATE (review, 2026-12-30)
+- HEAD and origin/dev are 10533cca94dbb0a38c44be46f19138546b5c0ab5.
+- Uncommitted: pnpm-workspace.yaml, pnpm-lock.yaml, DEPENDENCIES.md, aidlc-state.md, audit.md (+389/-22 lines).
+- tools/test/dependencies.test.ts:42 expects ['minimatch@>=7 <11.0.1']; it is the only line in tools/test/ naming that key.
+- Issue #92 is open.
+- soorma-db-test is not running.
+
+HUMAN DECISION: RV180-Q1 B, with an issue on soorma-core tracking the temporary exception, and the exception removed after the cooldown
+
+STEPS
+1. Record this whole block, as sent, in audit.md, as your workflow records input; quote the decision line in your reply.
+2. Red is already shown: pnpm test fails at tools/test/dependencies.test.ts:42 on the new key. Change only that line's expected key, to 'minimatch@>=7 <11.0.25'. Edit nothing else in tools/.
+3. Green, one Bash call each:
+   - pnpm test (start and stop the test database with the project's scripts, as you did);
+   - pnpm install --frozen-lockfile;
+   - pnpm audit --audit-level moderate;
+   - check:deps;
+   - build;
+   - lint;
+   - format:check.
+   A red step is a stop.
+4. Commit everything changed (pnpm-workspace.yaml, pnpm-lock.yaml, DEPENDENCIES.md, tools/test/dependencies.test.ts, aidlc-state.md, audit.md) in one commit:
+   - subject "deps: minimatch override to 11.0.25 under a temporary cooldown exception (GHSA-p9q2-3w37-w9wr)"; the body names the three package changes and the test key, and says "for #60" and "for #92";
+   - the Co-Authored-By trailer; the message inline (heredoc to git commit -F -); closing_keywords.py on it.
+   Push to dev. Report the CI run ID from gh run list --commit output, listing again if it prints [], and every job's conclusion. A failing run is a stop. If Changed files runs the image job, it must pass.
+5. Then NFR Requirements Part 1 (construction/nfr-requirements.md):
+   - write construction/working/memory-control-nfr-requirements-plan.md from MEM §10's profile (M2-NFR-04) at prd-memory-v1.1;
+   - cover the seam deadline, the row-lock contention, page bounds, the release-pending sweep's interval and bounds, the content bound if it is this unit's, and S2's memory bound (230.4 MiB, never raised);
+   - give a recommendation, with reasoning and sources, for every question;
+   - log the plan in audit.md, uncommitted.
+6. Stop for answers. Report:
+   - the commit SHA and run ID;
+   - each NFR question's ID with your recommendation;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer (the review's standing clause).
+- A change to earlier approved work, beyond the files this block names, is a stop (the review's).
+- Never shape code or tests to avoid a check. A red check is fixed, never rerun until it passes. A failing CI run is a stop (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Copy every timestamp, SHA, run ID and URL from the output of the command that produced it (the review's).
+- Every command runs in the foreground, Bash timeout 600000. Use bash for anything with parameter modifiers or exit codes (the review's).
+- Commits say "for #N" and never a closing keyword (CLAUDE.md, Closing Keywords).
+- Use absolute paths, or cd into /Users/amit/ws/github/soorma-ai/soorma-core in each command. Your scratch folder is /tmp/gen-69e9931b/.
+- Network allowed:
+  - git fetch and push to origin (soorma-core);
+  - gh issue view and gh run list, view and watch for soorma-ai/soorma-core;
+  - the npm registry, through pnpm install and pnpm audit only;
+  - reads of soorma-prd at its recorded tags.
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target, or is the project's own stop script for something you started.
+- Don't write a decision line of your own. Quote the one in this block.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS: any change beyond the files this block names; any further dependency change; a new issue or any edit or comment on #92; lowering the audit level, changing minimumReleaseAge, or skipping any CI check; removing the exceptions in this round; merging and tagging; settings, rulesets and branch protection; the open Dependabot PRs; any soorma-prd change (issue #60 included); removing or stopping any container, image, volume or worktree you did not create; any change to approved design text beyond pointer notes; raising S2's mem_limit; Code Generation or any other code change."
+**AI Response**: Block recorded; RV183 steps begin.
+**Context**: dev maintenance within CONSTRUCTION, U6 `memory-control`
+
+---
+
+## Dev maintenance — minimatch fix green locally (RV183 steps 2, 3)
+**Timestamp**: 2026-12-30T07:25:54Z
+**User Input**: (none; RV183 steps 2 and 3)
+**AI Response**: Step 2: `tools/test/dependencies.test.ts`:42's expected key changed from `'minimatch@>=7 <11.0.1'` to `'minimatch@>=7 <11.0.25'`; nothing else in tools/. Step 3, green, one call each: `pnpm test` exit 0 (190 files passed, 12 skipped; 2756 tests passed, 49 skipped; the test database started with `pnpm db:test`, its URL read from a scratch file, never printed, and removed with `pnpm db:test:stop`, exit 0); `pnpm install --frozen-lockfile` exit 0; `pnpm audit --audit-level moderate` exit 0 ("No known vulnerabilities found"); `pnpm run check:deps` exit 0 (register, licence, configuration); `pnpm run build` exit 0; `pnpm run lint` exit 0; `pnpm run format:check` exit 0. Commit next.
+**Context**: dev maintenance within CONSTRUCTION, U6 `memory-control`
+
+---
+
+## U6 memory-control: NFR Requirements Part 1, plan written (RV183 step 5)
+**Timestamp**: 2026-12-30T07:42:24Z
+**User Input**: (none; RV183 step 5, recorded above)
+**AI Response**: "Wrote construction/working/memory-control-nfr-requirements-plan.md (git-ignored), seeded from MEM §10 NFR Profile and Failure Modes at prd-memory-v1.1 (commit 1758908; prd.md:1058 to :1087) and M2-NFR-04, as Partial coverage of the control face. Recorded, not asked: D-1 the seam deadline 1000 ms (BR-MC-20); D-2 read-your-writes (one store); D-3 low throughput under S2's 64 request permits; D-4 every U6 body within S2's 16 KiB bound; D-5 overload is 503 unavailable (U4 NFR-TD-17); D-6 the content bound is U7's (RV176-Q2 A); D-7 no expiry; D-8 the validity query under U3's FAMILY_CHECK_DEADLINE_MS 1000; D-9 one lock order, candidacy then record then pins (mine); D-10 no new dependency. Questions, each with my recommendation: MC-NFR-Q1 act deadline and row-lock contention (A: 5 s whole-act deadline, one attempt, waiting on the lock, the loser 409 not_a_candidate); MC-NFR-Q2 recall interval (A: zero after commit, no-cache constraint carried to U7); MC-NFR-Q3 list page bounds (A: limit 1 to 512, absent 512, and 4 MiB serialized, U4's); MC-NFR-Q4 citations per record and review rendering (A: at most 64 citations, review renders reached spans up to 4 MiB, the rest as references marked over_budget, read through readTraces; amends approved BR-MC-12, 12a and CandidateReview, not changed this round); MC-NFR-Q5 review's load and S2's memory (A: review shares S2's one trace-read permit; measured at Code Generation against 230.4 MiB, mem_limit never raised; 1 MiB content as a measurement input, carried to U7); MC-NFR-Q6 interactive budgets (A: 1 s p95 for list first pages, review and acts, measured and reported, not a CI gate); MC-NFR-Q7 the release-pending sweep (A: at start then every 60 s, at most 64 per pass, SKIP LOCKED, one transaction each); MC-NFR-Q8 durability and restore (A: extend restore.test.ts for U6's five tables and grants, and S2's role gets SELECT, UPDATE on trace_pins for release, which relaxes two denials in restore.test.ts:246 to :250 and amends U5's D-ID-TC-03; found while drafting: the pin table is granted to no role, 0009_trace_control.sql:53 to :57, so reject and the sweep cannot release on S2 as approved). Uncommitted. Stopping for answers (RV183 step 6)."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), NFR Requirements Part 1; plan awaiting answers MC-NFR-Q1 to Q8
+
+---
+
+## U6 memory-control: RV184 received (NFR Requirements answers; reload; Q8 correction; Part 2)
+**Timestamp**: 2026-12-30T07:47:11Z
+**User Input**: "soorma-core M2, RV184: U6 NFR Requirements answers (MC-NFR-Q1 to Q8); reload rules after your compaction, correct Q8's framing, then NFR Requirements Part 2 to its approval
+
+VERIFIED STATE (review, 2026-12-30)
+- origin/dev is 152033cf74d24d49a017042fde6b961ec62461da (the minimatch fix, for #60 and #92); CI run 52702958998 on it: success, the image job included. Only audit.md is uncommitted.
+- The plan construction/working/memory-control-nfr-requirements-plan.md holds MC-NFR-Q1 to Q8, all Awaiting Answer.
+- Your context was compacted mid-turn at 2026-12-30T07:37:30; the extract shows no rule reload after it.
+- On MC-NFR-Q8's framing, the review read:
+  - BR-MC-50 (memory-control business-rules.md:114) already gives S2 UPDATE on trace_pins for release, citing U5's BR-TC-24 ("U6: S2 release");
+  - U5's D-ID-TC-03 (trace-control infrastructure-design.md:26) reads: "trace_pins has no grant to any role at U5; each caller's unit grants its role the access it calls (U6 to U9)".
+  So the grant and the restore.test.ts change are foreseen, not an amendment to D-ID-TC-03. What is new is SELECT, which release's WHERE needs: an amendment to BR-MC-50.
+
+HUMAN DECISION: MC-NFR-Q1 A; MC-NFR-Q2 A; MC-NFR-Q3 A; MC-NFR-Q4 A; MC-NFR-Q5 A; MC-NFR-Q6 A; MC-NFR-Q7 A; MC-NFR-Q8 A
+
+STEPS
+1. Record this whole block, as sent, in audit.md, as your workflow records input; quote the decision line in your reply.
+2. Reload rules (after your compaction; CLAUDE.md, Unit Initialization): the five enabled extensions' full rules, prd-gap-classification.md and construction/nfr-requirements.md. Log the reload.
+   Re-check the plan against them. If the re-check changes any question, stop and report before step 3.
+3. Correct MC-NFR-Q8's text in the plan on disk:
+   - replace "The Functional Design did not record this" and "amends U5's D-ID-TC-03" with the facts above;
+   - state SELECT as an amendment to BR-MC-50, to be recorded at Infrastructure Design.
+4. Write each answer into its [Answer] tag on disk, set the statuses to Answered, and log each answer in audit.md keyed by its ID.
+5. NFR Requirements Part 2 (construction/nfr-requirements.md): generate construction/memory-control/nfr-requirements/ (nfr-requirements.md, tech-stack-decisions.md) from the answers and the plan's D-1 to D-10.
+   - Under MC-NFR-Q4 A, amend BR-MC-12, BR-MC-12a and CandidateReview (domain-entities.md) in the approved Functional Design, each amendment marked "(MC-NFR-Q4)" with its date. This amendment is foreseen by the human's answer; change nothing else in Functional Design.
+   - Carry to U7, as MC-NFR-Q2 A and MC-NFR-Q5 A state: no recall cache; a content bound above 1 MiB re-runs the memory measurement.
+   - Carry to Infrastructure Design: MC-NFR-Q8's grants, including BR-MC-50's SELECT amendment, and restore.test.ts's extension.
+   - If anything is silent or contradictory, stop once, before committing, with every point, most critical first, each with your recommendation and sources.
+6. Commit the artifacts, the marked Functional Design amendments and the records: for #66, the Co-Authored-By trailer, the message inline (heredoc to git commit -F -), closing_keywords.py on it. Push to dev. Report the CI run ID from gh run list --commit output, listing again if it prints []. A failing run is a stop.
+7. Stop at nfr-requirements.md's standardized 2-option completion message, with:
+   - the extension compliance summary (security baseline per rule; invariants per invariant);
+   - the commit SHA and run ID;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer (the review's standing clause).
+- A wrong step in an approved plan is a stop, not an edit. A change to earlier approved work, beyond the MC-NFR-Q4 amendments step 5 names, is a stop (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Copy every timestamp, SHA, run ID and URL from the output of the command that produced it (the review's).
+- Every command runs in the foreground, Bash timeout 600000. Use bash for anything with parameter modifiers or exit codes (the review's).
+- Commits say "for #N" and never a closing keyword (CLAUDE.md, Closing Keywords).
+- Use absolute paths, or cd into /Users/amit/ws/github/soorma-ai/soorma-core in each command. Your scratch folder is /tmp/gen-69e9931b/.
+- Network allowed: git fetch and push to origin (soorma-core); gh run list, view and watch for soorma-ai/soorma-core; reads of soorma-prd at its recorded tags.
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Don't write a decision line of your own. Quote the one in this block.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS: merging and tagging; settings, rulesets and branch protection; any dependency or lockfile change; issue #92 (no edits, no comments; the exception's removal waits for a later block on or after 2027-01-01T21:30Z); the open Dependabot PRs; any soorma-prd change (issue #60 included); removing or stopping any container, image, volume or worktree you did not create; any change to approved design text beyond the MC-NFR-Q4 amendments and pointer notes; raising S2's mem_limit; Code Generation or any other code change."
+**AI Response**: "Recorded. Proceeding with step 2 (rule reload)."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), NFR Requirements; answers MC-NFR-Q1 to Q8 all A
+
+---
+
+## U6 memory-control: rule reload after compaction (RV184 step 2), and the plan re-check
+**Timestamp**: 2026-12-30T07:48:11Z
+**User Input**: (none; RV184 step 2)
+**AI Response**: "Unit Initialization: loaded extension rules for [security-baseline, soorma-platform-invariants, pr-checkpoint, qa-test-cases, tickets] (unit: memory-control), after the context compaction. Also reloaded inception/prd-gap-classification.md and construction/nfr-requirements.md. Re-checked the plan against them. One question changes, so I stop before step 3. MC-NFR-Q6: answer A sets a 1 s p95 target for each act (approve, reject). nfr-requirements.md Step 1.5 says a plane face must never add a property of the other face: a control-plane unit does not get a per-request latency target. MEM §10's control profile (prd.md:1085 at prd-memory-v1.1) holds acts to no latency constraint ('Not a constraint for review'). It names an interactive budget only for retrieval, inspection and the review screen. A's act target is therefore a property the rule forbids adding. The precedence rule says the workflow rules win. My recommendation is option B, which is already in the plan: 1 s p95 targets for the first page of each list and for review, with the acts' p95 measured and reported but given no target. MC-NFR-Q1 A's sentence 'The p95 act duration is measured and reported (MC-NFR-Q6)' still holds under B. No other question changes: Q1's 5 s deadline is a failure bound like U5's NFR-TC-02, not a latency target. Q2 to Q5, Q7 and Q8 stay within the control profile and the rules. No file other than audit.md has been changed this round. The plan, Q8's text and the [Answer] tags are untouched."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), NFR Requirements; stopped before RV184 step 3 on MC-NFR-Q6 (nfr-requirements.md Step 1.5)
+
+---
+
+## U6 memory-control: RV185 received (MC-NFR-Q6 re-decided as B; then RV184 steps 3 to 7)
+**Timestamp**: 2026-12-30T07:51:00Z
+**User Input**: "soorma-core M2, RV185: MC-NFR-Q6 re-decided as B after your rule re-check; then RV184 steps 3 to 7
+
+VERIFIED STATE (review, 2026-12-30)
+- HEAD and origin/dev are 152033cf74d24d49a017042fde6b961ec62461da. Only audit.md is uncommitted (RV184's block, the reload and your Q6 finding).
+- construction/nfr-requirements.md Step 1.5: "Never add a property that belongs to the other face. A control-plane unit does not get a per-request latency target".
+- MEM @ prd-memory-v1.1 :1085 (control profile): human-in-the-loop latency is "Not a constraint" for review; interactive for a human's retrieval, inspection and review screen, with a budget set in technical design.
+- RV184's other answers stand: MC-NFR-Q1 to Q5, Q7 and Q8 A.
+
+MC-NFR-Q6 (the interactive budgets), as in your plan:
+- A) a 1 s p95 target for the list first pages, review and the acts;
+- B) as A, without a target for the acts, whose p95 is measured and reported only;
+- C) A with 500 ms.
+
+HUMAN DECISION: MC-NFR-Q6 B
+
+STEPS
+1. Record this whole block, as sent, in audit.md, as your workflow records input; quote the decision line in your reply. Check that no stray \" appears in what you appended.
+2. RV184 step 3: correct MC-NFR-Q8's text in the plan on disk.
+   - Replace "The Functional Design did not record this" and "amends U5's D-ID-TC-03" with these facts:
+     - BR-MC-50 already gives S2 UPDATE on trace_pins for release, citing U5's BR-TC-24;
+     - U5's D-ID-TC-03 foresees each caller's unit granting its role the pin access it calls (U6 to U9).
+   - State SELECT as an amendment to BR-MC-50, to be recorded at Infrastructure Design.
+3. RV184 step 4: write each answer into its [Answer] tag on disk (Q1 to Q5, Q7, Q8 A from RV184; Q6 B from this block) and set the statuses to Answered. Log each answer in audit.md keyed by its ID, Q6 citing RV185.
+4. RV184 step 5: NFR Requirements Part 2 (construction/nfr-requirements.md). Generate construction/memory-control/nfr-requirements/ (nfr-requirements.md, tech-stack-decisions.md) from the answers and the plan's D-1 to D-10.
+   - Under MC-NFR-Q4 A, amend BR-MC-12, BR-MC-12a and CandidateReview (domain-entities.md), each amendment marked "(MC-NFR-Q4)" with its date. Change nothing else in Functional Design.
+   - Carry to U7: no recall cache; a content bound above 1 MiB re-runs the memory measurement.
+   - Carry to Infrastructure Design: MC-NFR-Q8's grants, including BR-MC-50's SELECT amendment, and restore.test.ts's extension.
+   - If anything is silent or contradictory, stop once, before committing, with every point, most critical first, each with your recommendation and sources.
+5. RV184 step 6: commit the artifacts, the marked Functional Design amendments and the records: for #66, the Co-Authored-By trailer, the message inline (heredoc to git commit -F -), closing_keywords.py on it. Push to dev. Report the CI run ID from gh run list --commit output, listing again if it prints []. A failing run is a stop.
+6. RV184 step 7: stop at nfr-requirements.md's standardized 2-option completion message, with:
+   - the extension compliance summary (security baseline per rule; invariants per invariant);
+   - the commit SHA and run ID;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer (the review's standing clause).
+- A change to earlier approved work, beyond the MC-NFR-Q4 amendments, is a stop (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Copy every timestamp, SHA, run ID and URL from the output of the command that produced it (the review's).
+- Every command runs in the foreground, Bash timeout 600000. Use bash for anything with parameter modifiers or exit codes (the review's).
+- Commits say "for #N" and never a closing keyword (CLAUDE.md, Closing Keywords).
+- Use absolute paths, or cd into /Users/amit/ws/github/soorma-ai/soorma-core in each command. Your scratch folder is /tmp/gen-69e9931b/.
+- Network allowed: git fetch and push to origin (soorma-core); gh run list, view and watch for soorma-ai/soorma-core; reads of soorma-prd at its recorded tags.
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Don't write a decision line of your own. Quote the one in this block.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS: merging and tagging; settings, rulesets and branch protection; any dependency or lockfile change; issue #92 (no edits, no comments; the exception's removal waits for a later block on or after 2027-01-01T21:30Z); the open Dependabot PRs; any soorma-prd change (issue #60 included); removing or stopping any container, image, volume or worktree you did not create; any change to approved design text beyond the MC-NFR-Q4 amendments and pointer notes; raising S2's mem_limit; Code Generation or any code change."
+**AI Response**: "Recorded. Proceeding with RV184 steps 3 to 7."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), NFR Requirements; MC-NFR-Q6 B
+
+---
+
+## U6 memory-control: NFR Requirements answers logged; MC-NFR-Q8 framing corrected (RV184 steps 3, 4 via RV185)
+**Timestamp**: 2026-12-30T07:51:53Z
+**User Input**: (none; RV184's and RV185's decision lines, recorded above)
+**AI Response**: "Answers written into construction/working/memory-control-nfr-requirements-plan.md, statuses set to Answered:
+- MC-NFR-Q1: A (RV184). A 5 s deadline over the whole act, one attempt; a second act on the same candidacy waits on the lock, then answers 409 not_a_candidate; a deadlock is 503.
+- MC-NFR-Q2: A (RV184). Approval and rejection reach recall at zero after commit; no-recall-cache constraint carried to U7.
+- MC-NFR-Q3: A (RV184). Every U6 list: limit 1 to 512, absent means 512, and at most 4 MiB serialized, at least one item; cursor 1 to 512 characters.
+- MC-NFR-Q4: A (RV184). At most 64 citations per record; review renders reached spans up to 4 MiB serialized, at least one; further reached citations returned as references marked over_budget, read through readTraces. Amends BR-MC-12, 12a and CandidateReview, marked (MC-NFR-Q4).
+- MC-NFR-Q5: A (RV184). Review shares S2's one trace-read permit (1 s wait, then 503); S2's peak measured at Code Generation against 230.4 MiB, mem_limit never raised; 1 MiB content as the measurement input; a U7 content bound above 1 MiB re-runs the measurement.
+- MC-NFR-Q6: B (RV185, re-decided after the rule re-check; RV184 had answered A). 1 s p95 targets for list first pages and review; the acts' p95 measured and reported, no target.
+- MC-NFR-Q7: A (RV184). The sweep at S2 start, then every 60 s after the previous pass ends; at most 64 per pass, SKIP LOCKED, one transaction each.
+- MC-NFR-Q8: A (RV184). restore.test.ts extended for U6's five tables and grants; S2 gets SELECT, UPDATE on trace_pins for release.
+Q8's text corrected as RV184 step 3 and RV185 step 2 state. The grant is foreseen: BR-MC-50 (business-rules.md:114) already gives S2 UPDATE on trace_pins for release, citing U5's BR-TC-24, and U5's D-ID-TC-03 (trace-control infrastructure-design.md:26) foresees each caller's unit granting its role the pin access it calls (U6 to U9). New is SELECT, which releasePins' WHERE and RETURNING need (packages/trace/src/sql.ts:197 to :201): an amendment to BR-MC-50, recorded at Infrastructure Design. The plan's N5 is checked."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), NFR Requirements; answers logged by ID
+
+---
+
+## U6 memory-control: NFR Requirements Part 2 drafted; stopped before committing on one silent point (RV184 step 5 via RV185)
+**Timestamp**: 2026-12-30T07:56:44Z
+**User Input**: (none; RV185 step 4)
+**AI Response**: "Drafted, uncommitted:
+- construction/memory-control/nfr-requirements/nfr-requirements.md (NFR-MC-01 to 23; carried to U7 and to Infrastructure Design; security per clause; invariants; L1 re-check);
+- tech-stack-decisions.md (T-MC-01 to 12; no new dependency);
+- the three MC-NFR-Q4 amendments, each marked 'Amended (MC-NFR-Q4), 2026-12-30': BR-MC-12, BR-MC-12a (business-rules.md:42, :43) and CandidateReview (domain-entities.md:123). Nothing else in Functional Design was changed.
+One silent point stops the round before the commit (RV185 step 4).
+MC-NFR-B1: what review returns for a reached citation whose span renderSpans omits because it is not recorded in E. reachesSpan reads nothing in M2 (packages/trace/src/reach.ts:24 to :35), so reaching a span does not mean it exists. MC-NFR-Q4 A's markers name only unreached and over_budget. In M2 the case cannot occur: openCandidacy checks each citation is recorded (BR-MC-41), pins hold the spans, no role may delete an item, and removal and expiry are Out. My recommendation: a third open-enum value, not_recorded, so the shape still holds once removal (FR-023) or expiry arrives. Alternatives: answer 503 unavailable for the inconsistency, or return the reference with neither item nor marker.
+Decided as technology and recorded in nfr-requirements.md section 3:
+- MC-NFR-B2: rendering order by (trace, span);
+- MC-NFR-B3: the measurement's two phases;
+- MC-NFR-B4: the act's deadline passing during the seam is 503 with nothing recorded;
+- MC-NFR-B5: the 64-citation bound recorded at NFR-MC-10, with BR-MC-40 not edited.
+Also corrected a citation, in the artifact and in the plan: the statement timeout is store.ts:23 (STATEMENT_TIMEOUT_MS), not :4."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), NFR Requirements Part 2; stopped before commit, awaiting MC-NFR-B1
+
+---
+
+## U6 memory-control: RV186 received (MC-NFR-B1 decided as A; apply, commit NFR Requirements, stop at the completion message)
+**Timestamp**: 2026-12-30T08:03:26Z
+**User Input**: "soorma-core M2, RV186: MC-NFR-B1 decided as A; apply it, commit NFR Requirements for #66, stop at the completion message
+
+Verified state (the review's own checks):
+- HEAD and origin/dev are 152033cf74d24d49a017042fde6b961ec62461da; nothing of RV185's round is committed.
+- The working tree holds exactly: audit.md; functional-design/business-rules.md (BR-MC-12, BR-MC-12a amended, marked "Amended (MC-NFR-Q4), 2026-12-30"); functional-design/domain-entities.md (CandidateReview, same mark); untracked construction/memory-control/nfr-requirements/ (nfr-requirements.md, tech-stack-decisions.md).
+- The plan's [Answer] tags on disk: MC-NFR-Q1 to Q5, Q7, Q8 A (RV184); Q6 B (RV185); all Answered.
+- Audit entries 07:51:00Z, 07:51:53Z and 07:56:44Z exist at the bottom of audit.md.
+- MEM FR-023 is "Governed removal" at prd-memory-v1.1 (requirements/prd.md:1787).
+
+HUMAN DECISION: MC-NFR-B1 A
+
+Steps:
+1. Append an audit entry for RV186 to the bottom of audit.md, with the timestamp from date -u, the block's text as received, and the decision logged by ID (MC-NFR-B1: A). The entry cites the human's answer as given on the decision line.
+2. Apply MC-NFR-B1 A: a reached citation whose span renderSpans omits, because it is not recorded in E, is returned as its reference with notRendered: not_recorded, a third value of the open enum. Replace every "MC-NFR-B1, open" note with this, citing (MC-NFR-B1 A, RV186):
+   - BR-MC-12 (business-rules.md:42), inside its existing MC-NFR-Q4 amendment; add the test case "a reached citation not recorded in E: its reference with not_recorded" to its test column.
+   - CandidateReview (domain-entities.md:123), inside its existing amendment.
+   - nfr-requirements.md: NFR-MC-11, the B1 row in section 3 (mark it Resolved), the "B1 is open" line (:90), and the L1 re-check summary (:172).
+   Change nothing else in Functional Design.
+3. Re-read the changed lines and the whole nfr-requirements.md once. Confirm that no "open" note for B1 remains (grep -n "MC-NFR-B1" across the initiative), and that no per-request latency target is set on the acts.
+4. Commit on dev. Commit only those files: audit.md, the two functional-design files, construction/memory-control/nfr-requirements/, and aidlc-state.md if the stage's progress changes it. Nothing under working/.
+   - The message is inline (heredoc to git commit -F -) and refers to "for #66", with no closing keyword in any form. End it with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+   - Push to origin dev. Wait in the foreground for the CI run on the new SHA (Bash timeout 600000; one more watch if it times out). Report the run ID and each job's conclusion, the image job included.
+5. Mark the plan's checkboxes for the work done. Log the completion prompt in audit.md, then present NFR Requirements' standardized 2-option completion message from construction/nfr-requirements.md, and STOP. The next stage after approval is Infrastructure Design (NFR Design is SKIP, MC-Q13 A).
+
+Report: the commit SHA, origin/dev, the CI run ID and its jobs, git diff --stat 152033c..HEAD, and the exact lines changed for B1.
+
+Stop conditions: CI red; any change needed outside the files named in step 4; any further point the design leaves silent. Stop and report, recommending with reasons.
+
+Standing constraints:
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Out of bounds:
+  - merging and tagging;
+  - settings, rulesets and branch protection;
+  - removing or stopping any container, image, volume or worktree you did not create;
+  - any change to approved design text beyond pointer notes or the named amendments;
+  - raising S2's mem_limit;
+  - the open Dependabot PRs;
+  - any soorma-prd change;
+  - issue #92 edits;
+  - dependency changes.
+- Your scratch folder is /tmp/gen-69e9931b/; the reviewer's (/tmp/rv-949bf0e0/) is not yours."
+**AI Response**: "Recorded. Decision logged by ID: MC-NFR-B1: A (RV186, 'HUMAN DECISION: MC-NFR-B1 A'). Applying it next."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), NFR Requirements; MC-NFR-B1 A
+
+---
+
+## U6 memory-control: MC-NFR-B1 A applied; artifacts re-read (RV186 steps 2, 3)
+**Timestamp**: 2026-12-30T08:04:35Z
+**User Input**: (none; RV186 steps 2 and 3)
+**AI Response**: "Applied MC-NFR-B1 A. A reached citation whose span renderSpans omits, because it is not recorded in E, is returned as its reference with notRendered: not_recorded, a third value of the open enum. Each place cites (MC-NFR-B1 A, RV186):
+- BR-MC-12 (business-rules.md:42), inside its MC-NFR-Q4 amendment; its test column gains 'a reached citation not recorded in E: its reference with not_recorded';
+- CandidateReview (domain-entities.md:123), inside its amendment, worded as 'unreached (...), over_budget (...) or not_recorded (...)';
+- nfr-requirements.md: NFR-MC-11 (its verification now names the three markers), the B1 row in section 3 (Resolved), the line after that table (:90), and the L1 re-check (:172).
+Re-read the whole of nfr-requirements.md and the changed Functional Design lines. A grep of the initiative for MC-NFR-B1 finds no open note outside working/ and audit.md: every hit cites the resolution, and the remaining 'open' matches are 'open enum'. No per-request latency target is set on the acts: NFR-MC-14 reports their p95 with no target (MC-NFR-Q6 B), and section 1 says so. Nothing else in Functional Design changed. aidlc-state.md records the stage's progress: NFR Requirements answered, artifacts written, awaiting approval."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), NFR Requirements Part 2
+
+---
+
+## U6 memory-control: NFR Requirements committed; completion prompt (RV186 steps 4, 5)
+**Timestamp**: 2026-12-30T08:08:45Z
+**User Input**: (none; RV186 steps 4 and 5)
+**AI Response**: "Committed b35281c7ffc25b7febc3c9d0c3629a6b36065f13 on dev (for #66; closing_keywords.py exit 0, as written and joined), pushed; origin/dev b35281c7ffc25b7febc3c9d0c3629a6b36065f13. CI run 52708492414: success. Build, check, and test: success; Changed files: success; SBOM, Dependency review and the image job: skipped (only aidlc-docs/ changed). Plan N6 to N8 checked. Presenting NFR Requirements' 2-option completion message: Request Changes, or Continue to Next Stage, which is Infrastructure Design (NFR Design SKIP, MC-Q13 A). Stopping for approval."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), NFR Requirements Step 7; awaiting approval
+
+---
+
+## U6 memory-control: RV187 received (NFR Requirements approved; Infrastructure Design Part 1)
+**Timestamp**: 2026-12-30T08:14:10Z
+**User Input**: "soorma-core M2, RV187: U6 NFR Requirements approved; record it, then Infrastructure Design Part 1 (plan and questions) for #66
+
+VERIFIED STATE (review, 2026-12-30)
+- origin/dev is b35281c7ffc25b7febc3c9d0c3629a6b36065f13. CI run 52708492414 on that SHA: success. Build, check, and test: success. The image job was skipped (aidlc-docs only).
+- Commit b35281c: "for #66"; trailer present; closing_keywords.py found nothing.
+- git status shows only audit.md modified: your 08:08:45Z completion-prompt entry.
+- No open MC-NFR-B1 note remains outside working/ and audit.md.
+- The human approved through the review's structured question, choosing "Approve NFR Requirements".
+
+HUMAN DECISION: Approve NFR Requirements
+
+STEPS
+1. Record this whole block, as sent, as your workflow records input (audit.md, appended at the bottom, timestamp from date -u). Quote the decision line in your reply.
+2. Record the approval per construction/nfr-requirements.md's approval and progress steps: mark U6 NFR Requirements complete in aidlc-state.md with the approval timestamp, and NFR Design as SKIP (MC-Q13 A).
+3. Commit audit.md and aidlc-state.md on dev for #66, and push.
+   - The message is inline (heredoc to git commit -F -), says "for #66" with no closing keyword in any form, and ends with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+   - Wait in the foreground for the CI run on the new SHA. Report the run ID and each job's conclusion.
+4. Infrastructure Design Part 1. First read in full the stage rule file .aidlc-rule-details/construction/infrastructure-design.md (in soorma-aidlc), and the enabled extensions' rules as Unit Initialization loads them.
+   Then run its Steps 1 to 4 for U6 memory-control:
+   - analyze the unit's design artifacts;
+   - write the plan with questions to construction/working/memory-control-infrastructure-design-plan.md (git-ignored).
+   Read U5 trace-control's and U4 trace-data's infrastructure-design.md and deployment-architecture.md as the precedent for layout and depth.
+   The plan must cover at least what nfr-requirements.md section 6 carries:
+   - BR-MC-50's grants, with the SELECT on trace_pins as an amendment to BR-MC-50 (NFR-MC-08; D-ID-TC-03 foresees each caller's unit granting its role);
+   - the restore.test.ts extension, as a foreseen test change for Code Generation (NFR-MC-07);
+   - U6's migration and table placement on S2's store;
+   - the release sweep's process placement in S2 (NFR-MC Q7 A);
+   - S2's memory bound of 230.4 MiB with mem_limit 256m unchanged.
+   Every question gets your recommendation, with reasoning and sources, marked as yours. Where the design already decides a point, cite it instead of asking.
+5. Log the questions in audit.md (they may stay uncommitted until the next commit), and stop for the answers (Step 5). Do not generate artifacts.
+
+Report: the commit SHA and CI run (step 3); the plan's path and line count; each question with its ID, options and your recommendation; anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer. Read the whole stage's inputs first, collect every open point, and stop once, most critical first (the review's).
+- A change to approved design text beyond pointer notes is a stop. The BR-MC-50 SELECT amendment is foreseen, but it is written only after its answer, in Part 2 (the review's).
+- A failing CI run is a stop; fix it, never rerun it until it passes (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Every timestamp, SHA and run ID is copied from the output of the command that produced it (the review's).
+- Every command runs in the foreground, Bash timeout 600000 (the review's).
+- The report lists anything decided without asking (the review's).
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Your scratch folder is /tmp/gen-69e9931b/; the reviewer's (/tmp/rv-949bf0e0/) is not yours.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS:
+- merging and tagging;
+- settings, rulesets and branch protection;
+- removing or stopping any container, image, volume or worktree you did not create;
+- any change to approved design text beyond pointer notes;
+- raising S2's mem_limit;
+- the open Dependabot PRs;
+- any soorma-prd change;
+- issue #92 edits;
+- dependency changes;
+- code changes (design stage only)."
+**AI Response**: "Recorded. Recording the approval next (NFR Requirements APPROVED 2026-12-30T08:14:10Z, RV187), then Infrastructure Design Part 1."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), NFR Requirements approval; Infrastructure Design Part 1
+
+---
+
+## U6 memory-control: NFR Requirements approval recorded (RV187 step 2)
+**Timestamp**: 2026-12-30T08:14:44Z
+**User Input**: "HUMAN DECISION: Approve NFR Requirements" (RV187, recorded above)
+**AI Response**: "Recorded per construction/nfr-requirements.md Step 9. aidlc-state.md now has U6 NFR Requirements APPROVED 2026-12-30T08:14:10Z (RV187; commit b35281c, CI run 52708492414 success) and NFR Design SKIP (MC-Q13 A), both checked; the next stage is Infrastructure Design. Committing audit.md and aidlc-state.md for #66."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), NFR Requirements APPROVED
+
+---
+
+## U6 memory-control: Infrastructure Design Part 1, plan and questions (RV187 steps 3 to 5)
+**Timestamp**: 2026-12-30T08:22:51Z
+**User Input**: (none; RV187 steps 3 to 5)
+**AI Response**: "Approval records committed as aef54c4b26177c26009e155ce493b5bd1bcd2a4b (for #66; closing_keywords.py exit 0, as written and joined) and pushed. CI run 52709934922: success. Build, check, and test: success; Changed files: success; Dependency review, SBOM and the image job: skipped (aidlc-docs only).
+Read in full .aidlc-rule-details/construction/infrastructure-design.md. The five enabled extensions' rules are in this session's context from the RV184 reload (07:48:11Z); there has been no compaction since. Read U5's plan and infrastructure-design.md as the precedent, and what U6 touches as merged.
+Wrote construction/working/memory-control-infrastructure-design-plan.md (git-ignored, 253 lines). Questions, most critical first, each with my recommendation:
+- MC-ID-Q1: how NFR-MC-13's memory measurement gets candidates before U7. Nothing on the stack can create a candidate until U7's proposeCandidate: openCandidacy has no surface, E's store publishes no host port, and the fixture rule forbids raw SQL. Options: A, a seeding entrypoint in S2's image run through e-migrate; B, a throwaway measurement container; C, the review phases move to U7's Code Generation, with U6 measuring idle and the list phases and a pointer note on NFR-MC-13; D, the test harness. Recommendation: C.
+- MC-ID-Q2: S2's grants. Recommendation: A, column-level UPDATE on the settling columns and on trace_pins (released_at), with table-level SELECT; restore.test.ts:248 stays refused, recorded by a pointer note on NFR-MC-08.
+- MC-ID-Q3: S5 grants for U7 (BR-MC-51). Recommendation: A, none at U6.
+- MC-ID-Q4: U6's events, rules and panels; the Functional Design names none. Recommendation: A, five events and three rules.
+- MC-ID-Q5: smoke. Recommendation: A, register smoke-{run} per run and environment, grant memory:approve, then list the empty pages.
+- MC-ID-Q6: accept proposals P-01 to P-12 as written. Recommendation: A.
+Recorded, not asked:
+- D-1: mem_limit 256m unchanged, 230.4 MiB a stop; my estimate about 206 MiB.
+- D-2: the sweep inside each S2 process, as a self-rescheduling timer started after the start-up checks and stopped at shutdown.
+- D-3: 0010 in env-store's single sequence, applied by e-migrate and e2-migrate.
+- D-4: no stack:outage case.
+- D-5: no CI job change.
+Found while reading, as foreseen test changes in P-05:
+- T-5: plane-role.test.ts:271 to :275 pins S2's exact trace-table grants;
+- T-7: trace-control.test.ts:305 asserts S2 has nothing on trace_pins;
+- T-8: control-grants.test.ts runs release as the owner and uses S2's role as its control.
+All three change with BR-MC-50's grant, which D-ID-TC-03 foresees. No artifacts generated. Stopping for answers (Step 5)."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), Infrastructure Design Part 1; awaiting MC-ID-Q1 to Q6
+
+---
+
+## U6 memory-control: the human's question on P-01 to P-12 (logged late)
+**Timestamp**: 2026-12-30T08:29:20Z (logged at this time; asked after the 08:22:51Z entry, when the session had no Bash to read the clock or append)
+**User Input**: "what is p-01 to p-12 related to question 6"
+**AI Response**: "Explained that P-01 to P-12 are the plan's twelve proposals (section 4): migration 0010; the tables, keys and CHECKs; the indexes; S2's grants; the tests and foreseen test changes T-1 to T-12; S2's image; the sweep's wiring; the README and docs test; monitoring; smoke; the memory measurement; and shared-infrastructure.md section 6. Each follows a pattern U4 or U5 set, so MC-ID-Q6 asks to accept them as a set. P-04, P-09, P-10 and P-11 take their content from MC-ID-Q2 to Q5, and P-07's failure event comes from MC-ID-Q4. Recommendation unchanged: A. Said the question could not be logged then for lack of Bash."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), Infrastructure Design Part 1; a clarification, no decision
+
+---
+
+## U6 memory-control: RV188 received (Infrastructure Design answers; Part 2)
+**Timestamp**: 2026-12-30T08:29:20Z
+**User Input**: "soorma-core M2, RV188: U6 Infrastructure Design answers (MC-ID-Q1 C; Q2 to Q6 A); Part 2, commit for #66, stop at the completion message
+
+VERIFIED STATE (review, 2026-12-30)
+- origin/dev is aef54c4b26177c26009e155ce493b5bd1bcd2a4b; CI run 52709934922 on that SHA: success. Its message has no closing keyword, and the trailer is present.
+- git status shows only audit.md modified: your 08:22:51Z plan entry.
+- The plan construction/working/memory-control-infrastructure-design-plan.md is on disk at 253 lines, with MC-ID-Q1 to Q6 Awaiting Answer.
+- packages/trace/src/sql.ts:197 to :201: releasePins writes only released_at; its WHERE and RETURNING need SELECT.
+- The human answered through the review's structured questions.
+
+HUMAN DECISION: MC-ID-Q1 C; MC-ID-Q2 A; MC-ID-Q3 A; MC-ID-Q4 A; MC-ID-Q5 A; MC-ID-Q6 A
+
+STEPS
+1. Record this whole block, as sent, as your workflow records input (audit.md, appended at the bottom, timestamp from date -u). Quote the decision line in your reply, and log each answer by its ID.
+2. Write each answer after its [Answer]: tag in the plan, and set each status to Answered. Then run Step 5 of construction/infrastructure-design.md: analyze the answers for ambiguity. If any remains, stop and ask, with your recommendation.
+3. Run Step 6: generate construction/memory-control/infrastructure-design/ (infrastructure-design.md, deployment-architecture.md), in U5 trace-control's layout. It covers P-01 to P-12 as answered, D-1 to D-5, and the foreseen test changes, T-5, T-7 and T-8 included, citing D-ID-TC-03.
+4. Approved text: make only these changes, each marked "(MC-ID-Qn, RV188), 2026-12-30".
+   - BR-MC-50: the amendment NFR-MC-08 foresees (SELECT on trace_pins), written as MC-ID-Q2 A's column-level grants.
+   - NFR-MC-08: a pointer note for MC-ID-Q2 A (UPDATE (released_at) only; restore.test.ts:248 stays refused).
+   - NFR-MC-13: a pointer note for MC-ID-Q1 C. U6's Code Generation measures S2 idle and the list phases. The review phases (four concurrent reviews, 64 reached citations, 1 MiB content, the two phases of MC-NFR-B3, the 230.4 MiB stop) run at U7's Code Generation, as soon as proposeCandidate exists, before U7's own measurement.
+   - nfr-requirements.md §5 (carried to U7): add that item. U7's Code Generation does not complete until those phases are measured and reported.
+   Anything else in approved text that would need to change is a stop.
+5. Re-read every changed or new file once in full. Commit on dev for #66 and push.
+   - Commit audit.md, aidlc-state.md if the stage's progress changes it, the new infrastructure-design/ folder, and the files in step 4. Nothing under working/.
+   - The message is inline (heredoc to git commit -F -), says "for #66" with no closing keyword in any form, and ends with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+   - Wait in the foreground for the CI run on the new SHA, and report the run ID and each job's conclusion.
+6. Mark the plan's checkboxes. Log the completion prompt in audit.md, then present Step 7's standardized 2-option completion message, with the extension compliance summaries (security-baseline per clause, invariants). Name the stage that actually runs next per the ordering rules (qa-test-cases, then pr-checkpoint's design PR gate, then Code Generation), and stop for approval.
+
+Report: the commit SHA, origin/dev, the CI run ID and its jobs, git diff --stat aef54c4..HEAD, the exact text of each step 4 change, and anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer. Collect every open point and stop once, most critical first (the review's).
+- A change to earlier approved code or tests is a stop unless foreseen. T-5, T-7 and T-8 are foreseen by D-ID-TC-03, and they are changed only at Code Generation (the review's).
+- A failing CI run is a stop; fix it, never rerun it until it passes (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Every timestamp, SHA and run ID is copied from the output of the command that produced it (the review's).
+- Every command runs in the foreground, Bash timeout 600000 (the review's).
+- The report lists anything decided without asking (the review's).
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Your scratch folder is /tmp/gen-69e9931b/; the reviewer's (/tmp/rv-949bf0e0/) is not yours.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS:
+- merging and tagging;
+- settings, rulesets and branch protection;
+- removing or stopping any container, image, volume or worktree you did not create;
+- any change to approved design text beyond step 4's named changes;
+- raising S2's mem_limit;
+- the open Dependabot PRs;
+- any soorma-prd change;
+- issue #92 edits;
+- dependency changes;
+- code and test changes (design stage only)."
+**AI Response**: "Recorded. Answers by ID: MC-ID-Q1: C; MC-ID-Q2: A; MC-ID-Q3: A; MC-ID-Q4: A; MC-ID-Q5: A; MC-ID-Q6: A (RV188). Writing them into the plan, then Step 5's ambiguity check."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), Infrastructure Design; answers MC-ID-Q1 C, Q2 to Q6 A
+
+---
+
+## U6 memory-control: answers written; Step 5 finds two open points; stopped before Step 6 (RV188 step 2)
+**Timestamp**: 2026-12-30T08:30:35Z
+**User Input**: (none; RV188 step 2)
+**AI Response**: "Wrote MC-ID-Q1 C and MC-ID-Q2 to Q6 A into the plan's [Answer] tags, statuses set to Answered, and checked I4. Step 5 of construction/infrastructure-design.md leaves two points open, both from MC-ID-Q1 C. I stop before Step 6; nothing generated and no approved text changed.
+- P1 (more critical): which list phases U6's Code Generation can measure. MC-ID-Q1 C says U6 measures S2 idle and the list phases, with 512-item pages. But before U7 only the domain list can be filled, by registering 512 domains through S2, and a domain is never deleted (BR-MC-03). The candidate list and the approval history stay empty until proposeCandidate and an act exist. NFR-MC-13 itself names no list phase; option C's text added them. Options: A, U6 measures idle and one domain-list phase of 512 domains registered through S2, and the candidate-list and history phases join the review phases at U7; B, U6 measures idle only, and every list phase goes to U7; C, U6 measures idle and the domain list, and no candidate-list or history phase is measured anywhere. Recommendation: A, the most of the human's answer that can run at U6, through the real path; the cost is 512 permanent rows on a local stack.
+- P2: the content-bound carry. nfr-requirements.md:133 (section 5) and NFR-MC-13's own sentence say a content bound above 1 MiB re-runs the measurement before U7's Code Generation. Under MC-ID-Q1 C the review phases first run at U7's Code Generation, so there is nothing to re-run before it. RV188 step 4 does not name this item, so changing it is a stop. Options: A, a pointer note on the :133 item, inside the NFR-MC-13 note step 4 names, saying the review phases at U7 use the larger of 1 MiB and U7's content bound, so no separate re-run; B, leave both sentences as approved. Recommendation: A, so the carried item says what U7 must do."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), Infrastructure Design Step 5; stopped, awaiting P1 and P2
+
+---
+
+## U6 memory-control: RV189 received (MC-ID-P1 B, P2 A; continue Infrastructure Design Part 2)
+**Timestamp**: 2026-12-30T08:34:38Z
+**User Input**: "soorma-core M2, RV189: MC-ID-P1 B and P2 A; continue U6 Infrastructure Design Part 2 from RV188 step 3, commit for #66, stop at the completion message
+
+VERIFIED STATE (review, 2026-12-30)
+- HEAD and origin/dev are aef54c4b26177c26009e155ce493b5bd1bcd2a4b; git status shows only audit.md modified (your RV188 entries, 08:29:20Z and 08:30:35Z).
+- The plan construction/working/memory-control-infrastructure-design-plan.md has MC-ID-Q1 C and Q2 to Q6 A written, all Answered.
+- BR-MC-03 (business-rules.md:28): knowledge_domains rows are never deleted.
+- nfr-requirements.md:133 reads "A content bound above 1 MiB re-runs NFR-MC-13's memory measurement before U7's Code Generation".
+- The human answered both points through the review's structured questions.
+
+HUMAN DECISION: MC-ID-P1 B; MC-ID-P2 A
+
+STEPS
+1. Record this whole block, as sent, as your workflow records input (audit.md, appended at the bottom, timestamp from date -u). Quote the decision line in your reply, and log each answer by its ID.
+2. Write MC-ID-P1 and P2, with their options and answers, into the plan, under MC-ID-Q1.
+3. Continue from RV188's step 3 (generate construction/memory-control/infrastructure-design/), with RV188's step 4 replaced by these changes to approved text, each marked "(MC-ID-Qn or Pn, RV188/RV189), 2026-12-30":
+   - BR-MC-50: the amendment NFR-MC-08 foresees (SELECT on trace_pins), written as MC-ID-Q2 A's column-level grants.
+   - NFR-MC-08: a pointer note for MC-ID-Q2 A (UPDATE (released_at) only; restore.test.ts:248 stays refused).
+   - NFR-MC-13: a pointer note for MC-ID-Q1 C with MC-ID-P1 B. U6's Code Generation measures S2 idle only. Every list phase and the review phases (four concurrent reviews, 64 reached citations, the two phases of MC-NFR-B3, the 230.4 MiB stop) run at U7's Code Generation, as soon as proposeCandidate exists, before U7's own measurement. The content used is the larger of 1 MiB and U7's content bound (MC-ID-P2 A).
+   - nfr-requirements.md §5, carried to U7. Add the item: U7's Code Generation does not complete until those phases are measured and reported. Put a pointer note on the :133 item (MC-ID-P2 A): no separate re-run, because U7's first run uses the larger bound.
+   Anything else in approved text that would need to change is a stop.
+4. Then RV188's steps 5 and 6 as written:
+   - re-read every changed or new file in full;
+   - commit on dev for #66 and push: the message inline, no closing keyword, the Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com> trailer, nothing under working/;
+   - wait for CI in the foreground;
+   - mark the checkboxes, log the completion prompt, and present Step 7's 2-option completion message with the compliance summaries and the stage that actually runs next.
+   Stop for approval.
+
+Report: the commit SHA, origin/dev, the CI run ID and its jobs, git diff --stat aef54c4..HEAD, the exact text of each step 3 change, and anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer. Collect every open point and stop once, most critical first (the review's).
+- A change to earlier approved code or tests is a stop unless foreseen. T-5, T-7 and T-8 are foreseen by D-ID-TC-03, and they are changed only at Code Generation (the review's).
+- A failing CI run is a stop; fix it, never rerun it until it passes (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Every timestamp, SHA and run ID is copied from the output of the command that produced it (the review's).
+- Every command runs in the foreground, Bash timeout 600000 (the review's).
+- The report lists anything decided without asking (the review's).
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Your scratch folder is /tmp/gen-69e9931b/; the reviewer's (/tmp/rv-949bf0e0/) is not yours.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS:
+- merging and tagging;
+- settings, rulesets and branch protection;
+- removing or stopping any container, image, volume or worktree you did not create;
+- any change to approved design text beyond step 3's named changes;
+- raising S2's mem_limit;
+- the open Dependabot PRs;
+- any soorma-prd change;
+- issue #92 edits;
+- dependency changes;
+- code and test changes (design stage only)."
+**AI Response**: "Recorded. Answers by ID: MC-ID-P1: B (U6's Code Generation measures S2 idle only; every list phase and the review phases run at U7's Code Generation); MC-ID-P2: A (a pointer note on the content-bound carry: U7's first run uses the larger of 1 MiB and U7's content bound, so no separate re-run) (RV189). Continuing Part 2."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), Infrastructure Design Part 2; MC-ID-P1 B, P2 A
+
+---
+
+## U6 memory-control: Infrastructure Design Part 2 artifacts; one conflict reported (RV189 steps 2 to 4)
+**Timestamp**: 2026-12-30T08:39:12Z
+**User Input**: (none; RV189 steps 2 to 4)
+**AI Response**: "Wrote MC-ID-P1 (B) and MC-ID-P2 (A), with their options, into the plan under MC-ID-Q1. Generated construction/memory-control/infrastructure-design/infrastructure-design.md (D-ID-MC-01 to 12; sections 1 to 16) and deployment-architecture.md, in U5's layout. They cover P-01 to P-12 as answered, the plan's D-1 to D-5, and the foreseen test changes T-1 to T-12, with T-5, T-7 and T-8 citing D-ID-TC-03.
+Approved text, each change marked:
+- BR-MC-50, amended (MC-ID-Q2, RV188): SELECT on trace_pins, and column-level UPDATE on memory_records, memory_candidacies and trace_pins (released_at);
+- NFR-MC-08, pointer note (MC-ID-Q2): restore.test.ts:248 stays refused;
+- NFR-MC-13, pointer note (MC-ID-Q1, P1, P2): U6 measures S2 idle only; every list phase and the review phases run at U7's Code Generation, with content the larger of 1 MiB and U7's bound;
+- nfr-requirements.md section 5: a pointer note on the content-bound item (MC-ID-P2), and a new item saying U7's Code Generation does not complete until those phases are measured and reported.
+Nothing else in approved text changed.
+Decided as technology, recorded in section 14:
+- MC-ID-B1: idle is measured by stack:control-memory as merged; its U5 phases run and are reported too, under U5's 230.4 MiB stop;
+- MC-ID-B2: the events' fields;
+- MC-ID-B3: BR-MC-50's settling columns.
+Conflict reported, as the precedence rule says. P-12, accepted under MC-ID-Q6 A, and the stage rule's Step 6 ('If shared infrastructure: Create shared-infrastructure.md') call for U6's section 6 in construction/shared-infrastructure.md. RV188 step 5's commit list (audit.md, aidlc-state.md, the infrastructure-design folder, step 4's files) does not name it. Section 6 is written on disk and left uncommitted for the human's decision; the commit carries only the named files. Re-read every changed file and checked every table's column count. aidlc-state.md records Infrastructure Design answered, artifacts written, awaiting approval."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), Infrastructure Design Part 2
+
+---
+
+## U6 memory-control: Infrastructure Design committed; completion prompt (RV189 step 4)
+**Timestamp**: 2026-12-30T08:44:26Z
+**User Input**: (none; RV189 step 4)
+**AI Response**: "Committed 8f6e329733bb848876a681ba86a6282cbe2c66f8 on dev (for #66; closing_keywords.py exit 0, as written and joined), pushed; origin/dev 8f6e329733bb848876a681ba86a6282cbe2c66f8. CI run 52713730150: success. Changed files: success; Build, check, and test: success; Dependency review, SBOM and the image job: skipped (aidlc-docs only). Plan I5 to I7 checked. construction/shared-infrastructure.md section 6 is written and uncommitted, pending the human's decision on the conflict reported at 08:39:12Z. Presenting Infrastructure Design's 2-option completion message. The next stage is QA enrichment (qa-test-cases section 2.6), then the Construction Design PR gate (pr-checkpoint), then Code Generation. Stopping for approval."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), Infrastructure Design Step 7; awaiting approval
+
+---
+
+## U6 memory-control: RV190 received (Infrastructure Design approved with §6; QA enrichment)
+**Timestamp**: 2026-12-30T08:47:45Z
+**User Input**: "soorma-core M2, RV190: U6 Infrastructure Design approved with §6; record and commit it, then QA enrichment for #66, stop before the design PR gate
+
+VERIFIED STATE (review, 2026-12-30)
+- origin/dev is 8f6e329733bb848876a681ba86a6282cbe2c66f8. CI run 52713730150 on that SHA: success. Its message has no closing keyword, and the trailer is present.
+- git status shows only audit.md (your completion-prompt entry) and construction/shared-infrastructure.md (§6, 15 lines added, none removed).
+- restore.test.ts:246 is SELECT on trace_pins (leaves S2's denied list); :248 is UPDATE trace_pins SET citing_id (stays refused), as the NFR-MC-08 note says.
+- The human approved through the review's structured question, choosing "Approve, commit §6".
+
+HUMAN DECISION: Approve, commit §6
+
+STEPS
+1. Record this whole block, as sent, as your workflow records input (audit.md, appended at the bottom, timestamp from date -u). Quote the decision line in your reply.
+2. Record the approval per construction/infrastructure-design.md Step 9: mark U6 Infrastructure Design APPROVED in aidlc-state.md, with the timestamp and commit 8f6e329.
+3. Commit audit.md, aidlc-state.md and construction/shared-infrastructure.md on dev for #66, and push.
+   - The message is inline (heredoc to git commit -F -), says "for #66" with no closing keyword in any form, and ends with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+   - Wait in the foreground for the CI run on the new SHA, and report its ID and each job's conclusion.
+4. QA enrichment for U6, as a distinct announced step (qa-test-cases.md §2.6). Read qa-test-cases.md §2 in full first, then run its gates and workflow (§2.2 to §2.13). U5's enrichment is the precedent for form and depth (aidlc-state.md, RV142).
+   - Sources: construction/memory-control/functional-design/, nfr-requirements/ and infrastructure-design/.
+   - Refine U6's existing TC-MC cases in place, keeping their IDs stable (§2.9), and add new ones per §2.10.
+   - enrichment-delta.md stays git-ignored.
+   If a source leaves a case's expected outcome open, stop and ask with your recommendation; never pick an answer.
+5. Commit the enriched specs, audit.md and aidlc-state.md (the enrichment's progress line) on dev for #66, in the same message form as step 3, and push. Wait in the foreground for CI.
+6. Stop and report. Do not open the Construction Design PR: the PR gate (pr-checkpoint) comes in the next block, after the review has checked the enrichment.
+
+Report:
+- both commit SHAs and CI run IDs, with their jobs;
+- git diff --stat 8f6e329..HEAD;
+- the enrichment's counts: cases refined, cases added (happy path and negative), and the range of new IDs;
+- every point the sources left open;
+- anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer. Collect every open point and stop once, most critical first (the review's).
+- A change to approved design text is a stop; enrichment writes test specs only (the review's; qa-test-cases §2.13 lists its prohibited outputs).
+- A failing CI run is a stop; fix it, never rerun it until it passes (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Every timestamp, SHA and run ID is copied from the output of the command that produced it (the review's).
+- Every command runs in the foreground, Bash timeout 600000 (the review's).
+- The report lists anything decided without asking (the review's).
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Your scratch folder is /tmp/gen-69e9931b/; the reviewer's (/tmp/rv-949bf0e0/) is not yours.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS:
+- opening the design PR;
+- merging and tagging;
+- settings, rulesets and branch protection;
+- removing or stopping any container, image, volume or worktree you did not create;
+- any change to approved design text;
+- raising S2's mem_limit;
+- the open Dependabot PRs;
+- any soorma-prd change;
+- issue #92 edits;
+- dependency changes;
+- code and test changes."
+**AI Response**: "Recorded. Recording the approval next (Infrastructure Design APPROVED 2026-12-30T08:47:45Z, RV190; commit 8f6e329), committing it with section 6, then QA enrichment."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), Infrastructure Design approval; QA enrichment
+
+---
+
+## U6 memory-control: Infrastructure Design approval recorded (RV190 step 2)
+**Timestamp**: 2026-12-30T08:48:15Z
+**User Input**: "HUMAN DECISION: Approve, commit §6" (RV190, recorded above)
+**AI Response**: "Recorded per construction/infrastructure-design.md Step 9. aidlc-state.md marks U6 Infrastructure Design APPROVED 2026-12-30T08:47:45Z (RV190; commit 8f6e329, CI run 52713730150 success). Committing audit.md, aidlc-state.md and construction/shared-infrastructure.md (section 6) for #66."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), Infrastructure Design APPROVED
+
+---
+
+## U6 memory-control: QA Enrichment started (qa-test-cases §2.6; RV190 step 4)
+**Timestamp**: 2026-12-30T09:00:15Z
+**User Input**: (none; RV190 step 4, recorded above)
+**AI Response**: "QA enrichment for U6 memory-control, a distinct step after Infrastructure Design's approval and before the Construction Design PR gate (qa-test-cases §2.6). Gates: §2.2 enabled (happy-path-negative); §2.3 both inception files exist (inception/test-cases/memory-control/); §2.4 no enrichment-delta.md exists, so the pass runs. Sources (§2.5): construction/memory-control/functional-design/, nfr-requirements/ and infrastructure-design/ only; NFR Design skipped (MC-Q13 A). Canonical source: test-specs-narrative.md (§2.7)."
+**Context**: Construction, U6 memory-control, QA enrichment (qa-test-cases §2), started
+
+---
+
+## U6 memory-control: QA Enrichment stopped on open points (RV190 step 4)
+**Timestamp**: 2026-12-30T09:04:17Z
+**User Input**: (none)
+**AI Response**: "Draft written, uncommitted: inception/test-cases/memory-control/test-specs-narrative.md (TC-MC-001 to 015 refined in place, each with a Construction detail paragraph and construction references; TC-MC-016 to 032 added, marked (construction pass), forward-linked to construction/memory-control/code/; header Enriched and Cases lines; a fixture note on wire domain names), test-case-index.md (header counts, forward traceability by range, 17 rows) and enrichment-delta.md (git-ignored). 32 cases: 12 happy path, 20 negative (added: 5 happy path, 12 negative). Stopped before step 5 on three points the sources leave open, asked with recommendations: MC-QA-1 (BR-MC-17 and BR-MC-32 name a grant revocation, but no M2 path revokes a grant; recommend A, the test deletes the grant row as the store's owner, TC-MC-007 and a new case); MC-QA-2 (TC-MC-015 step 2: the design refuses a caller-supplied scope only in an act's body; recommend B, step 2 becomes an approval with scope in the body, 400 unknown_field); MC-QA-3 (an undefined query parameter on U6's GETs has no fixed outcome; recommend A, 400 malformed_request, needed at Code Generation whatever MC-QA-2's answer, and recording it changes approved design text, so not made this round). TC-MC-007 and TC-MC-015 carry Open markers. aidlc-state.md: QA enrichment marked in progress. Nothing committed for step 5."
+**Context**: Construction, U6 memory-control, QA enrichment, stop for the human (RV190: collect every open point and stop once)
+
+---
+
+## U6 memory-control: QA Enrichment, answers to MC-QA-1 to 3 (RV191)
+**Timestamp**: 2026-12-30T11:30:28Z
+**User Input**: "soorma-core M2, RV191: MC-QA-1 A, QA-2 B, QA-3 A; reload rules after your compaction, finish U6 QA enrichment, commit for #66, stop before the design PR gate
+
+VERIFIED STATE (review, 2026-12-30)
+- origin/dev is e0ebc2a4a6767bcfb36b5e42be44c5a3371753b6 (the Infrastructure Design approval and shared-infrastructure.md §6). CI run 52715050268 on that SHA: success.
+- git status shows uncommitted: aidlc-state.md, audit.md, and inception/test-cases/memory-control/test-case-index.md and test-specs-narrative.md. enrichment-delta.md is git-ignored.
+- Your context was compacted at 2026-12-30T08:54:34. After it, the extract shows no read of any rule file (qa-test-cases.md or the five extensions).
+- contract/conventions/README.md:60 makes request bodies closed (unknown_field). errors.md defines malformed_request as a body that is not JSON or fails the schema. Neither source addresses query parameters.
+- The human answered through the review's structured questions.
+
+HUMAN DECISION: MC-QA-1 A; MC-QA-2 B; MC-QA-3 A
+
+STEPS
+1. Record this whole block, as sent, as your workflow records input (audit.md, appended at the bottom, timestamp from date -u). Quote the decision line, and log each answer by its ID.
+2. Reload after the compaction, as the U5 precedent (2026-12-26T20:35:40Z) and RV184 required:
+   - read in full the rule files of the five enabled extensions;
+   - read qa-test-cases.md §2 in full;
+   - log the reload in audit.md.
+   Then re-check the draft against §2.2 to §2.13 (ID stability, new IDs, forward traceability, the delta's tables, prohibited outputs). Report any finding. A finding that needs a decision is a stop.
+3. Apply the answers to the draft, and remove the Open markers on TC-MC-007 and TC-MC-015:
+   - MC-QA-1 A: the revocation cases (BR-MC-17, BR-MC-32) delete the grant row as the store's owner, labelled in the case as a simulated revocation until M2 has one.
+   - MC-QA-2 B: TC-MC-015 step 2 becomes an approval whose body carries scope, answered 400 unknown_field. The delta records the step change.
+   - MC-QA-3 A: a case for an undefined query parameter on a U6 GET, answered 400 malformed_request.
+4. Record MC-QA-3 A in approved design text as one named amendment, marked "Amended (MC-QA-3, RV191), 2026-12-30": U6's five GET operations refuse a query parameter they don't define with 400 malformed_request. Put it at the business rule closest to U6's reads' input validation, and say which in the report. Make no other change to approved text.
+   Then check how U5's readTraceSettings (GET /trace-settings) treats an undefined query parameter today, by reading its code. If it ignores one, report the inconsistency with its file:line, and change nothing in U5.
+5. Commit on dev for #66:
+   - the files: the enriched narrative and index, the amended design file, audit.md and aidlc-state.md (the enrichment's progress line); nothing git-ignored;
+   - the message inline (heredoc to git commit -F -), "for #66", no closing keyword in any form, ending with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+   Push, and wait in the foreground for the CI run on the new SHA.
+6. Stop and report. Do not open the Construction Design PR.
+
+Report:
+- the reload (which files, read in full);
+- step 2's re-check findings;
+- the amendment's text and location;
+- what readTraceSettings does with an undefined query parameter, with file:line;
+- the commit SHA, the CI run ID and its jobs;
+- git diff --stat e0ebc2a..HEAD;
+- the final case counts;
+- anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Where a source is silent or contradictory, stop and ask with a recommendation; never pick an answer. Collect every open point and stop once, most critical first (the review's).
+- A change to approved design text beyond step 4's amendment is a stop. Enrichment writes test specs only (the review's; qa-test-cases §2.13).
+- A failing CI run is a stop; fix it, never rerun it until it passes (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Every timestamp, SHA and run ID is copied from the output of the command that produced it (the review's).
+- Every command runs in the foreground, Bash timeout 600000 (the review's).
+- The report lists anything decided without asking (the review's).
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Your scratch folder is /tmp/gen-69e9931b/; the reviewer's (/tmp/rv-949bf0e0/) is not yours.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS:
+- opening the design PR;
+- merging and tagging;
+- settings, rulesets and branch protection;
+- removing or stopping any container, image, volume or worktree you did not create;
+- any change to approved design text beyond step 4;
+- any change to U5's code or design;
+- raising S2's mem_limit;
+- the open Dependabot PRs;
+- any soorma-prd change;
+- issue #92 edits;
+- dependency changes;
+- code and test changes."
+**AI Response**: "Recorded. Decision line: HUMAN DECISION: MC-QA-1 A; MC-QA-2 B; MC-QA-3 A. Answers by ID: MC-QA-1 = A (revocation cases delete the grant row as the store's owner, labelled a simulated revocation: TC-MC-007 and a new case). MC-QA-2 = B (TC-MC-015 step 2 becomes an approval whose body carries scope, 400 unknown_field). MC-QA-3 = A (U6's five GETs refuse an undefined query parameter with 400 malformed_request; one named amendment in approved design text, a new case). Next: reload the five extensions' rule files and qa-test-cases §2 in full."
+**Context**: Construction, U6 memory-control, QA enrichment; MC-QA-1 to 3 answered (questions in the git-ignored enrichment-delta.md, so this entry is their durable record)
+
+---
+
+## U6 memory-control: Extension rules reloaded after compaction (RV191 step 2)
+**Timestamp**: 2026-12-30T11:31:07Z
+**User Input**: (none; RV191 step 2)
+**AI Response**: "Reloaded after the compaction at 2026-12-30T08:54:34, as the U5 precedent (2026-12-26T20:35:40Z) and RV184 required. Read in full from soorma-aidlc/.aidlc-rule-details/extensions/: qa-test-cases/qa-test-cases.md (343 lines, §1 and §2 in full, §2.1 to §2.13), pr-checkpoint/pr-checkpoint.md (441), security/baseline/security-baseline.md (350), soorma-platform-invariants/soorma-platform-invariants.md (362), tickets/tickets.md (272). Next: re-check the draft enrichment against qa-test-cases §2.2 to §2.13."
+**Context**: Construction, U6 memory-control, QA enrichment; extension rules active (security-baseline, soorma-platform-invariants, pr-checkpoint, qa-test-cases, tickets)
+
+---
+
+## U6 memory-control: QA Enrichment complete (RV191 steps 2 to 4)
+**Timestamp**: 2026-12-30T11:33:20Z
+**User Input**: (none; RV191 steps 2 to 4)
+**AI Response**: "Re-check against qa-test-cases §2.2 to §2.13: IDs TC-MC-001 to 015, their titles and index rows unchanged; new IDs continue the series (016 onward), each forward-linked to construction/memory-control/code/; existing forward links unchanged; the delta has §2.12's three tables; no file outside inception/test-cases/memory-control/ written by the enrichment, no prohibited output. Three findings, none needing a decision, fixed: (1) §2.4: enrichment-delta.md exists because this same pass wrote it at RV190, so the pass continues and is not a second enrichment; (2) §2.12: the delta's draft Status line and Open Points table removed, replaced by one note of the answers; (3) the narrative header said all inception text was unchanged, now naming TC-MC-015's step 2 as the exception. Answers applied: MC-QA-1 A (TC-MC-007's detail: a second grant to S, then the named grant deleted as the store's owner, labelled a simulated revocation; TC-MC-033 added: a grant revoked between review and act, 403 forbidden before the seam); MC-QA-2 B (TC-MC-015's scenario and step 2: an approval whose body carries scope, 400 unknown_field; recorded in the delta); MC-QA-3 A (TC-MC-034 added: an undefined query parameter on each of the five GETs, 400 malformed_request). Open markers on TC-MC-007 and TC-MC-015 removed. Amendment (RV191 step 4), the only change to approved design text: BR-MC-14 (Paging, the rule holding U6's reads' query-parameter validation), marked Amended (MC-QA-3, RV191), 2026-12-30, in its rule and verification columns. U5's readTraceSettings already refuses any query string with 400 malformed_request (services/control-gateway/src/edge/edge-handlers.ts:793 to :797), consistent; nothing in U5 changed. Final: 34 cases, 12 happy path, 22 negative (inception 15; refined 15; added 19: 5 happy path, 14 negative). aidlc-state.md: QA enrichment checked."
+**Context**: Construction, U6 memory-control, QA enrichment complete; next: the commit (RV191 step 5), then the Construction Design PR gate in a later block
+
+---
+
+## U6 memory-control: Construction Design PR gate (RV192)
+**Timestamp**: 2026-12-30T16:28:29Z
+**User Input**: "soorma-core M2, RV192: U6 QA enrichment verified; open U6's Construction Design PR (pr-checkpoint §5), dev to main, stop at the gate message
+
+VERIFIED STATE (review, 2026-12-30)
+- origin/dev is 5cd884d300372034c6f46f11ba7803bad30e8105. CI run 52741429304 on that SHA: success. git status is clean.
+- origin/main is an ancestor of origin/dev, and dev is 11 commits ahead of main (36268d0 to 5cd884d).
+- Besides U6's design records, the range carries 36268d0 (U5's close-out record) and 152033c (the minimatch override to 11.0.25 under a temporary cooldown exception, GHSA-p9q2-3w37-w9wr, tracked in issue #92). Its files outside aidlc-docs/ are DEPENDENCIES.md, pnpm-lock.yaml, pnpm-workspace.yaml and tools/test/dependencies.test.ts.
+- U5's design PR precedent is PR 90 ("feat(construction): trace-control design complete (platform/m2-self-learning-loop)", dev to main, merged as 223a9d5).
+
+STEPS
+1. Record this whole block, as sent, as your workflow records input (audit.md, appended at the bottom, timestamp from date -u).
+2. Run pr-checkpoint.md §5.1 to §5.6 for U6 memory-control:
+   - validate the artifacts;
+   - collect the conditional ones (NFR Design is N/A, MC-Q13 A);
+   - build the title and description per §5.3;
+   - write construction/working/memory-control-design-pr-checkpoint-instructions.md;
+   - persist the PENDING entry under ## PR Checkpoint State.
+   The description must also state, in its own short section, that the PR carries 152033c (the dependency fix, for #92, with its exception's removal tracked there) and 36268d0. A reviewer reading it must not take the PR for design-only.
+3. Check the title, the description and every commit message in origin/main..HEAD for closing keywords, as written and with line breaks joined (content-validation.md, Closing Keywords in Text Posted to GitHub). Refer to issues as "for #N".
+4. Commit the initiative root per §5.4: git add on the initiative folder, so git-ignored files are skipped.
+   - The message is inline (heredoc to git commit -F -). The title §5.4 gives is fine, followed by "for #66", and the message ends with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+   Push dev.
+5. Open the PR from dev to main with gh pr create, with the title and description from step 2. Report the PR number the command returns. Then show:
+   - gh pr view <n> --json number,state,baseRefName,headRefOid,closingIssuesReferences,mergeStateStatus
+   closingIssuesReferences must be []; anything else is a stop.
+6. Wait in the foreground for the PR's checks on its head: bash on the soorma-review wait script if you have it, otherwise gh pr checks <n> --watch, with Bash timeout 600000 and one more watch on a timeout. Report each check by its exact name and conclusion. A failing check is a stop.
+7. Present the §5.7 blocking message and stop. Do not merge.
+
+Report:
+- the PR number and URL;
+- its head SHA and base;
+- closingIssuesReferences;
+- mergeStateStatus;
+- every check by name and conclusion;
+- the PENDING entry as written;
+- anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- The PR's merge is the human's, confirmed through the review. You never merge or tag (the review's; hazard 9).
+- Where a rule is silent or contradicts this block, stop and ask with a recommendation (the review's).
+- A failing check is a stop; fix it, never rerun it until it passes (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Every timestamp, SHA, PR number and run ID is copied from the output of the command that produced it (the review's).
+- Every command runs in the foreground, Bash timeout 600000 (the review's).
+- The report lists anything decided without asking (the review's).
+- No real secret anywhere. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Your scratch folder is /tmp/gen-69e9931b/; the reviewer's (/tmp/rv-949bf0e0/) is not yours.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS:
+- merging and tagging;
+- settings, rulesets and branch protection;
+- removing or stopping any container, image, volume or worktree you did not create;
+- any change to approved design text or test specs;
+- raising S2's mem_limit;
+- the open Dependabot PRs;
+- any soorma-prd change;
+- issue #92 edits;
+- dependency changes;
+- code and test changes."
+**AI Response**: "Recorded. Running pr-checkpoint §5.1 to §5.6 for U6 memory-control (branch dev, confirmed by this block), then the closing-keyword checks, the commit, the PR and its checks; stopping at the §5.7 message."
+**Context**: Construction, U6 memory-control, Construction Design PR gate (pr-checkpoint §5)
+
+---
+
+## U6 memory-control: Construction Design PR gate prepared (pr-checkpoint §5.1 to §5.6; RV192 steps 2 and 3)
+**Timestamp**: 2026-12-30T16:29:52Z
+**User Input**: (none; RV192 steps 2 and 3)
+**AI Response**: "§5.1: construction/memory-control/functional-design/ holds five .md files. §5.2: NFR Requirements (nfr-requirements.md, tech-stack-decisions.md) and Infrastructure Design (infrastructure-design.md, deployment-architecture.md) present; NFR Design N/A (MC-Q13 A). §5.3: title 'feat(construction): memory-control design complete (platform/m2-self-learning-loop)', after U5's PR 90; the description has the Unit Summary, the design by stage, the specification gaps, the marked amendments to U6's text, the items carried to Code Generation, a section 'Also in This PR: Not U6's Design' naming 152033c (the minimatch override, for #92, with the exception's removal tracked there) and 36268d0 (U5's close-out record), and the design artifacts. §5.5: construction/working/memory-control-design-pr-checkpoint-instructions.md (git-ignored). §5.6: the PENDING entry under ## PR Checkpoint State, Created 2026-12-30T16:29:52Z; the stage checklist and the current-stage line updated. Branch dev to main, confirmed by RV192 (WP-Q2 A). Closing keywords (content-validation.md): the title, the description and the 11 commit messages in origin/main..HEAD checked with closing_keywords.py, as written and with line breaks joined: exit 0 each."
+**Context**: Construction, U6 memory-control, Construction Design PR gate; next: commit per §5.4 (RV192 step 4)
+
+---
