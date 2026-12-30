@@ -1,0 +1,15 @@
+{
+  "id": "ar-1",
+  "record": "rec-m1",
+  "candidacy": "AbCdEfGhIjKlMnOpQrStUv",
+  "outcome": "approved",
+  "domain": "tax",
+  "approver": {
+    "organization": "o1",
+    "principal": "h@example.com"
+  },
+  "grantProvenance": [],
+  "decidedBy": "core.single-actor.v1",
+  "recordedAt": "2026-12-30T12:30:00.000Z",
+  "attribution": "rec-2"
+}

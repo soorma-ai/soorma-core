@@ -61,7 +61,7 @@ describe('TC-EHA-022: E holds only verify material for the organization sign-in'
     for (const kid of kids) expect(g.cache.verifyKey(kid)?.type, kid).toBe('public');
   });
 
-  it("S2's operations are exactly its contract's four, U5's two, M2 U3's one and M2 U5's three: none issues a sign-in", () => {
+  it("S2's operations are exactly its contract's four, U5's two, M2 U3's one, M2 U5's three and M2 U6's eight: none issues a sign-in", () => {
     const contract = readFileSync(
       resolve(import.meta.dirname, '../../../contract/control-gateway.openapi.yaml'),
       'utf8',
@@ -70,7 +70,8 @@ describe('TC-EHA-022: E holds only verify material for the organization sign-in'
     expect(paths.sort()).toEqual(
       // U5's two (D-CG-AR-16): registerAgent and issueRegistrationSecret; M2 U3's
       // registerHuman (E-23); M2 U5's three on two paths (S-1): setTraceSettings and
-      // readTraceSettings on /trace-settings, readTraces on /trace-reads
+      // readTraceSettings on /trace-settings, readTraces on /trace-reads; M2 U6's eight
+      // on seven paths (S-1): registerDomain and readDomains on /knowledge-domains
       [
         ...OPERATIONS,
         '/registration-secrets',
@@ -78,6 +79,13 @@ describe('TC-EHA-022: E holds only verify material for the organization sign-in'
         '/humans',
         '/trace-reads',
         '/trace-settings',
+        '/knowledge-domains',
+        '/knowledge-domains/{D}',
+        '/knowledge-domains/{D}/candidates',
+        '/knowledge-domains/{D}/approval-records',
+        '/memory/candidates/{id}',
+        '/memory/candidates/{id}/approval',
+        '/memory/candidates/{id}/rejection',
       ].sort(),
     );
     const fastify = g.edge.getHttpAdapter().getInstance();

@@ -1,0 +1,27 @@
+{
+  "id": "ar-1",
+  "record": "rec-m1",
+  "candidacy": "AbCdEfGhIjKlMnOpQrStUv",
+  "outcome": "approved",
+  "domain": "tax",
+  "approver": {
+    "organization": "o1",
+    "principal": "h@example.com"
+  },
+  "grantProvenance": {
+    "grant": "g-1",
+    "grantedBy": {
+      "kind": "principal",
+      "principal": {
+        "organization": "o1",
+        "principal": "h@example.com"
+      },
+      "credential": "ec-1"
+    },
+    "grantedAt": "2026-12-30T11:00:00.000Z",
+    "selfGrant": false
+  },
+  "decidedBy": "core.single-actor.v1",
+  "recordedAt": "2026-12-30T12:30:00.000Z",
+  "attribution": "rec-2"
+}

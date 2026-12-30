@@ -53,6 +53,12 @@ export const requestSide: readonly string[] = [
   // M2 U5 (S-2): the trace settings change and the human's trace read.
   'control-gateway.openapi.yaml#/components/schemas/SetTraceSettingsRequest',
   'control-gateway.openapi.yaml#/components/schemas/HumanTraceReadRequest',
+  // M2 U6 (S-2): the three bodies, the candidacy identifier and the list limit.
+  'control-gateway.openapi.yaml#/components/schemas/RegisterDomainRequest',
+  'control-gateway.openapi.yaml#/components/schemas/ApproveCandidateRequest',
+  'control-gateway.openapi.yaml#/components/schemas/RejectCandidateRequest',
+  'control-gateway.openapi.yaml#/components/schemas/CandidacyIdentifier',
+  'control-gateway.openapi.yaml#/components/schemas/ListLimit',
   'data-gateway.openapi.yaml#/components/schemas/BootstrapRequest',
   'data-gateway.openapi.yaml#/components/schemas/BootstrapMaterial',
   'event-ingest.openapi.yaml#/components/schemas/PublishRequest',
@@ -126,6 +132,18 @@ export const receivedSide: readonly string[] = [
   'control-gateway.openapi.yaml#/components/schemas/RegisteredHuman',
   // M2 U5 (S-2): the settings view.
   'control-gateway.openapi.yaml#/components/schemas/TraceSettingsView',
+  // M2 U6 (S-2): the domains, the candidates, the review and the approval records.
+  'control-gateway.openapi.yaml#/components/schemas/KnowledgeDomain',
+  'control-gateway.openapi.yaml#/components/schemas/KnowledgeDomainPage',
+  'control-gateway.openapi.yaml#/components/schemas/MemoryTier',
+  'control-gateway.openapi.yaml#/components/schemas/MemoryWriter',
+  'control-gateway.openapi.yaml#/components/schemas/CandidateSummary',
+  'control-gateway.openapi.yaml#/components/schemas/CandidatePage',
+  'control-gateway.openapi.yaml#/components/schemas/CandidateReview',
+  'control-gateway.openapi.yaml#/components/schemas/GrantProvenanceEntry',
+  'control-gateway.openapi.yaml#/components/schemas/ApprovalRecord',
+  'control-gateway.openapi.yaml#/components/schemas/ApprovalHistoryEntry',
+  'control-gateway.openapi.yaml#/components/schemas/ApprovalHistoryPage',
   'data-gateway.openapi.yaml#/components/schemas/AgentCredential',
   'data-gateway.openapi.yaml#/components/schemas/EnvironmentReference',
   'event-ingest.openapi.yaml#/components/schemas/StreamEnd',

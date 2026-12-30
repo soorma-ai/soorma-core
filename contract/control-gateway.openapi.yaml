@@ -8,6 +8,8 @@
 # conventions/*.md. U5 adds its operations to this document. M2 U5
 # trace-control adds the trace settings and the human's trace read, whose
 # request and page reference S5's definitions (plane-gateway.openapi.yaml).
+# M2 U6 memory-control adds the knowledge domains, the candidates' list,
+# review, approval and rejection, and the domain's approval history.
 openapi: 3.1.1
 info:
   title: soorma control-gateway (S2)
@@ -446,6 +448,384 @@ paths:
           $ref: '#/components/responses/InternalError'
         '503':
           $ref: '#/components/responses/Unavailable'
+  /knowledge-domains:
+    get:
+      operationId: readDomains
+      x-soorma-since: 0.2.0
+      summary: List this environment's knowledge domains
+      description: >-
+        Under memory:domain-manage, every knowledge domain in this environment,
+        each with its state and who registered it, ordered by name. A caller
+        holding only memory:approve:{D} members lists the domains whose member
+        it holds; a caller holding neither is forbidden. At most limit domains
+        a page (1 to 512, default 512) and at most 4 MiB of items as serialized,
+        always at least one; nextCursor is present while more remain. The read
+        is recorded. Takes no request body. A query parameter the operation does
+        not define is malformed_request. An agent credential is refused.
+      security:
+        - environmentCredential: []
+      parameters:
+        - $ref: 'conventions/components.openapi.yaml#/components/parameters/SoormaContractVersion'
+        - $ref: '#/components/parameters/ListLimit'
+        - $ref: '#/components/parameters/ListCursor'
+      responses:
+        '200':
+          description: A page of domains, and the cursor for the next page while more remain.
+          headers:
+            Soorma-Contract-Version:
+              $ref: '#/components/headers/Soorma-Contract-Version'
+            Soorma-Request-Id:
+              $ref: '#/components/headers/Soorma-Request-Id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KnowledgeDomainPage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/CredentialRefused'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+    post:
+      operationId: registerDomain
+      x-soorma-since: 0.2.0
+      summary: Register a knowledge domain in this environment
+      description: >-
+        Requires memory:domain-manage in this environment. The domain is
+        registered active. A name registered before in this environment is
+        name_taken: a domain is never deleted or renamed, so a name is never
+        registered twice. The registration is recorded. An agent credential is
+        refused.
+      security:
+        - environmentCredential: []
+      parameters:
+        - $ref: 'conventions/components.openapi.yaml#/components/parameters/SoormaContractVersion'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterDomainRequest'
+      responses:
+        '200':
+          description: The registered domain.
+          headers:
+            Soorma-Contract-Version:
+              $ref: '#/components/headers/Soorma-Contract-Version'
+            Soorma-Request-Id:
+              $ref: '#/components/headers/Soorma-Request-Id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KnowledgeDomain'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/CredentialRefused'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+  /knowledge-domains/{D}:
+    get:
+      operationId: readDomain
+      x-soorma-since: 0.2.0
+      summary: Read one knowledge domain
+      description: >-
+        Requires memory:domain-manage, or memory:approve:{D}, in this
+        environment; a caller holding neither is forbidden whether or not D
+        exists. A malformed D is malformed_request. A holder of
+        memory:domain-manage reading a D not registered in this environment is
+        condition_not_met with the reason not_registered. The read is recorded.
+        Takes no request body. A query parameter the operation does not define
+        is malformed_request. An agent credential is refused.
+      security:
+        - environmentCredential: []
+      parameters:
+        - $ref: 'conventions/components.openapi.yaml#/components/parameters/SoormaContractVersion'
+        - $ref: '#/components/parameters/KnowledgeDomainName'
+      responses:
+        '200':
+          description: The domain.
+          headers:
+            Soorma-Contract-Version:
+              $ref: '#/components/headers/Soorma-Contract-Version'
+            Soorma-Request-Id:
+              $ref: '#/components/headers/Soorma-Request-Id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KnowledgeDomain'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/CredentialRefused'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+  /knowledge-domains/{D}/candidates:
+    get:
+      operationId: listCandidates
+      x-soorma-since: 0.2.0
+      summary: List the candidates proposed in a knowledge domain
+      description: >-
+        Requires memory:approve:{D} in this environment. The open candidacies in
+        D, whatever their scope, ordered by when each was proposed, then by
+        identifier; each item's id is the candidacy's. At most limit items a page
+        (1 to 512, default 512) and at most 4 MiB of items as serialized, always
+        at least one; nextCursor is present while more remain. The read is
+        recorded. Takes no request body. A query parameter the operation does
+        not define is malformed_request. An agent credential is refused.
+      security:
+        - environmentCredential: []
+      parameters:
+        - $ref: 'conventions/components.openapi.yaml#/components/parameters/SoormaContractVersion'
+        - $ref: '#/components/parameters/KnowledgeDomainName'
+        - $ref: '#/components/parameters/ListLimit'
+        - $ref: '#/components/parameters/ListCursor'
+      responses:
+        '200':
+          description: A page of candidates, and the cursor for the next page while more remain.
+          headers:
+            Soorma-Contract-Version:
+              $ref: '#/components/headers/Soorma-Contract-Version'
+            Soorma-Request-Id:
+              $ref: '#/components/headers/Soorma-Request-Id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CandidatePage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/CredentialRefused'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+  /memory/candidates/{id}:
+    get:
+      operationId: reviewCandidate
+      x-soorma-since: 0.2.0
+      summary: Review a candidate
+      description: >-
+        id is the candidacy's identifier. Requires memory:approve:{D} in this
+        environment, D the candidacy's domain; an id absent in this environment
+        or in a domain the caller does not hold is forbidden alike. A candidacy
+        no longer open is condition_not_met with the reason not_a_candidate. The
+        review shows the record's content, tier and writer, the proposer's
+        origin and chain, the domain, every citation, and the widening
+        statement. A cited span is rendered only where the reviewer's trace read
+        reaches it, up to 4 MiB of rendered items as serialized, always at least
+        one; any other citation is returned as its reference with notRendered.
+        Nothing is redacted. The read is recorded. Takes no request body. A query
+        parameter the operation does not define is malformed_request. An agent
+        credential is refused.
+      security:
+        - environmentCredential: []
+      parameters:
+        - $ref: 'conventions/components.openapi.yaml#/components/parameters/SoormaContractVersion'
+        - $ref: '#/components/parameters/CandidacyIdentifier'
+      responses:
+        '200':
+          description: The candidate, for review.
+          headers:
+            Soorma-Contract-Version:
+              $ref: '#/components/headers/Soorma-Contract-Version'
+            Soorma-Request-Id:
+              $ref: '#/components/headers/Soorma-Request-Id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CandidateReview'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/CredentialRefused'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+  /memory/candidates/{id}/approval:
+    post:
+      operationId: approveCandidate
+      x-soorma-since: 0.2.0
+      summary: Approve a candidate as semantic or procedural memory
+      description: >-
+        id is the candidacy's identifier. Requires memory:approve:{D} in this
+        environment at the act, D the candidacy's domain; an id absent in this
+        environment or in a domain the caller does not hold is forbidden alike.
+        A candidacy no longer open is condition_not_met with the reason
+        not_a_candidate. The act is settled through the promotion-approval
+        seam: settled, the record becomes the stated tier, environment-scoped,
+        approved, its citations stay pinned, and the approval record is the
+        answer; not settled is not_settled, and nothing changes. The act is
+        recorded either way. No member names an environment or a scope. An
+        agent credential is refused.
+      security:
+        - environmentCredential: []
+      parameters:
+        - $ref: 'conventions/components.openapi.yaml#/components/parameters/SoormaContractVersion'
+        - $ref: '#/components/parameters/CandidacyIdentifier'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApproveCandidateRequest'
+      responses:
+        '200':
+          description: The approval record.
+          headers:
+            Soorma-Contract-Version:
+              $ref: '#/components/headers/Soorma-Contract-Version'
+            Soorma-Request-Id:
+              $ref: '#/components/headers/Soorma-Request-Id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApprovalRecord'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/CredentialRefused'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+  /memory/candidates/{id}/rejection:
+    post:
+      operationId: rejectCandidate
+      x-soorma-since: 0.2.0
+      summary: Reject a candidate
+      description: >-
+        id is the candidacy's identifier. Requires memory:approve:{D} in this
+        environment at the act, D the candidacy's domain; an id absent in this
+        environment or in a domain the caller does not hold is forbidden alike.
+        A candidacy no longer open is condition_not_met with the reason
+        not_a_candidate. The act is settled through the promotion-approval
+        seam: settled, the record is no longer a candidate, the reason is kept
+        with the candidacy, its citations' pins are released, and the approval
+        record is the answer; not settled is not_settled, and nothing changes.
+        The act is recorded either way. The reason is optional and never
+        interpreted. No member names an environment or a scope. An agent
+        credential is refused.
+      security:
+        - environmentCredential: []
+      parameters:
+        - $ref: 'conventions/components.openapi.yaml#/components/parameters/SoormaContractVersion'
+        - $ref: '#/components/parameters/CandidacyIdentifier'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RejectCandidateRequest'
+      responses:
+        '200':
+          description: The approval record.
+          headers:
+            Soorma-Contract-Version:
+              $ref: '#/components/headers/Soorma-Contract-Version'
+            Soorma-Request-Id:
+              $ref: '#/components/headers/Soorma-Request-Id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApprovalRecord'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/CredentialRefused'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+  /knowledge-domains/{D}/approval-records:
+    get:
+      operationId: readApprovalHistory
+      x-soorma-since: 0.2.0
+      summary: Read a knowledge domain's approval history
+      description: >-
+        Requires memory:approve:{D} in this environment. Every approval record in
+        D, unchanged, ordered by when each was recorded, then by identifier, each
+        with the rejection's reason when one was given. At most limit entries a
+        page (1 to 512, default 512) and at most 4 MiB of items as serialized,
+        always at least one; nextCursor is present while more remain. The read
+        is recorded. Takes no request body. A query parameter the operation does
+        not define is malformed_request. An agent credential is refused.
+      security:
+        - environmentCredential: []
+      parameters:
+        - $ref: 'conventions/components.openapi.yaml#/components/parameters/SoormaContractVersion'
+        - $ref: '#/components/parameters/KnowledgeDomainName'
+        - $ref: '#/components/parameters/ListLimit'
+        - $ref: '#/components/parameters/ListCursor'
+      responses:
+        '200':
+          description: A page of the history, and the cursor for the next page while more remain.
+          headers:
+            Soorma-Contract-Version:
+              $ref: '#/components/headers/Soorma-Contract-Version'
+            Soorma-Request-Id:
+              $ref: '#/components/headers/Soorma-Request-Id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApprovalHistoryPage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/CredentialRefused'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/Unavailable'
 components:
   schemas:
     # Request side: closed, every string and array bounded.
@@ -826,6 +1206,407 @@ components:
                           $ref: 'conventions/components.openapi.yaml#/components/schemas/HumanPrincipalReference'
                     - type: 'null'
 
+    # M2 U6 memory-control. Request side: closed, every string bounded.
+    RegisterDomainRequest:
+      description: >-
+        The knowledge domain to register: its name, unique within this
+        environment. No member names an environment.
+      type: object
+      additionalProperties: false
+      required:
+        - name
+      properties:
+        name:
+          $ref: 'conventions/components.openapi.yaml#/components/schemas/DomainName'
+    ApproveCandidateRequest:
+      description: >-
+        The tier the approved record takes. No member names an environment or a
+        scope: an approved record is environment-scoped, in this environment.
+      type: object
+      additionalProperties: false
+      required:
+        - tier
+      properties:
+        tier:
+          type: string
+          enum:
+            - semantic
+            - procedural
+    RejectCandidateRequest:
+      description: >-
+        An optional reason for the rejection, kept with the candidacy and shown in
+        the domain's history. Never interpreted. No member names an environment
+        or a scope.
+      type: object
+      additionalProperties: false
+      properties:
+        reason:
+          description: At most 1024 characters.
+          type: string
+          maxLength: 1024
+    CandidacyIdentifier:
+      description: >-
+        A candidacy's identifier, in a path (request side): 22 base64url
+        characters. Anything else is malformed_request. Unique within the
+        environment.
+      type: string
+      minLength: 22
+      maxLength: 22
+      pattern: '^[A-Za-z0-9_-]{22}$'
+    ListLimit:
+      description: The most items in a page, 1 to 512. Absent means 512.
+      type: integer
+      minimum: 1
+      maximum: 512
+
+    # M2 U6 memory-control. Received side: open, identifiers as plain strings.
+    KnowledgeDomain:
+      description: >-
+        A knowledge domain in this environment (received side). Open to unknown
+        fields.
+      type: object
+      additionalProperties: true
+      required:
+        - name
+        - state
+        - registeredBy
+        - attribution
+      properties:
+        name:
+          type: string
+        state:
+          description: active, or retired. An open set.
+          anyOf:
+            - enum:
+                - active
+                - retired
+            - type: string
+        registeredBy:
+          $ref: 'conventions/components.openapi.yaml#/components/schemas/HumanPrincipalReference'
+        attribution:
+          description: The attribution record of the registration.
+          type: string
+    KnowledgeDomainPage:
+      description: A page of domains (received side). Open to unknown fields.
+      type: object
+      additionalProperties: true
+      required:
+        - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/KnowledgeDomain'
+        nextCursor:
+          $ref: 'conventions/components.openapi.yaml#/components/schemas/NextCursor'
+    MemoryTier:
+      description: >-
+        A memory record's tier: working, episodic, semantic or procedural. An open
+        set: tolerate tiers you do not know.
+      anyOf:
+        - enum:
+            - working
+            - episodic
+            - semantic
+            - procedural
+        - type: string
+    MemoryWriter:
+      description: An agent-written record's writer, its logical agent and instance (received side).
+      type: object
+      additionalProperties: true
+      required:
+        - logicalAgent
+        - instance
+      properties:
+        logicalAgent:
+          type: string
+        instance:
+          type: string
+    CandidateSummary:
+      description: >-
+        A candidate in a domain's list (received side). id is the candidacy's
+        identifier, which reviewCandidate, approveCandidate and rejectCandidate
+        take. Open to unknown fields.
+      type: object
+      additionalProperties: true
+      required:
+        - id
+        - record
+        - domain
+        - proposedAt
+        - tier
+        - writer
+      properties:
+        id:
+          type: string
+        record:
+          type: string
+        domain:
+          type: string
+        proposedAt:
+          description: RFC 3339.
+          type: string
+        tier:
+          $ref: '#/components/schemas/MemoryTier'
+        writer:
+          $ref: '#/components/schemas/MemoryWriter'
+    CandidatePage:
+      description: A page of candidates (received side). Open to unknown fields.
+      type: object
+      additionalProperties: true
+      required:
+        - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CandidateSummary'
+        nextCursor:
+          $ref: 'conventions/components.openapi.yaml#/components/schemas/NextCursor'
+    CandidateReview:
+      description: >-
+        A candidate, for review (received side): what an approver needs to
+        decide. Nothing is redacted or edited. Open to unknown fields.
+      type: object
+      additionalProperties: true
+      required:
+        - content
+        - tier
+        - writer
+        - proposer
+        - domain
+        - citations
+        - widening
+      properties:
+        content:
+          description: The record's content, as written. Opaque.
+          type: string
+        tier:
+          $ref: '#/components/schemas/MemoryTier'
+        writer:
+          $ref: '#/components/schemas/MemoryWriter'
+        proposer:
+          description: >-
+            The proposal's origin and actor chain, as its attribution record
+            holds them, in the envelope's shapes.
+          type: object
+          additionalProperties: true
+          required:
+            - origin
+            - chain
+          properties:
+            origin:
+              type: object
+              additionalProperties: true
+              required:
+                - originMode
+              properties:
+                originMode:
+                  $ref: 'envelope.schema.json#/$defs/OriginMode'
+                delegatingPrincipal:
+                  $ref: 'envelope.schema.json#/$defs/DelegatingPrincipalReference'
+            chain:
+              type: array
+              items:
+                $ref: 'envelope.schema.json#/$defs/ActorReference'
+        domain:
+          type: string
+        citations:
+          description: >-
+            Every citation of the record, in order by trace, then span. A cited
+            span the reviewer's trace read reaches is rendered as item, within
+            review's budget; any other citation carries notRendered instead.
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+            required:
+              - traceId
+              - spanId
+            properties:
+              traceId:
+                type: string
+              spanId:
+                type: string
+              item:
+                $ref: 'plane-gateway.openapi.yaml#/components/schemas/TraceItem'
+              notRendered:
+                description: >-
+                  Why the span is not rendered: unreached, the reviewer's trace
+                  read does not reach it; over_budget, reached, beyond review's
+                  4 MiB budget, read it with readTraces; not_recorded, reached,
+                  not recorded in this environment. An open set.
+                anyOf:
+                  - enum:
+                      - unreached
+                      - over_budget
+                      - not_recorded
+                  - type: string
+        widening:
+          description: >-
+            The fixed statement that approval makes the record environment-scoped,
+            readable by every agent in this environment holding memory:read.
+          type: string
+    GrantProvenanceEntry:
+      description: >-
+        One grant that held the approver's permission at the act (received side):
+        the grant, who granted it, when, and whether it was a self-grant.
+      type: object
+      additionalProperties: true
+      required:
+        - grant
+        - grantedBy
+        - grantedAt
+        - selfGrant
+      properties:
+        grant:
+          type: string
+        grantedBy:
+          description: >-
+            configuration, for the configured first grant; or a principal, with
+            the credential it granted with.
+          type: object
+          additionalProperties: true
+          required:
+            - kind
+          properties:
+            kind:
+              description: configuration or principal. An open set.
+              anyOf:
+                - enum:
+                    - configuration
+                    - principal
+                - type: string
+            principal:
+              $ref: 'conventions/components.openapi.yaml#/components/schemas/HumanPrincipalReference'
+            credential:
+              type: string
+        grantedAt:
+          description: RFC 3339.
+          type: string
+        selfGrant:
+          type: boolean
+    ApprovalRecord:
+      description: >-
+        An approval record (received side): immutable, written once by an
+        approval or a rejection, never changed. Open to unknown fields.
+      type: object
+      additionalProperties: true
+      required:
+        - id
+        - record
+        - candidacy
+        - outcome
+        - domain
+        - approver
+        - grantProvenance
+        - decidedBy
+        - recordedAt
+        - attribution
+      properties:
+        id:
+          type: string
+        record:
+          type: string
+        candidacy:
+          description: The candidacy settled. Null on a record no candidacy settled.
+          anyOf:
+            - type: string
+            - type: 'null'
+        outcome:
+          description: approved, rejected or deprecated. An open set.
+          anyOf:
+            - enum:
+                - approved
+                - rejected
+                - deprecated
+            - type: string
+        domain:
+          type: string
+        approver:
+          $ref: 'conventions/components.openapi.yaml#/components/schemas/HumanPrincipalReference'
+        grantProvenance:
+          description: >-
+            Every grant that held the approver's memory:approve:{D} at the act,
+            ordered by when each was granted, then by grant. A list, never empty;
+            one grant is a list of one.
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/GrantProvenanceEntry'
+        decidedBy:
+          description: >-
+            The promotion-approval implementation that settled the act, by its
+            stable identifier. Null on a record no seam settled.
+          anyOf:
+            - type: string
+            - type: 'null'
+        recordedAt:
+          description: RFC 3339.
+          type: string
+        attribution:
+          description: The attribution record of the act.
+          type: string
+    ApprovalHistoryEntry:
+      description: >-
+        One entry of a domain's history (received side): an approval record,
+        unchanged, and the rejection's reason when one was given.
+      type: object
+      additionalProperties: true
+      required:
+        - approvalRecord
+      properties:
+        approvalRecord:
+          $ref: '#/components/schemas/ApprovalRecord'
+        rejectionReason:
+          type: string
+    ApprovalHistoryPage:
+      description: A page of a domain's history (received side). Open to unknown fields.
+      type: object
+      additionalProperties: true
+      required:
+        - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ApprovalHistoryEntry'
+        nextCursor:
+          $ref: 'conventions/components.openapi.yaml#/components/schemas/NextCursor'
+
+  parameters:
+    KnowledgeDomainName:
+      name: D
+      in: path
+      required: true
+      description: The knowledge domain's name. A malformed name is malformed_request.
+      schema:
+        $ref: 'conventions/components.openapi.yaml#/components/schemas/DomainName'
+    CandidacyIdentifier:
+      name: id
+      in: path
+      required: true
+      description: The candidacy's identifier. A malformed identifier is malformed_request.
+      schema:
+        $ref: '#/components/schemas/CandidacyIdentifier'
+    ListLimit:
+      name: limit
+      in: query
+      required: false
+      description: The most items in a page, 1 to 512. Absent means 512.
+      schema:
+        $ref: '#/components/schemas/ListLimit'
+    ListCursor:
+      name: cursor
+      in: query
+      required: false
+      description: >-
+        The cursor from the previous page, unchanged. Valid only for the same
+        caller, environment and selection that received it; any other cursor is
+        malformed_request.
+      schema:
+        $ref: 'conventions/components.openapi.yaml#/components/schemas/Cursor'
+
   headers:
     Soorma-Contract-Version:
       $ref: 'conventions/components.openapi.yaml#/components/headers/Soorma-Contract-Version'
@@ -851,7 +1632,9 @@ components:
         unsupported_contract_version, unknown_permission, unknown_principal,
         human_only_permission, declaration_outside_standing, or
         unknown_registration; on setTraceSettings and readTraces, also unknown_field
-        (conventions/errors.md, step 6).
+        (conventions/errors.md, step 6); on registerDomain, approveCandidate and
+        rejectCandidate, also unknown_field; on an S2 GET, malformed_request for a
+        query parameter the operation does not define.
       headers:
         Soorma-Contract-Version:
           $ref: '#/components/headers/Soorma-Contract-Version'
@@ -891,7 +1674,11 @@ components:
       description: >-
         registration_exists, or secret_limit_reached; on registerHuman,
         condition_not_met with the reason principal_exists; on setTraceSettings,
-        condition_not_met with the reason settings_not_later.
+        condition_not_met with the reason settings_not_later; on registerDomain,
+        name_taken; on readDomain, condition_not_met with the reason
+        not_registered; on reviewCandidate, approveCandidate and rejectCandidate,
+        condition_not_met with the reason not_a_candidate; on approveCandidate and
+        rejectCandidate, not_settled.
       headers:
         Soorma-Contract-Version:
           $ref: '#/components/headers/Soorma-Contract-Version'

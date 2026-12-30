@@ -1,0 +1,44 @@
+{
+  "content": "placeholder record content",
+  "tier": "episodic",
+  "writer": {
+    "logicalAgent": "support-bot",
+    "instance": "host-1:4100"
+  },
+  "domain": "tax",
+  "citations": [
+    {
+      "traceId": "0af7651916cd43dd8448eb211c80319c",
+      "spanId": "b7ad6b7169203331",
+      "item": {
+        "resource": {
+          "attributes": []
+        },
+        "scope": {
+          "name": "agent"
+        },
+        "span": {
+          "traceId": "0af7651916cd43dd8448eb211c80319c",
+          "spanId": "b7ad6b7169203331",
+          "name": "model_call"
+        }
+      }
+    },
+    {
+      "traceId": "0af7651916cd43dd8448eb211c80319c",
+      "spanId": "b7ad6b7169203332",
+      "notRendered": "unreached"
+    },
+    {
+      "traceId": "0af7651916cd43dd8448eb211c80319c",
+      "spanId": "b7ad6b7169203333",
+      "notRendered": "over_budget"
+    },
+    {
+      "traceId": "0af7651916cd43dd8448eb211c80319c",
+      "spanId": "b7ad6b7169203334",
+      "notRendered": "not_recorded"
+    }
+  ],
+  "widening": "placeholder widening statement"
+}

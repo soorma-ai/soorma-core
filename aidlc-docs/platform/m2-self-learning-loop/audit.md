@@ -17494,3 +17494,166 @@ OUT OF BOUNDS:
 **Context**: Construction, U6 memory-control, Construction Design PR gate APPROVED; Code Generation next
 
 ---
+
+## U6 memory-control: Code Generation entry: Unit Initialization reload and L1 Domain Coverage Gate re-check (RV193 step 4)
+**Timestamp**: 2026-12-30T17:58:48Z
+**User Input**: (none; RV193 step 4)
+**AI Response**: "Unit Initialization: loaded extension rules for [security-baseline, soorma-platform-invariants, pr-checkpoint, qa-test-cases, tickets] (unit: memory-control). Read in full from soorma-aidlc/.aidlc-rule-details/: construction/code-generation.md (274 lines); extensions/pr-checkpoint/pr-checkpoint.md (441), extensions/qa-test-cases/qa-test-cases.md (343), extensions/soorma-platform-invariants/soorma-platform-invariants.md (362), extensions/tickets/tickets.md (272), extensions/security/baseline/security-baseline.md (350); no change to .aidlc-rule-details since 95c0591. CI run for commit 98d108b (the gate's records): 52807240367 success. L1 Domain Coverage Gate re-check, construction/memory-control/functional-design/l1-coverage-matrix.md (MEM @ prd-memory-v1.1, ID @ prd-identity-v1.1, PF @ prd-platform-foundations-v1.4; EVAL @ prd-eval-v1.0 for row 4b's other half): 18 rows, covered 13 (1, 2, 3, 4a, 5, 7 to 14), N/A 3 (6: U7's operations and Out transitions; 15: retirement Out; 16: the NFR profile, carried by NFR-MC-01 to 23), missing 2: row 4b (GAP-MC-001, soorma-prd#60, Open; interim build: every holding grant at the act, an ordered non-empty list from U3's grantProvenance, the wire array, BR-MC-19, 35) and row 4c (GAP-MC-002, soorma-prd#60, Open; interim build MC-Q8 C: memory_candidacies.reject_reason, shown as the history entry's rejectionReason, BR-MC-22, 33). Both stay Missing, provisionally mapped and cited to their gaps, as Functional Design approved them (RV178); each row's implementation and verification target goes into the plan's L1 traceability."
+**Context**: Construction, U6 memory-control, Code Generation entry (Unit Initialization; L1 gate)
+
+---
+
+## U6 memory-control: Code Generation Part 1, plan written; approval prompt (RV193 steps 5 and 6)
+**Timestamp**: 2026-12-30T18:11:47Z
+**User Input**: (none; RV193 steps 5 and 6)
+**AI Response**: "Plan written to construction/working/memory-control-code-generation-plan.md (672 lines, git-ignored by aidlc-docs/.gitignore:7). Seven commit groups, each ending in the pre-commit gate (§4), one commit for #66, a push, a green CI run, then a stop (RV193-Q1 A): G1 the contract (eight operations, schemas, UnmetCondition's not_registered and not_a_candidate, errors.md, sides, fixtures, generated, CHANGELOG); G2 migration 0010, its grants and the restore test (T-1 to T-7; NFR-MC-07, 08); G3 renderSpans in packages/trace with RENDER_SQL (T-8; BR-MC-12a, 12b); G4 seams/promotion-approval and packages/memory; G5 S2's eight handlers, routes, five events, the sweep timer, runtime wiring, Dockerfile, events and panels (T-9, T-10), and S2's idle memory measurement with pnpm stack:control-memory (NFR-MC-13 as amended by MC-ID-Q1 C and P1 B; a peak above 230.4 MiB a stop); G6 the three alert rules, README and docs, smoke (T-11, T-12); G7 the e2e, the code summary, the matrices and the code PR (pr-checkpoint §5A). Each group names its test-first tests. §1 holds the L1 rows by group (rows 4b and 4c stay Missing, provisionally mapped, cited to soorma-prd#60) and the invariants by group. §3 lists T-1 to T-12 with file, line and class (class 3: T-5, T-6 :246, T-7, approved by Infra §13) and the sweep's finds outside them: C-1 (class 3), C-2 (class 1, named), P-1, S-1, S-2 to S-4, K-1, L-1 (class 3); and the refusal sweep. §6 records ten technology decisions taken without asking. §7 asks eight open points with recommendations, most critical first: MC-CG-A1 (candidate cases in process over the test database; recommend A), A2 (logs.test.ts :60 and :201 and support.ts:244 under the real memory validity; recommend A, the probe moves to eval:reference:), A3 (C-1 and C-2 as worded; recommend A), A4 (an optional operation in service-kit's EventFields and an operations filter in alerts.schema.json; recommend A), A5 (a CandidacyIdentifier pattern, malformed id 400 malformed_request; recommend A), A6 (errors.md's malformed_request row names an undefined query parameter on an S2 GET; recommend A), A7 (lockfile: new workspace importers and links only; recommend A), A8 (seven groups; recommend A). Code Generation Part 1 approval prompt: approve the plan with answers to MC-CG-A1 to A8, or request changes. No code written."
+**Context**: Construction, U6 memory-control, Code Generation Part 1; awaiting approval
+
+---
+
+## U6 memory-control: Code Generation Part 1 approval; Part 2 G1 (RV194)
+**Timestamp**: 2026-12-30T19:16:06Z
+**User Input**: "soorma-core M2, RV194: U6 Code Generation plan approved (MC-CG-A1 to A8 A); reload after your compaction, then Part 2 group G1 only (the contract), test-first, for #66
+
+VERIFIED STATE (review, 2026-12-30)
+- origin/main is 69c35f25d7405aa04887abb46a7b89b15f7b855d; origin/dev is 98d108beb56b10c1aec8a9f7e93d0c06ba299ebf (the gate record, one commit on main). CI run 52807240367 on 98d108b: success.
+- git status shows only audit.md modified (the plan entry and the approval prompt, 18:11:47Z).
+- The plan construction/working/memory-control-code-generation-plan.md is on disk, 672 lines, with groups G1 to G7 and open points MC-CG-A1 to A8 in §7.
+- Your context was compacted at 2026-12-30T18:11:06, after the plan was written.
+- The human approved through the review's structured question, choosing "Approve plan, A1-A8 A". RV193-Q1 A (as sent) has Part 2 stop after each group.
+
+HUMAN DECISION: Approve plan, A1-A8 A
+
+STEPS
+1. Record this whole block, as sent, as your workflow records input (audit.md, appended at the bottom, timestamp from date -u). Quote the decision line.
+2. Write each answer (MC-CG-A1 to A8: A, RV194) after its [Answer]: tag in the plan, set the plan's status to approved, and record the approval in aidlc-state.md per code-generation.md.
+3. Reload after the compaction: read in full construction/code-generation.md, the five enabled extensions' rule files and the plan, and log the reload.
+4. Build group G1 only, as the plan defines it: the contract's eight operations, the schemas, UnmetCondition, errors.md, the fixtures and the generated files. This includes the foreseen changes the plan assigns to G1 (C-1, C-2, P-1, S-1), each limited to the file and assertion the plan names.
+   - Test-first: write each new or changed test first and run it on the code before the change. Report its failing assertion, then make it pass.
+   - Any change outside what the plan assigns to G1, or any case the design leaves open, is a stop: report it with a recommendation, and don't route around it.
+5. Run the project's local gate as wide as CI where G1 reaches, each command in the foreground on its own, and report each exit code. A red check is fixed, never rerun until it passes.
+6. Tick G1's checkboxes in the plan on disk. Commit on dev for #66:
+   - audit.md, aidlc-state.md and G1's files;
+   - the message inline (heredoc to git commit -F -), "for #66", no closing keyword in any form, ending with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+   Run the closing-keyword check on the message before committing. Push, and wait in the foreground for the CI run on the new SHA (gh run watch <id> --exit-status, Bash timeout 600000; one more watch on a timeout).
+7. Stop after G1 and report. Do not start G2.
+
+Report:
+- each test written red, with its failing assertion, then green;
+- each earlier test changed, with file:line and the assertion before and after;
+- the gate commands and their exit codes;
+- the commit SHA and origin/dev after a fetch;
+- the CI run ID and each job's conclusion;
+- git diff --stat 98d108b..HEAD;
+- anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer. Collect every open point in G1 and stop once, most critical first (the review's).
+- A wrong step in the approved plan is a stop, not an edit. A change to earlier approved code or tests is a stop unless the plan names it for G1 (the review's).
+- Never shape code or tests to avoid a check. A failing CI run is a stop (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Every timestamp, SHA and run ID is copied from the output of the command that produced it (the review's).
+- Every command runs in the foreground, never as a background task, Bash timeout 600000; a long gate is split into steps that each fit (the review's).
+- No build agents or subagents write code (the review's).
+- The report lists anything decided without asking (the review's).
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Your scratch folder is /tmp/gen-69e9931b/; the reviewer's (/tmp/rv-949bf0e0/) is not yours.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS:
+- G2 to G7;
+- opening the code PR;
+- merging and tagging;
+- settings, rulesets and branch protection;
+- removing or stopping any container, image, volume or worktree you did not create;
+- any change to approved design text;
+- raising S2's mem_limit;
+- the open Dependabot PRs;
+- any soorma-prd change;
+- issue #92 edits;
+- dependency changes."
+**AI Response**: "Recorded. Decision line, quoted: “HUMAN DECISION: Approve plan, A1-A8 A”. Answers by ID: MC-CG-A1 A; MC-CG-A2 A; MC-CG-A3 A; MC-CG-A4 A; MC-CG-A5 A; MC-CG-A6 A; MC-CG-A7 A; MC-CG-A8 A (RV194). Next: write the answers into the plan, record the approval in aidlc-state.md, reload, then G1."
+**Context**: Construction, U6 memory-control, Code Generation Part 1 approved; Part 2 G1 next
+
+---
+
+## U6 memory-control: Code Generation Part 1 approval recorded; reload after compaction (RV194 steps 2 and 3)
+**Timestamp**: 2026-12-30T19:17:46Z
+**User Input**: (none; RV194 steps 2 and 3)
+**AI Response**: "Code Generation Part 1, Step 8 and Step 9: the plan's [Answer]: tags read A (RV194) for MC-CG-A1 to A8; its File status reads Approved (RV194, the decision line quoted); aidlc-state.md records Code Planning complete, plan APPROVED 2026-12-30T19:16:06Z, and the current stage names Part 2 G1. Reload after compaction: read in full from soorma-aidlc/.aidlc-rule-details/: construction/code-generation.md (274 lines); extensions/pr-checkpoint/pr-checkpoint.md (441), extensions/qa-test-cases/qa-test-cases.md (343), extensions/soorma-platform-invariants/soorma-platform-invariants.md (362), extensions/tickets/tickets.md (272), extensions/security/baseline/security-baseline.md (350); and the plan construction/working/memory-control-code-generation-plan.md (673 lines). Unit Initialization: loaded extension rules for [security-baseline, soorma-platform-invariants, pr-checkpoint, qa-test-cases, tickets] (unit: memory-control). Correction: an append at 19:17 first wrote a two-line fragment with a made-up timestamp (heading plus a placeholder Timestamp line); it was removed at once by an exact-match tail removal before this entry, and no other line of audit.md was touched."
+**Context**: Construction, U6 memory-control, Code Generation Part 2 entry
+
+---
+
+## U6 memory-control: Code Generation Part 2, G1 built; stopped before commit on three open points (RV194 steps 4 to 7)
+**Timestamp**: 2026-12-30T19:55:51Z
+**User Input**: (none; RV194 steps 4 to 7)
+**AI Response**: "G1 (the contract) built test-first in the working tree. Red: contract/test/control-gateway-memory.test.ts (new) ran 46 failing, each on an assertion (the first: expected [] to deeply equal [ 'get', 'post' ] for /knowledge-domains' methods), 3 passing controls; C-1, C-2, P-1 and S-1's contract half ran red, one failure each, on assertions. Green: the five files, 107 tests passed. Changes: control-gateway.openapi.yaml gains the eight operations on seven paths, 16 definitions and four parameters, and the Conflict and BadRequest descriptions; components.openapi.yaml UnmetCondition gains not_registered and not_a_candidate; errors.md: the unknown_field row and step 6 name U6's three bodies after U5's, the malformed_request row and step 6 name a query parameter an S2 GET does not define (MC-CG-A6 A); sides.ts classifies the 16 definitions; 24 fixtures; the six generated files regenerated; CHANGELOG.md U6's Added and Changed sections with the 24 diff lines check:contract reported. Gate-1 failed at step 5, lint: one @typescript-eslint/no-unsafe-argument in contract/test/control-gateway.test.ts:64, C-1's new line (an any operationId passed to includes); fixed with String(...), within C-1. Gate-2 (/tmp/gen-69e9931b/u6/G1/gate-2/), every step exit 0: install and lockfile diff, check:deps, check:workflows, build, lint, format:check, check:code, check:secrets, check:breached, check:generated, check:contract (69 differences, every one recorded), pnpm test (191 files passed, 12 skipped; 2806 tests passed, 49 skipped), audit (no known vulnerabilities); the five images with CI's checks; stack:init, stack:up, stack:smoke; down -v, stack:up, stack:outage; down -v, stack:up, build, test:e2e (6 files passed, 1 skipped; 44 tests passed, 1 skipped); down -v. Plan: G1.1 to G1.3 ticked; G1.4 not (no commit). Not committed, under RV194's rules (a wrong plan step is a stop; a point the design leaves open is a stop): MC-G1-Q1, the proposer's origin and chain on the wire (recommend A, the envelope's OriginMode, DelegatingPrincipalReference and ActorReference by reference, as built); MC-G1-Q2, grantProvenance's grantedBy.principal (recommend A, a HumanPrincipalReference, as every other human principal on S2's wire, as built; B, the bare principal string U3's grantProvenance returns); MC-G1-Q3, the plan's S-1 row says the paths list gains five paths, while U6's eight operations are on seven (recommend A, the seven, class 1 unchanged, recorded as a plan correction; as built). The working tree holds G1 as built; nothing was pushed."
+**Context**: Construction, U6 memory-control, Code Generation Part 2, G1; stopped for MC-G1-Q1 to Q3
+
+---
+
+## U6 memory-control: Code Generation Part 2, G1 answers; commit (RV195)
+**Timestamp**: 2026-12-30T20:25:11Z
+**User Input**: "soorma-core M2, RV195: MC-G1-Q1 A, Q2 A, Q3 A (as built); record, commit G1's tree for #66, CI, stop before G2
+
+VERIFIED STATE (review, 2026-12-30)
+- HEAD and origin/dev are 98d108beb56b10c1aec8a9f7e93d0c06ba299ebf; origin/main is 69c35f25d7405aa04887abb46a7b89b15f7b855d.
+- The working tree holds G1, uncommitted: 17 modified files (contract/, services/control-gateway/test/isolation.test.ts and registration-structure.test.ts, aidlc-state.md, audit.md), plus untracked contract/fixtures/0.2.0/control-gateway/ (9 new folders) and contract/test/control-gateway-memory.test.ts.
+- Gate-2 logs are in /tmp/gen-69e9931b/u6/G1/gate-2/.
+- The contract/scripts/checks/sides.ts change is the plan's foreseen S-2 row (additions only).
+- The human answered through the review's structured questions.
+
+HUMAN DECISION: MC-G1-Q1 A; MC-G1-Q2 A; MC-G1-Q3 A
+
+STEPS
+1. Record this whole block, as sent, as your workflow records input (audit.md, appended at the bottom, timestamp from date -u). Quote the decision line, and log each answer by its ID.
+2. Write MC-G1-Q1 to Q3, with their options and answers, into the plan. Correct the S-1 row to seven paths, marked "(MC-G1-Q3 A, RV195)". Change nothing in the code or tests: the answers are the tree as built.
+3. Run lint and format:check again, since step 2 touched only records. Report each exit code. Gate-2 stands for the code, because the code tree is unchanged since it ran. Show this with git diff --stat, compared with your gate-2 record.
+4. Tick G1.4 when it is done. Commit on dev for #66:
+   - every G1 file listed in the verified state, plus audit.md and aidlc-state.md;
+   - nothing git-ignored, and nothing under /tmp;
+   - the message inline (heredoc to git commit -F -), "for #66", no closing keyword in any form, ending with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+   Run the closing-keyword check on the message first. Push, and wait in the foreground for the CI run on the new SHA (gh run watch <id> --exit-status, Bash timeout 600000; one more watch on a timeout).
+5. Stop and report. Do not start G2.
+
+Report:
+- step 3's exit codes;
+- the commit SHA and origin/dev after a fetch;
+- the CI run ID and each job's conclusion;
+- git diff --stat 98d108b..HEAD;
+- anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- audit.md is append-only: a wrong entry is corrected by a later entry, never removed (the workflow's CLAUDE.md, Prompts Logging Requirements; the review's reminder after your 19:17 fragment).
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer (the review's).
+- A change to earlier approved code or tests is a stop unless the plan names it (the review's).
+- A failing CI run is a stop; fix it, never rerun it until it passes (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Every timestamp, SHA and run ID is copied from the output of the command that produced it (the review's).
+- Every command runs in the foreground, Bash timeout 600000 (the review's).
+- No build agents or subagents write code (the review's).
+- The report lists anything decided without asking (the review's).
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Your scratch folder is /tmp/gen-69e9931b/; the reviewer's (/tmp/rv-949bf0e0/) is not yours.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS:
+- G2 to G7;
+- any code or test change;
+- opening the code PR;
+- merging and tagging;
+- settings, rulesets and branch protection;
+- removing or stopping any container, image, volume or worktree you did not create;
+- any change to approved design text;
+- raising S2's mem_limit;
+- the open Dependabot PRs;
+- any soorma-prd change;
+- issue #92 edits;
+- dependency changes."
+**AI Response**: "Recorded. Decision line, quoted: “HUMAN DECISION: MC-G1-Q1 A; MC-G1-Q2 A; MC-G1-Q3 A”. Answers by ID: MC-G1-Q1 A (the proposer's origin and chain by reference to the envelope's OriginMode, DelegatingPrincipalReference and ActorReference, as built); MC-G1-Q2 A (grantedBy.principal a HumanPrincipalReference, as built); MC-G1-Q3 A (S-1's path list gains seven paths, class 1, recorded as a plan correction, as built) (RV195). Noted: audit.md is append-only, a wrong entry corrected by a later one; the 19:17 removal is not repeated. Next: the answers into the plan, lint and format:check, the commit."
+**Context**: Construction, U6 memory-control, Code Generation Part 2, G1 answered; commit next
+
+---

@@ -1,0 +1,9 @@
+{
+  "name": "tax",
+  "state": "active",
+  "registeredBy": {
+    "organization": "o1",
+    "principal": "h@example.com"
+  },
+  "attribution": "rec-1"
+}

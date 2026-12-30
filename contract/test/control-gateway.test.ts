@@ -47,11 +47,21 @@ function response(op: Json, status: string): Json {
 }
 
 describe('TC-EHA-024: S2 operations are defined in the contract and validated against it', () => {
-  it("defines exactly the four operations, and the two of U5, each a POST but readTraceSettings' GET, with its operationId", () => {
+  it("defines exactly the four operations, and the two of U5, each a POST but the GETs of readTraceSettings and M2 U6's five, with its operationId", () => {
+    // M2 U6 (C-1, class 3; MC-CG-A3 A, RV194): GET exactly for readTraceSettings and
+    // U6's five reads, by operationId; every other operation a POST.
+    const gets = [
+      'readTraceSettings',
+      'readDomains',
+      'readDomain',
+      'listCandidates',
+      'reviewCandidate',
+      'readApprovalHistory',
+    ];
     const found: string[] = [];
     for (const [path, item] of Object.entries(doc.paths as Json)) {
       for (const [method, op] of Object.entries(item as Json)) {
-        expect(method, path).toBe(path === '/trace-settings' && method === 'get' ? 'get' : 'post');
+        expect(method, path).toBe(gets.includes(String((op as Json).operationId)) ? 'get' : 'post');
         found.push(`${(op as Json).operationId} ${path}`);
       }
     }
@@ -67,6 +77,15 @@ describe('TC-EHA-024: S2 operations are defined in the contract and validated ag
         'readTraceSettings /trace-settings',
         'readTraces /trace-reads',
         'setTraceSettings /trace-settings',
+        // M2 U6's eight, checked in control-gateway-memory.test.ts
+        'approveCandidate /memory/candidates/{id}/approval',
+        'listCandidates /knowledge-domains/{D}/candidates',
+        'readApprovalHistory /knowledge-domains/{D}/approval-records',
+        'readDomain /knowledge-domains/{D}',
+        'readDomains /knowledge-domains',
+        'registerDomain /knowledge-domains',
+        'rejectCandidate /memory/candidates/{id}/rejection',
+        'reviewCandidate /memory/candidates/{id}',
       ].sort(),
     );
   });

@@ -156,11 +156,17 @@ components:
         already exists in the organization); it then took the open-enumeration
         shape (a compatible change). settings_not_later (setTraceSettings, M2
         U5): the platform's time at the change is not later than every change
-        already recorded in the environment.
+        already recorded in the environment. not_registered (readDomain, M2 U6):
+        the domain is not registered in the environment, answered only to a
+        holder of memory:domain-manage. not_a_candidate (reviewCandidate,
+        approveCandidate and rejectCandidate, M2 U6): the candidacy is no longer
+        open.
       anyOf:
         - enum:
             - principal_exists
             - settings_not_later
+            - not_registered
+            - not_a_candidate
         - type: string
 
     # Identifier definitions, for request inputs only (BR-ID-01 to 06). Wherever

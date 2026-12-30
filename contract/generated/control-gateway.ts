@@ -187,6 +187,150 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/knowledge-domains": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List this environment's knowledge domains
+         * @description Under memory:domain-manage, every knowledge domain in this environment, each with its state and who registered it, ordered by name. A caller holding only memory:approve:{D} members lists the domains whose member it holds; a caller holding neither is forbidden. At most limit domains a page (1 to 512, default 512) and at most 4 MiB of items as serialized, always at least one; nextCursor is present while more remain. The read is recorded. Takes no request body. A query parameter the operation does not define is malformed_request. An agent credential is refused.
+         */
+        get: operations["readDomains"];
+        put?: never;
+        /**
+         * Register a knowledge domain in this environment
+         * @description Requires memory:domain-manage in this environment. The domain is registered active. A name registered before in this environment is name_taken: a domain is never deleted or renamed, so a name is never registered twice. The registration is recorded. An agent credential is refused.
+         */
+        post: operations["registerDomain"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/knowledge-domains/{D}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read one knowledge domain
+         * @description Requires memory:domain-manage, or memory:approve:{D}, in this environment; a caller holding neither is forbidden whether or not D exists. A malformed D is malformed_request. A holder of memory:domain-manage reading a D not registered in this environment is condition_not_met with the reason not_registered. The read is recorded. Takes no request body. A query parameter the operation does not define is malformed_request. An agent credential is refused.
+         */
+        get: operations["readDomain"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/knowledge-domains/{D}/candidates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the candidates proposed in a knowledge domain
+         * @description Requires memory:approve:{D} in this environment. The open candidacies in D, whatever their scope, ordered by when each was proposed, then by identifier; each item's id is the candidacy's. At most limit items a page (1 to 512, default 512) and at most 4 MiB of items as serialized, always at least one; nextCursor is present while more remain. The read is recorded. Takes no request body. A query parameter the operation does not define is malformed_request. An agent credential is refused.
+         */
+        get: operations["listCandidates"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/memory/candidates/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Review a candidate
+         * @description id is the candidacy's identifier. Requires memory:approve:{D} in this environment, D the candidacy's domain; an id absent in this environment or in a domain the caller does not hold is forbidden alike. A candidacy no longer open is condition_not_met with the reason not_a_candidate. The review shows the record's content, tier and writer, the proposer's origin and chain, the domain, every citation, and the widening statement. A cited span is rendered only where the reviewer's trace read reaches it, up to 4 MiB of rendered items as serialized, always at least one; any other citation is returned as its reference with notRendered. Nothing is redacted. The read is recorded. Takes no request body. A query parameter the operation does not define is malformed_request. An agent credential is refused.
+         */
+        get: operations["reviewCandidate"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/memory/candidates/{id}/approval": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Approve a candidate as semantic or procedural memory
+         * @description id is the candidacy's identifier. Requires memory:approve:{D} in this environment at the act, D the candidacy's domain; an id absent in this environment or in a domain the caller does not hold is forbidden alike. A candidacy no longer open is condition_not_met with the reason not_a_candidate. The act is settled through the promotion-approval seam: settled, the record becomes the stated tier, environment-scoped, approved, its citations stay pinned, and the approval record is the answer; not settled is not_settled, and nothing changes. The act is recorded either way. No member names an environment or a scope. An agent credential is refused.
+         */
+        post: operations["approveCandidate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/memory/candidates/{id}/rejection": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Reject a candidate
+         * @description id is the candidacy's identifier. Requires memory:approve:{D} in this environment at the act, D the candidacy's domain; an id absent in this environment or in a domain the caller does not hold is forbidden alike. A candidacy no longer open is condition_not_met with the reason not_a_candidate. The act is settled through the promotion-approval seam: settled, the record is no longer a candidate, the reason is kept with the candidacy, its citations' pins are released, and the approval record is the answer; not settled is not_settled, and nothing changes. The act is recorded either way. The reason is optional and never interpreted. No member names an environment or a scope. An agent credential is refused.
+         */
+        post: operations["rejectCandidate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/knowledge-domains/{D}/approval-records": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read a knowledge domain's approval history
+         * @description Requires memory:approve:{D} in this environment. Every approval record in D, unchanged, ordered by when each was recorded, then by identifier, each with the rejection's reason when one was given. At most limit entries a page (1 to 512, default 512) and at most 4 MiB of items as serialized, always at least one; nextCursor is present while more remain. The read is recorded. Takes no request body. A query parameter the operation does not define is malformed_request. An agent credential is refused.
+         */
+        get: operations["readApprovalHistory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -345,14 +489,165 @@ export interface components {
         } & {
             [key: string]: unknown;
         };
+        /** @description The knowledge domain to register: its name, unique within this environment. No member names an environment. */
+        RegisterDomainRequest: {
+            name: components["schemas"]["DomainName"];
+        };
+        /** @description The tier the approved record takes. No member names an environment or a scope: an approved record is environment-scoped, in this environment. */
+        ApproveCandidateRequest: {
+            /** @enum {string} */
+            tier: "semantic" | "procedural";
+        };
+        /** @description An optional reason for the rejection, kept with the candidacy and shown in the domain's history. Never interpreted. No member names an environment or a scope. */
+        RejectCandidateRequest: {
+            /** @description At most 1024 characters. */
+            reason?: string;
+        };
+        /** @description A candidacy's identifier, in a path (request side): 22 base64url characters. Anything else is malformed_request. Unique within the environment. */
+        CandidacyIdentifier: string;
+        /** @description The most items in a page, 1 to 512. Absent means 512. */
+        ListLimit: number;
+        /** @description A knowledge domain in this environment (received side). Open to unknown fields. */
+        KnowledgeDomain: {
+            name: string;
+            /** @description active, or retired. An open set. */
+            state: "active" | "retired" | (string & {});
+            registeredBy: components["schemas"]["HumanPrincipalReference"];
+            /** @description The attribution record of the registration. */
+            attribution: string;
+        } & {
+            [key: string]: unknown;
+        };
+        /** @description A page of domains (received side). Open to unknown fields. */
+        KnowledgeDomainPage: {
+            items: components["schemas"]["KnowledgeDomain"][];
+            nextCursor?: components["schemas"]["NextCursor"];
+        } & {
+            [key: string]: unknown;
+        };
+        /** @description A memory record's tier: working, episodic, semantic or procedural. An open set: tolerate tiers you do not know. */
+        MemoryTier: "working" | "episodic" | "semantic" | "procedural" | (string & {});
+        /** @description An agent-written record's writer, its logical agent and instance (received side). */
+        MemoryWriter: {
+            logicalAgent: string;
+            instance: string;
+        } & {
+            [key: string]: unknown;
+        };
+        /** @description A candidate in a domain's list (received side). id is the candidacy's identifier, which reviewCandidate, approveCandidate and rejectCandidate take. Open to unknown fields. */
+        CandidateSummary: {
+            id: string;
+            record: string;
+            domain: string;
+            /** @description RFC 3339. */
+            proposedAt: string;
+            tier: components["schemas"]["MemoryTier"];
+            writer: components["schemas"]["MemoryWriter"];
+        } & {
+            [key: string]: unknown;
+        };
+        /** @description A page of candidates (received side). Open to unknown fields. */
+        CandidatePage: {
+            items: components["schemas"]["CandidateSummary"][];
+            nextCursor?: components["schemas"]["NextCursor"];
+        } & {
+            [key: string]: unknown;
+        };
+        /** @description A candidate, for review (received side): what an approver needs to decide. Nothing is redacted or edited. Open to unknown fields. */
+        CandidateReview: {
+            /** @description The record's content, as written. Opaque. */
+            content: string;
+            tier: components["schemas"]["MemoryTier"];
+            writer: components["schemas"]["MemoryWriter"];
+            /** @description The proposal's origin and actor chain, as its attribution record holds them, in the envelope's shapes. */
+            proposer: {
+                origin: {
+                    originMode: components["schemas"]["OriginMode"];
+                    delegatingPrincipal?: components["schemas"]["DelegatingPrincipalReference"];
+                } & {
+                    [key: string]: unknown;
+                };
+                chain: components["schemas"]["ActorReference"][];
+            } & {
+                [key: string]: unknown;
+            };
+            domain: string;
+            /** @description Every citation of the record, in order by trace, then span. A cited span the reviewer's trace read reaches is rendered as item, within review's budget; any other citation carries notRendered instead. */
+            citations: ({
+                traceId: string;
+                spanId: string;
+                item?: components["schemas"]["TraceItem"];
+                /** @description Why the span is not rendered: unreached, the reviewer's trace read does not reach it; over_budget, reached, beyond review's 4 MiB budget, read it with readTraces; not_recorded, reached, not recorded in this environment. An open set. */
+                notRendered?: "unreached" | "over_budget" | "not_recorded" | (string & {});
+            } & {
+                [key: string]: unknown;
+            })[];
+            /** @description The fixed statement that approval makes the record environment-scoped, readable by every agent in this environment holding memory:read. */
+            widening: string;
+        } & {
+            [key: string]: unknown;
+        };
+        /** @description One grant that held the approver's permission at the act (received side): the grant, who granted it, when, and whether it was a self-grant. */
+        GrantProvenanceEntry: {
+            grant: string;
+            /** @description configuration, for the configured first grant; or a principal, with the credential it granted with. */
+            grantedBy: {
+                /** @description configuration or principal. An open set. */
+                kind: "configuration" | "principal" | (string & {});
+                principal?: components["schemas"]["HumanPrincipalReference"];
+                credential?: string;
+            } & {
+                [key: string]: unknown;
+            };
+            /** @description RFC 3339. */
+            grantedAt: string;
+            selfGrant: boolean;
+        } & {
+            [key: string]: unknown;
+        };
+        /** @description An approval record (received side): immutable, written once by an approval or a rejection, never changed. Open to unknown fields. */
+        ApprovalRecord: {
+            id: string;
+            record: string;
+            /** @description The candidacy settled. Null on a record no candidacy settled. */
+            candidacy: string | null;
+            /** @description approved, rejected or deprecated. An open set. */
+            outcome: "approved" | "rejected" | "deprecated" | (string & {});
+            domain: string;
+            approver: components["schemas"]["HumanPrincipalReference"];
+            /** @description Every grant that held the approver's memory:approve:{D} at the act, ordered by when each was granted, then by grant. A list, never empty; one grant is a list of one. */
+            grantProvenance: components["schemas"]["GrantProvenanceEntry"][];
+            /** @description The promotion-approval implementation that settled the act, by its stable identifier. Null on a record no seam settled. */
+            decidedBy: string | null;
+            /** @description RFC 3339. */
+            recordedAt: string;
+            /** @description The attribution record of the act. */
+            attribution: string;
+        } & {
+            [key: string]: unknown;
+        };
+        /** @description One entry of a domain's history (received side): an approval record, unchanged, and the rejection's reason when one was given. */
+        ApprovalHistoryEntry: {
+            approvalRecord: components["schemas"]["ApprovalRecord"];
+            rejectionReason?: string;
+        } & {
+            [key: string]: unknown;
+        };
+        /** @description A page of a domain's history (received side). Open to unknown fields. */
+        ApprovalHistoryPage: {
+            items: components["schemas"]["ApprovalHistoryEntry"][];
+            nextCursor?: components["schemas"]["NextCursor"];
+        } & {
+            [key: string]: unknown;
+        };
         /** @description A contract version: SemVer major.minor.patch, with major version 0 while the contract is pre-release. The first published version is 0.1.0. */
         ContractVersion: string;
         /** @description A stable, machine-readable error code. An open set: tolerate codes you do not know, and problems with none. */
         ProblemCode: "malformed_request" | "unknown_field" | "stamped_field_set" | "invalid_inbound_context" | "chain_too_deep" | "envelope_too_large" | "unsupported_contract_version" | "credential_refused" | "credential_expired" | "forbidden" | "payload_too_large" | "too_many_attempts" | "unavailable" | "internal_error" | "authentication_failed" | "second_factor_enrollment_required" | "second_factor_not_confirmed" | "secret_rejected" | "unknown_permission" | "unknown_principal" | "human_only_permission" | "declaration_outside_standing" | "exceeds_sponsor_ceiling" | "registration_exists" | "unknown_registration" | "secret_limit_reached" | "citation_refused" | "record_rule_violated" | "condition_not_met" | "name_taken" | "not_settled" | (string & {});
         /** @description Why a new secret (K) was rejected, on secret_rejected. An open set: tolerate reasons you do not know. */
         SecretRejectedReason: "too_short" | "too_long" | "disallowed_character" | "breached" | "reused" | "context_word" | (string & {});
-        /** @description The precondition an operation found unmet, on condition_not_met. An open set, defined by each operation that can refuse with it: tolerate conditions you do not know. A plain string until the first operation added a value, principal_exists (registerHuman, M2 U3: the principal already exists in the organization); it then took the open-enumeration shape (a compatible change). settings_not_later (setTraceSettings, M2 U5): the platform's time at the change is not later than every change already recorded in the environment. */
-        UnmetCondition: "principal_exists" | "settings_not_later" | (string & {});
+        /** @description The precondition an operation found unmet, on condition_not_met. An open set, defined by each operation that can refuse with it: tolerate conditions you do not know. A plain string until the first operation added a value, principal_exists (registerHuman, M2 U3: the principal already exists in the organization); it then took the open-enumeration shape (a compatible change). settings_not_later (setTraceSettings, M2 U5): the platform's time at the change is not later than every change already recorded in the environment. not_registered (readDomain, M2 U6): the domain is not registered in the environment, answered only to a holder of memory:domain-manage. not_a_candidate (reviewCandidate, approveCandidate and rejectCandidate, M2 U6): the candidacy is no longer open. */
+        UnmetCondition: "principal_exists" | "settings_not_later" | "not_registered" | "not_a_candidate" | (string & {});
         ProblemFieldError: {
             /** @description A JSON Pointer into the request body. */
             pointer?: string;
@@ -439,9 +734,29 @@ export interface components {
         } & {
             [key: string]: unknown;
         };
+        /** @description A knowledge domain name, unique within the environment. It has a permission segment's syntax, so memory:approve:{name} and eval:reference:{name} are valid permission identifiers. */
+        DomainName: string;
+        /** @description An open enumeration. Known values: autonomous, delegated. An unknown value is not an error: a consumer tolerates it (PF FR-005 b). */
+        OriginMode: "autonomous" | "delegated" | (string & {});
+        /** @description An identifier as received: an opaque string, compared exactly. Never validate its syntax: identifier patterns and lengths constrain only what the platform accepts (BR-ID-11). */
+        ReceivedIdentifier: string;
+        /** @description Present exactly when originMode is delegated. Opaque, organization-scoped, and never proof. No path in this contract version stamps it. */
+        DelegatingPrincipalReference: {
+            organization: components["schemas"]["ReceivedIdentifier"];
+            principal: components["schemas"]["ReceivedIdentifier"];
+        } & {
+            [key: string]: unknown;
+        };
+        /** @description One hop of the actor chain: the logical agent whose credential was presented at that hop, and its asserted instance. */
+        ActorReference: {
+            agent: components["schemas"]["ReceivedIdentifier"];
+            instance: components["schemas"]["ReceivedIdentifier"];
+        } & {
+            [key: string]: unknown;
+        };
     };
     responses: {
-        /** @description malformed_request (a body on an operation that takes none included), unsupported_contract_version, unknown_permission, unknown_principal, human_only_permission, declaration_outside_standing, or unknown_registration; on setTraceSettings and readTraces, also unknown_field (conventions/errors.md, step 6). */
+        /** @description malformed_request (a body on an operation that takes none included), unsupported_contract_version, unknown_permission, unknown_principal, human_only_permission, declaration_outside_standing, or unknown_registration; on setTraceSettings and readTraces, also unknown_field (conventions/errors.md, step 6); on registerDomain, approveCandidate and rejectCandidate, also unknown_field; on an S2 GET, malformed_request for a query parameter the operation does not define. */
         BadRequest: {
             headers: {
                 "Soorma-Contract-Version": components["headers"]["Soorma-Contract-Version"];
@@ -475,7 +790,7 @@ export interface components {
                 "application/problem+json": components["schemas"]["Problem"];
             };
         };
-        /** @description registration_exists, or secret_limit_reached; on registerHuman, condition_not_met with the reason principal_exists; on setTraceSettings, condition_not_met with the reason settings_not_later. */
+        /** @description registration_exists, or secret_limit_reached; on registerHuman, condition_not_met with the reason principal_exists; on setTraceSettings, condition_not_met with the reason settings_not_later; on registerDomain, name_taken; on readDomain, condition_not_met with the reason not_registered; on reviewCandidate, approveCandidate and rejectCandidate, condition_not_met with the reason not_a_candidate; on approveCandidate and rejectCandidate, not_settled. */
         Conflict: {
             headers: {
                 "Soorma-Contract-Version": components["headers"]["Soorma-Contract-Version"];
@@ -522,6 +837,14 @@ export interface components {
         };
     };
     parameters: {
+        /** @description The knowledge domain's name. A malformed name is malformed_request. */
+        KnowledgeDomainName: components["schemas"]["DomainName"];
+        /** @description The candidacy's identifier. A malformed identifier is malformed_request. */
+        CandidacyIdentifier: components["schemas"]["CandidacyIdentifier"];
+        /** @description The most items in a page, 1 to 512. Absent means 512. */
+        ListLimit: components["schemas"]["ListLimit"];
+        /** @description The cursor from the previous page, unchanged. Valid only for the same caller, environment and selection that received it; any other cursor is malformed_request. */
+        ListCursor: components["schemas"]["Cursor"];
         /** @description The client contract version, required on every call without a draft. On a call with a draft it may be sent, and must then equal the draft's clientContractVersion. */
         SoormaContractVersion: components["schemas"]["ContractVersion"];
     };
@@ -868,6 +1191,304 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TracePage"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["CredentialRefused"];
+            403: components["responses"]["Forbidden"];
+            413: components["responses"]["PayloadTooLarge"];
+            500: components["responses"]["InternalError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    readDomains: {
+        parameters: {
+            query?: {
+                /** @description The most items in a page, 1 to 512. Absent means 512. */
+                limit?: components["parameters"]["ListLimit"];
+                /** @description The cursor from the previous page, unchanged. Valid only for the same caller, environment and selection that received it; any other cursor is malformed_request. */
+                cursor?: components["parameters"]["ListCursor"];
+            };
+            header: {
+                /** @description The client contract version, required on every call without a draft. On a call with a draft it may be sent, and must then equal the draft's clientContractVersion. */
+                "Soorma-Contract-Version": components["parameters"]["SoormaContractVersion"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A page of domains, and the cursor for the next page while more remain. */
+            200: {
+                headers: {
+                    "Soorma-Contract-Version": components["headers"]["Soorma-Contract-Version"];
+                    "Soorma-Request-Id": components["headers"]["Soorma-Request-Id"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["KnowledgeDomainPage"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["CredentialRefused"];
+            403: components["responses"]["Forbidden"];
+            413: components["responses"]["PayloadTooLarge"];
+            500: components["responses"]["InternalError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    registerDomain: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description The client contract version, required on every call without a draft. On a call with a draft it may be sent, and must then equal the draft's clientContractVersion. */
+                "Soorma-Contract-Version": components["parameters"]["SoormaContractVersion"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RegisterDomainRequest"];
+            };
+        };
+        responses: {
+            /** @description The registered domain. */
+            200: {
+                headers: {
+                    "Soorma-Contract-Version": components["headers"]["Soorma-Contract-Version"];
+                    "Soorma-Request-Id": components["headers"]["Soorma-Request-Id"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["KnowledgeDomain"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["CredentialRefused"];
+            403: components["responses"]["Forbidden"];
+            409: components["responses"]["Conflict"];
+            413: components["responses"]["PayloadTooLarge"];
+            500: components["responses"]["InternalError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    readDomain: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description The client contract version, required on every call without a draft. On a call with a draft it may be sent, and must then equal the draft's clientContractVersion. */
+                "Soorma-Contract-Version": components["parameters"]["SoormaContractVersion"];
+            };
+            path: {
+                /** @description The knowledge domain's name. A malformed name is malformed_request. */
+                D: components["parameters"]["KnowledgeDomainName"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The domain. */
+            200: {
+                headers: {
+                    "Soorma-Contract-Version": components["headers"]["Soorma-Contract-Version"];
+                    "Soorma-Request-Id": components["headers"]["Soorma-Request-Id"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["KnowledgeDomain"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["CredentialRefused"];
+            403: components["responses"]["Forbidden"];
+            409: components["responses"]["Conflict"];
+            413: components["responses"]["PayloadTooLarge"];
+            500: components["responses"]["InternalError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    listCandidates: {
+        parameters: {
+            query?: {
+                /** @description The most items in a page, 1 to 512. Absent means 512. */
+                limit?: components["parameters"]["ListLimit"];
+                /** @description The cursor from the previous page, unchanged. Valid only for the same caller, environment and selection that received it; any other cursor is malformed_request. */
+                cursor?: components["parameters"]["ListCursor"];
+            };
+            header: {
+                /** @description The client contract version, required on every call without a draft. On a call with a draft it may be sent, and must then equal the draft's clientContractVersion. */
+                "Soorma-Contract-Version": components["parameters"]["SoormaContractVersion"];
+            };
+            path: {
+                /** @description The knowledge domain's name. A malformed name is malformed_request. */
+                D: components["parameters"]["KnowledgeDomainName"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A page of candidates, and the cursor for the next page while more remain. */
+            200: {
+                headers: {
+                    "Soorma-Contract-Version": components["headers"]["Soorma-Contract-Version"];
+                    "Soorma-Request-Id": components["headers"]["Soorma-Request-Id"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CandidatePage"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["CredentialRefused"];
+            403: components["responses"]["Forbidden"];
+            413: components["responses"]["PayloadTooLarge"];
+            500: components["responses"]["InternalError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    reviewCandidate: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description The client contract version, required on every call without a draft. On a call with a draft it may be sent, and must then equal the draft's clientContractVersion. */
+                "Soorma-Contract-Version": components["parameters"]["SoormaContractVersion"];
+            };
+            path: {
+                /** @description The candidacy's identifier. A malformed identifier is malformed_request. */
+                id: components["parameters"]["CandidacyIdentifier"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The candidate, for review. */
+            200: {
+                headers: {
+                    "Soorma-Contract-Version": components["headers"]["Soorma-Contract-Version"];
+                    "Soorma-Request-Id": components["headers"]["Soorma-Request-Id"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CandidateReview"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["CredentialRefused"];
+            403: components["responses"]["Forbidden"];
+            409: components["responses"]["Conflict"];
+            413: components["responses"]["PayloadTooLarge"];
+            500: components["responses"]["InternalError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    approveCandidate: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description The client contract version, required on every call without a draft. On a call with a draft it may be sent, and must then equal the draft's clientContractVersion. */
+                "Soorma-Contract-Version": components["parameters"]["SoormaContractVersion"];
+            };
+            path: {
+                /** @description The candidacy's identifier. A malformed identifier is malformed_request. */
+                id: components["parameters"]["CandidacyIdentifier"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApproveCandidateRequest"];
+            };
+        };
+        responses: {
+            /** @description The approval record. */
+            200: {
+                headers: {
+                    "Soorma-Contract-Version": components["headers"]["Soorma-Contract-Version"];
+                    "Soorma-Request-Id": components["headers"]["Soorma-Request-Id"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApprovalRecord"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["CredentialRefused"];
+            403: components["responses"]["Forbidden"];
+            409: components["responses"]["Conflict"];
+            413: components["responses"]["PayloadTooLarge"];
+            500: components["responses"]["InternalError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    rejectCandidate: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description The client contract version, required on every call without a draft. On a call with a draft it may be sent, and must then equal the draft's clientContractVersion. */
+                "Soorma-Contract-Version": components["parameters"]["SoormaContractVersion"];
+            };
+            path: {
+                /** @description The candidacy's identifier. A malformed identifier is malformed_request. */
+                id: components["parameters"]["CandidacyIdentifier"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RejectCandidateRequest"];
+            };
+        };
+        responses: {
+            /** @description The approval record. */
+            200: {
+                headers: {
+                    "Soorma-Contract-Version": components["headers"]["Soorma-Contract-Version"];
+                    "Soorma-Request-Id": components["headers"]["Soorma-Request-Id"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApprovalRecord"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["CredentialRefused"];
+            403: components["responses"]["Forbidden"];
+            409: components["responses"]["Conflict"];
+            413: components["responses"]["PayloadTooLarge"];
+            500: components["responses"]["InternalError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    readApprovalHistory: {
+        parameters: {
+            query?: {
+                /** @description The most items in a page, 1 to 512. Absent means 512. */
+                limit?: components["parameters"]["ListLimit"];
+                /** @description The cursor from the previous page, unchanged. Valid only for the same caller, environment and selection that received it; any other cursor is malformed_request. */
+                cursor?: components["parameters"]["ListCursor"];
+            };
+            header: {
+                /** @description The client contract version, required on every call without a draft. On a call with a draft it may be sent, and must then equal the draft's clientContractVersion. */
+                "Soorma-Contract-Version": components["parameters"]["SoormaContractVersion"];
+            };
+            path: {
+                /** @description The knowledge domain's name. A malformed name is malformed_request. */
+                D: components["parameters"]["KnowledgeDomainName"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A page of the history, and the cursor for the next page while more remain. */
+            200: {
+                headers: {
+                    "Soorma-Contract-Version": components["headers"]["Soorma-Contract-Version"];
+                    "Soorma-Request-Id": components["headers"]["Soorma-Request-Id"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApprovalHistoryPage"];
                 };
             };
             400: components["responses"]["BadRequest"];

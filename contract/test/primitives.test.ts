@@ -23,10 +23,14 @@ describe('CG-WC-A1: Ajv strict refuses an empty enum, so UnmetCondition took the
   // M2 U3 (RV93-Q1 A; E-24): principal_exists, registerHuman's, is the first value, so
   // UnmetCondition takes NFR-WC-06's one shape, as CG-WC-A1 A says.
   // M2 U5 (CG-TC-A4 A; P-1): settings_not_later, setTraceSettings', is the second.
+  // M2 U6 (P-1): not_registered (readDomain) and not_a_candidate (review and the acts).
   it('defines UnmetCondition as an open enumeration, carried in ProblemFieldError.reason', () => {
     expect(component('schemas', 'UnmetCondition')).toEqual({
       description: expect.any(String),
-      anyOf: [{ enum: ['principal_exists', 'settings_not_later'] }, { type: 'string' }],
+      anyOf: [
+        { enum: ['principal_exists', 'settings_not_later', 'not_registered', 'not_a_candidate'] },
+        { type: 'string' },
+      ],
     });
     const problem = (reason: unknown): boolean =>
       valid('Problem', { code: 'condition_not_met', status: 409, errors: [{ reason }] });

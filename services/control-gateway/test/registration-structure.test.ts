@@ -43,10 +43,11 @@ describe('TC-AR-031: S2 and P4 import no evaluator or human-only class but P3', 
 describe('TC-AR-046: nothing unassigned or commercial lands in core; the cap is a security bound (I8)', () => {
   const contract = readFileSync(join(root, 'contract/control-gateway.openapi.yaml'), 'utf8');
 
-  it("no read surface for registrations or secrets, and no rotate, retire, suspend, or revoke: S2's one GET is readTraceSettings", () => {
+  it("no read surface for registrations or secrets, and no rotate, retire, suspend, or revoke: S2's GETs are readTraceSettings and M2 U6's five", () => {
     // M2 U5 (CG-TC-C1 A, class 3; BR-TC-10): S2's GET operations are exactly
     // readTraceSettings on /trace-settings, so any other GET, a registration or
-    // secret read included, still fails.
+    // secret read included, still fails. M2 U6 (C-2; MC-CG-A3 A, RV194): and
+    // U6's five reads of domains, candidates and approval records, exactly.
     const gets: string[] = [];
     let path = '';
     const lines = contract.split('\n');
@@ -55,7 +56,14 @@ describe('TC-AR-046: nothing unassigned or commercial lands in core; the cap is 
       if (/^\s+get:/.test(line))
         gets.push(`${path} ${/operationId: (\S+)/.exec(lines[i + 1] ?? '')?.[1] ?? '?'}`);
     });
-    expect(gets).toEqual(['/trace-settings readTraceSettings']);
+    expect(gets).toEqual([
+      '/trace-settings readTraceSettings',
+      '/knowledge-domains readDomains',
+      '/knowledge-domains/{D} readDomain',
+      '/knowledge-domains/{D}/candidates listCandidates',
+      '/memory/candidates/{id} reviewCandidate',
+      '/knowledge-domains/{D}/approval-records readApprovalHistory',
+    ]);
     const paths = [...contract.matchAll(/^ {2}(\/[^:\s]*):\s*$/gm)].map((m) => m[1]);
     for (const p of paths) expect(p).not.toMatch(/retire|rotate|suspend|revoke|sponsor/);
   });
