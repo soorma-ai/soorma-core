@@ -17145,3 +17145,82 @@ Conflict reported, as the precedence rule says. P-12, accepted under MC-ID-Q6 A,
 **Context**: CONSTRUCTION, U6 memory-control (for #66), Infrastructure Design Part 2
 
 ---
+
+## U6 memory-control: Infrastructure Design committed; completion prompt (RV189 step 4)
+**Timestamp**: 2026-12-30T08:44:26Z
+**User Input**: (none; RV189 step 4)
+**AI Response**: "Committed 8f6e329733bb848876a681ba86a6282cbe2c66f8 on dev (for #66; closing_keywords.py exit 0, as written and joined), pushed; origin/dev 8f6e329733bb848876a681ba86a6282cbe2c66f8. CI run 52713730150: success. Changed files: success; Build, check, and test: success; Dependency review, SBOM and the image job: skipped (aidlc-docs only). Plan I5 to I7 checked. construction/shared-infrastructure.md section 6 is written and uncommitted, pending the human's decision on the conflict reported at 08:39:12Z. Presenting Infrastructure Design's 2-option completion message. The next stage is QA enrichment (qa-test-cases section 2.6), then the Construction Design PR gate (pr-checkpoint), then Code Generation. Stopping for approval."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), Infrastructure Design Step 7; awaiting approval
+
+---
+
+## U6 memory-control: RV190 received (Infrastructure Design approved with §6; QA enrichment)
+**Timestamp**: 2026-12-30T08:47:45Z
+**User Input**: "soorma-core M2, RV190: U6 Infrastructure Design approved with §6; record and commit it, then QA enrichment for #66, stop before the design PR gate
+
+VERIFIED STATE (review, 2026-12-30)
+- origin/dev is 8f6e329733bb848876a681ba86a6282cbe2c66f8. CI run 52713730150 on that SHA: success. Its message has no closing keyword, and the trailer is present.
+- git status shows only audit.md (your completion-prompt entry) and construction/shared-infrastructure.md (§6, 15 lines added, none removed).
+- restore.test.ts:246 is SELECT on trace_pins (leaves S2's denied list); :248 is UPDATE trace_pins SET citing_id (stays refused), as the NFR-MC-08 note says.
+- The human approved through the review's structured question, choosing "Approve, commit §6".
+
+HUMAN DECISION: Approve, commit §6
+
+STEPS
+1. Record this whole block, as sent, as your workflow records input (audit.md, appended at the bottom, timestamp from date -u). Quote the decision line in your reply.
+2. Record the approval per construction/infrastructure-design.md Step 9: mark U6 Infrastructure Design APPROVED in aidlc-state.md, with the timestamp and commit 8f6e329.
+3. Commit audit.md, aidlc-state.md and construction/shared-infrastructure.md on dev for #66, and push.
+   - The message is inline (heredoc to git commit -F -), says "for #66" with no closing keyword in any form, and ends with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+   - Wait in the foreground for the CI run on the new SHA, and report its ID and each job's conclusion.
+4. QA enrichment for U6, as a distinct announced step (qa-test-cases.md §2.6). Read qa-test-cases.md §2 in full first, then run its gates and workflow (§2.2 to §2.13). U5's enrichment is the precedent for form and depth (aidlc-state.md, RV142).
+   - Sources: construction/memory-control/functional-design/, nfr-requirements/ and infrastructure-design/.
+   - Refine U6's existing TC-MC cases in place, keeping their IDs stable (§2.9), and add new ones per §2.10.
+   - enrichment-delta.md stays git-ignored.
+   If a source leaves a case's expected outcome open, stop and ask with your recommendation; never pick an answer.
+5. Commit the enriched specs, audit.md and aidlc-state.md (the enrichment's progress line) on dev for #66, in the same message form as step 3, and push. Wait in the foreground for CI.
+6. Stop and report. Do not open the Construction Design PR: the PR gate (pr-checkpoint) comes in the next block, after the review has checked the enrichment.
+
+Report:
+- both commit SHAs and CI run IDs, with their jobs;
+- git diff --stat 8f6e329..HEAD;
+- the enrichment's counts: cases refined, cases added (happy path and negative), and the range of new IDs;
+- every point the sources left open;
+- anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer. Collect every open point and stop once, most critical first (the review's).
+- A change to approved design text is a stop; enrichment writes test specs only (the review's; qa-test-cases §2.13 lists its prohibited outputs).
+- A failing CI run is a stop; fix it, never rerun it until it passes (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Every timestamp, SHA and run ID is copied from the output of the command that produced it (the review's).
+- Every command runs in the foreground, Bash timeout 600000 (the review's).
+- The report lists anything decided without asking (the review's).
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Your scratch folder is /tmp/gen-69e9931b/; the reviewer's (/tmp/rv-949bf0e0/) is not yours.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS:
+- opening the design PR;
+- merging and tagging;
+- settings, rulesets and branch protection;
+- removing or stopping any container, image, volume or worktree you did not create;
+- any change to approved design text;
+- raising S2's mem_limit;
+- the open Dependabot PRs;
+- any soorma-prd change;
+- issue #92 edits;
+- dependency changes;
+- code and test changes."
+**AI Response**: "Recorded. Recording the approval next (Infrastructure Design APPROVED 2026-12-30T08:47:45Z, RV190; commit 8f6e329), committing it with section 6, then QA enrichment."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), Infrastructure Design approval; QA enrichment
+
+---
+
+## U6 memory-control: Infrastructure Design approval recorded (RV190 step 2)
+**Timestamp**: 2026-12-30T08:48:15Z
+**User Input**: "HUMAN DECISION: Approve, commit §6" (RV190, recorded above)
+**AI Response**: "Recorded per construction/infrastructure-design.md Step 9. aidlc-state.md marks U6 Infrastructure Design APPROVED 2026-12-30T08:47:45Z (RV190; commit 8f6e329, CI run 52713730150 success). Committing audit.md, aidlc-state.md and construction/shared-infrastructure.md (section 6) for #66."
+**Context**: CONSTRUCTION, U6 memory-control (for #66), Infrastructure Design APPROVED
+
+---

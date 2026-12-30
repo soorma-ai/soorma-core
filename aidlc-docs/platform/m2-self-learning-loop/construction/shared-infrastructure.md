@@ -75,3 +75,18 @@ TC-ID-Q1 B, Q2 A, Q3 A, RV141). No M1 rule is amended.
 | **Images** | S2's image gains `packages/trace`, the contract files its closure reads and `contract/plane-gateway.openapi.yaml`; S2's `--forbid @soorma/org-identity` is unchanged |
 | **Monitoring** | Each face keeps its own events (M2-NFR-08): S2's human-read denial is `traces.human_read_denied`, distinct from S5's `traces.read_denied`; S2's trace events are grouped by pseudonym or environment, never mixed with an agent's |
 | **Smoke** | S2's trace checks join the "S5 in E and E2" section; its one write sets the values already in effect |
+
+## 6. U6 `memory-control`: S2's Memory Control Operations and the Release Sweep
+
+From U6's Infrastructure Design (`memory-control/infrastructure-design/infrastructure-design.md`, D-ID-MC-01 to 12;
+MC-ID-Q1 C, Q2 to Q6 A, RV188; MC-ID-P1 B, P2 A, RV189). No M1 rule is amended.
+
+| Rule | U6's settlement |
+|---|---|
+| **Runtime** | No new deployable. S2 (`{env}-control-gateway`) serves U6's eight domain, review and approval operations, carries `packages/memory` and `seams/promotion-approval`, and runs the **release-pending sweep in its own process** (every 60 s after the previous pass, at most 64 per pass) |
+| **Limits** | Review shares **S2's one trace-read permit** with `readTraces` (1 s wait); the act has a **5 s deadline** with the seam's 1000 ms inside it; lists `limit` 1 to 512, 4 MiB pages (NFR-MC-01, 09, 12) |
+| **Hardening** | **S2 keeps `mem_limit: 256m`**; a peak above 230.4 MiB stops for the human; the limit is never raised. U6's Code Generation measures S2 idle; every list phase and the review phases are measured at U7's Code Generation, once `proposeCandidate` exists (NFR-MC-13's pointer note) |
+| **Stores** | `0010`: `knowledge_domains`, `memory_records`, `memory_citations`, `memory_candidacies`, `approval_records`, keyed on the environment. **S2's role `soorma_env_app`** gets `SELECT, INSERT` on `knowledge_domains` and `approval_records`, `SELECT` and column-level `UPDATE` on `memory_records` and `memory_candidacies`, `SELECT` on `memory_citations`, and **`SELECT, UPDATE (released_at)` on `trace_pins`**; no `DELETE` or `TRUNCATE`. S5 gets nothing at U6: U7 grants `soorma_env_plane` what its `write`, `propose` and `pin` call, in its own migration |
+| **Images** | S2's image gains `packages/memory` and `seams/promotion-approval`; S2's `--forbid @soorma/org-identity` is unchanged; S3 and S4 already forbid `@soorma/memory` |
+| **Monitoring** | S2's memory events are its own (M2-NFR-08): `memory_domain.registered`, `memory.access_denied`, `memory.act_settled`, `memory.act_not_settled`, `memory.release_pending`, grouped by pseudonym or environment |
+| **Smoke** | S2's memory checks join the "S5 in E and E2" section; each run registers one domain, `smoke-{run}`, which is never deleted |
