@@ -16235,3 +16235,426 @@ OUT OF BOUNDS: merging and tagging; settings, rulesets and branch protection; an
 **Context**: CONSTRUCTION, U6 `memory-control`, Functional Design: APPROVED
 
 ---
+
+## Construction — U6 memory-control: CI red on the approval commit; stop before NFR Requirements (RV178 step 2)
+**Timestamp**: 2026-12-30T06:36:40Z
+**User Input**: (none; RV178 step 2)
+**AI Response**: Commit `10533cca94dbb0a38c44be46f19138546b5c0ab5` (aidlc-state.md and audit.md only) pushed to dev. CI run 52695474648: **failure**. Build, check, and test failed at its step "Audit dependencies (moderate and above fail)": `pnpm audit --audit-level moderate` found 1 moderate advisory, minimatch "Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation" (https://github.com/advisories/GHSA-p9q2-3w37-w9wr), vulnerable >=11.0.0 <11.0.25, patched >=11.0.25, through eslint's dev dependency paths (`.>@eslint/js>eslint>@eslint/config-array>minimatch` and 32 more). Changed files: success; the other jobs skipped. The commit changes no dependency or code; the previous commit's run (52625816338, on `ab3af15`, 2026-12-29) passed the same step, so the advisory is new since then. Fixing it is a dependency change, out of bounds this round (no code change; the open Dependabot PRs untouched), and no rerun was made. Stopped before RV178 step 3; the NFR Requirements plan is not written.
+**Context**: CONSTRUCTION, U6 `memory-control`: Functional Design APPROVED; CI red for a new dependency advisory; stop
+
+---
+
+## Construction — dev red on a minimatch advisory: override fix (RV179, reviewer block received)
+**Timestamp**: 2026-12-30T06:40:40Z
+**User Input**: "soorma-core M2, RV179: dev red on a minimatch advisory (CI run 52695474648); move the override, get green, then U6 NFR Requirements Part 1
+
+VERIFIED STATE (review, 2026-12-30)
+- HEAD and origin/dev are 10533cca94dbb0a38c44be46f19138546b5c0ab5 (U6 Functional Design APPROVED, for #66). audit.md has one uncommitted entry (your 06:36:40Z failure log).
+- CI run 52695474648 on 10533cc: failure. "Build, check, and test" failed at pnpm audit --audit-level moderate: minimatch, vulnerable >=11.0.0 <11.0.25, patched >=11.0.25, paths through eslint. The same step passed on ab3af15 (run 52625816338).
+- pnpm-workspace.yaml:49-50 holds the override minimatch@>=7 <11.0.1: 11.0.12 (added in 882b0fe, M1 U1 G4), and pnpm-lock.yaml resolves minimatch 11.0.12 (and 5.1.9, outside the advisory's range). No open Dependabot PR changes the override.
+
+RV179-Q1 (the fix; it changes M1's approved dependency pin):
+- A) Move the override to minimatch@>=7 <11.0.25: 11.0.25, regenerate the lockfile, and prove the change red then green. Then continue to NFR Requirements Part 1.
+- B) Pause; the human fixes it.
+
+HUMAN DECISION: RV179-Q1 A
+
+STEPS
+1. Record this whole block, as sent, in audit.md, as your workflow records input; quote the decision line in your reply.
+2. Red first: run pnpm audit --audit-level moderate on the current tree and report its failing advisory.
+3. Edit only the minimatch override line in pnpm-workspace.yaml to "minimatch@>=7 <11.0.25: 11.0.25" and run pnpm install to regenerate pnpm-lock.yaml. Report git diff --stat and the lockfile's minimatch lines.
+   Stop if:
+   - 11.0.25 does not resolve;
+   - any package other than minimatch changes version in the lockfile;
+   - any file other than pnpm-workspace.yaml and pnpm-lock.yaml changes.
+4. Green:
+   - run pnpm install --frozen-lockfile;
+   - run pnpm audit --audit-level moderate and report that it now passes;
+   - run the build, lint and unit test steps that CI's "Build, check, and test" job runs, one Bash call each, reading the commands from the CI workflow file. A red step is a stop.
+5. Commit the two files, plus audit.md, in one commit: subject "deps: minimatch override to 11.0.25 (GHSA-p9q2-3w37-w9wr), for #60"; the Co-Authored-By trailer; the message inline (heredoc to git commit -F -); closing_keywords.py on it. Push to dev.
+   Report the CI run ID from gh run list --commit output, listing again if it prints [], and every job's conclusion. A failing run is a stop. If Changed files runs the image job, it must pass too.
+6. Then RV178 step 3, unchanged: start NFR Requirements Part 1 (construction/nfr-requirements.md).
+   - Write construction/working/memory-control-nfr-requirements-plan.md from MEM §10's profile (M2-NFR-04) at prd-memory-v1.1.
+   - Cover the bounds the design left to this stage: the seam deadline, the row-lock contention, page bounds, the release-pending sweep's interval and bounds, the content bound if it is this unit's, and S2's memory bound (230.4 MiB, never raised).
+   - Give a recommendation, with reasoning and sources, for every question.
+7. Stop for answers. Report:
+   - each question's ID with your recommendation;
+   - the commit SHA and run ID;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer (the review's standing clause).
+- A wrong step in an approved plan is a stop, not an edit. A change to earlier approved work's code, tests or design text, beyond pointer notes, is a stop, except the override line RV179-Q1 A names (the review's).
+- Never shape code or tests to avoid a check. A red check is fixed, never rerun until it passes. A failing CI run is a stop (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Copy every timestamp, SHA, run ID and URL from the output of the command that produced it (the review's).
+- Every command runs in the foreground, Bash timeout 600000. Use bash for anything with parameter modifiers (the review's).
+- Commits say "for #N" and never a closing keyword (CLAUDE.md, Closing Keywords).
+- Use absolute paths, or cd into /Users/amit/ws/github/soorma-ai/soorma-core in each command. Your scratch folder is /tmp/gen-69e9931b/.
+- Network allowed:
+  - git fetch and push to origin (soorma-core);
+  - gh run list, view and watch for soorma-ai/soorma-core;
+  - the npm registry, through pnpm install and pnpm audit only;
+  - reads of soorma-prd at its recorded tags.
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Don't write a decision line of your own. Quote the one in this block.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS: merging and tagging; settings, rulesets and branch protection; the open Dependabot PRs; any dependency change other than the minimatch override; lowering the audit level or skipping the audit step; any soorma-prd change (issue #60 included); removing or stopping any container, image, volume or worktree you did not create; any change to approved design text beyond pointer notes; raising S2's mem_limit; Code Generation or any other code change."
+**AI Response**: Block recorded; RV179 steps begin.
+**Context**: dev maintenance (dependency advisory) within CONSTRUCTION, U6 `memory-control`
+
+---
+
+## Dev maintenance — minimatch override: stopped, 11.0.25 does not resolve (RV179 steps 2, 3)
+**Timestamp**: 2026-12-30T06:41:44Z
+**User Input**: (none; RV179 steps 2 and 3)
+**AI Response**: Step 2, red: `pnpm audit --audit-level moderate` exit 1, "1 vulnerabilities found, Severity: 1 moderate": minimatch, GHSA-p9q2-3w37-w9wr, vulnerable >=11.0.0 <11.0.25, patched >=11.0.25, paths through eslint (33). Step 3: the override line in `pnpm-workspace.yaml` edited to `minimatch@>=7 <11.0.25: 11.0.25`; `pnpm install` failed with ERR_PNPM_NO_MATURE_MATCHING_VERSION: "2 versions do not meet the minimumReleaseAge constraint": `@isaacs/nonrecursive-glob-match@1.1.13` (published 2026-12-25T17:58:56.614Z) and `minimatch@11.0.25` (published 2026-12-25T21:29:13.651Z), within the cutoff 2026-12-23T06:41:18.199Z. `pnpm-workspace.yaml`:21 sets `minimumReleaseAge: 10080` (seven days). This meets RV179 step 3's stop conditions (11.0.25 does not resolve; and it would add a package other than minimatch, `@isaacs/nonrecursive-glob-match`). The lockfile was not changed (byte-compared); the override line was restored to `minimatch@>=7 <11.0.1: 11.0.12`; `pnpm install --frozen-lockfile` exit 0. Nothing committed; NFR Requirements not started.
+**Context**: dev maintenance within CONSTRUCTION, U6 `memory-control`: stop at RV179 step 3
+
+---
+
+## Dev maintenance — minimatch fix under a temporary cooldown exception (RV180 as revised, reviewer block received)
+**Timestamp**: 2026-12-30T06:54:48Z
+**User Input**: "soorma-core M2, RV180 (as revised): minimatch fix now under NFR-WC-15's urgent-security exception, tracked by a soorma-core issue; then U6 NFR Requirements Part 1
+
+VERIFIED STATE (review, 2026-12-30)
+- HEAD and origin/dev are 10533cca94dbb0a38c44be46f19138546b5c0ab5. The only change is audit.md: 79 appended lines.
+- dev's CI fails pnpm audit (GHSA-p9q2-3w37-w9wr: minimatch >=11.0.0 <11.0.25, patched 11.0.25).
+- pnpm-workspace.yaml: minimumReleaseAge 10080 (NFR-WC-15) at :21; the override minimatch@>=7 <11.0.1: 11.0.12 at :49-50, under a comment citing D-CG-16; no minimumReleaseAgeExclude.
+- NFR-WC-15 (M1 wire-contract nfr-requirements.md:65): "An exception for an urgent security fix is recorded in the register".
+- DEPENDENCIES.md:
+  - ## Overrides has the row "minimatch@>=7 <11.0.1: 11.0.12"; the register check fails on an override with no row.
+  - ## Cooldown exceptions reads "None.".
+- Per your RV179 report, pnpm refused both minimatch 11.0.25 (published 2026-12-25T21:29:13Z) and @isaacs/nonrecursive-glob-match 1.1.13 (2026-12-25T17:58:56Z) under the cooldown. Both mature on or after 2027-01-01T21:30Z.
+
+RV180-Q1 (the cooldown):
+- B) Use NFR-WC-15's urgent-security exception now: add both packages to minimumReleaseAgeExclude, record each in DEPENDENCIES.md, and fix as RV179 steps 2 to 5.
+
+HUMAN DECISION: RV180-Q1 B, with an issue on soorma-core tracking the temporary exception, and the exception removed after the cooldown
+
+STEPS
+1. Record this whole block, as sent, in audit.md, as your workflow records input; quote the decision line in your reply.
+2. Open the tracking issue: gh issue create --repo soorma-ai/soorma-core --label dependencies.
+   - Title: "Temporary cooldown exception: minimatch 11.0.25 and @isaacs/nonrecursive-glob-match 1.1.13 (GHSA-p9q2-3w37-w9wr)".
+   - Body: the advisory and why it is urgent (dev's CI audit is red); the two packages with their publish times; NFR-WC-15's exception clause; the removal task, which is to delete both minimumReleaseAgeExclude entries and their DEPENDENCIES.md rows on or after 2027-01-01T21:30Z, then show a frozen install and pnpm audit green without them; a reference to soorma-ai/soorma-core#60, written as "for #60".
+   - No closing keyword anywhere. Check the title and body with closing_keywords.py before creating it.
+   - Report the URL as returned.
+3. Red: run pnpm audit --audit-level moderate under bash and report its exit code and advisory.
+4. Edit pnpm-workspace.yaml:
+   - the override line becomes "minimatch@>=7 <11.0.25: 11.0.25", with its comment updated to name GHSA-p9q2-3w37-w9wr;
+   - add minimumReleaseAgeExclude listing exactly the two packages, pinned to these versions if pnpm accepts a version in an entry (report which form you used), under a comment naming NFR-WC-15's exception and the tracking issue.
+   Change nothing else.
+5. Run pnpm install. Report git diff --stat and every lockfile change.
+   Stop, and restore pnpm-workspace.yaml and pnpm-lock.yaml to HEAD with git checkout -- on those two files, if:
+   - any package changes other than minimatch 11.0.12 to 11.0.25 and the addition of @isaacs/nonrecursive-glob-match 1.1.13;
+   - or the new package's licence is outside NFR-WC-14's development-only transitive allowlist.
+6. Update DEPENDENCIES.md, following each section's existing form:
+   - ## Overrides: the row for the new override, with GHSA-p9q2-3w37-w9wr added to its reason;
+   - ## Cooldown exceptions: replace "None." with one row per package (package, version, publish time, the advisory, NFR-WC-15's urgent-security exception, the tracking issue, removal on or after 2027-01-01T21:30Z).
+7. Add a Later Items row to aidlc-state.md: remove the two cooldown exceptions on or after 2027-01-01T21:30Z, pointing to the tracking issue.
+8. Green, one Bash call each, using the commands in the CI workflow's "Build, check, and test" job:
+   - pnpm install --frozen-lockfile;
+   - pnpm audit --audit-level moderate, which must exit 0;
+   - the register, licence and configuration checks;
+   - build, lint, unit tests.
+   A red step is a stop.
+9. Commit everything changed (pnpm-workspace.yaml, pnpm-lock.yaml, DEPENDENCIES.md, aidlc-state.md, audit.md) in one commit:
+   - subject "deps: minimatch override to 11.0.25 under a temporary cooldown exception (GHSA-p9q2-3w37-w9wr)", with a body that says "for #60" and "for #<the tracking issue's number>";
+   - the Co-Authored-By trailer; the message inline (heredoc to git commit -F -); closing_keywords.py on it.
+   Push to dev. Report the CI run ID from gh run list --commit output, listing again if it prints [], and every job's conclusion. A failing run is a stop. If Changed files runs the image job, it must pass.
+10. Then NFR Requirements Part 1 (construction/nfr-requirements.md):
+    - write construction/working/memory-control-nfr-requirements-plan.md from MEM §10's profile (M2-NFR-04) at prd-memory-v1.1;
+    - cover the seam deadline, the row-lock contention, page bounds, the release-pending sweep's interval and bounds, the content bound if it is this unit's, and S2's memory bound (230.4 MiB, never raised);
+    - give a recommendation, with reasoning and sources, for every question;
+    - log the plan in audit.md, uncommitted.
+11. Stop for answers. Report:
+    - the issue URL, the commit SHA and the run ID;
+    - each NFR question's ID with your recommendation;
+    - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer (the review's standing clause).
+- A change to earlier approved work, beyond what steps 4 to 7 name, is a stop (the review's).
+- Never shape code or tests to avoid a check. A red check is fixed, never rerun until it passes. A failing CI run is a stop (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Copy every timestamp, SHA, run ID and URL from the output of the command that produced it (the review's).
+- Every command runs in the foreground, Bash timeout 600000. Use bash for anything with parameter modifiers or exit codes (the review's).
+- Commits and the issue say "for #N" and never a closing keyword (CLAUDE.md, Closing Keywords).
+- Use absolute paths, or cd into /Users/amit/ws/github/soorma-ai/soorma-core in each command. Your scratch folder is /tmp/gen-69e9931b/.
+- Network allowed:
+  - git fetch and push to origin (soorma-core);
+  - gh issue create and view on soorma-ai/soorma-core, one issue only;
+  - gh run list, view and watch for soorma-ai/soorma-core;
+  - the npm registry, through pnpm install and pnpm audit only;
+  - reads of soorma-prd at its recorded tags.
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Don't write a decision line of your own. Quote the one in this block.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS: any dependency change beyond the minimatch override and the two exclusions; lowering the audit level, changing minimumReleaseAge, or skipping any CI check; removing the exceptions in this round; merging and tagging; settings, rulesets and branch protection; the open Dependabot PRs; any soorma-prd change (issue #60 included); removing or stopping any container, image, volume or worktree you did not create; any change to approved design text beyond pointer notes; raising S2's mem_limit; Code Generation or any code change."
+**AI Response**: Block recorded; RV180 steps begin.
+**Context**: dev maintenance within CONSTRUCTION, U6 `memory-control`
+
+---
+
+## Dev maintenance — correction to the RV179 record; stop before RV180 step 2
+**Timestamp**: 2026-12-30T06:56:02Z
+**User Input**: (none; RV180 before step 2)
+**AI Response**: **Correction** to the entry at 2026-12-30T06:41:44Z and to the RV179 report: `@isaacs/nonrecursive-glob-match` is **not** new to the lockfile. `pnpm-lock.yaml` already resolves `@isaacs/nonrecursive-glob-match@1.1.0` (:748, :2019), as the dependency of `minimatch@11.0.12` (:2695 to :2698), since `882b0fe` (M1 U1 G4); DEPENDENCIES.md's override row says so ("it declares `@isaacs/nonrecursive-glob-match` `^1.1.0`, resolved to 1.1.0"). pnpm asked for 1.1.13 when resolving minimatch 11.0.25, so the change would be a **version change, 1.1.0 to 1.1.13**, not an addition. RV180 step 5's stop condition allows only "the addition of @isaacs/nonrecursive-glob-match 1.1.13"; the plan rests on the wrong report, so this is a stop before any outward action: the tracking issue is not opened, and nothing in the tree is changed (audit.md only).
+**Context**: dev maintenance within CONSTRUCTION, U6 `memory-control`: stop before RV180 step 2
+
+---
+
+## Dev maintenance — minimatch fix re-issued, glob-match corrected to an upgrade (RV181, reviewer block received)
+**Timestamp**: 2026-12-30T07:01:08Z
+**User Input**: "soorma-core M2, RV181: RV180's minimatch fix re-issued with the glob-match change corrected to an upgrade (1.1.0 to 1.1.13); then U6 NFR Requirements Part 1
+
+VERIFIED STATE (review, 2026-12-30)
+- HEAD and origin/dev are 10533cca94dbb0a38c44be46f19138546b5c0ab5. The only change is audit.md (uncommitted: the 06:36:40Z failure log, RV179's block and stop, RV180's block, and your 06:56:02Z correction). No tracking issue exists yet.
+- dev's CI fails pnpm audit (GHSA-p9q2-3w37-w9wr: minimatch >=11.0.0 <11.0.25, patched 11.0.25).
+- pnpm-workspace.yaml: minimumReleaseAge 10080 (NFR-WC-15) at :21; the override minimatch@>=7 <11.0.1: 11.0.12 at :49-50, under a comment citing D-CG-16; no minimumReleaseAgeExclude.
+- pnpm-lock.yaml resolves @isaacs/nonrecursive-glob-match@1.1.0 (:748, :2019) as minimatch 11.0.12's dependency (:2695-2697). The fix upgrades it to 1.1.13; it does not add it. (RV180 called it an addition; the review checked the lockfile and corrects that here.)
+- NFR-WC-15 (M1 wire-contract nfr-requirements.md:65): "An exception for an urgent security fix is recorded in the register".
+- DEPENDENCIES.md: ## Overrides has the row "minimatch@>=7 <11.0.1: 11.0.12", and the register check fails on an override with no row; ## Cooldown exceptions reads "None.".
+- Per your RV179 report, pnpm refused both minimatch 11.0.25 (published 2026-12-25T21:29:13Z) and @isaacs/nonrecursive-glob-match 1.1.13 (2026-12-25T17:58:56Z) under the cooldown. Both mature on or after 2027-01-01T21:30Z.
+
+RV180-Q1, as decided: B) Use NFR-WC-15's urgent-security exception now. Add both packages to minimumReleaseAgeExclude, record each in DEPENDENCIES.md, and fix as RV179 steps 2 to 5.
+
+HUMAN DECISION: RV180-Q1 B, with an issue on soorma-core tracking the temporary exception, and the exception removed after the cooldown
+
+STEPS
+1. Record this whole block, as sent, in audit.md, as your workflow records input; quote the decision line in your reply.
+2. Open the tracking issue: gh issue create --repo soorma-ai/soorma-core --label dependencies.
+   - Title: "Temporary cooldown exception: minimatch 11.0.25 and @isaacs/nonrecursive-glob-match 1.1.13 (GHSA-p9q2-3w37-w9wr)".
+   - Body:
+     - the advisory, and why the fix is urgent (dev's CI audit is red);
+     - the two packages with their publish times, and the glob-match change as an upgrade from 1.1.0;
+     - NFR-WC-15's exception clause;
+     - the removal task: delete both minimumReleaseAgeExclude entries and their DEPENDENCIES.md rows on or after 2027-01-01T21:30Z, then show a frozen install and pnpm audit green without them;
+     - "for #60".
+   - No closing keyword anywhere. Check the title and body with closing_keywords.py before creating it.
+   - Report the URL as returned.
+3. Red: run pnpm audit --audit-level moderate under bash and report its exit code and advisory.
+4. Edit pnpm-workspace.yaml:
+   - the override line becomes "minimatch@>=7 <11.0.25: 11.0.25", with its comment updated to name GHSA-p9q2-3w37-w9wr;
+   - add minimumReleaseAgeExclude listing exactly the two packages, pinned to these versions if pnpm accepts a version in an entry (report which form you used), under a comment naming NFR-WC-15's exception and the tracking issue.
+   Change nothing else.
+5. Run pnpm install. Report git diff --stat and every lockfile change.
+   Stop, and restore pnpm-workspace.yaml and pnpm-lock.yaml to HEAD with git checkout -- on those two files, if:
+   - the lockfile changes anything other than minimatch 11.0.12 to 11.0.25 and @isaacs/nonrecursive-glob-match 1.1.0 to 1.1.13;
+   - or 1.1.13's licence is outside NFR-WC-14's development-only transitive allowlist.
+6. Update DEPENDENCIES.md, following each section's existing form:
+   - ## Overrides: the row for the new override, with GHSA-p9q2-3w37-w9wr in its reason and the glob-match resolution updated to 1.1.13;
+   - ## Cooldown exceptions: replace "None." with one row per package (package, version, publish time, the advisory, NFR-WC-15's urgent-security exception, the tracking issue, removal on or after 2027-01-01T21:30Z).
+7. Add a Later Items row to aidlc-state.md: remove the two cooldown exceptions on or after 2027-01-01T21:30Z, pointing to the tracking issue.
+8. Green, one Bash call each, using the commands in the CI workflow's "Build, check, and test" job:
+   - pnpm install --frozen-lockfile;
+   - pnpm audit --audit-level moderate, which must exit 0;
+   - the register, licence and configuration checks;
+   - build, lint, unit tests.
+   A red step is a stop.
+9. Commit everything changed (pnpm-workspace.yaml, pnpm-lock.yaml, DEPENDENCIES.md, aidlc-state.md, audit.md) in one commit:
+   - subject "deps: minimatch override to 11.0.25 under a temporary cooldown exception (GHSA-p9q2-3w37-w9wr)", with a body that says "for #60" and "for #<the tracking issue's number>";
+   - the Co-Authored-By trailer; the message inline (heredoc to git commit -F -); closing_keywords.py on it.
+   Push to dev. Report the CI run ID from gh run list --commit output, listing again if it prints [], and every job's conclusion. A failing run is a stop. If Changed files runs the image job, it must pass.
+10. Then NFR Requirements Part 1 (construction/nfr-requirements.md):
+    - write construction/working/memory-control-nfr-requirements-plan.md from MEM §10's profile (M2-NFR-04) at prd-memory-v1.1;
+    - cover the seam deadline, the row-lock contention, page bounds, the release-pending sweep's interval and bounds, the content bound if it is this unit's, and S2's memory bound (230.4 MiB, never raised);
+    - give a recommendation, with reasoning and sources, for every question;
+    - log the plan in audit.md, uncommitted.
+11. Stop for answers. Report:
+    - the issue URL, the commit SHA and the run ID;
+    - each NFR question's ID with your recommendation;
+    - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer (the review's standing clause).
+- A change to earlier approved work, beyond what steps 4 to 7 name, is a stop (the review's).
+- Never shape code or tests to avoid a check. A red check is fixed, never rerun until it passes. A failing CI run is a stop (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Copy every timestamp, SHA, run ID and URL from the output of the command that produced it (the review's).
+- Every command runs in the foreground, Bash timeout 600000. Use bash for anything with parameter modifiers or exit codes (the review's).
+- Commits and the issue say "for #N" and never a closing keyword (CLAUDE.md, Closing Keywords).
+- Use absolute paths, or cd into /Users/amit/ws/github/soorma-ai/soorma-core in each command. Your scratch folder is /tmp/gen-69e9931b/.
+- Network allowed:
+  - git fetch and push to origin (soorma-core);
+  - gh issue create and view on soorma-ai/soorma-core, one issue only;
+  - gh run list, view and watch for soorma-ai/soorma-core;
+  - the npm registry, through pnpm install and pnpm audit only;
+  - reads of soorma-prd at its recorded tags.
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Don't write a decision line of your own. Quote the one in this block.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS: any dependency change beyond the minimatch override, the glob-match upgrade it brings, and the two exclusions; lowering the audit level, changing minimumReleaseAge, or skipping any CI check; removing the exceptions in this round; merging and tagging; settings, rulesets and branch protection; the open Dependabot PRs; any soorma-prd change (issue #60 included); removing or stopping any container, image, volume or worktree you did not create; any change to approved design text beyond pointer notes; raising S2's mem_limit; Code Generation or any code change."
+**AI Response**: Block recorded; RV181 steps begin.
+**Context**: dev maintenance within CONSTRUCTION, U6 `memory-control`
+
+---
+
+## Dev maintenance — minimatch fix: stopped at RV181 step 5 (a third package changed)
+**Timestamp**: 2026-12-30T07:03:28Z
+**User Input**: (none; RV181 steps 2 to 5)
+**AI Response**: Step 2: tracking issue opened with `gh issue create --repo soorma-ai/soorma-core --label dependencies` (title and body checked with closing_keywords.py, clean as written and joined; the body says "for #60"): https://github.com/soorma-ai/soorma-core/issues/92. Step 3, red: `pnpm audit --audit-level moderate` exit 1, GHSA-p9q2-3w37-w9wr (minimatch, vulnerable >=11.0.0 <11.0.25, patched >=11.0.25). Step 4: `pnpm-workspace.yaml` edited: the override line to `minimatch@>=7 <11.0.25: 11.0.25` with its comment naming GHSA-p9q2-3w37-w9wr, and `minimumReleaseAgeExclude` added in the version-pinned form (`minimatch@11.0.25`, `'@isaacs/nonrecursive-glob-match@1.1.13'`) under a comment naming NFR-WC-15's exception and soorma-core#92. Step 5: `pnpm install` exit 0 ("Packages: +6 -3"; the pinned form was accepted). The lockfile changed **three** packages: `minimatch` 11.0.12 to 11.0.25; `@isaacs/nonrecursive-glob-match` 1.1.0 to 1.1.13; and **`brace-expansion` 5.0.12 to 5.1.6** (minimatch 11.0.25's dependency, not excluded, so past the cooldown). The third is outside step 5's allowance, so this is its stop: `git checkout -- pnpm-workspace.yaml pnpm-lock.yaml` run, both files at HEAD; `pnpm install --frozen-lockfile` exit 0. The attempted lockfile diff is kept at /tmp/gen-69e9931b/lock-attempt.diff. The licence of 1.1.13 and 5.1.6 was not checked before the restore. Issue #92 stays open as created; nothing committed.
+**Context**: dev maintenance within CONSTRUCTION, U6 `memory-control`: stop at RV181 step 5
+
+---
+
+## Dev maintenance — minimatch fix with its three lockfile changes (RV182, reviewer block received)
+**Timestamp**: 2026-12-30T07:06:26Z
+**User Input**: "soorma-core M2, RV182: the minimatch fix with its three exact lockfile changes (minimatch, glob-match, brace-expansion); issue #92 already open; then U6 NFR Requirements Part 1
+
+VERIFIED STATE (review, 2026-12-30)
+- HEAD and origin/dev are 10533cca94dbb0a38c44be46f19138546b5c0ab5. Only audit.md is uncommitted.
+- Tracking issue https://github.com/soorma-ai/soorma-core/issues/92 is OPEN (label dependencies); closing_keywords.py exits 0 on its body. Do not open another.
+- The review read your attempted lockfile diff, /tmp/gen-69e9931b/lock-attempt.diff. Every changed line belongs to three packages:
+  - minimatch 11.0.12 to 11.0.25;
+  - @isaacs/nonrecursive-glob-match 1.1.0 to 1.1.13;
+  - brace-expansion 5.0.12 to 5.1.6 (used only by minimatch).
+  Nothing else moved.
+- pnpm accepted the version-pinned exclusion form (minimatch@11.0.25, '@isaacs/nonrecursive-glob-match@1.1.13'). brace-expansion 5.1.6 needs no exclusion.
+- dev's CI fails pnpm audit (GHSA-p9q2-3w37-w9wr) until the override moves.
+
+HUMAN DECISION: RV180-Q1 B, with an issue on soorma-core tracking the temporary exception, and the exception removed after the cooldown
+
+STEPS
+1. Record this whole block, as sent, in audit.md, as your workflow records input; quote the decision line in your reply.
+2. Redo RV181 step 4 as you did it: the override line becomes "minimatch@>=7 <11.0.25: 11.0.25", its comment naming the advisory; minimumReleaseAgeExclude holds the two version-pinned entries, under a comment citing NFR-WC-15 and #92. Change nothing else.
+3. Run pnpm install. Report git diff --stat and the lockfile's changed packages.
+   Stop, and restore pnpm-workspace.yaml and pnpm-lock.yaml with git checkout -- on those two files, if:
+   - the lockfile changes anything beyond the three package changes listed above;
+   - or the licence of @isaacs/nonrecursive-glob-match 1.1.13 or brace-expansion 5.1.6 is outside NFR-WC-14's development-only transitive allowlist. Read each licence from the installed package's package.json and report it.
+4. Update DEPENDENCIES.md, following each section's existing form:
+   - ## Overrides: the row for the new override, with GHSA-p9q2-3w37-w9wr in its reason and the resolutions updated (glob-match 1.1.13, brace-expansion 5.1.6);
+   - ## Cooldown exceptions: replace "None." with one row per excluded package (package, version, publish time, the advisory, NFR-WC-15's urgent-security exception, #92, removal on or after 2027-01-01T21:30Z).
+5. Add a Later Items row to aidlc-state.md: remove the two cooldown exceptions on or after 2027-01-01T21:30Z, pointing to #92.
+6. Green, one Bash call each, using the commands in the CI workflow's "Build, check, and test" job:
+   - pnpm install --frozen-lockfile;
+   - pnpm audit --audit-level moderate, which must exit 0;
+   - the register, licence and configuration checks;
+   - build, lint, unit tests.
+   A red step is a stop.
+7. Commit everything changed (pnpm-workspace.yaml, pnpm-lock.yaml, DEPENDENCIES.md, aidlc-state.md, audit.md) in one commit:
+   - subject "deps: minimatch override to 11.0.25 under a temporary cooldown exception (GHSA-p9q2-3w37-w9wr)"; the body names the three package changes and says "for #60" and "for #92";
+   - the Co-Authored-By trailer; the message inline (heredoc to git commit -F -); closing_keywords.py on it.
+   Push to dev. Report the CI run ID from gh run list --commit output, listing again if it prints [], and every job's conclusion. A failing run is a stop. If Changed files runs the image job, it must pass.
+8. Then NFR Requirements Part 1 (construction/nfr-requirements.md):
+   - write construction/working/memory-control-nfr-requirements-plan.md from MEM §10's profile (M2-NFR-04) at prd-memory-v1.1;
+   - cover the seam deadline, the row-lock contention, page bounds, the release-pending sweep's interval and bounds, the content bound if it is this unit's, and S2's memory bound (230.4 MiB, never raised);
+   - give a recommendation, with reasoning and sources, for every question;
+   - log the plan in audit.md, uncommitted.
+9. Stop for answers. Report:
+   - the commit SHA and run ID;
+   - both licences;
+   - each NFR question's ID with your recommendation;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer (the review's standing clause).
+- A change to earlier approved work, beyond what steps 2 to 5 name, is a stop (the review's).
+- Never shape code or tests to avoid a check. A red check is fixed, never rerun until it passes. A failing CI run is a stop (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Copy every timestamp, SHA, run ID and URL from the output of the command that produced it (the review's).
+- Every command runs in the foreground, Bash timeout 600000. Use bash for anything with parameter modifiers or exit codes (the review's).
+- Commits say "for #N" and never a closing keyword (CLAUDE.md, Closing Keywords).
+- Use absolute paths, or cd into /Users/amit/ws/github/soorma-ai/soorma-core in each command. Your scratch folder is /tmp/gen-69e9931b/.
+- Network allowed:
+  - git fetch and push to origin (soorma-core);
+  - gh issue view on soorma-ai/soorma-core;
+  - gh run list, view and watch for soorma-ai/soorma-core;
+  - the npm registry, through pnpm install and pnpm audit only;
+  - reads of soorma-prd at its recorded tags.
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Don't write a decision line of your own. Quote the one in this block.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS: any dependency change beyond the three listed and the two exclusions; a new issue or any edit or comment on #92; lowering the audit level, changing minimumReleaseAge, or skipping any CI check; removing the exceptions in this round; merging and tagging; settings, rulesets and branch protection; the open Dependabot PRs; any soorma-prd change (issue #60 included); removing or stopping any container, image, volume or worktree you did not create; any change to approved design text beyond pointer notes; raising S2's mem_limit; Code Generation or any code change."
+**AI Response**: Block recorded; RV182 steps begin.
+**Context**: dev maintenance within CONSTRUCTION, U6 `memory-control`
+
+---
+
+## Dev maintenance — minimatch fix: stopped at RV182 step 6 (an M1 test pins the override key)
+**Timestamp**: 2026-12-30T07:13:48Z
+**User Input**: (none; RV182 steps 2 to 6)
+**AI Response**: Step 2: `pnpm-workspace.yaml` edited as at RV181 step 4 (the override `minimatch@>=7 <11.0.25: 11.0.25`, its comment naming GHSA-p9q2-3w37-w9wr; `minimumReleaseAgeExclude` with `minimatch@11.0.25` and `'@isaacs/nonrecursive-glob-match@1.1.13'` under a comment citing NFR-WC-15 and #92). Step 3: `pnpm install` exit 0; the lockfile diff is byte-identical to /tmp/gen-69e9931b/lock-attempt.diff (minimatch 11.0.12 to 11.0.25; @isaacs/nonrecursive-glob-match 1.1.0 to 1.1.13; brace-expansion 5.0.12 to 5.1.6; nothing else). Licences from the installed package.json files: @isaacs/nonrecursive-glob-match 1.1.13 BlueOak-1.0.0 (in NFR-WC-14's development-only transitive allowlist); brace-expansion 5.1.6 MIT; minimatch 11.0.25 BlueOak-1.0.0. Step 4: DEPENDENCIES.md *Overrides* row moved to `minimatch@>=7 <11.0.25`: `11.0.25`, GHSA-p9q2-3w37-w9wr added, resolutions updated (glob-match 1.1.13, brace-expansion 5.1.6); *Cooldown exceptions*: "None." replaced by an intro and two rows; formatted with prettier. Step 5: aidlc-state.md *Later Items* row LI-3 added (remove the two exceptions on or after 2027-01-01T21:30Z; soorma-core#92). Step 6: `pnpm install --frozen-lockfile` exit 0; `pnpm audit --audit-level moderate` exit 0 ("No known vulnerabilities found"); `pnpm run check:deps` exit 0 (register, licence, configuration); `pnpm run build` exit 0; `pnpm run lint` exit 0; `pnpm run format:check` exit 0; `pnpm test` (against `pnpm db:test`, its URL read from a scratch file, never printed) **exit 1**: 1 failed, 2755 passed, 49 skipped. The failure: `tools/test/dependencies.test.ts` > "TC-WC-038: every dependency is registered" > "requires a row for every override (D-CG-16)", :42 `expect(Object.keys(overrides)).toEqual(['minimatch@>=7 <11.0.1'])`, received `['minimatch@>=7 <11.0.25']`. The test is M1 U1's (`882b0fe`); changing it is a change to earlier approved work beyond what steps 2 to 5 name, and a code change, so this is a stop. The test database container `soorma-db-test` (mine) removed with `pnpm db:test:stop`. The working tree keeps steps 2 to 5's changes (pnpm-workspace.yaml, pnpm-lock.yaml, DEPENDENCIES.md, aidlc-state.md, audit.md), uncommitted.
+**Context**: dev maintenance within CONSTRUCTION, U6 `memory-control`: stop at RV182 step 6
+
+---
+
+## Dev maintenance — the pinned test line follows the override (RV183, reviewer block received)
+**Timestamp**: 2026-12-30T07:20:26Z
+**User Input**: "soorma-core M2, RV183: allow the one pinned test line to follow the override; finish the minimatch fix, commit, push, then U6 NFR Requirements Part 1
+
+VERIFIED STATE (review, 2026-12-30)
+- HEAD and origin/dev are 10533cca94dbb0a38c44be46f19138546b5c0ab5.
+- Uncommitted: pnpm-workspace.yaml, pnpm-lock.yaml, DEPENDENCIES.md, aidlc-state.md, audit.md (+389/-22 lines).
+- tools/test/dependencies.test.ts:42 expects ['minimatch@>=7 <11.0.1']; it is the only line in tools/test/ naming that key.
+- Issue #92 is open.
+- soorma-db-test is not running.
+
+HUMAN DECISION: RV180-Q1 B, with an issue on soorma-core tracking the temporary exception, and the exception removed after the cooldown
+
+STEPS
+1. Record this whole block, as sent, in audit.md, as your workflow records input; quote the decision line in your reply.
+2. Red is already shown: pnpm test fails at tools/test/dependencies.test.ts:42 on the new key. Change only that line's expected key, to 'minimatch@>=7 <11.0.25'. Edit nothing else in tools/.
+3. Green, one Bash call each:
+   - pnpm test (start and stop the test database with the project's scripts, as you did);
+   - pnpm install --frozen-lockfile;
+   - pnpm audit --audit-level moderate;
+   - check:deps;
+   - build;
+   - lint;
+   - format:check.
+   A red step is a stop.
+4. Commit everything changed (pnpm-workspace.yaml, pnpm-lock.yaml, DEPENDENCIES.md, tools/test/dependencies.test.ts, aidlc-state.md, audit.md) in one commit:
+   - subject "deps: minimatch override to 11.0.25 under a temporary cooldown exception (GHSA-p9q2-3w37-w9wr)"; the body names the three package changes and the test key, and says "for #60" and "for #92";
+   - the Co-Authored-By trailer; the message inline (heredoc to git commit -F -); closing_keywords.py on it.
+   Push to dev. Report the CI run ID from gh run list --commit output, listing again if it prints [], and every job's conclusion. A failing run is a stop. If Changed files runs the image job, it must pass.
+5. Then NFR Requirements Part 1 (construction/nfr-requirements.md):
+   - write construction/working/memory-control-nfr-requirements-plan.md from MEM §10's profile (M2-NFR-04) at prd-memory-v1.1;
+   - cover the seam deadline, the row-lock contention, page bounds, the release-pending sweep's interval and bounds, the content bound if it is this unit's, and S2's memory bound (230.4 MiB, never raised);
+   - give a recommendation, with reasoning and sources, for every question;
+   - log the plan in audit.md, uncommitted.
+6. Stop for answers. Report:
+   - the commit SHA and run ID;
+   - each NFR question's ID with your recommendation;
+   - anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer (the review's standing clause).
+- A change to earlier approved work, beyond the files this block names, is a stop (the review's).
+- Never shape code or tests to avoid a check. A red check is fixed, never rerun until it passes. A failing CI run is a stop (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Copy every timestamp, SHA, run ID and URL from the output of the command that produced it (the review's).
+- Every command runs in the foreground, Bash timeout 600000. Use bash for anything with parameter modifiers or exit codes (the review's).
+- Commits say "for #N" and never a closing keyword (CLAUDE.md, Closing Keywords).
+- Use absolute paths, or cd into /Users/amit/ws/github/soorma-ai/soorma-core in each command. Your scratch folder is /tmp/gen-69e9931b/.
+- Network allowed:
+  - git fetch and push to origin (soorma-core);
+  - gh issue view and gh run list, view and watch for soorma-ai/soorma-core;
+  - the npm registry, through pnpm install and pnpm audit only;
+  - reads of soorma-prd at its recorded tags.
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target, or is the project's own stop script for something you started.
+- Don't write a decision line of your own. Quote the one in this block.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS: any change beyond the files this block names; any further dependency change; a new issue or any edit or comment on #92; lowering the audit level, changing minimumReleaseAge, or skipping any CI check; removing the exceptions in this round; merging and tagging; settings, rulesets and branch protection; the open Dependabot PRs; any soorma-prd change (issue #60 included); removing or stopping any container, image, volume or worktree you did not create; any change to approved design text beyond pointer notes; raising S2's mem_limit; Code Generation or any other code change."
+**AI Response**: Block recorded; RV183 steps begin.
+**Context**: dev maintenance within CONSTRUCTION, U6 `memory-control`
+
+---
+
+## Dev maintenance — minimatch fix green locally (RV183 steps 2, 3)
+**Timestamp**: 2026-12-30T07:25:54Z
+**User Input**: (none; RV183 steps 2 and 3)
+**AI Response**: Step 2: `tools/test/dependencies.test.ts`:42's expected key changed from `'minimatch@>=7 <11.0.1'` to `'minimatch@>=7 <11.0.25'`; nothing else in tools/. Step 3, green, one call each: `pnpm test` exit 0 (190 files passed, 12 skipped; 2756 tests passed, 49 skipped; the test database started with `pnpm db:test`, its URL read from a scratch file, never printed, and removed with `pnpm db:test:stop`, exit 0); `pnpm install --frozen-lockfile` exit 0; `pnpm audit --audit-level moderate` exit 0 ("No known vulnerabilities found"); `pnpm run check:deps` exit 0 (register, licence, configuration); `pnpm run build` exit 0; `pnpm run lint` exit 0; `pnpm run format:check` exit 0. Commit next.
+**Context**: dev maintenance within CONSTRUCTION, U6 `memory-control`
+
+---
