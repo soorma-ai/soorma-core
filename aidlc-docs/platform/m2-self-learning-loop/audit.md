@@ -17224,3 +17224,108 @@ OUT OF BOUNDS:
 **Context**: CONSTRUCTION, U6 memory-control (for #66), Infrastructure Design APPROVED
 
 ---
+
+## U6 memory-control: QA Enrichment started (qa-test-cases §2.6; RV190 step 4)
+**Timestamp**: 2026-12-30T09:00:15Z
+**User Input**: (none; RV190 step 4, recorded above)
+**AI Response**: "QA enrichment for U6 memory-control, a distinct step after Infrastructure Design's approval and before the Construction Design PR gate (qa-test-cases §2.6). Gates: §2.2 enabled (happy-path-negative); §2.3 both inception files exist (inception/test-cases/memory-control/); §2.4 no enrichment-delta.md exists, so the pass runs. Sources (§2.5): construction/memory-control/functional-design/, nfr-requirements/ and infrastructure-design/ only; NFR Design skipped (MC-Q13 A). Canonical source: test-specs-narrative.md (§2.7)."
+**Context**: Construction, U6 memory-control, QA enrichment (qa-test-cases §2), started
+
+---
+
+## U6 memory-control: QA Enrichment stopped on open points (RV190 step 4)
+**Timestamp**: 2026-12-30T09:04:17Z
+**User Input**: (none)
+**AI Response**: "Draft written, uncommitted: inception/test-cases/memory-control/test-specs-narrative.md (TC-MC-001 to 015 refined in place, each with a Construction detail paragraph and construction references; TC-MC-016 to 032 added, marked (construction pass), forward-linked to construction/memory-control/code/; header Enriched and Cases lines; a fixture note on wire domain names), test-case-index.md (header counts, forward traceability by range, 17 rows) and enrichment-delta.md (git-ignored). 32 cases: 12 happy path, 20 negative (added: 5 happy path, 12 negative). Stopped before step 5 on three points the sources leave open, asked with recommendations: MC-QA-1 (BR-MC-17 and BR-MC-32 name a grant revocation, but no M2 path revokes a grant; recommend A, the test deletes the grant row as the store's owner, TC-MC-007 and a new case); MC-QA-2 (TC-MC-015 step 2: the design refuses a caller-supplied scope only in an act's body; recommend B, step 2 becomes an approval with scope in the body, 400 unknown_field); MC-QA-3 (an undefined query parameter on U6's GETs has no fixed outcome; recommend A, 400 malformed_request, needed at Code Generation whatever MC-QA-2's answer, and recording it changes approved design text, so not made this round). TC-MC-007 and TC-MC-015 carry Open markers. aidlc-state.md: QA enrichment marked in progress. Nothing committed for step 5."
+**Context**: Construction, U6 memory-control, QA enrichment, stop for the human (RV190: collect every open point and stop once)
+
+---
+
+## U6 memory-control: QA Enrichment, answers to MC-QA-1 to 3 (RV191)
+**Timestamp**: 2026-12-30T11:30:28Z
+**User Input**: "soorma-core M2, RV191: MC-QA-1 A, QA-2 B, QA-3 A; reload rules after your compaction, finish U6 QA enrichment, commit for #66, stop before the design PR gate
+
+VERIFIED STATE (review, 2026-12-30)
+- origin/dev is e0ebc2a4a6767bcfb36b5e42be44c5a3371753b6 (the Infrastructure Design approval and shared-infrastructure.md §6). CI run 52715050268 on that SHA: success.
+- git status shows uncommitted: aidlc-state.md, audit.md, and inception/test-cases/memory-control/test-case-index.md and test-specs-narrative.md. enrichment-delta.md is git-ignored.
+- Your context was compacted at 2026-12-30T08:54:34. After it, the extract shows no read of any rule file (qa-test-cases.md or the five extensions).
+- contract/conventions/README.md:60 makes request bodies closed (unknown_field). errors.md defines malformed_request as a body that is not JSON or fails the schema. Neither source addresses query parameters.
+- The human answered through the review's structured questions.
+
+HUMAN DECISION: MC-QA-1 A; MC-QA-2 B; MC-QA-3 A
+
+STEPS
+1. Record this whole block, as sent, as your workflow records input (audit.md, appended at the bottom, timestamp from date -u). Quote the decision line, and log each answer by its ID.
+2. Reload after the compaction, as the U5 precedent (2026-12-26T20:35:40Z) and RV184 required:
+   - read in full the rule files of the five enabled extensions;
+   - read qa-test-cases.md §2 in full;
+   - log the reload in audit.md.
+   Then re-check the draft against §2.2 to §2.13 (ID stability, new IDs, forward traceability, the delta's tables, prohibited outputs). Report any finding. A finding that needs a decision is a stop.
+3. Apply the answers to the draft, and remove the Open markers on TC-MC-007 and TC-MC-015:
+   - MC-QA-1 A: the revocation cases (BR-MC-17, BR-MC-32) delete the grant row as the store's owner, labelled in the case as a simulated revocation until M2 has one.
+   - MC-QA-2 B: TC-MC-015 step 2 becomes an approval whose body carries scope, answered 400 unknown_field. The delta records the step change.
+   - MC-QA-3 A: a case for an undefined query parameter on a U6 GET, answered 400 malformed_request.
+4. Record MC-QA-3 A in approved design text as one named amendment, marked "Amended (MC-QA-3, RV191), 2026-12-30": U6's five GET operations refuse a query parameter they don't define with 400 malformed_request. Put it at the business rule closest to U6's reads' input validation, and say which in the report. Make no other change to approved text.
+   Then check how U5's readTraceSettings (GET /trace-settings) treats an undefined query parameter today, by reading its code. If it ignores one, report the inconsistency with its file:line, and change nothing in U5.
+5. Commit on dev for #66:
+   - the files: the enriched narrative and index, the amended design file, audit.md and aidlc-state.md (the enrichment's progress line); nothing git-ignored;
+   - the message inline (heredoc to git commit -F -), "for #66", no closing keyword in any form, ending with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+   Push, and wait in the foreground for the CI run on the new SHA.
+6. Stop and report. Do not open the Construction Design PR.
+
+Report:
+- the reload (which files, read in full);
+- step 2's re-check findings;
+- the amendment's text and location;
+- what readTraceSettings does with an undefined query parameter, with file:line;
+- the commit SHA, the CI run ID and its jobs;
+- git diff --stat e0ebc2a..HEAD;
+- the final case counts;
+- anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Where a source is silent or contradictory, stop and ask with a recommendation; never pick an answer. Collect every open point and stop once, most critical first (the review's).
+- A change to approved design text beyond step 4's amendment is a stop. Enrichment writes test specs only (the review's; qa-test-cases §2.13).
+- A failing CI run is a stop; fix it, never rerun it until it passes (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Every timestamp, SHA and run ID is copied from the output of the command that produced it (the review's).
+- Every command runs in the foreground, Bash timeout 600000 (the review's).
+- The report lists anything decided without asking (the review's).
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Your scratch folder is /tmp/gen-69e9931b/; the reviewer's (/tmp/rv-949bf0e0/) is not yours.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS:
+- opening the design PR;
+- merging and tagging;
+- settings, rulesets and branch protection;
+- removing or stopping any container, image, volume or worktree you did not create;
+- any change to approved design text beyond step 4;
+- any change to U5's code or design;
+- raising S2's mem_limit;
+- the open Dependabot PRs;
+- any soorma-prd change;
+- issue #92 edits;
+- dependency changes;
+- code and test changes."
+**AI Response**: "Recorded. Decision line: HUMAN DECISION: MC-QA-1 A; MC-QA-2 B; MC-QA-3 A. Answers by ID: MC-QA-1 = A (revocation cases delete the grant row as the store's owner, labelled a simulated revocation: TC-MC-007 and a new case). MC-QA-2 = B (TC-MC-015 step 2 becomes an approval whose body carries scope, 400 unknown_field). MC-QA-3 = A (U6's five GETs refuse an undefined query parameter with 400 malformed_request; one named amendment in approved design text, a new case). Next: reload the five extensions' rule files and qa-test-cases §2 in full."
+**Context**: Construction, U6 memory-control, QA enrichment; MC-QA-1 to 3 answered (questions in the git-ignored enrichment-delta.md, so this entry is their durable record)
+
+---
+
+## U6 memory-control: Extension rules reloaded after compaction (RV191 step 2)
+**Timestamp**: 2026-12-30T11:31:07Z
+**User Input**: (none; RV191 step 2)
+**AI Response**: "Reloaded after the compaction at 2026-12-30T08:54:34, as the U5 precedent (2026-12-26T20:35:40Z) and RV184 required. Read in full from soorma-aidlc/.aidlc-rule-details/extensions/: qa-test-cases/qa-test-cases.md (343 lines, §1 and §2 in full, §2.1 to §2.13), pr-checkpoint/pr-checkpoint.md (441), security/baseline/security-baseline.md (350), soorma-platform-invariants/soorma-platform-invariants.md (362), tickets/tickets.md (272). Next: re-check the draft enrichment against qa-test-cases §2.2 to §2.13."
+**Context**: Construction, U6 memory-control, QA enrichment; extension rules active (security-baseline, soorma-platform-invariants, pr-checkpoint, qa-test-cases, tickets)
+
+---
+
+## U6 memory-control: QA Enrichment complete (RV191 steps 2 to 4)
+**Timestamp**: 2026-12-30T11:33:20Z
+**User Input**: (none; RV191 steps 2 to 4)
+**AI Response**: "Re-check against qa-test-cases §2.2 to §2.13: IDs TC-MC-001 to 015, their titles and index rows unchanged; new IDs continue the series (016 onward), each forward-linked to construction/memory-control/code/; existing forward links unchanged; the delta has §2.12's three tables; no file outside inception/test-cases/memory-control/ written by the enrichment, no prohibited output. Three findings, none needing a decision, fixed: (1) §2.4: enrichment-delta.md exists because this same pass wrote it at RV190, so the pass continues and is not a second enrichment; (2) §2.12: the delta's draft Status line and Open Points table removed, replaced by one note of the answers; (3) the narrative header said all inception text was unchanged, now naming TC-MC-015's step 2 as the exception. Answers applied: MC-QA-1 A (TC-MC-007's detail: a second grant to S, then the named grant deleted as the store's owner, labelled a simulated revocation; TC-MC-033 added: a grant revoked between review and act, 403 forbidden before the seam); MC-QA-2 B (TC-MC-015's scenario and step 2: an approval whose body carries scope, 400 unknown_field; recorded in the delta); MC-QA-3 A (TC-MC-034 added: an undefined query parameter on each of the five GETs, 400 malformed_request). Open markers on TC-MC-007 and TC-MC-015 removed. Amendment (RV191 step 4), the only change to approved design text: BR-MC-14 (Paging, the rule holding U6's reads' query-parameter validation), marked Amended (MC-QA-3, RV191), 2026-12-30, in its rule and verification columns. U5's readTraceSettings already refuses any query string with 400 malformed_request (services/control-gateway/src/edge/edge-handlers.ts:793 to :797), consistent; nothing in U5 changed. Final: 34 cases, 12 happy path, 22 negative (inception 15; refined 15; added 19: 5 happy path, 14 negative). aidlc-state.md: QA enrichment checked."
+**Context**: Construction, U6 memory-control, QA enrichment complete; next: the commit (RV191 step 5), then the Construction Design PR gate in a later block
+
+---
