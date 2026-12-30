@@ -17404,3 +17404,93 @@ OUT OF BOUNDS:
 **Context**: Construction, U6 memory-control, Construction Design PR gate; next: commit per §5.4 (RV192 step 4)
 
 ---
+
+## U6 memory-control: Construction Design PR opened; gate message presented (RV192 steps 4 to 7)
+**Timestamp**: 2026-12-30T16:40:42Z
+**User Input**: (none; RV192 steps 4 to 7)
+**AI Response**: "Committed per §5.4 (git add on the initiative folder; staged aidlc-state.md and audit.md only, git-ignored files skipped) as 257ca8cd851f2ada85f0cd402b26b7c8102d7d81, message checked for closing keywords as written and joined (exit 0), pushed. gh pr create --body-file opened https://github.com/soorma-ai/soorma-core/pull/93 (dev to main). gh pr view 93: state OPEN, baseRefName main, headRefOid 257ca8cd851f2ada85f0cd402b26b7c8102d7d81, closingIssuesReferences [], mergeStateStatus BLOCKED while checks ran, then CLEAN. wait_for_checks.sh: 11 checks finished after 495s, exit 0. PR CI run 52792371762 (pull_request): Build, check, and test SUCCESS; Changed files (does the image job run?) SUCCESS; Dependency review SUCCESS; Images, image secret scans, stack smoke test, and the S1-stopped demonstration SUCCESS; SBOM for main's commit SKIPPED. Push CI run 52792339698: Build, check, and test SUCCESS; Changed files SUCCESS; SBOM, Dependency review, Images SKIPPED. cla-assistant run 52792374669 (pull_request_target) SUCCESS. The PENDING entry gains the PR and checks, uncommitted so the head stays 257ca8c. Presenting the §5.7 blocking message: Request Changes, or Confirm PR Approved (then Code Generation for memory-control). Not merged."
+**Context**: Construction, U6 memory-control, Construction Design PR gate PENDING; awaiting the human's confirmation through the review
+
+---
+
+## U6 memory-control: Construction Design PR approved; Code Generation Part 1 (RV193)
+**Timestamp**: 2026-12-30T17:53:24Z
+**User Input**: "soorma-core M2, RV193: design PR #93 merged as 69c35f2; sync dev, record the gate, then U6 Code Generation Part 1 (plan) for #66
+
+VERIFIED STATE (review, 2026-12-30)
+- soorma-ai/soorma-core#93 (dev to main, head 257ca8cd851f2ada85f0cd402b26b7c8102d7d81) is MERGED as 69c35f25d7405aa04887abb46a7b89b15f7b855d at 2026-12-30T17:28:18Z. origin/main is 69c35f2.
+- closingIssuesReferences was []; issues #66 and #92 are still OPEN.
+- Before the merge, all four required checks passed on 257ca8c (PR CI run 52792371762): cla-assistant; Build, check, and test; Images, image secret scans, stack smoke test, and the S1-stopped demonstration; Dependency review.
+- Your working tree holds uncommitted aidlc-state.md and audit.md: the PR link and check results added after 257ca8c.
+- The human approved through the review's structured question, choosing "Confirm PR Approved". RV193-Q1 below asks whether Code Generation Part 2 stops after each plan group: A = stop after each group for review (the review's recommendation, as U5's RV143-Q1 A); B = run every group in one turn.
+
+HUMAN DECISION: Confirm PR Approved; RV193-Q1 A
+
+STEPS
+1. Record this whole block, as sent, as your workflow records input (audit.md, appended at the bottom, timestamp from date -u). Quote the decision line, and log each answer by its ID.
+2. Sync:
+   - git fetch;
+   - on dev, git merge --ff-only origin/main;
+   - git push origin dev.
+   If the fast-forward fails, stop and report; never make a merge commit. Then show that git rev-parse origin/dev equals origin/main or contains it (git merge-base --is-ancestor origin/main origin/dev).
+3. Per pr-checkpoint.md §5.8, set U6's Construction Design PR Gate entry to APPROVED, with the approval timestamp, PR 93 and merge commit 69c35f2, and mark the stage checklist.
+   Commit aidlc-state.md and audit.md on dev for #66:
+   - the message inline (heredoc to git commit -F -), "for #66", no closing keyword, ending with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+   Push, and wait in the foreground for its CI run.
+4. Code Generation entry, as U5's precedent did with its code PR (pr-checkpoint §5A):
+   - re-run Unit Initialization's extension load: read in full the five extension rule files and construction/code-generation.md, and log it;
+   - re-check the L1 Domain Coverage Gate for U6 and log the result (covered, N/A, missing; rows 4b and 4c stay Missing, cited to soorma-prd#60, with their interim builds).
+5. Code Generation Part 1 per construction/code-generation.md: write the plan to construction/working/memory-control-code-generation-plan.md, as groups each small enough to review. It covers:
+   - migration 0010, the grants and the restore test (NFR-MC-07, 08);
+   - packages/memory, renderSpans in packages/trace (BR-MC-12a, 12b), seams/promotion-approval, S2's operations, the release sweep, events, alert rules and panels, and the smoke;
+   - the foreseen test changes T-1 to T-12 from infrastructure-design.md, each named by file and assertion;
+   - S2's idle memory measurement (NFR-MC-13 as amended by MC-ID-Q1 C and P1 B);
+   - the L1 traceability rows.
+   Each group names its test-first tests. Any foreseen change outside T-1 to T-12, or any point the design leaves open, goes in the plan as an open question with your recommendation.
+6. Log the plan in audit.md, present it for approval per code-generation.md, and stop. Write no code.
+
+Report:
+- the sync (origin/dev and origin/main SHAs);
+- step 3's commit SHA and CI run;
+- the reload and the L1 result;
+- the plan's path, line count and groups;
+- every open question with your recommendation;
+- anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer. Read the whole design first, collect every open point, and stop once, most critical first (the review's).
+- A change to earlier approved work's code or tests is a stop unless it is foreseen. T-1 to T-12 are foreseen by the approved Infrastructure Design (the review's).
+- In Part 2, every change is built test-first: the new test shown failing on the code before the change, its failing assertion reported, then passing (the review's; the human's preference). Part 2 stops after each group if RV193-Q1 as sent is A (the human's).
+- A failing CI run is a stop; fix it, never rerun it until it passes (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Every timestamp, SHA and run ID is copied from the output of the command that produced it (the review's).
+- Every command runs in the foreground, Bash timeout 600000 (the review's).
+- The report lists anything decided without asking (the review's).
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Your scratch folder is /tmp/gen-69e9931b/; the reviewer's (/tmp/rv-949bf0e0/) is not yours.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS:
+- any code or test change (this round is the plan only);
+- merging and tagging;
+- settings, rulesets and branch protection;
+- removing or stopping any container, image, volume or worktree you did not create;
+- any change to approved design text;
+- raising S2's mem_limit;
+- the open Dependabot PRs;
+- any soorma-prd change;
+- issue #92 edits;
+- dependency changes."
+**AI Response**: "Recorded. Decision line: HUMAN DECISION: Confirm PR Approved; RV193-Q1 A. Answers by ID: the Construction Design PR gate (pr-checkpoint §5.7) = Confirm PR Approved (PR 93 merged as 69c35f2); RV193-Q1 = A (Code Generation Part 2 stops after each plan group for review, as U5's RV143-Q1 A). Next: sync dev with origin/main by fast-forward only."
+**Context**: Construction, U6 memory-control: Construction Design PR gate approved; Code Generation Part 1 starts
+
+---
+
+## U6 memory-control: Construction Design PR gate APPROVED (pr-checkpoint §5.8; RV193 steps 2 and 3)
+**Timestamp**: 2026-12-30T17:54:08Z
+**User Input**: (none; RV193 steps 2 and 3)
+**AI Response**: "Sync: git fetch; on dev, git merge --ff-only origin/main fast-forwarded 257ca8c to 69c35f2; pushed. origin/dev = origin/main = 69c35f25d7405aa04887abb46a7b89b15f7b855d; merge-base --is-ancestor origin/main origin/dev true. 69c35f2's parents e8ae27d and 257ca8c; its tree a0fb46e equals 257ca8c's. §5.8: the PR's closingIssuesReferences was [] (the review's verified state). U6's Construction Design PR Gate entry set to APPROVED 2026-12-30T17:54:08Z with PR 93 and merge commit 69c35f2; the stage checklist and the current-stage line marked; RV193-Q1 A recorded on the current-stage line. Next: commit aidlc-state.md and audit.md for #66."
+**Context**: Construction, U6 memory-control, Construction Design PR gate APPROVED; Code Generation next
+
+---
