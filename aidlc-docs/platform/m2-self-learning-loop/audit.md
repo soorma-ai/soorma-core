@@ -16183,3 +16183,55 @@ OUT OF BOUNDS: merging and tagging; settings, rulesets and branch protection; an
 **Context**: CONSTRUCTION, U6 `memory-control`, Functional Design: awaiting approval
 
 ---
+
+## Construction — U6 memory-control: Functional Design gate (RV178, reviewer block received)
+**Timestamp**: 2026-12-30T06:31:31Z
+**User Input**: "soorma-core M2, RV178: U6 Functional Design gate; on approval, start NFR Requirements Part 1 and stop for answers
+
+VERIFIED STATE (review, 2026-12-29)
+- origin/dev is ab3af15be2bd139cc5e7b142604999b984fa59f3 (U6 Functional Design artifacts, for #66); CI run 52625816338 on it: success; the working tree is clean.
+- L1: 18 rows, covered 13, N/A 3, missing 2 (rows 4b and 4c: GAP-MC-001 and GAP-MC-002, https://github.com/soorma-ai/soorma-prd/issues/60, Open, each with its interim build).
+- MC-Q13 A planned U6's stages: NFR Requirements EXECUTE, NFR Design SKIP, Infrastructure Design EXECUTE.
+
+HUMAN DECISION: approved
+
+STEPS
+1. Record this whole block, as sent, in audit.md, as your workflow records input; quote the decision line in your reply. If the line still holds the placeholder in angle brackets, it is no decision: record that and stop.
+2. If the decision approves Functional Design (Continue to Next Stage):
+   - record the approval in aidlc-state.md and audit.md, with the decision line's words;
+   - commit (for #66, the trailer, the message inline, closing_keywords.py) and push;
+   - report the CI run ID from gh run list --commit output; list again if it prints [].
+   If it requests changes, stop and report what it asks for, with your recommendation for each change.
+3. On approval, start NFR Requirements Part 1 (construction/nfr-requirements.md):
+   - write its plan and questions to construction/working/memory-control-nfr-requirements-plan.md;
+   - take MEM §10's profile (M2-NFR-04) at prd-memory-v1.1, with the bounds the design left to this stage: the seam deadline, the row-lock contention, page bounds, the release-pending sweep's interval and bounds, U7's content bound if it is this unit's, and S2's memory bound (230.4 MiB, never raised);
+   - for every question, give your recommendation and its reasoning and sources.
+4. Stop for answers. Report each question's ID with your recommendation, and anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer (the review's standing clause).
+- A wrong step in an approved plan is a stop, not an edit. A change to earlier approved work's code, tests or design text, beyond pointer notes, is a stop (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Copy every timestamp, SHA, run ID and URL from the output of the command that produced it (the review's).
+- Every command runs in the foreground. Use bash for anything with parameter modifiers (the review's).
+- Commits say "for #66" and never a closing keyword (CLAUDE.md, Closing Keywords).
+- Use absolute paths, or cd into /Users/amit/ws/github/soorma-ai/soorma-core in each command. Your scratch folder is /tmp/gen-69e9931b/.
+- Network allowed: git fetch and push to origin (soorma-core); gh run list, view and watch for soorma-ai/soorma-core; reads of soorma-prd at its recorded tags.
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Don't write a decision line of your own. Quote the one in this block.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS: merging and tagging; settings, rulesets and branch protection; any soorma-prd change (issue #60 included); removing or stopping any container, image, volume or worktree you did not create; any change to approved design text beyond pointer notes; raising S2's mem_limit; the open Dependabot PRs; Code Generation or any code change."
+**AI Response**: Block recorded. The decision line reads "approved" (no placeholder): Functional Design approved, Continue to Next Stage.
+**Context**: CONSTRUCTION, U6 `memory-control`, Functional Design: approval received
+
+---
+
+## Construction — U6 memory-control: Functional Design APPROVED (RV178 step 2)
+**Timestamp**: 2026-12-30T06:31:53Z
+**User Input**: "HUMAN DECISION: approved"
+**AI Response**: Functional Design for U6 `memory-control` recorded as APPROVED (Continue to Next Stage) in aidlc-state.md, at commit `ab3af15be2bd139cc5e7b142604999b984fa59f3` (CI run 52625816338 success). L1: 18 rows, covered 13, N/A 3, missing 2 (rows 4b and 4c provisional on GAP-MC-001 and GAP-MC-002, soorma-prd#60, Open). Next: NFR Requirements (MC-Q13 A).
+**Context**: CONSTRUCTION, U6 `memory-control`, Functional Design: APPROVED
+
+---
