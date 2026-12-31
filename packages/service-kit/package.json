@@ -30,7 +30,7 @@
     "@soorma/jcs": "workspace:*",
     "ajv": "8.20.0",
     "fastify": "5.12.8",
-    "jose": "6.2.14",
+    "jose": "6.3.1",
     "pg": "8.23.1",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2",
