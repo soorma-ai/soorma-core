@@ -131,7 +131,7 @@ const denied = async (text: string, params: unknown[] = []): Promise<void> => {
 };
 
 describe('migrations 0007 and 0008 apply after 0001 to 0006', () => {
-  it('the store has applied all nine, in order', async () => {
+  it('the store has applied all ten, in order', async () => {
     const { rows } = await su.query<{ version: string }>(
       'SELECT version FROM schema_migrations ORDER BY version',
     );
@@ -145,8 +145,9 @@ describe('migrations 0007 and 0008 apply after 0001 to 0006', () => {
       '0007_trace_data',
       '0008_attribution_submit_spans',
       '0009_trace_control',
+      '0010_memory_control',
     ]);
-    expect(readdirSync(ENV_MIGRATIONS_DIR).filter((f) => f.endsWith('.sql'))).toHaveLength(9);
+    expect(readdirSync(ENV_MIGRATIONS_DIR).filter((f) => f.endsWith('.sql'))).toHaveLength(10);
   });
 
   it('0008 grants nothing (Infra §5 :156)', () => {
@@ -235,7 +236,7 @@ describe('TC-TD-030: S5’s role holds exactly Infra §5’s privileges', () => 
     expect(rows).toEqual([]);
   });
 
-  it('no role but S5’s and S2’s gets anything on the trace tables at U5 (D-ID-TC-02, 03)', async () => {
+  it('no role but S5’s and S2’s gets anything on the trace tables at U6 (D-ID-TC-02, 03; D-ID-MC-02)', async () => {
     // Every role in pg_roles, skipping only the table's owner, superusers,
     // S5's role (RV116 step 3), and PostgreSQL's predefined pg_ roles, whose
     // data rights hold on every table by definition, not by grant (CG-TD-B5 A;
@@ -270,6 +271,8 @@ describe('TC-TD-030: S5’s role holds exactly Infra §5’s privileges', () => 
     expect(present.map((r) => r.relname)).toEqual(TRACE_TABLES);
     expect(rows.map((r) => `${r.grantee}:${r.t}:${r.priv}`)).toEqual([
       'soorma_env_app:trace_items:SELECT',
+      'soorma_env_app:trace_pins:SELECT',
+      'soorma_env_app:trace_pins:UPDATE',
       'soorma_env_app:trace_settings:INSERT',
       'soorma_env_app:trace_settings:SELECT',
     ]);

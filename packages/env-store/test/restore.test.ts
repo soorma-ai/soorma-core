@@ -196,6 +196,91 @@ async function seed(db: TestEnvDatabase): Promise<void> {
               ('pin2', $1, $2, $3, $4, $6, 'eval', 'v1', now(), now() + interval '1 second')`,
       [...env, TRACE, SPAN_A, SPAN_B],
     );
+    // M2 U6 (Infra §2; plan §3 T-6): a domain; two records, each cited, proposed
+    // and settled, one approved and one rejected with release_pending; and their
+    // two approval records. Written as the owner, by SQL (MC-G2-Q1), in the order
+    // openCandidacy and the acts write them (BR-MC-21, 22, 41).
+    await m.query(
+      `INSERT INTO attribution_records (id, recorded_at, request_id, organization, project,
+         environment, operation, actor_kind, principal, credential_kind, credential_id)
+       VALUES ('r4', now(), 'q4', $1, $2, $3, 'registerDomain', 'human', 'h@example.com',
+         'environmentCredential', 'c1'),
+              ('r5', now(), 'q5', $1, $2, $3, 'approveCandidate', 'human', 'h@example.com',
+         'environmentCredential', 'c1')`,
+      env,
+    );
+    await m.query(
+      `INSERT INTO knowledge_domains (organization, project, environment, name, state,
+         registered_by, attribution_ref, registered_at)
+       VALUES ($1, $2, $3, 'tax', 'active', 'h@example.com', 'r4', now())`,
+      env,
+    );
+    for (const [record, span, candidacy] of [
+      ['m1', SPAN_A, 'cd1'],
+      ['m2', SPAN_B, 'cd2'],
+    ]) {
+      await m.query(
+        `INSERT INTO memory_records (organization, project, environment, id, tier, provenance,
+           scope, approval_state, content, writer_registration, writer_instance,
+           attribution_ref, created_at)
+         VALUES ($1, $2, $3, $4, 'episodic', 'agent-written', 'agent', 'none',
+           'placeholder record content', 'a', 'i-1', 'r1', now())`,
+        [...env, record],
+      );
+      await m.query(
+        `INSERT INTO memory_citations (organization, project, environment, record, trace_id,
+           span_id, accepted_at)
+         VALUES ($1, $2, $3, $4, $5, $6, now())`,
+        [...env, record, TRACE, span],
+      );
+      await m.query(
+        `INSERT INTO memory_candidacies (organization, project, environment, id, record, domain,
+           proposal_attribution_ref, proposed_at, outcome)
+         VALUES ($1, $2, $3, $4, $5, 'tax', 'r1', now(), 'open')`,
+        [...env, candidacy, record],
+      );
+      await m.query(
+        `UPDATE memory_records SET approval_state = 'candidate', domain = 'tax',
+           current_candidacy = $5
+          WHERE organization = $1 AND project = $2 AND environment = $3 AND id = $4`,
+        [...env, record, candidacy],
+      );
+    }
+    await m.query(
+      `UPDATE memory_records SET approval_state = 'approved', tier = 'semantic',
+         scope = 'environment'
+        WHERE organization = $1 AND project = $2 AND environment = $3 AND id = 'm1'`,
+      env,
+    );
+    await m.query(
+      `UPDATE memory_candidacies SET outcome = 'approved', settled_at = now()
+        WHERE organization = $1 AND project = $2 AND environment = $3 AND id = 'cd1'`,
+      env,
+    );
+    await m.query(
+      `UPDATE memory_records SET approval_state = 'none', domain = NULL,
+         current_candidacy = NULL
+        WHERE organization = $1 AND project = $2 AND environment = $3 AND id = 'm2'`,
+      env,
+    );
+    await m.query(
+      `UPDATE memory_candidacies SET outcome = 'rejected', settled_at = now(),
+         reject_reason = 'placeholder reason', release_pending = true
+        WHERE organization = $1 AND project = $2 AND environment = $3 AND id = 'cd2'`,
+      env,
+    );
+    await m.query(
+      `INSERT INTO approval_records (organization, project, environment, id, record, candidacy,
+         outcome, domain, approver, grant_provenance, decided_by, recorded_at, attribution_ref)
+       VALUES ($1, $2, $3, 'ar1', 'm1', 'cd1', 'approved', 'tax', 'h@example.com', $4,
+         'core.single-actor.v1', now(), 'r5'),
+              ($1, $2, $3, 'ar2', 'm2', 'cd2', 'rejected', 'tax', 'h@example.com', $4,
+         'core.single-actor.v1', now(), 'r5')`,
+      [
+        ...env,
+        JSON.stringify([{ grant: 'g1', grantedBy: { kind: 'principal' }, selfGrant: true }]),
+      ],
+    );
   } finally {
     await m.end();
   }
@@ -214,6 +299,12 @@ const TABLES: Record<string, string> = {
   trace_settings: 'effective_from',
   // M2 U5 (Infra §3): the pin table.
   trace_pins: 'id',
+  // M2 U6 (Infra §2; plan §3 T-6): the five memory tables.
+  knowledge_domains: 'name',
+  memory_records: 'id',
+  memory_citations: 'record, trace_id, span_id',
+  memory_candidacies: 'id',
+  approval_records: 'id',
 };
 
 async function contents(client: pg.Client): Promise<Record<string, unknown[]>> {
@@ -238,16 +329,29 @@ async function checkPrivileges(app: pg.Client): Promise<void> {
     `UPDATE registration_secrets SET issuer = 'x'`,
     `DELETE FROM registration_secrets`,
     // M2 U5 (Infra §4; D-ID-TC-02, 03): no UPDATE or DELETE on S2's two trace
-    // tables, and nothing on the pin table.
+    // tables; on the pin table, since M2 U6, only SELECT and UPDATE (released_at).
     `UPDATE trace_settings SET capture_value = 'x'`,
     `DELETE FROM trace_settings`,
     `UPDATE trace_items SET name = 'x'`,
     `DELETE FROM trace_items`,
-    `SELECT * FROM trace_pins`,
     `INSERT INTO trace_pins (id) VALUES ('x')`,
     `UPDATE trace_pins SET citing_id = 'x'`,
     `DELETE FROM trace_pins`,
     `TRUNCATE trace_pins`,
+    // M2 U6 (Infra §4; D-ID-MC-02; BR-MC-50 as amended): no INSERT on records,
+    // citations or candidacies; no UPDATE outside the listed columns; no DELETE
+    // or TRUNCATE on any of the five.
+    `INSERT INTO memory_records (id) VALUES ('x')`,
+    `INSERT INTO memory_citations (record) VALUES ('x')`,
+    `INSERT INTO memory_candidacies (id) VALUES ('x')`,
+    `UPDATE knowledge_domains SET name = 'x'`,
+    `UPDATE approval_records SET outcome = 'x'`,
+    `UPDATE memory_records SET content = 'x'`,
+    `UPDATE memory_citations SET record = 'x'`,
+    `UPDATE memory_candidacies SET record = 'x'`,
+    ...['knowledge_domains', 'memory_records', 'memory_citations']
+      .concat(['memory_candidacies', 'approval_records'])
+      .flatMap((t) => [`DELETE FROM ${t}`, `TRUNCATE ${t}`]),
   ];
   for (const statement of denied)
     await expect(app.query(statement), statement).rejects.toMatchObject({ code: '42501' });
@@ -260,6 +364,28 @@ async function checkPrivileges(app: pg.Client): Promise<void> {
   await app.query(`SELECT count(*) FROM trace_settings`);
   await app.query(`SELECT count(*) FROM trace_items`);
   await app.query('INSERT INTO trace_settings SELECT * FROM trace_settings WHERE false');
+  // M2 U6 (Infra §4): S2's grants succeed (the writes stand-ins, changing no row).
+  for (const table of [
+    'knowledge_domains',
+    'memory_records',
+    'memory_citations',
+    'memory_candidacies',
+    'approval_records',
+    'trace_pins',
+  ])
+    await app.query(`SELECT count(*) FROM ${table}`);
+  await app.query('INSERT INTO knowledge_domains SELECT * FROM knowledge_domains WHERE false');
+  await app.query('INSERT INTO approval_records SELECT * FROM approval_records WHERE false');
+  await app.query(
+    `UPDATE memory_records SET approval_state = approval_state, tier = tier, scope = scope,
+       session_id = session_id, domain = domain, current_candidacy = current_candidacy
+      WHERE false`,
+  );
+  await app.query(
+    `UPDATE memory_candidacies SET outcome = outcome, settled_at = settled_at,
+       reject_reason = reject_reason, release_pending = release_pending WHERE false`,
+  );
+  await app.query('UPDATE trace_pins SET released_at = released_at WHERE false');
 }
 
 /**
@@ -390,7 +516,9 @@ describe('TC-AR-058, 060: an environment store survives a backup and restore', (
       const sb = await b.superuser();
       try {
         // M2 U4 (E-21): the seed holds two identities, their two items, and one settings row;
-        // M2 U5 (plan §3 T-6): a second settings row, and two pins.
+        // M2 U5 (plan §3 T-6): a second settings row, and two pins;
+        // M2 U6 (plan §3 T-6): a domain, two records, their citations,
+        // candidacies and approval records.
         const seeded = await contents(sa);
         expect(
           [
@@ -398,8 +526,13 @@ describe('TC-AR-058, 060: an environment store survives a backup and restore', (
             seeded.trace_items,
             seeded.trace_settings,
             seeded.trace_pins,
+            seeded.knowledge_domains,
+            seeded.memory_records,
+            seeded.memory_citations,
+            seeded.memory_candidacies,
+            seeded.approval_records,
           ].map((t) => t?.length),
-        ).toEqual([2, 2, 2, 2]);
+        ).toEqual([2, 2, 2, 2, 1, 2, 2, 2, 2]);
         expect(await contents(sb)).toEqual(await contents(sa));
       } finally {
         await sa.end();

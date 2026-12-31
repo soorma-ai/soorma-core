@@ -17657,3 +17657,195 @@ OUT OF BOUNDS:
 **Context**: Construction, U6 memory-control, Code Generation Part 2, G1 answered; commit next
 
 ---
+
+## U6 memory-control: G1 committed, CI green; stopped before G2 (RV195 steps 2 to 5)
+**Timestamp**: 2026-12-30T20:35:10Z
+**User Input**: (none; RV195 steps 2 to 5)
+**AI Response**: "Plan: §8 holds MC-G1-Q1 to Q3 with their options, recommendations and answers (A, RV195); S-1's row now reads seven paths, marked (MC-G1-Q3 A, RV195); G1.4 ticked. No code or test changed: the code tree's git diff --stat (outside aidlc-docs/) reads 15 files, 1552 insertions, 28 deletions, matching gate-2's 17 files, 1645 insertions, 30 deletions less aidlc-state.md (2, 2) and audit.md (91, 0); its diff and untracked files hash 5ac57a89... before and after the record edits. lint exit 0; format:check exit 0. Commit 99d6ad17a5a6edfd175c50351d44b33ca017adba on dev, for #66, 42 files, 2808 insertions, 30 deletions; closing_keywords.py exit 0 on the message as written and joined. Pushed 98d108b..99d6ad1; origin/dev 99d6ad1 after a fetch. CI run 52833620898: success; Changed files success; Build, check, and test success; Images, image secret scans, stack smoke test, and the S1-stopped demonstration success; SBOM for main's commit skipped; Dependency review skipped. Stopped before G2 (RV193-Q1 A)."
+**Context**: Construction, U6 memory-control, Code Generation Part 2, G1 complete; G2 next on the review's go
+
+---
+
+## U6 memory-control: Code Generation Part 2, G2 (RV196)
+**Timestamp**: 2026-12-30T21:33:00Z
+**User Input**: "soorma-core M2, RV196: G1 verified (99d6ad1, CI green); Part 2 group G2 only (the store: migration 0010), test-first, for #66
+
+VERIFIED STATE (review, 2026-12-30)
+- origin/dev is 99d6ad17a5a6edfd175c50351d44b33ca017adba (G1). CI run 52833620898 on that SHA: success, including "Build, check, and test" and the image job.
+- Its message has no closing keyword, and the trailer is present.
+- git status shows only audit.md modified (your RV195 and commit entries).
+- The plan's G2 (G2.1 to G2.5) covers:
+  - migration 0010: keys and CHECKs R1 to R8;
+  - §4's privileges as soorma_env_app (TC-MC-021);
+  - T-1 to T-7, as approved in Infrastructure Design §13;
+  - the refusal sweep over packages/env-store/test;
+  - the gate with images S2 to S5 and S1.
+- The grants are column-level per MC-ID-Q2 A and BR-MC-50 as amended: on trace_pins, SELECT and UPDATE (released_at) only.
+- Part 2 stops after each group (RV193-Q1 A, the human's).
+
+STEPS
+1. Record this whole block, as sent, as your workflow records input (audit.md, appended at the bottom, timestamp from date -u).
+2. Build group G2 only, as the plan defines it (G2.1 to G2.5).
+   - Test-first: write each new or changed test first, run it on the code before the change, and report its failing assertion; then make it pass.
+   - T-1 to T-7 are the only foreseen changes to earlier tests in this group. Each stays limited to the file and assertion the plan names; T-6 at :246 only, so restore.test.ts:248 stays refused.
+   - Any other change to earlier approved code or tests, or any case the design leaves open, is a stop. Report it with a recommendation and don't route around it. Collect every open point in G2 and stop once, most critical first.
+3. Run the project's local gate as G2.5 names it, as wide as CI where G2 reaches, each command in the foreground on its own, and report each exit code. A red check is fixed, never rerun until it passes.
+4. Tick G2's checkboxes in the plan on disk. Commit on dev for #66:
+   - G2's files, plus audit.md and aidlc-state.md;
+   - the message inline (heredoc to git commit -F -), "for #66", no closing keyword in any form, ending with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+   Run the closing-keyword check on the message first. Push, and wait in the foreground for the CI run on the new SHA (gh run watch <id> --exit-status, Bash timeout 600000; one more watch on a timeout).
+5. Stop after G2 and report. Do not start G3.
+
+Report:
+- each test written red, with its failing assertion, then green;
+- each earlier test changed, with file:line and the assertion before and after;
+- 0010's tables, indexes, CHECKs and grants as written, against BR-MC-50 as amended;
+- the gate commands and their exit codes;
+- the commit SHA and origin/dev after a fetch;
+- the CI run ID and each job's conclusion;
+- git diff --stat 99d6ad1..HEAD;
+- anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- audit.md is append-only: a wrong entry is corrected by a later entry, never removed (the workflow's CLAUDE.md, Prompts Logging Requirements).
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer (the review's).
+- A wrong step in the approved plan is a stop, not an edit (the review's).
+- Never shape code or tests to avoid a check. A failing CI run is a stop (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Every timestamp, SHA and run ID is copied from the output of the command that produced it (the review's).
+- Every command runs in the foreground, never as a background task, Bash timeout 600000; a long gate is split into steps that each fit (the review's).
+- No build agents or subagents write code (the review's).
+- The report lists anything decided without asking (the review's).
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target; stack volumes you created for the gate may be removed by name.
+- Your scratch folder is /tmp/gen-69e9931b/; the reviewer's (/tmp/rv-949bf0e0/) is not yours.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS:
+- G3 to G7;
+- opening the code PR;
+- merging and tagging;
+- settings, rulesets and branch protection;
+- removing or stopping any container, image, volume or worktree you did not create;
+- any change to approved design text;
+- raising S2's mem_limit;
+- the open Dependabot PRs;
+- any soorma-prd change;
+- issue #92 edits;
+- dependency changes."
+**AI Response**: "Recorded. Next: G2.1 to G2.5 per the plan, test-first; then the gate, the commit for #66 and CI; then stop before G3."
+**Context**: Construction, U6 memory-control, Code Generation Part 2, G2
+
+---
+
+## Code Generation Part 2 (memory-control, G2): built, before the gate
+**Timestamp**: 2026-12-30T21:47:14Z
+**User Input**: (none; RV196 step 2 in progress)
+**AI Response**: "G2 built in the working tree, uncommitted. G2.1, G2.2: packages/env-store/test/memory-control.test.ts (43 tests) written first and run before 0010 existed: red, the suite failing in beforeAll on relation \"knowledge_domains\" does not exist (43 skipped). packages/env-store/migrations/0010_memory_control.sql written from Infra §2 to §4 and domain-entities §1; the file then green, 43 of 43. G2.3: T-1 to T-7 applied as plan §3 names them; with 0010 moved to the scratch folder for the run and back, 6 tests red (plane-role :138 and :272, ingest-role :62, store :116, agent-credentials :95, restore: relation \"knowledge_domains\" does not exist at the seed); trace-control (T-7, a narrowing) passed red, as a refusal that already held. packages/env-store green with 0010: 7 files, 136 tests. T-1's title left as is (open point MC-G2-Q2); T-6's seed written by SQL as the migrator under recommendation A of open point MC-G2-Q1, not yet answered. G2.4: refusal sweep over packages/env-store/test: 0010's refusals fall on its own five tables only; agent-credentials.test.ts:291 (code only) and store.test.ts:144 (MigrationError only) each keep one cause. Open points MC-G2-Q1 to Q3 to be asked once, after the gate, before any commit."
+**Context**: CONSTRUCTION, memory-control (U6), Code Generation Part 2, G2; RV196 step 2
+
+---
+
+## Correction (the entry at 2026-12-30T21:47:14Z)
+**Timestamp**: 2026-12-30T21:47:33Z
+**User Input**: (none)
+**AI Response**: "The entry at 2026-12-30T21:47:14Z carries escaped quotes: each backslash before a quote mark in it is an error of mine in writing the entry, and is not part of the text. Both places read: relation "knowledge_domains" does not exist. The entry stays as written (append-only); this entry corrects it."
+**Context**: CONSTRUCTION, memory-control (U6), Code Generation Part 2, G2; audit correction
+
+---
+
+## Code Generation Part 2 (memory-control, G2): gate-1, and the stop
+**Timestamp**: 2026-12-30T22:08:05Z
+**User Input**: (none; RV196 steps 3 and 5)
+**AI Response**: "Gate-1 (/tmp/gen-69e9931b/u6/g2/gate-1/), each step in the foreground: 1 install 0, lockfile diff 0; 2 check:deps 0; 3 check:workflows 0; 4 build 0; 5 lint 0; 6 format:check 0; 7 check:code 0; 8 check:secrets 0; 9 check:breached 0; 10 check:generated 0; 11 check:contract 0; 12 pnpm test with db:test 0 (192 files passed, 12 skipped; 2849 tests passed, 49 skipped); 13 pnpm audit 0; 14 S1 build 0, check 0; S2 build 0, check 0, rawJSON 0, rawJSON removed 0; S3 build 0, check 0, no migrations 0; S4 build 0, check 0, no migrations 0, rawJSON 0, rawJSON removed 0; S5 build 0, check 0, no migrations 0, rawJSON 0, rawJSON removed 0; 15 stack:init 0, stack:up 0, stack:smoke 0; 15a down -v 0, stack:up 0, stack:outage 0; 16 down -v 0, stack:up 0, build 0, test:e2e 44 passed, 1 skipped, its exit code not captured (the shell is zsh, which has no PIPESTATUS); step 16 repeated on a fresh stack under bash to record it: down -v 0, stack:up 0, test:e2e 0 (44 passed, 1 skipped); 17 down -v 0. Not committed: stopped per RV196 step 2 on MC-G2-Q1 (a wrong step in the approved plan: T-6's seed through the fixture functions, and the fixture rule against G2's store tests; recommendation A, SQL as the owner for G2's migration tests and T-6's seed), MC-G2-Q2 (T-1's title; recommendation: nine to ten, class 1), MC-G2-Q3 (R3's wording; recommendation: domain on every approved record, current_candidacy on an agent-written one, as built), MC-G2-Q4 (no foreign key on memory_records.domain, as Infra §2 lists; recommendation: as designed). G2's plan boxes stay unticked until they are answered; aidlc-state.md updated."
+**Context**: CONSTRUCTION, memory-control (U6), Code Generation Part 2, G2; RV196 stop
+
+---
+
+## Review instruction RV197 (Code Generation Part 2, memory-control, G2 answers)
+**Timestamp**: 2026-12-31T00:49:32Z
+**User Input**: "soorma-core M2, RV197: MC-G2-Q1 A, Q2 A, Q3 A, Q4 A; reload rules after your 21:38 compaction, apply Q2, commit G2 for #66, CI, stop before G3
+
+VERIFIED STATE (review, 2026-12-30)
+- HEAD and origin/dev are 99d6ad17a5a6edfd175c50351d44b33ca017adba; nothing of G2 is committed.
+- The working tree holds:
+  - modified: aidlc-state.md and audit.md; packages/env-store/test/agent-credentials, ingest-role, plane-role, restore, store and trace-control .test.ts;
+  - new: packages/env-store/migrations/0010_memory_control.sql and packages/env-store/test/memory-control.test.ts.
+- 0010's GRANT and REVOKE statements, as reported, match BR-MC-50 as amended (column-level UPDATE; trace_pins SELECT and UPDATE (released_at) only).
+- reject_reason's 1024 bound is the design's (domain-entities.md:95).
+- Gate-1 logs are in /tmp/gen-69e9931b/u6/g2/gate-1/.
+- Your context was compacted at 2026-12-30T21:38:20. After it, the extract shows only a 23-line slice of code-generation.md, not a reload.
+- The human answered through the review's structured questions.
+
+HUMAN DECISION: MC-G2-Q1 A; MC-G2-Q2 A; MC-G2-Q3 A; MC-G2-Q4 A
+
+STEPS
+1. Record this whole block, as sent, as your workflow records input (audit.md, appended at the bottom, timestamp from date -u). Quote the decision line, and log each answer by its ID.
+2. Reload: read in full construction/code-generation.md, the five enabled extensions' rule files and the plan, and log the reload.
+3. Write MC-G2-Q1 to Q4, with their options and answers, into the plan's §8. Correct the plan's T-6 row (seeded by SQL as the migrator in G2; the fixture rule governs operation tests from G4), marked "(MC-G2-Q1 A, RV197)".
+4. MC-G2-Q2 A: change only the title at packages/env-store/test/plane-role.test.ts:134, "all nine" to "all ten". No other code or test changes.
+5. Because step 4 touched a test file, re-run lint, format:check and packages/env-store's tests (with db:test), each in its own foreground command, and report each exit code. Gate-1 stands for the rest of the tree: show that the diff is gate-1's plus step 4's one line and the records.
+6. Tick G2's checkboxes in the plan on disk. Commit on dev for #66:
+   - G2's files, plus audit.md and aidlc-state.md;
+   - the message inline (heredoc to git commit -F -), "for #66", no closing keyword in any form, ending with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+   Run the closing-keyword check on the message first. Push, and wait in the foreground for the CI run on the new SHA (gh run watch <id> --exit-status, Bash timeout 600000; one more watch on a timeout).
+7. Stop after G2 and report. Do not start G3.
+
+Report:
+- the reload (files, read in full);
+- step 5's exit codes;
+- the commit SHA and origin/dev after a fetch;
+- the CI run ID and each job's conclusion;
+- git diff --stat 99d6ad1..HEAD;
+- anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- If your context is compacted during a turn, read the stage rule file, the five extension rule files and the plan again in full before continuing, and log it (the review's; precedent U5 2026-12-26T20:35:40Z, RV184, RV191, RV197).
+- Run any gate command that pipes through tee or tail under bash with set -o pipefail, or on its own. zsh has no PIPESTATUS (the review's).
+- audit.md is append-only: a wrong entry is corrected by a later entry, never removed (the workflow's CLAUDE.md).
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer (the review's).
+- A wrong step in the approved plan is a stop, not an edit. A change to earlier approved code or tests is a stop unless the plan names it (the review's).
+- A failing CI run is a stop; fix it, never rerun it until it passes (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Every timestamp, SHA and run ID is copied from the output of the command that produced it (the review's).
+- Every command runs in the foreground, Bash timeout 600000 (the review's).
+- No build agents or subagents write code (the review's).
+- The report lists anything decided without asking (the review's).
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target; stack volumes you created for the gate may be removed by name.
+- Your scratch folder is /tmp/gen-69e9931b/; the reviewer's (/tmp/rv-949bf0e0/) is not yours.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS:
+- G3 to G7;
+- any code or test change beyond step 4;
+- opening the code PR;
+- merging and tagging;
+- settings, rulesets and branch protection;
+- removing or stopping any container, image, volume or worktree you did not create;
+- any change to approved design text;
+- raising S2's mem_limit;
+- the open Dependabot PRs;
+- any soorma-prd change;
+- issue #92 edits;
+- dependency changes."
+**AI Response**: "Recorded. Decision line, quoted: HUMAN DECISION: MC-G2-Q1 A; MC-G2-Q2 A; MC-G2-Q3 A; MC-G2-Q4 A. Answers by ID: MC-G2-Q1 = A (G2's store tests and T-6's seed write rows by SQL as the migrator, the store's owner; the fixture rule governs U6's operation tests from G4 on; the plan's T-6 row corrected). MC-G2-Q2 = A (plane-role.test.ts:134's title, all nine to all ten, class 1). MC-G2-Q3 = A (R3 as built: domain on every approved record, current_candidacy on an agent-written one). MC-G2-Q4 = A (no foreign key on memory_records.domain, as Infra §2 lists). Next: the reload (step 2)."
+**Context**: CONSTRUCTION, memory-control (U6), Code Generation Part 2, G2; RV197 step 1
+
+---
+
+## Reload after compaction (RV197 step 2)
+**Timestamp**: 2026-12-31T00:50:15Z
+**User Input**: (none; RV197 step 2)
+**AI Response**: "Reloaded, each read in full: construction/code-generation.md (274 lines); the five enabled extensions' rule files: extensions/security/baseline/security-baseline.md (351 lines), extensions/soorma-platform-invariants/soorma-platform-invariants.md (363 lines), extensions/pr-checkpoint/pr-checkpoint.md (442 lines), extensions/qa-test-cases/qa-test-cases.md (344 lines), extensions/tickets/tickets.md (273 lines); and the plan, construction/working/memory-control-code-generation-plan.md (721 lines, read in two parts, 1 to 572 and 573 to 721). Unit Initialization: loaded extension rules for [security-baseline, soorma-platform-invariants, pr-checkpoint, qa-test-cases, tickets] (unit: memory-control)."
+**Context**: CONSTRUCTION, memory-control (U6), Code Generation Part 2, G2; rules reload after the compaction at 2026-12-30T21:38:20
+
+---
+
+## Code Generation Part 2 (memory-control, G2): answers applied, before the commit
+**Timestamp**: 2026-12-31T00:54:31Z
+**User Input**: (none; RV197 steps 3 to 6)
+**AI Response**: "Step 3: MC-G2-Q1 to Q4 written into the plan's §8, each with the stop report's recommendation as option A, X, and its answer A (RV197); the options are the stop report's, since the human answered the review's own structured questions. §3's T-6 row corrected, marked (MC-G2-Q1 A, RV197): seeded by SQL as the migrator in G2; the fixture rule governs U6's operation tests from G4 on. Step 4: packages/env-store/test/plane-role.test.ts:134, the title 'the store has applied all nine, in order' to 'the store has applied all ten, in order'; nothing else. Step 5: of the changed and new files, only plane-role.test.ts, aidlc-state.md and audit.md are newer than gate-1's first log (/tmp/gen-69e9931b/u6/g2/gate-1/01-install.log); plane-role.test.ts's diff grew by that one line. Re-runs (/tmp/gen-69e9931b/u6/g2/gate-1b/): lint 0; format:check 0; packages/env-store's tests with db:test 0 (7 files, 136 tests passed). Step 6: G2.1 to G2.5 ticked in the plan; aidlc-state.md's two U6 lines updated. Next: the commit message's closing-keyword check, the commit, the push and CI."
+**Context**: CONSTRUCTION, memory-control (U6), Code Generation Part 2, G2; RV197 steps 3 to 6
+
+---

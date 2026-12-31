@@ -302,9 +302,18 @@ describe('TC-TC-028: S2’s role on the trace tables (Infra §4; D-ID-TC-02, 03;
         await refused(app, statement);
   });
 
-  it('as soorma_env_app: INSERT on trace_items, and anything on trace_identities and trace_pins, are refused (42501)', async () => {
+  it('as soorma_env_app: INSERT on trace_items, anything on trace_identities, and on trace_pins INSERT, DELETE, TRUNCATE and UPDATE of any column but released_at (citing_id among them), are refused (42501)', async () => {
     await refused(app, `INSERT INTO trace_items (organization) VALUES ('x')`);
-    for (const statement of [...anything('trace_identities'), ...anything('trace_pins')])
+    for (const statement of anything('trace_identities')) await refused(app, statement);
+    // M2 U6 (Infra §4; BR-MC-50 as amended): S2 holds SELECT and UPDATE (released_at) on the pins.
+    for (const statement of [
+      `INSERT INTO trace_pins (organization) VALUES ('x')`,
+      `DELETE FROM trace_pins`,
+      `TRUNCATE trace_pins`,
+      ...['id', 'organization', 'project', 'environment', 'trace_id', 'span_id']
+        .concat(['citing_plane', 'citing_id', 'pinned_at'])
+        .map((c) => `UPDATE trace_pins SET ${c} = ${c}`),
+    ])
       await refused(app, statement);
   });
 
