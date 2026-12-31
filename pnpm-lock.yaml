@@ -196,6 +196,39 @@ importers:
 
   packages/jcs: {}
 
+  packages/memory:
+    dependencies:
+      '@soorma/attribution':
+        specifier: workspace:*
+        version: link:../attribution
+      '@soorma/authority':
+        specifier: workspace:*
+        version: link:../authority
+      '@soorma/env-store':
+        specifier: workspace:*
+        version: link:../env-store
+      '@soorma/jcs':
+        specifier: workspace:*
+        version: link:../jcs
+      '@soorma/policy-decision':
+        specifier: workspace:*
+        version: link:../policy-decision
+      '@soorma/policy-decision-seam':
+        specifier: workspace:*
+        version: link:../../seams/policy-decision
+      '@soorma/promotion-approval-seam':
+        specifier: workspace:*
+        version: link:../../seams/promotion-approval
+      '@soorma/registry':
+        specifier: workspace:*
+        version: link:../registry
+      '@soorma/service-kit':
+        specifier: workspace:*
+        version: link:../service-kit
+      '@soorma/trace':
+        specifier: workspace:*
+        version: link:../trace
+
   packages/org-identity:
     dependencies:
       '@nestjs/common':
@@ -341,6 +374,8 @@ importers:
   seams/identity-resolution: {}
 
   seams/policy-decision: {}
+
+  seams/promotion-approval: {}
 
   services/control-gateway:
     dependencies:

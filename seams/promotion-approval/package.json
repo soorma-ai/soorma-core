@@ -1,0 +1,20 @@
+{
+  "name": "@soorma/promotion-approval-seam",
+  "private": true,
+  "description": "The promotion-approval seam: type definitions only (MEM §12; M2 U6 BR-MC-36)",
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p ."
+  }
+}

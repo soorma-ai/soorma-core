@@ -2,10 +2,12 @@
 //
 // G3.5 (CG-TC-D4 A; U4's CG-TD-B4 rule for U5): every statement of src/sql.ts's CONTROL_SQL, run
 // through packages/trace's own functions, succeeds under the role it will run under: the settings
-// write and read, the human's read and spanExists as S2's role soorma_env_app (0009's grants), the
-// pins as the store's owner (no role holds the pin table at U5, BR-TC-24). So a statement no grant
-// fits fails here, as G2's privilege tests catch a grant no statement needs. The control: the same
-// calls as a role holding nothing on them fail (S4's role for S2's paths; S2's role for the pins).
+// write and read, the human's read and spanExists as S2's role soorma_env_app (0009's grants); the
+// release as soorma_env_app too, under 0010's grant (M2 U6, T-8; BR-MC-50 as amended); and the pin,
+// its existence check and isKept as the store's owner (no role holds INSERT on the pin table until
+// U7). So a statement no grant fits fails here, as G2's privilege tests catch a grant no statement
+// needs. The control: the same calls as a role holding nothing on them fail (S4's role, for S2's
+// paths and for the pins).
 // U4's grants.test.ts runs U4's SQL as soorma_env_plane, unchanged beside this file.
 import { connectEnvStore } from '@soorma/env-store';
 import type { Statement, Store } from '@soorma/service-kit';
@@ -41,7 +43,7 @@ afterAll(async () => {
   await s?.close();
 });
 
-/** The pin statements, run as the owner; every other CONTROL_SQL statement is S2's. */
+/** The pin statements run as the owner; every other CONTROL_SQL statement, releasePins included, is S2's. */
 const PIN_STATEMENTS = new Set(['recordedSpans', 'insertPins', 'isKept']);
 
 let writes = 0;
@@ -74,7 +76,7 @@ async function pinPaths(store: Store): Promise<void> {
 }
 
 describe('G3.5: CONTROL_SQL’s real statements under their roles (CG-TC-D4 A)', () => {
-  it('as soorma_env_app, S2’s paths; as the owner, the pins: every statement runs, and succeeds', async () => {
+  it('as soorma_env_app, S2’s paths and the release; as the owner, the pin and isKept: every statement runs, and succeeds', async () => {
     const app = recorded(s.db.store);
     const own = recorded(owner);
     await s2Paths(app.store);
@@ -92,7 +94,7 @@ describe('G3.5: CONTROL_SQL’s real statements under their roles (CG-TC-D4 A)',
     expect(Object.keys(CONTROL_SQL).length).toBeGreaterThan(PIN_STATEMENTS.size);
   });
 
-  it('the control: S2’s paths as S4’s role, and the pins as S2’s role, which hold nothing on them, fail', async () => {
+  it('the control: S2’s paths and the pins as S4’s role, which holds nothing on them, fail', async () => {
     await expect(s2Paths(ingestRole)).rejects.toMatchObject({ name: 'UnavailableError' });
     await expect(pinPaths(ingestRole)).rejects.toMatchObject({ name: 'UnavailableError' });
   });

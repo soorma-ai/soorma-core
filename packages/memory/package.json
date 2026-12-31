@@ -1,0 +1,32 @@
+{
+  "name": "@soorma/memory",
+  "private": true,
+  "description": "Memory control (M2 U6): knowledge domains, the memory family's grant validity, the record shape's data-access functions, listing and review, approve and reject behind the promotion-approval seam with its single-actor default, the approval history, and the release-pending sweep",
+  "type": "module",
+  "license": "FSL-1.1-ALv2",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@soorma/attribution": "workspace:*",
+    "@soorma/authority": "workspace:*",
+    "@soorma/env-store": "workspace:*",
+    "@soorma/jcs": "workspace:*",
+    "@soorma/policy-decision": "workspace:*",
+    "@soorma/policy-decision-seam": "workspace:*",
+    "@soorma/promotion-approval-seam": "workspace:*",
+    "@soorma/registry": "workspace:*",
+    "@soorma/service-kit": "workspace:*",
+    "@soorma/trace": "workspace:*"
+  }
+}

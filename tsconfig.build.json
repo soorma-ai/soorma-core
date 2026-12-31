@@ -23,6 +23,9 @@
       "path": "./seams/policy-decision/tsconfig.build.json"
     },
     {
+      "path": "./seams/promotion-approval/tsconfig.build.json"
+    },
+    {
       "path": "./packages/policy-decision/tsconfig.build.json"
     },
     {
@@ -60,6 +63,9 @@
     },
     {
       "path": "./packages/trace/tsconfig.build.json"
+    },
+    {
+      "path": "./packages/memory/tsconfig.build.json"
     },
     {
       "path": "./services/org-gateway/tsconfig.build.json"

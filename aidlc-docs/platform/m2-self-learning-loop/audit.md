@@ -18040,3 +18040,219 @@ OUT OF BOUNDS:
 **Context**: CONSTRUCTION, memory-control (U6), Code Generation Part 2, G3; RV199 steps 3 and 4
 
 ---
+
+## Code Generation Part 2 (memory-control, G3): committed, CI green, stopped
+**Timestamp**: 2026-12-31T08:26:57Z
+**User Input**: (none; RV199 steps 4 and 5)
+**AI Response**: "Commit message checked with closing_keywords.py, as written (exit 0) and joined on one line (exit 0). Committed on dev for #66 as 19f497ea9dedaac03b2688aefa4f153aad3ee22d (8 files: packages/trace's package.json, src/index.ts, src/read.ts, src/sql.ts, test/control-grants.test.ts, test/render-spans.test.ts; audit.md, aidlc-state.md). Pushed: origin/dev 19f497ea9dedaac03b2688aefa4f153aad3ee22d after a fetch. CI run 52930340996 on that SHA: success. Jobs: Build, check, and test success; Changed files success; Dependency review skipped; SBOM skipped; Images, image secret scans, stack smoke test, and the S1-stopped demonstration success. G3 done; G4 not started."
+**Context**: CONSTRUCTION, memory-control (U6), Code Generation Part 2, G3; RV199 steps 4 and 5
+
+---
+
+## Review instruction RV200 (Code Generation Part 2, memory-control, T-8's text and G4)
+**Timestamp**: 2026-12-31T08:54:18Z
+**User Input**: "soorma-core M2, RV200: G3 verified (19f497e, CI green); fix T-8's stale text, then Part 2 group G4 only (seams/promotion-approval and packages/memory), test-first, for #66
+
+VERIFIED STATE (review, 2026-12-31)
+- origin/dev is 19f497ea9dedaac03b2688aefa4f153aad3ee22d (G3). CI run 52930340996 on that SHA: success, including the image job.
+- git status shows only audit.md modified (your CI entry).
+- T-8's diff in packages/trace/test/control-grants.test.ts matches the plan's T-8 row: releasePins left PIN_STATEMENTS; release ran as soorma_env_app, returning 1; the control's pin half ran as ingestRole.
+- That file's text no longer matches what it does:
+  - the header comment :3 to :9 ("the pins as the store's owner (no role holds the pin table at U5, BR-TC-24)"; "S2's role for the pins");
+  - the comment at :44;
+  - the test title at :77 ("as the owner, the pins");
+  - the test title at :96 ("the pins as S2's role").
+- The plan's G4 (G4.1 to G4.8) covers:
+  - the new seams/promotion-approval (types only, BR-MC-36);
+  - the new packages/memory (sql, domains, validity, records, candidates, acts, history, sweep);
+  - the tests named there; and the gate.
+  No image's dependencies change in G4.
+- MC-CG-A7 A (the human's): the lockfile may change only by new workspace importers and their workspace links.
+- Part 2 stops after each group (RV193-Q1 A, the human's).
+
+STEPS
+1. Record this whole block, as sent, as your workflow records input (audit.md, appended at the bottom, timestamp from date -u).
+2. Mark the plan's T-8 row with the lines it actually changed (:45, :82 to :86, :97), "(RV200)".
+   Then correct control-grants.test.ts's text so it describes what the file does after T-8:
+   - the header comment;
+   - the comment at :44;
+   - the titles at :77 and :96.
+   Text only: no assertion, call or role changes. This is authorized by rule, since it restates T-8. List the before and after of each line in the report.
+3. Build group G4 only, as the plan defines it (G4.1 to G4.8).
+   - Test-first: write each new test first, run it on the code before the change, and report its failing assertion; then make it pass. A test that first fails on a missing module or function needs a stub, as you did in G3, so that it fails on an assertion; the stub is never committed.
+   - Any change to earlier approved code or tests outside the plan's G4 rows, or any case the design leaves open, is a stop: report it with a recommendation. Collect every open point in G4 and stop once, most critical first.
+   - The lockfile may change only as MC-CG-A7 A says. Show the lockfile diff, and treat any registry package change as a stop.
+4. Run the project's local gate as G4.8 names it, as wide as CI where G4 reaches, each command in the foreground on its own, under bash with set -o pipefail where it pipes, and report each exit code. A red check is fixed, never rerun until it passes.
+5. Tick G4's checkboxes in the plan on disk. Commit on dev for #66:
+   - G4's files, the step 2 text fix, audit.md and aidlc-state.md;
+   - the message inline (heredoc to git commit -F -), "for #66", no closing keyword in any form, ending with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+   Run the closing-keyword check on the message first. Push, and wait in the foreground for the CI run on the new SHA (gh run watch <id> --exit-status, Bash timeout 600000; one more watch on a timeout).
+6. Stop after G4 and report. Do not start G5.
+
+Report:
+- step 2's text changes;
+- each test written red, with its failing assertion, then green, grouped by G4.1 to G4.7;
+- the lockfile diff;
+- the gate commands and their exit codes;
+- the commit SHA and origin/dev after a fetch;
+- the CI run ID and each job's conclusion;
+- git diff --stat 19f497e..HEAD;
+- anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- If your context is compacted during a turn, read construction/code-generation.md, the five extension rule files and the plan again in full before continuing, and log it (the review's).
+- audit.md is append-only (the workflow's CLAUDE.md).
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer (the review's).
+- A wrong step in the approved plan is a stop, not an edit (the review's).
+- Never shape code or tests to avoid a check. A failing CI run is a stop (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Every timestamp, SHA and run ID is copied from the output of the command that produced it (the review's).
+- Every command runs in the foreground, never as a background task, Bash timeout 600000 (the review's).
+- No build agents or subagents write code (the review's).
+- The report lists anything decided without asking (the review's).
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target; stack volumes you created for the gate may be removed by name.
+- Your scratch folder is /tmp/gen-69e9931b/; the reviewer's (/tmp/rv-949bf0e0/) is not yours.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS:
+- G5 to G7;
+- opening the code PR;
+- merging and tagging;
+- settings, rulesets and branch protection;
+- removing or stopping any container, image, volume or worktree you did not create;
+- any change to approved design text;
+- raising S2's mem_limit;
+- the open Dependabot PRs;
+- any soorma-prd change;
+- issue #92 edits;
+- registry dependency changes."
+**AI Response**: "Recorded. Next: step 2 (T-8's plan row and the file's text), then G4."
+**Context**: CONSTRUCTION, memory-control (U6), Code Generation Part 2, T-8 text and G4; RV200 step 1
+
+---
+
+## Code Generation Part 2, U6 memory-control: rules reloaded after a context compaction (RV200's rule)
+**Timestamp**: 2026-12-31T09:00:27Z
+**User Input**: (none; RV200's rule: "If your context is compacted during a turn, read construction/code-generation.md, the five extension rule files and the plan again in full before continuing, and log it")
+**AI Response**: The context was compacted during RV200's turn. Read again in full: `construction/code-generation.md`; `extensions/pr-checkpoint/pr-checkpoint.md`, `extensions/qa-test-cases/qa-test-cases.md`, `extensions/security/baseline/security-baseline.md`, `extensions/soorma-platform-invariants/soorma-platform-invariants.md`, `extensions/tickets/tickets.md`; and the plan `construction/working/memory-control-code-generation-plan.md` (all 801 lines).
+**Context**: Construction, U6 memory-control, Code Generation Part 2, RV200, before G4's build.
+
+---
+
+## Code Generation Part 2, U6 memory-control: RV200 step 2 (T-8's row and control-grants.test.ts's text)
+**Timestamp**: 2026-12-31T09:00:27Z
+**User Input**: (RV200 step 2, recorded above at 2026-12-31T08:54:18Z)
+**AI Response**: The plan's T-8 row now reads "`packages/trace/test/control-grants.test.ts`:45, :85 to :92 *(the lines changed: :45, :82 to :86, :97; RV200)*". In `packages/trace/test/control-grants.test.ts`, text only (no assertion, call or role changed): the header comment (:3 to :9 before, :3 to :10 after) now says the release runs as soorma_env_app under 0010's grant (M2 U6, T-8; BR-MC-50 as amended), the pin, its existence check and isKept as the store's owner (no role holds INSERT on the pin table until U7), and the control runs S4's role for S2's paths and for the pins; the comment at :44 (now :46) "The pin statements run as the owner; every other CONTROL_SQL statement, releasePins included, is S2's."; the title at :77 (now :79) "as soorma_env_app, S2's paths and the release; as the owner, the pin and isKept: every statement runs, and succeeds"; the title at :96 (now :97) "the control: S2's paths and the pins as S4's role, which holds nothing on them, fail". The header grew by one line, so later lines move by +2 from :44 (the comment line itself grew none). prettier --check passes on the file.
+**Context**: Construction, U6 memory-control, Code Generation Part 2, RV200 step 2.
+
+---
+
+## Code Generation Part 2, U6 memory-control: correction to the 2026-12-31T09:00:27Z step 2 entry
+**Timestamp**: 2026-12-31T09:01:01Z
+**User Input**: (none)
+**AI Response**: Correction, from `git diff -U0` on the file: the header's changed lines were :5 to :8 (four lines), now :5 to :10 (six lines), so every later line moves by +2; the second title was at :95 before the change (RV200 named :96; :96 is the first `await expect` under it), now :97. The first title :77 is now :79 and the comment :44 now :46, as the earlier entry says. Its sentence "The header grew by one line" is wrong; it grew by two.
+**Context**: Construction, U6 memory-control, Code Generation Part 2, RV200 step 2.
+
+---
+
+## Code Generation Part 2, U6 memory-control: G4 built test-first, gate-1 green, stopped before the commit (RV200 steps 3 and 4)
+**Timestamp**: 2026-12-31T09:53:03Z
+**User Input**: (RV200 steps 3 and 4, recorded above at 2026-12-31T08:54:18Z)
+**AI Response**: G4.1 to G4.7 built as the plan defines them, each test written first and run red on the code before the change, on an assertion (throwaway stubs or variants, kept in /tmp/gen-69e9931b/u6/g4/stubs/, never committed), then green. New: `seams/promotion-approval/` (package.json, tsconfig.json, tsconfig.build.json, src/index.ts, types only) and `packages/memory/` (package.json, tsconfig.json, tsconfig.build.json; src: sql.ts, model.ts, cursor.ts, paging.ts, domains.ts, validity.ts, records.ts, candidates.ts, acts.ts, history.ts, single-actor.ts, sweep.ts, index.ts; test: support.ts and nine test files, 74 tests). Red and green, by step: G4.1 domains.test.ts red 9 of 12 failed on AssertionError on stub 1 and 11 of 12 on an inverted stub, every test red on one of them; green 12. G4.2 validity.test.ts red 3 of 4 on AssertionError, the no-record test red on a stub that writes a record (expected 4 to be 2); green. G4.3 records.test.ts red 8 of 8 on AssertionError; green. G4.4 candidates, acts and paging tests red 26 on AssertionError, after two test-side fixes found by the red runs (support.ts submitSpans gained a starting index, as a fixture re-submitted existing span ids; one TypeError turned into an assertion on the outcome's kind); 2 more red on inverted stubs; the domains paging case is G4.1's behavior, its control; green 53 across G4.1 to G4.4. G4.5 seam.test.ts: the seam handling in acts.ts was written in G4.4, as the act flow needs it, so its red runs used variants of acts.ts (the seam's answer ignored; then never settled, content in the input, the unsettled record skipped), a singleActorDefault answering not-settled, and a runtime export added to the seam index: 9 of 9 red on AssertionError across them; green 62. G4.6 sweep.test.ts red 4 of 4; green 66. G4.7 isolation.test.ts: built behavior, no red phase, each check with its E2 control; green 74. No earlier unit's test changed in G4 (the step 2 text fix aside); the refusal sweep finds no earlier test calling the new functions. Lockfile: `pnpm install` added only the importers packages/memory (ten workspace link: entries) and seams/promotion-approval, two hunks under importers:, 35 lines added, none removed, no packages: or snapshots: change (MC-CG-A7 A). Gate-1 (/tmp/gen-69e9931b/u6/g4/gate-1/), every command in the foreground on its own, each exit 0: 1a pnpm install --frozen-lockfile; 1b git diff --exit-code pnpm-lock.yaml (the intended lockfile staged first); 2 check:deps; 3 check:workflows; 4 build; 5 lint; 6 format:check; 7 check:code; 8 check:secrets; 9 check:breached; 10 check:generated; 11 check:contract; 12 pnpm test with the test database (202 files passed, 12 skipped; 2933 tests passed, 49 skipped; G3's were 193 and 2859, the same skips); 13 pnpm audit --audit-level moderate (no known vulnerabilities); 14 all five images built with CI's checks (S1 --expect @soorma/org-identity; S2 --forbid and both rawJSON checks; S3, S4, S5 --forbid lists, no-migrations, and rawJSON on S4 and S5); 15 stack:init, stack:up, stack:smoke; 15a down -v, stack:up, stack:outage; 16 down -v, stack:up, build, test:e2e under bash set -o pipefail (6 files passed, 1 skipped; 44 tests passed, 1 skipped); 17 down -v. The gate ran wider than the plan's §4 G4 row (no images, no stack), as RV200 asks and as CI's image job runs on any change outside aidlc-docs/. The plan's G4.1 to G4.7 are ticked; G4.8 stays open (commit, push, CI). G4's files are staged, not committed. Stopped before the commit on six open points (next entry).
+**Context**: Construction, U6 memory-control, Code Generation Part 2, group G4, RV200 steps 3 and 4.
+
+---
+
+## Code Generation Part 2, U6 memory-control: G4's open points, stop before the commit (RV200 step 3)
+**Timestamp**: 2026-12-31T09:53:03Z
+**User Input**: (none)
+**AI Response**: Stopped once, before G4's commit, with six open points, most critical first; each is built as its recommendation, so an A answer is the tree as built. MC-G4-Q1 (a wrong plan step): plan §6 decision 8 says the cursor is an HMAC with S2's cursor key, as U5's human cursor; U5's cursor (packages/trace/src/read.ts:131 to :148) is an unkeyed SHA-256 digest of the canonical (E, reader, selection, position), and S2 has no cursor key. Built as U5's actual form (BR-MC-14: in U5's form); recommendation: correct decision 8 to that, marked. MC-G4-Q2 (design silent): SettleInput carries the writer's sponsor, with no source named. Built: sponsorForRecord in the act's transaction, through the writer's registration record (MEM prd-memory-v1.1 *Recoverability*: Sponsorship resolvable from the logical agent through PF's registration record); none found is unavailable, nothing changed. Alternative: the sponsor as of the proposal, from its attribution record. MC-G4-Q3 (design silent): the widening statement's wording. Built: a constant worded as the contract's description. MC-G4-Q4 (design silent): how an approval record names an injected seam as Decided by; the seam's type has settle only (BR-MC-36). Built: the acts take the implementation with its identifier, {seam, decidedBy}; S2 wires SINGLE_ACTOR_PROMOTION (core.single-actor.v1); the seam's type unchanged. MC-G4-Q5 (design silent; U7 consumes the signature): a span cited twice in insertAgentRecord. Built: a RangeError, nothing written, as for 65 citations. Alternative: a typed refusal. MC-G4-Q6 (an earlier unit's file outside G4's rows): the root tsconfig.build.json (M1) lists every workspace package, and U4 added packages/trace to it; G4 does not add the two new packages. Build passes without them, and tsc -b packages/memory/tsconfig.build.json exits 0. Recommendation: add the two references, an addition only. Decided without asking (technology): domains.ts holds the domain reads' step 9 decision as pure functions over U3's HumanAuthority (domainReadScope, domainReadAccess), which S2 calls at step 9; the domain list's cursor binds its scope's kind, not the held names; attribution operations are the operationIds, targets knowledgeDomain and memoryCandidacy; a refusal rolls its transaction back with a sentinel, so it leaves no record; registerDomain uses INSERT ... ON CONFLICT DO NOTHING; the act locks the candidacy, then the record, before the authority (BR-MC-16's order); the approval record is written before the record and candidacy updates; grant provenance stored as U3's shape with grantedAt in ISO form; the page byte bound is measured on the package's serialization; the sweep's pass rethrows a store failure before it takes a candidacy, for S2's timer to log (G5); review's not_recorded is reachable only through a store fault while the pins hold, so its test removes a pin, then the item, as the owner; G4.3's re-proposal case is in acts.test.ts, beside the rejection it needs.
+**Context**: Construction, U6 memory-control, Code Generation Part 2, group G4, RV200; awaiting the review's answers.
+
+---
+
+## Code Generation Part 2, U6 memory-control: RV201 received (MC-G4-Q1 to Q6 answered)
+**Timestamp**: 2026-12-31T10:03:50Z
+**User Input**: "soorma-core M2, RV201: MC-G4-Q1 to Q6 A (as built); add the two tsconfig references, commit G4 for #66, CI, stop before G5
+
+VERIFIED STATE (review, 2026-12-31)
+- HEAD and origin/dev are 19f497ea9dedaac03b2688aefa4f153aad3ee22d.
+- G4 is staged: 32 files, +4320/−7 (packages/memory/, seams/promotion-approval/, packages/trace/test/control-grants.test.ts with step 2's text fix, pnpm-lock.yaml). aidlc-state.md and audit.md are modified and unstaged.
+- Gate-1 for G4, every command exit 0 as reported, is in your G4 gate-1 folder under /tmp/gen-69e9931b/u6/g4/.
+- You reloaded code-generation.md, the five extension rule files and the plan in full after your 09:00:00 compaction.
+- U5's cursor (packages/trace/src/read.ts:131 to :148) is an unkeyed SHA-256 digest of (E, reader, selection, position).
+- MEM prd.md:786 at prd-memory-v1.1: "Sponsorship | Resolvable from the logical agent through PF's registration record".
+- The root tsconfig.build.json lists each workspace package's tsconfig.build.json; it has no entry for the two new packages.
+- The human answered through the review's structured questions.
+
+HUMAN DECISION: MC-G4-Q1 A; MC-G4-Q2 A; MC-G4-Q3 A; MC-G4-Q4 A; MC-G4-Q5 A; MC-G4-Q6 A
+
+STEPS
+1. Record this whole block, as sent, as your workflow records input (audit.md, appended at the bottom, timestamp from date -u). Quote the decision line, and log each answer by its ID.
+2. Write MC-G4-Q1 to Q6, with their options and answers, into the plan's §8.
+   - Correct §6 decision 8 to U5's cursor form (an unkeyed SHA-256 digest, packages/trace/src/read.ts:131 to :148), marked "(MC-G4-Q1 A, RV201)".
+   - Record the carry to U7 from MC-G4-Q5 A in the plan and in aidlc-state.md's U6 entry: U7's wire schema refuses a duplicate citation, because insertAgentRecord throws a RangeError on one. Do not edit approved design text.
+3. MC-G4-Q6 A: add references to ./seams/promotion-approval/tsconfig.build.json and ./packages/memory/tsconfig.build.json in the root tsconfig.build.json, in dependency order beside the existing entries. Additions only; no other line changes.
+4. Because step 3 touches the build graph, re-run, each in its own foreground command, and report each exit code:
+   - build;
+   - lint;
+   - format:check;
+   - check:code;
+   - pnpm test (with db:test).
+   Gate-1 stands for everything else: show that the tree differs from gate-1's only by step 3's lines and the records.
+5. Tick G4.8 when CI is green. Commit on dev for #66:
+   - the staged G4 files, the root tsconfig.build.json, audit.md and aidlc-state.md;
+   - the message inline (heredoc to git commit -F -), "for #66", no closing keyword in any form, ending with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+   Run the closing-keyword check on the message first. Push, and wait in the foreground for the CI run on the new SHA (gh run watch <id> --exit-status, Bash timeout 600000; one more watch on a timeout).
+6. Stop after G4 and report. Do not start G5.
+
+Report:
+- step 3's diff;
+- step 4's exit codes;
+- the commit SHA and origin/dev after a fetch;
+- the CI run ID and each job's conclusion;
+- git diff --stat 19f497e..HEAD;
+- anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- If your context is compacted during a turn, read construction/code-generation.md, the five extension rule files and the plan again in full before continuing, and log it (the review's).
+- audit.md is append-only (the workflow's CLAUDE.md).
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer (the review's).
+- A change to earlier approved code or tests beyond step 3's additions is a stop (the review's).
+- A failing CI run is a stop; fix it, never rerun it until it passes (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Every timestamp, SHA and run ID is copied from the output of the command that produced it (the review's).
+- Every command runs in the foreground, Bash timeout 600000, under bash with set -o pipefail where it pipes (the review's).
+- No build agents or subagents write code (the review's).
+- The report lists anything decided without asking (the review's).
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target.
+- Your scratch folder is /tmp/gen-69e9931b/; the reviewer's (/tmp/rv-949bf0e0/) is not yours.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS:
+- G5 to G7;
+- any code or test change beyond step 3;
+- opening the code PR;
+- merging and tagging;
+- settings, rulesets and branch protection;
+- removing or stopping any container, image, volume or worktree you did not create;
+- any change to approved design text;
+- raising S2's mem_limit;
+- the open Dependabot PRs;
+- any soorma-prd change;
+- issue #92 edits;
+- registry dependency changes."
+**AI Response**: "Recorded. Decision line: HUMAN DECISION: MC-G4-Q1 A; MC-G4-Q2 A; MC-G4-Q3 A; MC-G4-Q4 A; MC-G4-Q5 A; MC-G4-Q6 A. By ID: MC-G4-Q1 A (the cursor in U5's actual form, an unkeyed SHA-256 digest; §6 decision 8 corrected); MC-G4-Q2 A (the writer's sponsor through its registration record, sponsorForRecord in the act's transaction; none found is unavailable); MC-G4-Q3 A (the widening constant as built); MC-G4-Q4 A (the acts take {seam, decidedBy}; S2 wires SINGLE_ACTOR_PROMOTION; the seam's type unchanged); MC-G4-Q5 A (a span cited twice is a RangeError, nothing written; carried to U7's wire schema); MC-G4-Q6 A (the two references added to the root tsconfig.build.json). Next: steps 2 to 6."
+**Context**: CONSTRUCTION, memory-control (U6), Code Generation Part 2, G4; RV201 step 1
+
+---
+
+## Code Generation Part 2, U6 memory-control: RV201 steps 2 to 4 (records, the root build references, reruns)
+**Timestamp**: 2026-12-31T10:11:28Z
+**User Input**: (RV201 steps 2 to 4, recorded above at 2026-12-31T10:03:50Z)
+**AI Response**: Step 2: the plan's §8 gains MC-G4-Q1 to Q6 with their options (the stop report's: its recommendation as A, an alternative where the report gave one, and X) and answers A (RV201); §6 decision 8 corrected to U5's cursor form, an unkeyed SHA-256 digest (packages/trace/src/read.ts:131 to :148), marked "(MC-G4-Q1 A, RV201)"; the carry to U7 from MC-G4-Q5 A recorded after G4's TCs line in the plan and in aidlc-state.md's U6 entry (U7's wire schema refuses a duplicate citation, because insertAgentRecord throws a RangeError on one). No approved design text edited. Step 3 (MC-G4-Q6 A): the root tsconfig.build.json gains ./seams/promotion-approval/tsconfig.build.json after ./seams/policy-decision/tsconfig.build.json, and ./packages/memory/tsconfig.build.json after ./packages/trace/tsconfig.build.json; six lines added, none changed. Step 4, each in its own foreground command (/tmp/gen-69e9931b/u6/g4/gate-2/): build exit 0; lint exit 0; format:check exit 0; check:code exit 0; pnpm test with db:test exit 0 (202 files passed, 12 skipped; 2933 tests passed, 49 skipped, as gate-1). The staged set is gate-1's unchanged (32 files, +4320/-7); the tree differs from gate-1's only by tsconfig.build.json (+6), aidlc-state.md and audit.md.
+**Context**: Construction, U6 memory-control, Code Generation Part 2, group G4, RV201 steps 2 to 4.
+
+---
