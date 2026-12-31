@@ -6,8 +6,10 @@
 // (readItems), for S5's agent and S2's human; Eval's trace facts
 // (traceFactsForEval); the settings write and view (setSettings, settingsView);
 // citation pins (pin, release, isKept) and the reaches answer (reachesSpan,
-// spanExists) for later units. Every input span contract v1 decides is read
-// from @soorma/contract; every query is keyed on the environment.
+// spanExists) for later units; and, for Memory's review (M2 U6 memory-control),
+// the rendering of cited spans within a byte budget (renderSpans). Every input
+// span contract v1 decides is read from @soorma/contract; every query is keyed
+// on the environment.
 export { BOUNDS, type Bounds } from './bounds.ts';
 export { type ContentState } from './capture.ts';
 export { traceFactsForEval, type TraceFacts } from './facts.ts';
@@ -33,10 +35,13 @@ export {
   PAGE_BYTES,
   PAGE_ITEMS,
   readItems,
+  renderSpans,
   type HumanReadRequest,
   type ReadDeps,
   type ReadPage,
   type ReadRequest,
+  type RenderedSpan,
+  type RenderedSpans,
   type Selection,
 } from './read.ts';
 export {

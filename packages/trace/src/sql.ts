@@ -234,3 +234,20 @@ export const CONTROL_SQL = {
      ) AS exists`,
   ),
 };
+
+/**
+ * M2 U6 memory-control's statement for renderSpans (BR-MC-12a as amended; plan §6 decision 4), a
+ * third object so U5's CONTROL_SQL, whose every entry U5's control-grants test runs, is unchanged.
+ * It runs as S2's role, soorma_env_app (SELECT on trace_items), and constrains on the
+ * environment's three columns, $1 to $3 (BR-MC-12b (1)). The items themselves are read with U4's
+ * SQL.readItems.
+ */
+export const RENDER_SQL = {
+  /** The given (trace, span) pairs recorded in E, each with its item's stored size. */
+  spanSizes: sql(
+    `SELECT trace_id, span_id, octet_length(item) AS bytes
+       FROM trace_items
+      WHERE organization = $1 AND project = $2 AND environment = $3
+        AND (trace_id, span_id) IN (SELECT * FROM unnest($4::text[], $5::text[]))`,
+  ),
+};

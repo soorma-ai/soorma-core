@@ -28,7 +28,8 @@ import { recordAttribution, type EnvelopeFacts } from '@soorma/attribution';
 import { environmentParams, newRecordId, withTransaction } from '@soorma/env-store';
 import { canonicalize, parseRawNumbers } from '@soorma/jcs';
 import type { Clock, Queryable, Store } from '@soorma/service-kit';
-import { SQL } from './sql.ts';
+import type { SpanRef } from './pins.ts';
+import { RENDER_SQL, SQL } from './sql.ts';
 import { renderStamps, unixNano, type Environment, type Submitter } from './stamp.ts';
 
 /** The page bound (NFR-TD-10): items per page, and the default `limit`. */
@@ -316,4 +317,90 @@ export async function readItems(
         : {}),
     };
   });
+}
+
+/** A rendered span: its reference, and the item as readItems renders it. */
+export interface RenderedSpan {
+  readonly span: SpanRef;
+  readonly item: unknown;
+}
+
+/** renderSpans' answer: the rendered spans, and the recorded references it stopped before. */
+export interface RenderedSpans {
+  readonly items: readonly RenderedSpan[];
+  readonly stoppedBefore: readonly SpanRef[];
+}
+
+interface SizeRow {
+  trace_id: string;
+  span_id: string;
+  bytes: number;
+}
+
+const keyOf = (traceId: string, spanId: string): string => `${traceId}\u0000${spanId}`;
+
+/**
+ * M2 U6 (BR-MC-12a as amended; F-1): the given spans recorded in E, each rendered as readItems
+ * renders an item (the private render above, unchanged), in the given order while their total as
+ * serialized stays within `budgetBytes`, always at least one; a span not recorded in E is omitted.
+ * Returns the rendered spans and the recorded references it stopped before. In the caller's
+ * transaction: no reader, no paging, no attribution record (BR-MC-45), no authority (review
+ * decides which spans it passes). The stored sizes are read first, then only the items that can
+ * fit, so at most the budget plus one item is held, as readItems' page (NFR-TD-10). Every
+ * statement keys on E (BR-MC-12b (1)).
+ */
+export async function renderSpans(
+  tx: Queryable,
+  environment: Environment,
+  spans: readonly SpanRef[],
+  budgetBytes: number,
+): Promise<RenderedSpans> {
+  if (spans.length === 0) return { items: [], stoppedBefore: [] };
+  const env = environmentParams(environment);
+  const sizes = await tx.query<SizeRow>(RENDER_SQL.spanSizes, [
+    ...env,
+    spans.map((span) => span.traceId),
+    spans.map((span) => span.spanId),
+  ]);
+  const stored = new Map(sizes.map((row) => [keyOf(row.trace_id, row.span_id), Number(row.bytes)]));
+  const recorded = spans.filter((span) => stored.has(keyOf(span.traceId, span.spanId)));
+
+  // Only the items that can fit: while their stored sizes (each at most its serialized size) stay
+  // within the budget, and the one that crosses it.
+  const wanted: SpanRef[] = [];
+  let total = 0;
+  for (const span of recorded) {
+    wanted.push(span);
+    total += stored.get(keyOf(span.traceId, span.spanId)) ?? 0;
+    if (total > budgetBytes) break;
+  }
+  const rows =
+    wanted.length === 0
+      ? []
+      : await tx.query<ItemRow>(SQL.readItems, [
+          ...env,
+          wanted.map((span) => span.traceId),
+          wanted.map((span) => span.spanId),
+        ]);
+  const byKey = new Map(rows.map((row) => [keyOf(row.trace_id, row.span_id), row]));
+
+  const items: RenderedSpan[] = [];
+  let bytes = 0;
+  let next = 0;
+  for (; next < wanted.length; next++) {
+    const span = wanted[next]!;
+    const row = byKey.get(keyOf(span.traceId, span.spanId));
+    if (row === undefined) continue;
+    const item = render(environment, row);
+    const size = Buffer.byteLength(JSON.stringify(item), 'utf8');
+    if (items.length > 0 && bytes + size > budgetBytes) break;
+    items.push({ span: { traceId: span.traceId, spanId: span.spanId }, item });
+    bytes += size;
+  }
+  return {
+    items,
+    stoppedBefore: recorded
+      .slice(next)
+      .map((span) => ({ traceId: span.traceId, spanId: span.spanId })),
+  };
 }

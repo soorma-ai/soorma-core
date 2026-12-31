@@ -42,7 +42,7 @@ afterAll(async () => {
 });
 
 /** The pin statements, run as the owner; every other CONTROL_SQL statement is S2's. */
-const PIN_STATEMENTS = new Set(['recordedSpans', 'insertPins', 'releasePins', 'isKept']);
+const PIN_STATEMENTS = new Set(['recordedSpans', 'insertPins', 'isKept']);
 
 let writes = 0;
 /** S2's paths: the settings write (lock, latest row, record, row, view), the view, the human read, spanExists. */
@@ -79,6 +79,11 @@ describe('G3.5: CONTROL_SQL’s real statements under their roles (CG-TC-D4 A)',
     const own = recorded(owner);
     await s2Paths(app.store);
     await pinPaths(own.store);
+    // M2 U6 (T-8; Infra §4; BR-MC-50 as amended): release runs as S2's role under 0010's grant,
+    // on a pin the owner holds; pin stays the owner's until U7.
+    const held = { plane: 'memory' as const, id: `g-${writes++}` };
+    await own.store.transaction((tx) => pin(tx, E, [{ traceId: T, spanId: LEAF }], held));
+    expect(await app.store.transaction((tx) => release(tx, E, held))).toBe(1);
     const ranAs = (statements: Statement[]) => new Set<string>(statements);
     const asApp = ranAs(app.statements);
     const asOwner = ranAs(own.statements);
@@ -89,6 +94,6 @@ describe('G3.5: CONTROL_SQL’s real statements under their roles (CG-TC-D4 A)',
 
   it('the control: S2’s paths as S4’s role, and the pins as S2’s role, which hold nothing on them, fail', async () => {
     await expect(s2Paths(ingestRole)).rejects.toMatchObject({ name: 'UnavailableError' });
-    await expect(pinPaths(s.db.store)).rejects.toMatchObject({ name: 'UnavailableError' });
+    await expect(pinPaths(ingestRole)).rejects.toMatchObject({ name: 'UnavailableError' });
   });
 });

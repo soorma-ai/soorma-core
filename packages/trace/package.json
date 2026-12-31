@@ -1,7 +1,7 @@
 {
   "name": "@soorma/trace",
   "private": true,
-  "description": "Trace data (M2 U4): span submission's judgement, sampling, capture, stamping and identity rule, recorded in one transaction; the agent's read; Eval's trace facts. Trace control (M2 U5): the settings write and view, the human's read on S2, citation pins and the reaches answer",
+  "description": "Trace data (M2 U4): span submission's judgement, sampling, capture, stamping and identity rule, recorded in one transaction; the agent's read; Eval's trace facts. Trace control (M2 U5): the settings write and view, the human's read on S2, citation pins and the reaches answer. Memory control (M2 U6): the rendering of cited spans for review",
   "type": "module",
   "license": "FSL-1.1-ALv2",
   "exports": {

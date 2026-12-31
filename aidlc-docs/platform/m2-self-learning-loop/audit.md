@@ -17941,3 +17941,102 @@ OUT OF BOUNDS:
 **Context**: CONSTRUCTION, memory-control (U6), Code Generation Part 2, G2.6; RV198 steps 2 to 5
 
 ---
+
+## Code Generation Part 2 (memory-control, G2): the fix committed, CI green, stopped
+**Timestamp**: 2026-12-31T07:45:23Z
+**User Input**: (none; RV198 steps 6 and 7)
+**AI Response**: "Commit message checked with closing_keywords.py, as written (exit 0) and joined on one line (exit 0). Committed separately on dev for #66 as 2153a6af2752abcc28413a6db7b12fd4fbd4ce8a (pnpm-lock.yaml, audit.md, aidlc-state.md), naming GHSA-2xrw-5p2q-h55j. Pushed: origin/dev 2153a6af2752abcc28413a6db7b12fd4fbd4ce8a after a fetch. CI run 52924916460 on that SHA: success. Jobs: Changed files success; Build, check, and test success; SBOM skipped; Dependency review skipped; Images, image secret scans, stack smoke test, and the S1-stopped demonstration success. G2.5 and G2.6 ticked in the plan; G2.1 to G2.6 all ticked. G2 done; G3 not started."
+**Context**: CONSTRUCTION, memory-control (U6), Code Generation Part 2, G2; RV198 steps 6 and 7
+
+---
+
+## Review instruction RV199 (Code Generation Part 2, memory-control, G3)
+**Timestamp**: 2026-12-31T07:54:25Z
+**User Input**: "soorma-core M2, RV199: G2 done (audit fix 2153a6a, CI green); Part 2 group G3 only (renderSpans in packages/trace), test-first, for #66
+
+VERIFIED STATE (review, 2026-12-31)
+- origin/dev is 2153a6af2752abcc28413a6db7b12fd4fbd4ce8a. CI run 52924916460 on that SHA: success, including "Build, check, and test" and the image job.
+- The lockfile diff 4a46131..2153a6a changes only @redocly/openapi-core 1.34.22 → 1.34.25 and js-yaml 4.3.2 → 4.3.3.
+- git status shows only audit.md modified (your CI entry).
+- The plan's G3:
+  - packages/trace/src/read.ts gains renderSpans(tx, environment, spans, budgetBytes) beside readItems;
+  - src/sql.ts gains a separate RENDER_SQL (spanSizes, keyed on E), with SQL and CONTROL_SQL unchanged;
+  - src/index.ts exports it;
+  - G3.1's red tests are in a new packages/trace/test/render-spans.test.ts;
+  - T-8 is the only foreseen change to an earlier test in this group.
+- BR-MC-12b (approved) binds G3:
+  - (1) every statement keys on E;
+  - (2) U5's readItems, pin, release, isKept, reachesSpan, spanExists and their tests are not edited, except as the plan's T-8 names.
+- Part 2 stops after each group (RV193-Q1 A, the human's).
+
+STEPS
+1. Record this whole block, as sent, as your workflow records input (audit.md, appended at the bottom, timestamp from date -u).
+2. Build group G3 only, as the plan defines it.
+   - Test-first: write each new test first, run it on the code before the change, and report its failing assertion; then make it pass.
+   - Hold to BR-MC-12b: no edit to an existing export's behavior, and no edit to U5's tests beyond T-8 as named. Show this in the report with git diff on packages/trace/src and packages/trace/test, listing every changed hunk outside the new function, the new RENDER_SQL and the new test file.
+   - Any other change to earlier approved code or tests, or any case the design leaves open, is a stop: report it with a recommendation. Collect every open point in G3 and stop once, most critical first.
+3. Run the project's local gate as the plan's G3 gate step names it, as wide as CI where G3 reaches, each command in the foreground on its own, under bash with set -o pipefail where it pipes, and report each exit code. A red check is fixed, never rerun until it passes.
+4. Tick G3's checkboxes in the plan on disk. Commit on dev for #66:
+   - G3's files, plus audit.md and aidlc-state.md;
+   - the message inline (heredoc to git commit -F -), "for #66", no closing keyword in any form, ending with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+   Run the closing-keyword check on the message first. Push, and wait in the foreground for the CI run on the new SHA (gh run watch <id> --exit-status, Bash timeout 600000; one more watch on a timeout).
+5. Stop after G3 and report. Do not start G4.
+
+Report:
+- each test written red, with its failing assertion, then green;
+- T-8's change, with file:line and the assertion before and after;
+- the BR-MC-12b diff evidence from step 2;
+- the gate commands and their exit codes;
+- the commit SHA and origin/dev after a fetch;
+- the CI run ID and each job's conclusion;
+- git diff --stat 2153a6a..HEAD;
+- anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- If your context is compacted during a turn, read construction/code-generation.md, the five extension rule files and the plan again in full before continuing, and log it (the review's).
+- audit.md is append-only (the workflow's CLAUDE.md).
+- Where the design is silent or contradictory, stop and ask with a recommendation; never pick an answer (the review's).
+- A wrong step in the approved plan is a stop, not an edit (the review's).
+- Never shape code or tests to avoid a check. A failing CI run is a stop (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Every timestamp, SHA and run ID is copied from the output of the command that produced it (the review's).
+- Every command runs in the foreground, never as a background task, Bash timeout 600000 (the review's).
+- No build agents or subagents write code (the review's).
+- The report lists anything decided without asking (the review's).
+- No real secret anywhere; hostile test content is a placeholder with no provider prefix or format. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target; stack volumes you created for the gate may be removed by name.
+- Your scratch folder is /tmp/gen-69e9931b/; the reviewer's (/tmp/rv-949bf0e0/) is not yours.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS:
+- G4 to G7;
+- opening the code PR;
+- merging and tagging;
+- settings, rulesets and branch protection;
+- removing or stopping any container, image, volume or worktree you did not create;
+- any change to approved design text;
+- raising S2's mem_limit;
+- the open Dependabot PRs;
+- any soorma-prd change;
+- issue #92 edits;
+- dependency changes."
+**AI Response**: "Recorded. Next: G3 (renderSpans in packages/trace), test-first: read packages/trace and BR-MC-12, 12a, 12b first."
+**Context**: CONSTRUCTION, memory-control (U6), Code Generation Part 2, G3; RV199 step 1
+
+---
+
+## Code Generation Part 2 (memory-control, G3): built, before the gate
+**Timestamp**: 2026-12-31T08:01:14Z
+**User Input**: (none; RV199 step 2)
+**AI Response**: "G3 built test-first in the working tree. G3.1: packages/trace/test/render-spans.test.ts (10 tests) written first; red run 1 with no renderSpans: TypeError renderSpans is not a function in all 10 (not an assertion); RENDER_SQL (spanSizes) and a stub renderSpans returning nothing added; red run 2: 8 of 10 fail on assertions (e.g. expected { items: [], stoppedBefore: [] } to deeply equal { items: [ ... ] } at :75; the control: promise resolved instead of rejecting at :158), the 2 control cases (no attribution record; no span given) pass on the stub; renderSpans written in read.ts beside readItems, through the private render and U4's SQL.readItems, unchanged; green, 10 of 10. S-3: index.ts's export and header comment, package.json's description. G3.2, T-8: control-grants.test.ts:45 releasePins out of PIN_STATEMENTS alone: red, releasePins: expected false to be true at :86; then release run as soorma_env_app on a pin the owner holds (:82 to :86, expecting 1 released) and the control's pin half as S4's role (:97): green, 2 of 2; with 0010 moved to the scratch folder for one run and back, the same test fails (UnavailableError), so 0010's grant is what it proves. G3.3: packages/trace's tests, 15 files, 317 tests, green; U4's and U5's tests unedited but T-8; the src diff outside the new function and RENDER_SQL is read.ts's import line, index.ts's export and comment, package.json's description. Prettier run on the changed files. Next: the gate."
+**Context**: CONSTRUCTION, memory-control (U6), Code Generation Part 2, G3; RV199 step 2
+
+---
+
+## Code Generation Part 2 (memory-control, G3): gate-1, before the commit
+**Timestamp**: 2026-12-31T08:19:31Z
+**User Input**: (none; RV199 steps 3 and 4)
+**AI Response**: "Gate-1 (/tmp/gen-69e9931b/u6/g3/gate-1/), each step in the foreground: 1 install 0, lockfile diff 0; 2 check:deps 0; 3 check:workflows 0; 4 build 0; 5 lint 0; 6 format:check 0; 7 check:code 0; 8 check:secrets 0; 9 check:breached 0; 10 check:generated 0; 11 check:contract 0; 12 pnpm test with db:test 0 (193 files passed, 12 skipped; 2859 tests passed, 49 skipped); 13 pnpm audit 0 (No known vulnerabilities found); 14 S1 build 0, check 0; S2 build 0, check 0, rawJSON 0, rawJSON removed 0; S3 build 0, check 0, no migrations 0; S4 build 0, check 0, no migrations 0, rawJSON 0, rawJSON removed 0; S5 build 0, check 0, no migrations 0, rawJSON 0, rawJSON removed 0; 15 stack:init 0, stack:up 0, stack:smoke 0; 15a down -v 0, stack:up 0, stack:outage 0; 16 down -v 0, stack:up 0, build 0, test:e2e 0 under bash with pipefail (44 passed, 1 skipped); 17 down -v 0. G3.1 to G3.4 ticked; aidlc-state.md updated. Next: the commit message's check, the commit, push, CI."
+**Context**: CONSTRUCTION, memory-control (U6), Code Generation Part 2, G3; RV199 steps 3 and 4
+
+---
