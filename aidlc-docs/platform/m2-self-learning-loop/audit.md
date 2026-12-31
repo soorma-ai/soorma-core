@@ -17849,3 +17849,95 @@ OUT OF BOUNDS:
 **Context**: CONSTRUCTION, memory-control (U6), Code Generation Part 2, G2; RV197 steps 3 to 6
 
 ---
+
+## Code Generation Part 2 (memory-control, G2): committed, pushed, CI red, stopped
+**Timestamp**: 2026-12-31T01:04:42Z
+**User Input**: (none; RV197 steps 6 and 7)
+**AI Response**: "Commit message checked with closing_keywords.py, as written (exit 0) and joined on one line (exit 0). Committed on dev for #66 as 4a461319d3cacdca15acd2a49c58560adcfc4a05 (10 files: 0010_memory_control.sql, memory-control.test.ts, the six earlier env-store tests, audit.md, aidlc-state.md); the message as checked, but for git's trailing blank line. Pushed: origin/dev 4a461319d3cacdca15acd2a49c58560adcfc4a05 after a fetch. CI run 52874382943 on that SHA: failure. Jobs: Changed files success; Build, check, and test failure; SBOM skipped; Dependency review skipped; Images, image secret scans, stack smoke test, and the S1-stopped demonstration success. The one failed step is Audit dependencies (pnpm audit --audit-level moderate): 1 high, GHSA-2xrw-5p2q-h55j (js-yaml: Uncontrolled Resource Consumption), vulnerable >=4.0.0 <4.3.3, path contract>openapi-typescript>@redocly/openapi-core>js-yaml. Cause, recorded per Recording Runs: not G2's change. git diff 99d6ad1..HEAD touches neither pnpm-lock.yaml nor package.json; the advisory was published 2026-12-30T21:02:36Z (gh api /advisories); gate-1's audit printed No known vulnerabilities found; the same audit run locally now exits 1 on the same advisory. @redocly/openapi-core 1.34.22 declares js-yaml exactly 4.3.2, so a lockfile refresh cannot reach 4.3.3; js-yaml 4.3.3 was released 2026-12-06T17:38:35Z, past the 7-day cooldown. No open Dependabot PR names js-yaml. Not rerun: a rerun would fail the same way, and it is not a CI-infrastructure failure. A fix is a dependency change, out of RV197's bounds: stopped on MC-G2-B1, with a recommendation in the report. G3 not started."
+**Context**: CONSTRUCTION, memory-control (U6), Code Generation Part 2, G2; RV197 step 6 CI result and stop
+
+---
+
+## Review instruction RV198 (Code Generation Part 2, memory-control, G2's red audit)
+**Timestamp**: 2026-12-31T07:17:43Z
+**User Input**: "soorma-core M2, RV198: MC-G2-B1 B; fix the red audit by updating transitive @redocly/openapi-core in the lockfile, separate commit for #66, full gate, CI, stop before G3
+
+VERIFIED STATE (review, 2026-12-31)
+- origin/dev is 4a461319d3cacdca15acd2a49c58560adcfc4a05 (G2). git status shows aidlc-state.md and audit.md modified (your stop records).
+- CI run 52874382943 on 4a46131 failed only at "Build, check, and test" → "Audit dependencies (moderate and above fail)". The image job passed. The finding: high, GHSA-2xrw-5p2q-h55j, js-yaml >=4.0.0 <4.3.3, path contract>openapi-typescript>@redocly/openapi-core>js-yaml, published 2026-12-30T21:02:36Z.
+- On npm (the review's check): @redocly/openapi-core 1.34.25 (published 2026-12-08T09:14:50Z, past the 7-day minimumReleaseAge) depends on js-yaml "4.3.3". openapi-typescript 7.13.0 (contract/package.json:64) depends on @redocly/openapi-core ^1.34.6. The lockfile has js-yaml 4.3.2.
+- pnpm-workspace.yaml's only override is minimatch; tools/test/dependencies.test.ts:42 pins that override list. No file outside pnpm-lock.yaml names a redocly or js-yaml version.
+- The human answered through the review's structured question: B, a transitive lockfile update with no override.
+
+HUMAN DECISION: MC-G2-B1 B
+
+STEPS
+1. Record this whole block, as sent, as your workflow records input (audit.md, appended at the bottom, timestamp from date -u). Quote the decision line, and log the answer by its ID.
+2. Write MC-G2-B1 and its answer into the plan's §8, and add a step for the fix before you make it.
+   G2.5's tick was premature: its CI was red. Untick it now, and tick it again when this fix's CI is green.
+3. Update only the transitive @redocly/openapi-core within openapi-typescript's declared range, for example pnpm update --depth Infinity @redocly/openapi-core, in the contract package or workspace-wide as pnpm requires. Do not edit any package.json or pnpm-workspace.yaml, and add no override.
+   Then show:
+   - git diff --stat;
+   - every package whose version changed in pnpm-lock.yaml (name, old version, new version);
+   - that js-yaml resolves to 4.3.3 or later everywhere.
+4. Stop before committing, and report, if any of these holds:
+   - a package.json, pnpm-workspace.yaml or DEPENDENCIES.md would need to change;
+   - pnpm refuses a version under minimumReleaseAge;
+   - a changed package breaks a test or a check;
+   - pnpm audit still reports anything.
+   A lockfile that changes more than @redocly/openapi-core's own subtree is not a stop by itself, but every changed package goes in the report.
+5. Run the full local gate, since the lockfile changes: every step gate-1 ran, including pnpm audit --audit-level moderate, the five images and the stack steps. Run each command in the foreground on its own, under bash with set -o pipefail where it pipes, and report each exit code.
+6. Commit separately on dev:
+   - pnpm-lock.yaml, audit.md and aidlc-state.md;
+   - the message inline (heredoc to git commit -F -), naming GHSA-2xrw-5p2q-h55j, "for #66", no closing keyword in any form, ending with: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+   Run the closing-keyword check first. Push, and wait in the foreground for the CI run on the new SHA (gh run watch <id> --exit-status, Bash timeout 600000; one more watch on a timeout). Tick G2.5 when it is green.
+7. Stop and report. Do not start G3.
+
+Report:
+- step 3's lockfile changes, package by package;
+- the gate's exit codes;
+- the commit SHA and origin/dev after a fetch;
+- the CI run ID and each job's conclusion;
+- git diff --stat 4a46131..HEAD;
+- anything decided without asking.
+
+RULES AND WHERE THEY COME FROM
+- This is the only dependency change allowed this round; MC-G2-B1 B is the human's (the review's).
+- If your context is compacted during a turn, read the stage rule file, the five extension rule files and the plan again in full before continuing, and log it (the review's).
+- audit.md is append-only (the workflow's CLAUDE.md).
+- A failing CI run is a stop; fix it, never rerun it until it passes (the review's).
+- A refused command is a stop, never retried in another form. A network timeout gets one logged retry of the same command, then a stop (the review's).
+- Every timestamp, SHA and run ID is copied from the output of the command that produced it (the review's).
+- Every command runs in the foreground, Bash timeout 600000 (the review's).
+- The report lists anything decided without asking (the review's).
+- No real secret anywhere. Never run a command that prints a credential. Never read ~/.claude, memory files and harness overflow files included, and never any transcript.
+- Every removal names a literal target; stack volumes you created for the gate may be removed by name.
+- Your scratch folder is /tmp/gen-69e9931b/; the reviewer's (/tmp/rv-949bf0e0/) is not yours.
+- Precedence: where this block conflicts with your workflow rules, the rules win; stop and report the conflict.
+
+OUT OF BOUNDS:
+- G3 to G7;
+- any code or test change;
+- any package.json, pnpm-workspace.yaml or DEPENDENCIES.md change;
+- overrides;
+- opening the code PR;
+- merging and tagging;
+- settings, rulesets and branch protection;
+- removing or stopping any container, image, volume or worktree you did not create;
+- any change to approved design text;
+- raising S2's mem_limit;
+- the open Dependabot PRs;
+- any soorma-prd change;
+- issue #92 edits."
+**AI Response**: "Recorded. Decision line, quoted: HUMAN DECISION: MC-G2-B1 B. Answer by ID: MC-G2-B1 = B (update the transitive @redocly/openapi-core within openapi-typescript's declared range in pnpm-lock.yaml; no package.json, pnpm-workspace.yaml or DEPENDENCIES.md change, no override). Next: the plan's §8 and a fix step G2.6 before the change; G2.5 unticked."
+**Context**: CONSTRUCTION, memory-control (U6), Code Generation Part 2, G2; RV198 step 1
+
+---
+
+## Code Generation Part 2 (memory-control, G2.6): the audit fix, gate-2
+**Timestamp**: 2026-12-31T07:37:40Z
+**User Input**: (none; RV198 steps 2 to 5)
+**AI Response**: "Step 2: MC-G2-B1 written into the plan's §8 with the stop report's options A to C and X, its recommendation A, and the answer B (RV198) as the human narrowed it; G2.5 unticked; G2.6 added before the change. Step 3: pnpm update --depth Infinity @redocly/openapi-core, workspace-wide, exit 0 (packages +3 -2). git diff --stat: pnpm-lock.yaml 16 lines (8 in, 8 out), besides the records; no package.json, pnpm-workspace.yaml or DEPENDENCIES.md changed, no override. Package versions changed in pnpm-lock.yaml: @redocly/openapi-core 1.34.22 to 1.34.25; js-yaml 4.3.2 to 4.3.3; nothing else (openapi-typescript 7.13.0's snapshot now names @redocly/openapi-core 1.34.25). js-yaml resolves to 4.3.3 everywhere (its one packages entry, its one snapshot, and @redocly/openapi-core's dependency). pnpm refused nothing under minimumReleaseAge. Step 4: no stop condition holds. Step 5, gate-2 (/tmp/gen-69e9931b/u6/g2/gate-2/): 1 install 0; 1b git diff --exit-code pnpm-lock.yaml 1, as the intended change was then unstaged; the updated lockfile staged and step 1 repeated: install 0, lockfile diff 0, the lockfile's sha256 unchanged by the install; 2 check:deps 0; 3 check:workflows 0; 4 build 0; 5 lint 0; 6 format:check 0; 7 check:code 0; 8 check:secrets 0; 9 check:breached 0; 10 check:generated 0; 11 check:contract 0; 12 pnpm test with db:test 0 (192 files passed, 12 skipped; 2849 tests passed, 49 skipped); 13 pnpm audit --audit-level moderate 0 (No known vulnerabilities found); 14 S1 build 0, check 0; S2 build 0, check 0, rawJSON 0, rawJSON removed 0; S3 build 0, check 0, no migrations 0; S4 build 0, check 0, no migrations 0, rawJSON 0, rawJSON removed 0; S5 build 0, check 0, no migrations 0, rawJSON 0, rawJSON removed 0; 15 stack:init 0, stack:up 0, stack:smoke 0; 15a down -v 0, stack:up 0, stack:outage 0; 16 down -v 0, stack:up 0, build 0, test:e2e 0 under bash with pipefail (44 passed, 1 skipped); 17 down -v 0. Next: the commit message's check, the commit, push, CI."
+**Context**: CONSTRUCTION, memory-control (U6), Code Generation Part 2, G2.6; RV198 steps 2 to 5
+
+---
